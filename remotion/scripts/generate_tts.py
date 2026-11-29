@@ -76,6 +76,14 @@ E7_NATURAL_SPEEDS = {
     "azam": 1.06,
 }
 
+# Episode 8 — preserve natural delivery; re-lock the JSON timeline to measured clips.
+E8_NATURAL_SPEEDS = {
+    "narrator": 1.0,
+    "coach": 1.0,
+    "rizal": 1.06,
+    "azam": 1.06,
+}
+
 MANIFEST = [
     ("b1_narrator", "narrator", 0, 196, "Malam ni, dalam bilik kerja yang sejuk, satu folder merah kena ketuk atas meja. Nampak macam biasa... tapi ada yang nak berakhir."),
     ("b1_peguam", "peguam", 196, 340, "RM450,000 tertunggak. Tiga puluh hari. Atau stadium ini milik kami."),
@@ -169,6 +177,17 @@ MANIFEST = [
     ("e7_06", "coach", 749, 840, "Latihan ni macam matchday. Satu silap, terus kena marah."),
     ("e7_07", "bos", 862, 1000, "Tiket semua dah jual. Tinggal kau orang kat padang. Buktikan dekat aku."),
     ("e7_08", "narrator", 1022, 1163, "Dua belas kelab, satu impian. Jalan keluar? Cuma satu. Siapa jatuh dulu?"),
+    # Episode 8 — first official Division 5 fixture, provisional slots re-locked after TTS.
+    ("e8_01", "narrator", 0, 90, "Wisel pertama... terus terasa beza liga sebenar."),
+    ("e8_02", "coach", 105, 205, "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!"),
+    ("e8_03", "narrator", 220, 300, "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri."),
+    ("e8_04", "rizal", 315, 420, "Azam! Belakang kau! Jangan bagi dia pusing!"),
+    ("e8_05", "azam", 435, 520, "Aku nampak! Kau cover tengah!"),
+    ("e8_06", "narrator", 535, 625, "Satu hantaran terlepas. Harimau Lembah curi gol dulu."),
+    ("e8_07", "coach", 640, 735, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
+    ("e8_08", "azam", 750, 835, "Rizal, overlap! Aku hantar sekarang!"),
+    ("e8_09", "narrator", 850, 980, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
+    ("e8_10", "rizal", 995, 1185, "Satu mata dulu. Minggu depan, kita baiki lagi."),
 ]
 
 
@@ -280,6 +299,17 @@ def main():
         if name.startswith("e7_"):
             # Episode 7 is audio-locked the same way: measure, then place.
             speed = E7_NATURAL_SPEEDS.get(speaker, 1.0)
+            synthesize(key, text, VOICES[speaker], speed, raw)
+            normalize(raw, final, pitch)
+            strip_leading_silence(final)
+            length = duration(final)
+            flag = "NATURAL"
+            print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
+            continue
+
+        if name.startswith("e8_"):
+            # Episode 8 follows the same natural-speed, measured-clip contract.
+            speed = E8_NATURAL_SPEEDS.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
             normalize(raw, final, pitch)
             strip_leading_silence(final)
