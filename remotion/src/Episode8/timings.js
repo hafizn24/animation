@@ -12,6 +12,7 @@ export const ALL_LINES = SCENES.flatMap((scene) => (scene.lines || []).map((line
   narration: line.type === 'narration' || line.type === 'narrator',
 })));
 export const HOOK = script.overlays.hook;
+export const FIRST_SCORE = script.overlays.scoreFirst;
 export const FINAL_SCORE = script.overlays.scoreFinal;
 export const OUTRO = script.overlays.outroCard;
 export const isTalking = (frame) => ALL_LINES.some((line) => frame >= line.fromFrame && frame <= line.toFrame);
