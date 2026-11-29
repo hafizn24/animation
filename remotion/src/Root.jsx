@@ -8,6 +8,7 @@ import { Episode4Composition } from './Episode4/Episode4Composition.jsx';
 import { Episode5Composition, EPISODE_5_FRAMES } from './Episode5/Episode5Composition.jsx';
 import { Episode6Composition, EPISODE_6_FRAMES } from './Episode6/Episode6Composition.jsx';
 import { Episode7Composition, EPISODE_7_FRAMES } from './Episode7/Episode7Composition.jsx';
+import { Episode8Composition, EPISODE_8_FRAMES } from './Episode8/Episode8Composition.jsx';
 
 export const RemotionRoot = () => {
   return (
@@ -72,6 +73,14 @@ export const RemotionRoot = () => {
         id="Episode7"
         component={Episode7Composition}
         durationInFrames={EPISODE_7_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Episode8"
+        component={Episode8Composition}
+        durationInFrames={EPISODE_8_FRAMES}
         fps={30}
         width={1080}
         height={1920}
