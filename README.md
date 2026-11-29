@@ -35,6 +35,10 @@ remotion/
   out/                         # rendered MP4s
 ```
 
+## Reusable animation presets
+
+New episode directors can import the plug-and-play character, camera, shake and reveal helpers from [`remotion/src/presets/`](./remotion/src/presets/). Read the [preset usage guide](./remotion/src/presets/README.md) before adopting them. Presets are deterministic and optional; existing episode renders remain unchanged.
+
 ## Rendering
 
 Existing render commands for Episodes 1–5 remain unchanged. New episodes must follow the script-first workflow in `PRODUCTION_RULES.md`.
