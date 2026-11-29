@@ -25,6 +25,7 @@ import { SHARED_POSES, WALK_POSES } from './characters/core/poses.js';
 import { CHARACTER_IDS, createActor } from './characters/index.js';
 import { ENVIRONMENT_IDS, createEnvironment } from './environments/index.js';
 import { createStage, sampleKeys, FPS } from './remotion/src/scene/stageKit.js';
+import * as presets from './remotion/src/presets/index.js';
 
 // Minimal canvas stub so the canvas-textured characters can build in Node
 if (typeof globalThis.document === 'undefined') {
@@ -336,6 +337,189 @@ assert.ok(mid.pos[0] < early.pos[0] && mid.pos[0] > late.pos[0], 'sampleKeys int
     threw = true;
   }
   assert.ok(threw, 'unknown club id throws');
+}
+
+// --- Animation preset library (remotion/src/presets) ---
+{
+  // The full library is re-exported through the barrel
+  [
+    'idleBreathing', 'headNod', 'headShake', 'handGesture', 'disappointedSlump', 'walkCycle',
+    'celebrationJump', 'excitedBounce', 'victoryPump', 'facepalm', 'surpriseFlinch',
+    'shoulderShrug', 'doubleHandGesture', 'leanIn', 'headTurn', 'dejectedHeadHang',
+    'weightShift', 'microGlance', 'idleFidget', 'crowdWave', 'nodAlong',
+    'cameraShot', 'cameraShake', 'dampedShake', 'handheldDrift', 'impactZoom',
+    'dutchTilt', 'heartbeatPulse', 'stitchKeys', 'cutTo',
+    'revealProgress', 'bounceProgress', 'overshootProgress', 'elasticProgress', 'snapProgress',
+    'cutFlashEnvelope', 'lightFlicker', 'pendulumSwing', 'floatBob', 'kickRecoil',
+    'hash01', 'pulseEnvelope', 'findBodyPart', 'combineActorPresets',
+  ].forEach((name) => {
+    assert.strictEqual(typeof presets[name], 'function', `preset barrel exports ${name}`);
+  });
+  for (const name of ['overTheShoulder', 'lowAngleHero', 'highAnglePressure', 'vertigoPush', 'craneDown', 'whipPan', 'orbitArc']) {
+    assert.strictEqual(typeof presets.cameraPresets[name], 'function', `cameraPresets exports ${name}`);
+  }
+
+  // A preset stage mirrors the standard 7-part rig contract
+  const makePresetRig = () => {
+    const rig = new THREE.Group();
+    const head = new THREE.Group(); head.name = 'Head';
+    const torso = new THREE.Group(); torso.name = 'Torso';
+    const pelvis = new THREE.Group(); pelvis.name = 'Pelvis';
+    const leftArm = new THREE.Group(); leftArm.rotation.z = -0.32;
+    const rightArm = new THREE.Group(); rightArm.rotation.z = 0.32;
+    const leftLeg = new THREE.Group();
+    const rightLeg = new THREE.Group();
+    const leftHand = new THREE.Group(); leftHand.name = 'Hand';
+    const rightHand = new THREE.Group(); rightHand.name = 'Hand';
+    rig.add(head, torso, pelvis, leftArm, rightArm, leftLeg, rightLeg);
+    return {
+      rig,
+      parts: { head, torso, pelvis, leftArm, rightArm, leftHand, rightHand, leftLeg, rightLeg },
+    };
+  };
+  const presetContext = (frame, stage) => ({
+    t: frame / FPS,
+    frame,
+    rig: stage.rig,
+    parts: stage.parts,
+    app: null,
+    scene: null,
+    extra: {},
+  });
+  const vec = (v) => [v.x, v.y, v.z];
+  const rigPose = (stage) => JSON.stringify({
+    rig: [vec(stage.rig.position), vec(stage.rig.rotation), vec(stage.rig.scale)],
+    parts: Object.entries(stage.parts).map(([name, part]) => [name, vec(part.position), vec(part.rotation)]),
+  });
+
+  // Transient presets return the rig exactly to rest after their beat
+  const transientCatalog = [
+    presets.celebrationJump({ start: 0.3, duration: 1.2, repeats: 2 }),
+    presets.excitedBounce({ start: 0.2, duration: 1.4 }),
+    presets.victoryPump({ start: 0.2, duration: 1.1 }),
+    presets.victoryPump({ side: 'left', start: 0.4, duration: 0.9 }),
+    presets.facepalm({ start: 0.3, duration: 1.4 }),
+    presets.surpriseFlinch({ start: 0.1, duration: 0.7 }),
+    presets.shoulderShrug({ start: 0.2, duration: 1 }),
+    presets.doubleHandGesture({ start: 0.2, duration: 1.2 }),
+    presets.headTurn({ start: 0.2, duration: 0.5, hold: 0.3, returnDuration: 0.5 }),
+    presets.leanIn({ start: 0.2, hold: 0.5, release: 0.4 }),
+    presets.disappointedSlump({ start: 0.1, duration: 0.5, hold: 0.5, recover: 0.5 }),
+    presets.dejectedHeadHang({ start: 0.1, duration: 0.6, hold: 0.6, recover: 0.5 }),
+    presets.microGlance({ seed: 2, every: 1, glance: 0.4 }),
+    presets.idleFidget({ seed: 4, every: 1.5, twitch: 0.1 }),
+    presets.headNod({ start: 0.2, duration: 0.8 }),
+    presets.handGesture({ start: 0.2, duration: 0.8 }),
+  ];
+  transientCatalog.forEach((animate, i) => {
+    const stage = makePresetRig();
+    const rest = rigPose(stage);
+    for (let frame = 0; frame <= 150; frame++) {
+      animate(presetContext(frame, stage));
+      assert.ok(Number.isFinite(stage.rig.position.y), `transient preset ${i} stays finite`);
+    }
+    assert.deepStrictEqual(rigPose(stage), rest, `transient preset ${i} returns the rig to rest`);
+  });
+
+  // Continuous presets stay finite and periodic
+  [
+    presets.idleBreathing(),
+    presets.weightShift({ period: 4 }),
+    presets.crowdWave({ phase: 1.7 }),
+    presets.nodAlong({ bpm: 110 }),
+    presets.walkCycle(),
+    presets.leanIn(),
+  ].forEach((animate, i) => {
+    const stage = makePresetRig();
+    for (let frame = 0; frame <= 240; frame += 2) {
+      animate(presetContext(frame, stage));
+      assert.ok(Number.isFinite(stage.rig.position.y) && Number.isFinite(stage.parts.head.rotation.x), `continuous preset ${i} stays finite`);
+    }
+  });
+
+  // Layered stacks are render-order independent (Remotion can start anywhere)
+  const stack = presets.combineActorPresets(
+    presets.idleBreathing(),
+    presets.weightShift({ period: 4 }),
+    presets.microGlance({ seed: 9, every: 1.8 }),
+    presets.headTurn({ start: 1, hold: 0.2 }),
+    presets.victoryPump({ start: 2.2, duration: 1 }),
+    presets.celebrationJump({ start: 3.6, duration: 1.2, repeats: 2 }),
+  );
+  const orderedStage = makePresetRig();
+  for (let frame = 0; frame <= 150; frame++) stack(presetContext(frame, orderedStage));
+  stack(presetContext(150, orderedStage));
+  const orderedPose = rigPose(orderedStage);
+  const shuffledStage = makePresetRig();
+  const order = [];
+  for (let frame = 0; frame <= 150; frame++) order.push(frame);
+  let seed = 7;
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (seed * 48271) % 2147483647;
+    const j = seed % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  order.forEach((frame) => stack(presetContext(frame, shuffledStage)));
+  stack(presetContext(150, shuffledStage));
+  assert.strictEqual(rigPose(shuffledStage), orderedPose, 'preset stacks are render-order independent');
+
+  // New camera presets produce keys the real sampleKeys can drive
+  const newShots = [
+    presets.cameraPresets.overTheShoulder(0, 2),
+    presets.cameraPresets.lowAngleHero(0, 2),
+    presets.cameraPresets.highAnglePressure(0, 2),
+    presets.cameraPresets.vertigoPush(0, 2),
+    presets.cameraPresets.craneDown(0, 2.5),
+    presets.cameraPresets.whipPan(0, 0.16),
+    presets.cameraPresets.orbitArc(0, 3),
+  ];
+  newShots.forEach((keys, i) => {
+    assert.ok(keys.length >= 2, `camera preset ${i} emits keys`);
+    keys.forEach((key) => {
+      assert.strictEqual(key.length, 4, `camera preset ${i} key is a sampleKeys entry`);
+      assert.ok(key[1].every(Number.isFinite) && key[2].every(Number.isFinite) && key[3] > 0, `camera preset ${i} key is well formed`);
+    });
+    const sampled = sampleKeys(keys, 1);
+    assert.ok(sampled.pos.every(Number.isFinite) && sampled.target.every(Number.isFinite) && Number.isFinite(sampled.fov), `camera preset ${i} samples cleanly`);
+  });
+  assert.strictEqual(presets.cameraPresets.orbitArc(0, 3).length, 5, 'orbitArc emits segments+1 keys');
+
+  // stitchKeys collapses matching boundaries and preserves hard cuts
+  const cutShot = presets.stitchKeys(
+    presets.cameraPresets.cinematicPushIn(0, 2),
+    presets.cutTo(2, { position: [0.85, 1.75, 3.2], target: [-0.55, 1.4, 0], fov: 42 }),
+    presets.cameraPresets.overTheShoulder(2, 4, { side: 1 }),
+  );
+  assert.strictEqual(cutShot.filter((key) => key[0] === 2).length, 2, 'hard cut keeps a two-key pair at the cut second');
+  const postCut = sampleKeys(cutShot, 2.02);
+  assert.ok(Math.abs(postCut.pos[0] - 0.85) < 0.05, 'post-cut framing starts from the cut position');
+
+  // postCamera effects compose with a real perspective camera
+  const cam = new THREE.PerspectiveCamera(48, 720 / 1280, 0.1, 500);
+  cam.position.set(0, 2, 6);
+  cam.lookAt(0, 1.2, 0);
+  const punch = presets.impactZoom({ startFrame: 20, durationFrames: 8, amount: 4 });
+  punch({ camera: cam, frame: 10 });
+  assert.strictEqual(cam.fov, 48, 'impactZoom is idle outside its window');
+  punch({ camera: cam, frame: 24 });
+  assert.ok(cam.fov < 48, 'impactZoom punches in during its window');
+  cam.fov = 48;
+  const tilt = presets.dutchTilt({ angle: 0.12, startFrame: 0, durationFrames: 10 });
+  cam.lookAt(0, 1.2, 0);
+  const beforeTilt = cam.rotation.z;
+  tilt({ camera: cam, frame: 40 });
+  assert.ok(Math.abs(cam.rotation.z - (beforeTilt + 0.12)) < 1e-6, 'dutchTilt rolls on top of lookAt');
+  const shake = presets.cameraShake({ startFrame: 30, durationFrames: 6, intensity: 0.05 });
+  cam.position.set(0, 2, 6);
+  shake({ camera: cam, frame: 10 });
+  assert.ok(cam.position.equals(new THREE.Vector3(0, 2, 6)), 'cameraShake is idle outside its window');
+
+  // Scalar helpers stay deterministic and gated
+  assert.strictEqual(presets.revealProgress(5, { fromFrame: 10, durationFrames: 6 }), 0, 'revealProgress is 0 before start');
+  assert.strictEqual(presets.snapProgress(60, { fromFrame: 10, durationFrames: 6 }), 1, 'snapProgress settles to 1');
+  assert.strictEqual(presets.cutFlashEnvelope(9, { atFrame: 10 }), 0, 'cutFlashEnvelope is 0 before the cut');
+  assert.strictEqual(presets.hash01(3, 1), presets.hash01(3, 1), 'hash01 is deterministic');
+  assert.notStrictEqual(presets.hash01(3, 1), presets.hash01(4, 1), 'hash01 varies with the seed');
 }
 
 console.log('ALL CHECKS PASSED');
