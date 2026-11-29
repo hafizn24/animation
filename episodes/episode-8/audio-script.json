@@ -1,0 +1,209 @@
+{
+  "episode": 8,
+  "title": "Perlawanan Pertama",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSeconds": 42.4,
+  "totalFrames": 1272,
+  "language": "ms",
+  "subtitles": "ms+en",
+  "notes": "Episode 8 audio source. Timings are provisional natural-speed slots for e8_* TTS; run generate_tts.py e8_ and re-lock each fromFrame/toFrame to measured clip durations before final render. Canonical result: Buluh FC 1-1 Harimau Lembah FC, both one point. Debt remains RM326,500.",
+  "cast": {
+    "narrator": {
+      "class": "Narrator",
+      "voice": "voice_5",
+      "label": "NARRATOR"
+    },
+    "coach": {
+      "class": "SoccerCoachOutfitApp",
+      "voice": "voice_2",
+      "label": "JURULATIH"
+    },
+    "rizal": {
+      "class": "SoccerOutfitApp",
+      "voice": "voice_3",
+      "label": "RIZAL"
+    },
+    "azam": {
+      "class": "AzamApp",
+      "voice": "voice_5",
+      "label": "AZAM"
+    }
+  },
+  "overlays": {
+    "hook": {
+      "title": "LIGA DAH BERMULA.",
+      "pill": "EP. 8 • PERLAWANAN PERTAMA",
+      "fromFrame": 0,
+      "toFrame": 45
+    },
+    "scoreFirst": {
+      "fromFrame": 600,
+      "toFrame": 790,
+      "home": 0,
+      "away": 1
+    },
+    "scoreFinal": {
+      "fromFrame": 850,
+      "toFrame": 1200,
+      "home": 1,
+      "away": 1,
+      "matchday": "MATCHDAY 1"
+    },
+    "outroCard": {
+      "fromFrame": 1200,
+      "toFrame": 1272,
+      "durationFrames": 72,
+      "brand": "Buluh FC",
+      "label": "EPISOD 8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene-1-first-whistle",
+      "name": "Scene 1 — First Whistle",
+      "fromFrame": 0,
+      "durationFrames": 220,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e8_01",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 0,
+          "toFrame": 90,
+          "text": "Wisel pertama... terus terasa beza liga sebenar.",
+          "en": "The first whistle... and the real league feels different."
+        },
+        {
+          "id": "e8_02",
+          "speaker": "coach",
+          "label": "JURULATIH",
+          "type": "dialogue",
+          "fromFrame": 105,
+          "toFrame": 205,
+          "text": "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!",
+          "en": "Don't all chase the ball! Close the space and force them wide."
+        }
+      ]
+    },
+    {
+      "id": "scene-2-high-press",
+      "name": "Scene 2 — High Press",
+      "fromFrame": 220,
+      "durationFrames": 215,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e8_03",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 220,
+          "toFrame": 300,
+          "text": "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri.",
+          "en": "Harimau Lembah press high. Buluh FC struggle to get out of their own half."
+        },
+        {
+          "id": "e8_04",
+          "speaker": "rizal",
+          "label": "RIZAL",
+          "type": "dialogue",
+          "fromFrame": 315,
+          "toFrame": 420,
+          "text": "Azam! Belakang kau! Jangan bagi dia pusing!",
+          "en": "Azam! Behind you! Don't let him turn!"
+        }
+      ]
+    },
+    {
+      "id": "scene-3-first-blow",
+      "name": "Scene 3 — First Blow",
+      "fromFrame": 435,
+      "durationFrames": 205,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e8_05",
+          "speaker": "azam",
+          "label": "AZAM",
+          "type": "dialogue",
+          "fromFrame": 435,
+          "toFrame": 520,
+          "text": "Aku nampak! Kau cover tengah!",
+          "en": "I see him! You cover the middle!"
+        },
+        {
+          "id": "e8_06",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 535,
+          "toFrame": 625,
+          "text": "Satu hantaran terlepas. Harimau Lembah curi gol dulu.",
+          "en": "One pass gets through. Harimau Lembah steal the first goal."
+        }
+      ]
+    },
+    {
+      "id": "scene-4-the-response",
+      "name": "Scene 4 — The Response",
+      "fromFrame": 640,
+      "durationFrames": 210,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e8_07",
+          "speaker": "coach",
+          "label": "JURULATIH",
+          "type": "dialogue",
+          "fromFrame": 640,
+          "toFrame": 735,
+          "text": "Tenang! Kita ikut plan. Main bola, jangan panik!",
+          "en": "Stay calm! Stick to the plan. Play football, don't panic!"
+        },
+        {
+          "id": "e8_08",
+          "speaker": "azam",
+          "label": "AZAM",
+          "type": "dialogue",
+          "fromFrame": 750,
+          "toFrame": 835,
+          "text": "Rizal, overlap! Aku hantar sekarang!",
+          "en": "Rizal, make the run! I'm sending it now!"
+        }
+      ]
+    },
+    {
+      "id": "scene-5-one-point",
+      "name": "Scene 5 — One Point, More Work",
+      "fromFrame": 850,
+      "durationFrames": 350,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e8_09",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 850,
+          "toFrame": 980,
+          "text": "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama.",
+          "en": "One clean move, one equaliser. Their league debut ends level."
+        },
+        {
+          "id": "e8_10",
+          "speaker": "rizal",
+          "label": "RIZAL",
+          "type": "dialogue",
+          "fromFrame": 995,
+          "toFrame": 1185,
+          "text": "Satu mata dulu. Minggu depan, kita baiki lagi.",
+          "en": "One point for now. Next week, we'll do better."
+        }
+      ]
+    }
+  ]
+}
