@@ -5,16 +5,16 @@ import { SafeArea } from '../components/SafeArea.jsx';
 import { Episode5Subtitles } from '../Episode5/components/Episode5Subtitles.jsx';
 import { HookTitleE5 } from '../Episode5/components/HookTitleE5.jsx';
 import { createMatchdayScene } from './scenes/matchScene.js';
-import { ALL_LINES, FINAL_SCORE, HOOK, OUTRO, TOTAL_FRAMES } from './timings.js';
+import { ALL_LINES, FIRST_SCORE, FINAL_SCORE, HOOK, OUTRO, TOTAL_FRAMES } from './timings.js';
 
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const GOLD = '#d8b26a';
 
-const ScoreHud = ({ frame }) => {
-  if (frame < FINAL_SCORE.fromFrame || frame > FINAL_SCORE.toFrame) return null;
+const ScoreHud = ({ frame, score }) => {
+  if (frame < score.fromFrame || frame > score.toFrame) return null;
   const opacity = interpolate(
     frame,
-    [FINAL_SCORE.fromFrame, FINAL_SCORE.fromFrame + 12, FINAL_SCORE.toFrame - 12, FINAL_SCORE.toFrame],
+    [score.fromFrame, score.fromFrame + 12, score.toFrame - 12, score.toFrame],
     [0, 1, 1, 0],
     clampOpts,
   );
@@ -27,10 +27,10 @@ const ScoreHud = ({ frame }) => {
       color: '#fff', fontFamily: 'Arial, sans-serif',
     }}>
       <div>
-        <div style={{ color: GOLD, fontSize: 18, fontWeight: 800, letterSpacing: 2 }}>{FINAL_SCORE.matchday}</div>
+        <div style={{ color: GOLD, fontSize: 18, fontWeight: 800, letterSpacing: 2 }}>{score.matchday}</div>
         <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4 }}>BULUH FC</div>
       </div>
-      <div style={{ fontSize: 48, fontWeight: 900, letterSpacing: 4 }}>1 — 1</div>
+      <div style={{ fontSize: 48, fontWeight: 900, letterSpacing: 4 }}>{score.home} — {score.away}</div>
       <div style={{ textAlign: 'right' }}>
         <div style={{ color: GOLD, fontSize: 18, fontWeight: 800, letterSpacing: 1 }}>HARIMAU</div>
         <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4 }}>LEMBAH FC</div>
@@ -67,7 +67,8 @@ export const Episode8Composition = () => {
       </Sequence>
       <SafeArea />
       <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
-      <ScoreHud frame={frame} />
+      <ScoreHud frame={frame} score={FIRST_SCORE} />
+      <ScoreHud frame={frame} score={FINAL_SCORE} />
       <Episode5Subtitles lines={ALL_LINES} />
       <Sequence from={OUTRO.fromFrame} durationInFrames={OUTRO.durationFrames}>
         <EndCard />
