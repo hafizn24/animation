@@ -177,18 +177,20 @@ MANIFEST = [
     ("e7_06", "coach", 749, 840, "Latihan ni macam matchday. Satu silap, terus kena marah."),
     ("e7_07", "bos", 862, 1000, "Tiket semua dah jual. Tinggal kau orang kat padang. Buktikan dekat aku."),
     ("e7_08", "narrator", 1022, 1163, "Dua belas kelab, satu impian. Jalan keluar? Cuma satu. Siapa jatuh dulu?"),
-    # Episode 8 — first official Division 5 fixture, provisional slots re-locked after TTS.
-    ("e8_01", "narrator", 0, 90, "Wisel pertama... terus terasa beza liga sebenar."),
-    ("e8_02", "coach", 105, 205, "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!"),
-    ("e8_03", "narrator", 220, 300, "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri."),
-    ("e8_04", "rizal", 315, 420, "Azam! Belakang kau! Jangan bagi dia pusing!"),
-    ("e8_05", "azam", 435, 520, "Aku nampak! Kau cover tengah!"),
-    ("e8_06", "narrator", 535, 625, "Satu hantaran terlepas. Harimau Lembah curi gol dulu."),
-    ("e8_07", "coach", 640, 735, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
-    ("e8_08", "azam", 750, 835, "Rizal, overlap! Aku hantar sekarang!"),
-    ("e8_09", "narrator", 850, 980, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
-    ("e8_10", "rizal", 995, 1090, "Satu mata dulu. Minggu depan, kita baiki lagi."),
-    ("e8_11", "narrator", 1105, 1190, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
+    # Episode 8 — first official Division 5 fixture. Frames below are the
+    # measured natural-speed slots from episodes/episode-8/audio-script.json
+    # (TTS re-locked after generation); the e8_ path never fits or stretches.
+    ("e8_01", "narrator", 0, 82, "Wisel pertama... terus terasa beza liga sebenar."),
+    ("e8_02", "coach", 98, 198, "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!"),
+    ("e8_03", "narrator", 220, 351, "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri."),
+    ("e8_04", "rizal", 367, 454, "Azam! Belakang kau! Jangan bagi dia pusing!"),
+    ("e8_05", "azam", 476, 524, "Aku nampak! Kau cover tengah!"),
+    ("e8_06", "narrator", 540, 639, "Satu hantaran terlepas. Harimau Lembah curi gol dulu."),
+    ("e8_07", "coach", 661, 776, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
+    ("e8_08", "azam", 792, 863, "Rizal, overlap! Aku hantar sekarang!"),
+    ("e8_09", "narrator", 888, 1015, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
+    ("e8_10", "rizal", 1031, 1116, "Satu mata dulu. Minggu depan, kita baiki lagi."),
+    ("e8_11", "narrator", 1132, 1228, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
 ]
 
 

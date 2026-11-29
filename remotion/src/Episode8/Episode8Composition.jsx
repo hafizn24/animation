@@ -4,33 +4,36 @@ import { Scene3D } from '../components/Scene3D.jsx';
 import { SafeArea } from '../components/SafeArea.jsx';
 import { Episode5Subtitles } from '../Episode5/components/Episode5Subtitles.jsx';
 import { HookTitleE5 } from '../Episode5/components/HookTitleE5.jsx';
-import { createMatchdayScene } from './scenes/matchScene.js';
+import { revealProgress } from '../presets/index.js';
+import { createMatchdayScene, cutFlashOpacity } from './scenes/matchScene.js';
 import { ALL_LINES, FIRST_SCORE, FINAL_SCORE, HOOK, OUTRO, TOTAL_FRAMES } from './timings.js';
 
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const GOLD = '#d8b26a';
 
-const CUT_FRAMES = [45, 220, 435, 640, 850];
-
 const CutFlash = () => {
   const frame = useCurrentFrame();
-  const cut = CUT_FRAMES.find((at) => frame >= at && frame < at + 2);
-  if (cut === undefined) return null;
-  const opacity = 0.16 * (1 - (frame - cut) / 2);
+  const opacity = cutFlashOpacity(frame);
+  if (opacity <= 0.001) return null;
   return <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${opacity})`, pointerEvents: 'none' }} />;
 };
 
 const ScoreHud = ({ frame, score }) => {
   if (frame < score.fromFrame || frame > score.toFrame) return null;
-  const opacity = interpolate(
-    frame,
-    [score.fromFrame, score.fromFrame + 12, score.toFrame - 12, score.toFrame],
-    [0, 1, 1, 0],
-    clampOpts,
-  );
+  // Fades in on the goal beat. The first score never fades out — it is
+  // replaced outright by the next one so the board never blinks mid-goal.
+  const fadeIn = interpolate(frame, [score.fromFrame, score.fromFrame + 8], [0, 1], clampOpts);
+  const fadeOut = score.fadeOut === false
+    ? 1
+    : interpolate(frame, [score.toFrame - 10, score.toFrame], [1, 0], clampOpts);
+  const opacity = Math.min(fadeIn, fadeOut);
+  // Snaps in on the goal beat rather than dissolving.
+  const reveal = revealProgress(frame, { fromFrame: score.fromFrame, durationFrames: 8 });
+  const slide = (1 - reveal) * -60;
   return (
     <div style={{
       position: 'absolute', top: 74, left: 54, right: 180, opacity,
+      transform: `translateX(${slide}px)`,
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '16px 22px', borderRadius: 12,
       background: 'rgba(8,12,18,0.9)', border: `2px solid ${GOLD}`,
@@ -85,27 +88,27 @@ export const Episode8Composition = () => {
         <EndCard />
       </Sequence>
       <Audio src={staticFile('audio/bgm/match.wav')} volume={bgmVolume} loop />
+      {/* Frame-0 transient for the pattern interrupt. */}
       <Sequence from={0} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx/whistle.wav')} volume={0.9} />
       </Sequence>
-      <Sequence from={220} durationInFrames={24}>
-        <Audio src={staticFile('audio/sfx/whoosh.wav')} volume={0.55} />
-      </Sequence>
-      <Sequence from={435} durationInFrames={24}>
-        <Audio src={staticFile('audio/sfx/kick.wav')} volume={0.8} />
-      </Sequence>
-      <Sequence from={600} durationInFrames={30}>
-        <Audio src={staticFile('audio/sfx/net.wav')} volume={0.85} />
-      </Sequence>
-      <Sequence from={640} durationInFrames={24}>
-        <Audio src={staticFile('audio/sfx/whoosh.wav')} volume={0.55} />
-      </Sequence>
-      <Sequence from={790} durationInFrames={30}>
-        <Audio src={staticFile('audio/sfx/net.wav')} volume={0.85} />
-      </Sequence>
-      <Sequence from={850} durationInFrames={24}>
-        <Audio src={staticFile('audio/sfx/whistle.wav')} volume={0.65} />
-      </Sequence>
+      {/* One whoosh per hard scene cut; kicks/net land on the goal beats. */}
+      {[
+        [45, 'whoosh', 0.5],
+        [220, 'whoosh', 0.55],
+        [476, 'whoosh', 0.55],
+        [570, 'kick', 0.8],
+        [600, 'net', 0.85],
+        [661, 'whoosh', 0.55],
+        [864, 'kick', 0.85],
+        [871, 'net', 0.9],
+        [888, 'whoosh', 0.5],
+        [1018, 'whistle', 0.7],
+      ].map(([at, name, vol]) => (
+        <Sequence key={`${at}-${name}`} from={at} durationInFrames={32}>
+          <Audio src={staticFile(`audio/sfx/${name}.wav`)} volume={vol} />
+        </Sequence>
+      ))}
       <Sequence from={OUTRO.fromFrame} durationInFrames={30}>
         <Audio src={staticFile('audio/sfx/bass-hit.wav')} volume={0.55} />
       </Sequence>
