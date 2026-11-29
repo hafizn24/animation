@@ -10,6 +10,16 @@ import { ALL_LINES, FIRST_SCORE, FINAL_SCORE, HOOK, OUTRO, TOTAL_FRAMES } from '
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const GOLD = '#d8b26a';
 
+const CUT_FRAMES = [45, 220, 435, 640, 850];
+
+const CutFlash = () => {
+  const frame = useCurrentFrame();
+  const cut = CUT_FRAMES.find((at) => frame >= at && frame < at + 2);
+  if (cut === undefined) return null;
+  const opacity = 0.16 * (1 - (frame - cut) / 2);
+  return <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${opacity})`, pointerEvents: 'none' }} />;
+};
+
 const ScoreHud = ({ frame, score }) => {
   if (frame < score.fromFrame || frame > score.toFrame) return null;
   const opacity = interpolate(
@@ -66,6 +76,7 @@ export const Episode8Composition = () => {
         <Scene3D director={createMatchdayScene} />
       </Sequence>
       <SafeArea />
+      <CutFlash />
       <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
       <ScoreHud frame={frame} score={FIRST_SCORE} />
       <ScoreHud frame={frame} score={FINAL_SCORE} />
