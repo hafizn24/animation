@@ -64,6 +64,8 @@
 | NARRATOR | "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama." | "One clean move, one equaliser. Their league debut ends level." |
 | RIZAL | "Satu mata dulu. Minggu depan, kita baiki lagi." | "One point for now. Next week, we'll do better." |
 
+Additional closing narration: “Musim baru saja bermula. Sepuluh perlawanan lagi menanti.”
+
 ## Matchday 1 continuity update
 
 - Buluh FC 1–1 Harimau Lembah FC.
