@@ -52,11 +52,9 @@ const baselineFor = (rig, key) => {
 
 const applyRotation = (object, baseline, x, y, z) => {
   if (!object?.rotation) return;
-  object.rotation.set(
-    (baseline?.x || 0) + x,
-    (baseline?.y || 0) + y,
-    (baseline?.z || 0) + z
-  );
+  if (Number.isFinite(x)) object.rotation.x = (baseline?.x || 0) + x;
+  if (Number.isFinite(y)) object.rotation.y = (baseline?.y || 0) + y;
+  if (Number.isFinite(z)) object.rotation.z = (baseline?.z || 0) + z;
 };
 
 /** Compose multiple actor behaviours; each behaviour receives the normal actor context. */
@@ -73,7 +71,7 @@ export const idleBreathing = ({ amplitude = 0.018, speed = 1.7, sway = 0.012 } =
     const base = baselineFor(rig, key);
     const t = secondsAt(context);
     if (base?.position) rig.position.y = base.position.y + Math.sin(t * speed * Math.PI * 2) * amplitude;
-    applyRotation(rig, base?.rotation, 0, Math.sin(t * speed * 0.65) * sway, 0);
+    applyRotation(rig, base?.rotation, NaN, Math.sin(t * speed * 0.65) * sway, NaN);
   };
 };
 
@@ -87,10 +85,11 @@ export const headNod = ({ start = 0, duration = 0.7, angle = 0.22, repeats = 1 }
     if (!target?.rotation) return;
     const base = baselineFor(target, key)?.rotation;
     const elapsed = secondsAt(context) - start;
-    const cycle = Math.max(0.12, duration / Math.max(1, repeats));
+    const count = Math.max(1, Math.floor(repeats));
+    const cycle = Math.max(0.12, duration / count);
     const local = ((elapsed % cycle) + cycle) % cycle;
-    const active = elapsed < 0 ? 0 : Math.sin(Math.PI * clamp01(local / cycle));
-    applyRotation(target, base, -angle * active, 0, 0);
+    const active = elapsed < 0 || elapsed >= duration ? 0 : Math.sin(Math.PI * clamp01(local / cycle));
+    applyRotation(target, base, -angle * active, NaN, NaN);
   };
 };
 
@@ -106,7 +105,7 @@ export const headShake = ({ start = 0, duration = 0.9, angle = 0.28, frequency =
     const progress = clamp01(elapsed / Math.max(0.01, duration));
     const envelope = Math.sin(Math.PI * progress);
     const oscillation = elapsed < 0 || elapsed > duration ? 0 : Math.sin(elapsed * Math.PI * 2 * frequency);
-    applyRotation(target, base, 0, angle * oscillation * envelope, 0);
+    applyRotation(target, base, NaN, angle * oscillation * envelope, NaN);
   };
 };
 
@@ -122,7 +121,7 @@ export const handGesture = ({ side = 'right', start = 0, duration = 0.8, lift = 
     const elapsed = secondsAt(context) - start;
     const progress = clamp01(elapsed / Math.max(0.01, duration));
     const envelope = elapsed < 0 || elapsed > duration ? 0 : Math.sin(Math.PI * progress);
-    applyRotation(arm, base, -lift * envelope, 0, swing * envelope);
+    applyRotation(arm, base, -lift * envelope, NaN, swing * envelope);
   };
 };
 
@@ -136,7 +135,7 @@ export const disappointedSlump = ({ start = 0, duration = 0.6, amount = 0.18 } =
     const elapsed = secondsAt(context) - start;
     const progress = clamp01(elapsed / Math.max(0.01, duration));
     const amountNow = elapsed < 0 ? 0 : amount * easeOutCubic(progress);
-    if (base?.rotation) applyRotation(rig, base.rotation, amountNow, 0, 0);
+    if (base?.rotation) applyRotation(rig, base.rotation, amountNow, NaN, NaN);
   };
 };
 
@@ -152,8 +151,8 @@ export const walkCycle = ({ speed = 2.2, stride = 0.42, bob = 0.025, start = 0 }
     if (base?.position) rig.position.y = base.position.y + Math.abs(Math.sin(phase)) * bob;
     const left = findPart(parts, ['leftleg', 'legleft', 'l_leg', 'kaki_kiri']);
     const right = findPart(parts, ['rightleg', 'legright', 'r_leg', 'kaki_kanan']);
-    if (left?.rotation) applyRotation(left, baselineFor(left, key)?.rotation, Math.sin(phase) * stride, 0, 0);
-    if (right?.rotation) applyRotation(right, baselineFor(right, key)?.rotation, -Math.sin(phase) * stride, 0, 0);
+    if (left?.rotation) applyRotation(left, baselineFor(left, key)?.rotation, Math.sin(phase) * stride, NaN, NaN);
+    if (right?.rotation) applyRotation(right, baselineFor(right, key)?.rotation, -Math.sin(phase) * stride, NaN, NaN);
   };
 };
 
