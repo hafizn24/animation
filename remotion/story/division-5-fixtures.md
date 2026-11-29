@@ -17,7 +17,9 @@ screen; only on-screen results may be recorded here.
 
 ### Matchday 1
 
-- Buluh FC vs Harimau Lembah FC
+- **Played (Episode 8): Buluh FC 1–1 Harimau Lembah FC.** Both clubs: P1, W0, D1, L0, GF1, GA1, GD0, Pts1.
+- Remaining Matchday 1 fixtures are not yet recorded; do not infer their results.
+- Putra Pelabuhan FC vs Menara Gading FC
 - Putra Pelabuhan FC vs Menara Gading FC
 - Metro Selatan FC vs Padang Lalang FC
 - Kota Tua FC vs Sungai Bunyi FC
@@ -134,8 +136,8 @@ screen; only on-screen results may be recorded here.
 
 | Pos | Club | P | W | D | L | GF | GA | GD | Pts |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Buluh FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2 | Harimau Lembah FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | Buluh FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 2 | Harimau Lembah FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
 | 3 | Putra Pelabuhan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Metro Selatan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 5 | Kota Tua FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
