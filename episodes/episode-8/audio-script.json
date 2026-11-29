@@ -8,7 +8,7 @@
   "totalFrames": 1272,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 8 audio source. Timings are provisional natural-speed slots for e8_* TTS; run generate_tts.py e8_ and re-lock each fromFrame/toFrame to measured clip durations before final render. Canonical result: Buluh FC 1-1 Harimau Lembah FC, both one point. Debt remains RM326,500.",
+  "notes": "Episode 8 audio source. Timings are provisional natural-speed slots for e8_* TTS; run generate_tts.py e8_ and re-lock each fromFrame/toFrame to measured clip durations before final render. Canonical result: Buluh FC 1-1 Harimau Lembah FC, both one point. Score HUD first shows 0-1, then 1-1. Debt remains RM326,500.",
   "cast": {
     "narrator": {
       "class": "Narrator",
@@ -42,7 +42,8 @@
       "fromFrame": 600,
       "toFrame": 790,
       "home": 0,
-      "away": 1
+      "away": 1,
+      "matchday": "MATCHDAY 1"
     },
     "scoreFinal": {
       "fromFrame": 850,
