@@ -187,7 +187,8 @@ MANIFEST = [
     ("e8_07", "coach", 640, 735, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
     ("e8_08", "azam", 750, 835, "Rizal, overlap! Aku hantar sekarang!"),
     ("e8_09", "narrator", 850, 980, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
-    ("e8_10", "rizal", 995, 1185, "Satu mata dulu. Minggu depan, kita baiki lagi."),
+    ("e8_10", "rizal", 995, 1090, "Satu mata dulu. Minggu depan, kita baiki lagi."),
+    ("e8_11", "narrator", 1105, 1190, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
 ]
 
 
