@@ -80,7 +80,7 @@ export const Episode8Composition = () => {
       </Sequence>
       <SafeArea />
       <CutFlash />
-      <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
+      <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} centered immediate titleSize={54} />
       <ScoreHud frame={frame} score={FIRST_SCORE} />
       <ScoreHud frame={frame} score={FINAL_SCORE} />
       <Episode5Subtitles lines={ALL_LINES} bottomPx={158} compact />

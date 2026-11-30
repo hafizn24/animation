@@ -6,7 +6,7 @@ const S = 1.5;
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 
 /** 1080x1920-scale version of the series HookTitle (frames 0-45, 1.5s). */
-export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45 }) => {
+export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45, centered = false, immediate = false, titleSize = 40 }) => {
   const frame = useCurrentFrame();
   const { fps, height, width } = useVideoConfig();
   const local = frame - fromFrame;
@@ -14,7 +14,7 @@ export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45 }) => {
 
   const pop = spring({ frame: local, fps, config: { damping: 13, stiffness: 190, mass: 0.72 } });
   const scale = interpolate(pop, [0, 1], [0.74, 1], clampOpts);
-  const enter = interpolate(local, [0, 2], [0.35, 1], clampOpts);
+  const enter = immediate ? 1 : interpolate(local, [0, 2], [0.35, 1], clampOpts);
   const exit = interpolate(local, [toFrame - 8, toFrame], [1, 0], clampOpts);
   const opacity = Math.min(enter, exit);
 
@@ -23,13 +23,14 @@ export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45 }) => {
       <div
         style={{
           position: 'absolute',
-          top: Math.round(height * 0.18),
-          left: 56 * S,
-          right: 120 * S,
+          top: centered ? '50%' : Math.round(height * 0.18),
+          left: centered ? '50%' : 56 * S,
+          right: centered ? 'auto' : 120 * S,
+          width: centered ? '86%' : 'auto',
           opacity,
-          transform: `scale(${scale})`,
-          transformOrigin: 'left center',
-          textAlign: 'left',
+          transform: centered ? `translate(-50%, -50%) scale(${scale})` : `scale(${scale})`,
+          transformOrigin: centered ? 'center center' : 'left center',
+          textAlign: centered ? 'center' : 'left',
         }}
       >
         {pill ? (
@@ -55,7 +56,7 @@ export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45 }) => {
           style={{
             color: '#fff8e8',
             fontFamily: 'Arial Black, Arial, Helvetica, sans-serif',
-            fontSize: Math.round(40 * S),
+            fontSize: Math.round(titleSize * S),
             lineHeight: 1.1,
             fontWeight: 'bold',
             letterSpacing: 0.4 * S,
@@ -66,7 +67,7 @@ export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45 }) => {
             borderLeft: `${6 * S}px solid ${GOLD}`,
             padding: `${12 * S}px ${16 * S}px`,
             borderRadius: 6 * S,
-            maxWidth: Math.round(width * 0.72),
+            maxWidth: Math.round(width * (centered ? 0.86 : 0.72)),
           }}
         >
           {title}
