@@ -80,7 +80,7 @@ export const Episode8Composition = () => {
       </Sequence>
       <SafeArea />
       <CutFlash />
-      <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} centered immediate titleSize={54} />
+      <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} immediate titleSize={54} topRatio={0.155} />
       <ScoreHud frame={frame} score={FIRST_SCORE} />
       <ScoreHud frame={frame} score={FINAL_SCORE} />
       <Episode5Subtitles lines={ALL_LINES} bottomPx={158} compact />
@@ -92,29 +92,19 @@ export const Episode8Composition = () => {
       <Sequence from={0} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx/whistle.wav')} volume={0.9} />
       </Sequence>
-      {/* One whoosh per hard scene cut; kicks/net land on the goal beats.
-          Goal SFX sit under the narration tail, never on a dialogue onset.
-          Whooshes land ~8 frames BEFORE the cut so the transient never masks
-          the first syllable, and are mixed low (<=0.12) so they texture the
-          cut instead of stamping on it. */}
+      {/* Whoosh SFX policy (final pass): scene cuts that land on a dialogue
+          onset get NO whoosh at all — the cut flash and camera move carry the
+          transition. Only the frame-0 opener keeps a low transient.
+          Kick / net / crowd cues stay on the goal beats, under narration tails. */}
       {[
-        [45, 'whoosh', 0.12],
-        [202, 'whoosh', 0.12],
-        [347, 'whoosh', 0.1],
-        [450, 'whoosh', 0.12],
-        [512, 'whoosh', 0.1],
+        [45, 'whoosh', 0.09],
         [590, 'kick', 0.62],
         [612, 'net', 0.8],
         [612, 'crowd-big', 0.42],
-        [620, 'whoosh', 0.12],
-        [748, 'whoosh', 0.12],
         [808, 'kick', 0.35],
         [840, 'kick', 0.75],
         [854, 'net', 0.85],
         [854, 'crowd-big', 0.5],
-        [892, 'whoosh', 0.1],
-        [1033, 'whoosh', 0.1],
-        [1131, 'whoosh', 0.1],
         [1243, 'whistle', 0.5],
       ].map(([at, name, vol]) => (
         <Sequence key={`${at}-${name}`} from={at} durationInFrames={36}>
@@ -127,7 +117,9 @@ export const Episode8Composition = () => {
       {ALL_LINES.map((line) => (
         <Sequence
           key={line.id}
-          from={line.fromFrame}
+          // Voice enters +4 frames (130ms) after a hard cut so the first
+          // syllable lands in clean air; subtitles still bound to fromFrame.
+          from={line.fromFrame + 4}
           durationInFrames={(line.audioFrames ?? 90) + 12}
         >
           <Audio src={staticFile(`audio/tts/${line.id}.mp3`)} volume={1} />

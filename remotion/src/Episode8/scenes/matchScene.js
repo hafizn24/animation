@@ -5,7 +5,7 @@ import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js'
 import { SoccerOutfitApp } from '../../../../characters/character-soccer.js';
 import { AzamApp } from '../../../../characters/character-azam.js';
 import { createClubKitTexture } from '../../../../characters/core/kits.js';
-import { ALL_LINES, BEATS } from '../timings.js';
+import { ALL_LINES, BEATS, FIRST_SCORE, FINAL_SCORE } from '../timings.js';
 import {
   athleticIdle,
   cameraPresets,
@@ -94,13 +94,15 @@ const STAGE = {
     buluhKeeper: P(0, -48.5, 0),
     harimauKeeper: P(0, 48.5, Math.PI),
   },
-  // Scene 2 — Azam under pressure from #4, Rizal covering 4-5m off his shoulder.
+  // Scene 2 — Azam on the ball, #4 pressing 3m off his diagonal shoulder,
+  // #9 closing from the midfield lane, Rizal covering clear on the near side.
+  // Projection-checked against the 355-457 two-shot camera: no overlaps.
   s2: {
     coach: P(COACH_AT[0], COACH_AT[2], Math.PI / 2),
     azam: P(-6, -34, 0.2),
     rizal: P(-1, -29.5, -2.2),
-    harimauForward: P(2, -42, 0),
-    harimauDefender: P(-5, -36.5, 0),
+    harimauForward: P(1.0, -41.0, -0.785),
+    harimauDefender: P(-5.5, -38, -0.12),
     buluhRunner: P(-14, -28, 0.4),
     buluhKeeper: P(0, -48.5, 0),
     harimauKeeper: P(0, 48.5, Math.PI),
@@ -189,7 +191,11 @@ const MOVES = [
   ] },
   { name: 'rizal', from: 756, to: 930, keys: [
     [756, [6, 12]], [806, [4, 20]], [830, [3.2, 27]], [842, [2.9, 36.5]],
-    [848, [2.9, 39.0]], [856, [2.9, 39.6]], [886, [2.9, 39.6]], [930, [1.2, 0.6]],
+    // 1-1 strike: 10m back from the goal line (z 40.5 vs 50.6), dx=0/dz>0 so
+    // `atan2(dx,dz)` locks him at rotationY=0 — chest to the +Z goal, back to
+    // the camera. The diving keeper at z 48.5 is ~8m clear: zero overlap.
+    [848, [2.9, 39.0]], [856, [2.9, 40.5]], [864, [2.9, 40.5]],
+    [886, [2.9, 40.5]], [930, [1.2, 0.6]],
   ] },
   { name: 'harimauDefender', from: 756, to: 900, keys: [[756, [12, 4]], [830, [9, 18]], [900, [8, 22]]] },
   { name: 'harimauForward', from: 756, to: 900, keys: [[756, [14, -2]], [900, [12, 6]]] },
@@ -331,14 +337,15 @@ const BALL_PATH = [
   [625, 2.8, -50.7, 0.16],
   [628, 0.0, -2.0, 0.14],
   // 1-1: ball at Azam's feet (756-806), through pass at 808 into Rizal's
-  // overlap, Rizal strikes from ~11m (frame 846) past the diving keeper.
+  // overlap. Rizal strikes from 10m out (frame 846, z 40.5 at his foot); the
+  // ball flies down the shot line past the diving keeper (z 48.5) into the net.
   [756, -7.0, 8.6, 0.14],
   [806, -6.0, 14.2, 0.14],
   [808, -6.0, 14.2, 0.14],
   [818, 2.4, 22.5, 0.3],
   [826, 2.8, 26.5, 0.14],
   [838, 2.85, 33.0, 0.14],
-  [846, 2.9, 39.2, 0.16],
+  [846, 2.9, 40.5, 0.16],
   [854, 2.7, 50.6, 0.88],
   [866, 2.6, 50.7, 0.16],
   [900, 0.0, 0.0, 0.14],
@@ -384,6 +391,9 @@ const divePose = (frame, { start, end, z, dir = 1, recover = 26 }) => {
 export const createMatchdayScene = (renderer, size) => createStage(renderer, {
   ...size,
   environment: StadiumApp,
+  // Black 3D pitch scoreboard starts at 0-0; live score is driven below from
+  // the same JSON the HUD reads, so board + HUD can never disagree.
+  environmentOptions: { score: [0, 0] },
   extra: (scene, { env }) => {
     const ball = createMatchBall(env);
     const netRipple = createNetRipple();
@@ -606,11 +616,11 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       }
     }
 
-    // Live 3D scoreboard: never contradict the match state (0-0 kickoff,
-    // 0-1 after the conceded beat, 1-1 after the equaliser).
+    // Live 3D scoreboard: 0-0 before Goal 1, 0-1 after Goal 1, 1-1 after
+    // Goal 2. Values come from audio-script.json, the same source as the HUD.
     env?.characterParts?.scoreboard?.userData?.setScore?.(
-      frame >= BEATS.equaliser ? 1 : 0,
-      frame >= BEATS.conceded ? 1 : 0,
+      frame >= BEATS.equaliser ? FINAL_SCORE.home : FIRST_SCORE.home,
+      frame >= BEATS.conceded ? FIRST_SCORE.away : FIRST_SCORE.away,
     );
 
     extra.netRipple?.update(frame);

@@ -63,7 +63,7 @@ export function createStage(renderer, config) {
   const container = document.createElement('div');
 
   const EnvironmentClass = resolveEnvironment(config.environment);
-  const env = new EnvironmentClass(container);
+  const env = new EnvironmentClass(container, config.environmentOptions);
   env.setupScene();
   if (!env.camera) {
     env.camera = new THREE.PerspectiveCamera(config.camera.fov || 70, width / height, 0.1, 500);

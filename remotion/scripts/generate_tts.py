@@ -242,13 +242,14 @@ def normalize(source, destination, pitch=1.0):
 
 
 def normalize_e8(source, destination, pitch=1.0):
-    """Episode 8: trim leading silence only, keep the natural consonant tail,
-    then append 0.5s of real silence so no line ends on a hard sample edge."""
+    """Episode 8: leading silence only, NEVER areverse/silenceremove on the
+    tail — that trims the final -ng/-h/-k consonant. Append 300ms of real
+    silence so no line ends on a hard sample edge."""
     filt = "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB"
     if pitch != 1.0:
         rate = int(round(44100 * pitch))
         filt += f",asetrate={rate},aresample=44100,atempo={44100 / rate:.6f}"
-    filt += ",loudnorm=I=-14:TP=-3:LRA=11,apad=pad_dur=0.5"
+    filt += ",loudnorm=I=-14:TP=-3:LRA=11,apad=pad_dur=0.3"
     subprocess.run(
         [FFMPEG, "-y", "-loglevel", "error", "-i", str(source), "-af", filt,
          "-ar", "44100", "-b:a", "160k", str(destination)],
@@ -351,12 +352,12 @@ def main():
             continue
 
         if name.startswith("e8_"):
-            # Episode 8 keeps the full spoken tail: trim leading silence only and
-            # pad 0.5s of silence. The old both-ends trim cut final consonants.
+            # Episode 8 keeps the full spoken tail: leading silence only + 300ms
+            # tail pad. No areverse/silenceremove/-ss pass — those cut the final
+            # -ng/-h/-k consonant (the bug that clipped e8_04/e8_05/e8_07).
             speed = E8_NATURAL_SPEEDS.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
             normalize_e8(raw, final, pitch)
-            trim_leading_padded(final)
             length = duration(final)
             flag = "NATURAL+PAD"
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")

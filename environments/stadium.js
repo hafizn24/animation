@@ -18,11 +18,15 @@ import { BaseEnvironmentApp } from './core/BaseEnvironmentApp.js';
  *   9. Surrounding grass embankment
  */
 export class StadiumApp extends BaseEnvironmentApp {
-  constructor(container) {
+  constructor(container, options = {}) {
     super(container);
     this.envId = 'stadium';
     this.isIndoor = false;
     this.bounds = { minX: -70, maxX: 70, minZ: -70, maxZ: 70, floorY: 0, ceilingY: 45 };
+    // Safe default for Episodes 1-7: a fresh match reads 0 - 0. Scenes can
+    // override via `new StadiumApp(el, { score: [home, away] })` or, at runtime,
+    // `env.characterParts.scoreboard.userData.setScore(home, away)`.
+    this.score = options.score ?? [0, 0];
   }
 
 
@@ -1027,6 +1031,7 @@ export class StadiumApp extends BaseEnvironmentApp {
     scoreCanvas.width = 256;
     scoreCanvas.height = 128;
     const scoreCtx = scoreCanvas.getContext('2d');
+    const [initialHome, initialAway] = this.score;
     scoreCtx.fillStyle = '#222222';
     scoreCtx.fillRect(0, 0, 256, 128);
     scoreCtx.fillStyle = '#ffffff';
@@ -1034,7 +1039,7 @@ export class StadiumApp extends BaseEnvironmentApp {
     scoreCtx.textAlign = 'center';
     scoreCtx.fillText('BULUH', 128, 30);
     scoreCtx.font = 'bold 48px monospace';
-    scoreCtx.fillText('0 - 0', 128, 80);
+    scoreCtx.fillText(`${initialHome} - ${initialAway}`, 128, 80);
     scoreCtx.font = '18px monospace';
     scoreCtx.fillText('VISITORS', 128, 115);
     const scoreTex = new THREE.CanvasTexture(scoreCanvas);
@@ -1058,7 +1063,7 @@ export class StadiumApp extends BaseEnvironmentApp {
       scoreCtx.fillText('VISITORS', 128, 115);
       scoreTex.needsUpdate = true;
     };
-    let scoreLabel = '0 - 0';
+    let scoreLabel = `${initialHome} - ${initialAway}`;
     scoreGroup.userData.setScore = (home, away) => {
       const next = `${home} - ${away}`;
       if (next === scoreLabel) return;

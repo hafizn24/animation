@@ -6,7 +6,7 @@ const S = 1.5;
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 
 /** 1080x1920-scale version of the series HookTitle (frames 0-45, 1.5s). */
-export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45, centered = false, immediate = false, titleSize = 40 }) => {
+export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45, centered = false, immediate = false, titleSize = 40, topRatio = 0.18 }) => {
   const frame = useCurrentFrame();
   const { fps, height, width } = useVideoConfig();
   const local = frame - fromFrame;
@@ -23,7 +23,7 @@ export const HookTitleE5 = ({ title, pill, fromFrame = 0, toFrame = 45, centered
       <div
         style={{
           position: 'absolute',
-          top: centered ? '50%' : Math.round(height * 0.18),
+          top: centered ? '50%' : Math.round(height * topRatio),
           left: centered ? '50%' : 56 * S,
           right: centered ? 'auto' : 120 * S,
           width: centered ? '86%' : 'auto',
