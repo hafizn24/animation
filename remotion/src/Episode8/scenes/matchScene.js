@@ -89,10 +89,10 @@ const createMatchBall = (env) => {
   group.name = 'Episode8MatchBall';
   const ballMaterial = env.createStdMaterial(0xf7f7f2, { roughness: 0.55 });
   const seamMaterial = env.createStdMaterial(0x17191d, { roughness: 0.72 });
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), ballMaterial);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 20), ballMaterial);
   sphere.castShadow = true;
   group.add(sphere);
-  const seam = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.012, 6, 24), seamMaterial);
+  const seam = new THREE.Mesh(new THREE.TorusGeometry(0.202, 0.014, 8, 28), seamMaterial);
   seam.rotation.x = Math.PI / 2;
   group.add(seam);
   group.position.set(0, 0.14, -39.5);
@@ -125,13 +125,43 @@ const BALL_PATH = [
   [660, 0.5, -50.9, 0.10],
   [661, 0.0, -39.5, 0.14],
   [792, -1.0, -39.2, 0.14],
-  [828, 0.6, -38.9, 0.14],
-  [855, 0.7, -38.9, 0.14],
-  [864, 0.7, -39.6, 0.26],
+  [828, 0.6, -41.0, 0.14],
+  [855, 0.9, -45.0, 0.18],
+  [864, 0.7, -47.0, 0.26],
   [872, 0.5, -50.0, 0.35],
   [884, 0.5, -50.9, 0.10],
   [1311, 0.5, -50.9, 0.10],
 ];
+
+const PLAYER_PATHS = {
+  harimauForward: [[0, 1.6, -47.8], [220, 1.2, -44], [400, 0.6, -41], [545, 1.6, -44], [600, 0.5, -49], [661, 0.5, -49]],
+  harimauDefender: [[0, 1.7, -39.4], [220, 1.0, -41], [476, 0.2, -40.5], [864, 1.7, -42]],
+  buluhRunner: [[0, -1.4, -41], [476, -1.0, -43.5], [545, 0.2, -46], [660, 0.2, -46]],
+  azam: [[0, -0.7, -39.6], [476, -0.9, -40.2], [792, -1.0, -39.2], [864, -0.4, -40], [1100, -0.4, -40]],
+  rizal: [[0, 0.7, -38.9], [600, 0.7, -38.9], [828, 2.2, -41.5], [866, 0.8, -45.5], [1100, 0.8, -45]],
+};
+
+const samplePath = (path, frame) => {
+  if (frame <= path[0][0]) return [path[0][1], path[0][2]];
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    if (frame <= b[0]) {
+      const k = smooth((frame - a[0]) / Math.max(1, b[0] - a[0]));
+      return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+    }
+  }
+  const last = path[path.length - 1];
+  return [last[1], last[2]];
+};
+
+const faceAlongPath = (path, frame) => {
+  const before = samplePath(path, Math.max(0, frame - 3));
+  const after = samplePath(path, Math.min(1311, frame + 3));
+  const dx = after[0] - before[0];
+  const dz = after[1] - before[1];
+  return Math.hypot(dx, dz) < 0.002 ? null : Math.atan2(dx, dz);
+};
 
 const sampleBall = (frame) => {
   if (frame <= BALL_PATH[0][0]) return BALL_PATH[0];
@@ -188,7 +218,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       rotationY: 0.15,
       animate: combineActorPresets(
         idleBreathing(),
-        jogFor(0, BEATS.equaliser + 24, { speed: 2.9, stride: 0.26, bob: 0.014, start: 0.4 }),
+        jogFor(792, 872, { speed: 2.4, stride: 0.22, bob: 0.014, start: 0.4 }),
         // "Aku nampak! Kau cover tengah!"
         talk('e8_05', 'right', 0.8),
         leanIn({ start: win('e8_05').start, duration: 1.4, hold: 1.4, release: 0.4, amount: 0.16, stepForward: 0.14 }),
@@ -214,7 +244,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       pose: 'stride',
       animate: combineActorPresets(
         idleBreathing(),
-        jogFor(0, BEATS.equaliser + 10, { speed: 3.1, stride: 0.3, bob: 0.016, start: 1.7 }),
+        jogFor(792, 872, { speed: 3.0, stride: 0.28, bob: 0.016, start: 1.7 }),
         // "Azam! Belakang kau!"
         talk('e8_04', 'left', 0.95),
         headTurn({ start: win('e8_04').start, duration: 0.5, angle: 0.5, hold: 1.6, returnDuration: 0.5, torsoFollow: 0.3 }),
@@ -244,7 +274,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       pose: 'stride',
       animate: combineActorPresets(
         idleBreathing(),
-        jogFor(0, BEATS.equaliser + 30, { speed: 3.0, stride: 0.3, bob: 0.016, start: 2.3 }),
+        jogFor(220, 600, { speed: 2.8, stride: 0.28, bob: 0.016, start: 2.3 }),
         celebrationJump({ start: BEATS.conceded / FPS + 0.1, duration: 1.3, height: 0.34, repeats: 2 }),
         victoryPump({ side: 'right', start: BEATS.conceded / FPS + 0.5, duration: 1.5, lift: 1.35 }),
         dejectedHeadHang({ start: BEATS.equaliser / FPS + 0.4, drop: 0.4, duration: 0.8, hold: Infinity, torsoSlump: 0.15 }),
@@ -265,7 +295,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       pose: 'stride',
       animate: combineActorPresets(
         idleBreathing(),
-        jogFor(0, BEATS.equaliser + 30, { speed: 2.7, stride: 0.26, bob: 0.013, start: 3.6 }),
+        jogFor(220, 476, { speed: 2.4, stride: 0.24, bob: 0.013, start: 3.6 }),
         surpriseFlinch({ start: BEATS.conceded / FPS, duration: 0.55, recoil: 0.14, stepBack: 0.08 }),
         surpriseFlinch({ start: BEATS.equaliser / FPS, duration: 0.6, recoil: 0.2, stepBack: 0.12 }),
         dejectedHeadHang({ start: BEATS.equaliser / FPS + 0.5, drop: 0.34, duration: 0.8, hold: Infinity, torsoSlump: 0.14 }),
@@ -287,7 +317,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       pose: 'stride',
       animate: combineActorPresets(
         idleBreathing(),
-        jogFor(0, 476, { speed: 2.6, stride: 0.24, bob: 0.012, start: 5.2 }),
+        jogFor(220, 476, { speed: 2.3, stride: 0.22, bob: 0.012, start: 5.2 }),
         surpriseFlinch({ start: BEATS.conceded / FPS, duration: 0.6, recoil: 0.16, stepBack: 0.1 }),
         disappointedSlump({ start: BEATS.conceded / FPS + 0.5, duration: 0.7, amount: 0.15, hold: 5.6, recover: 1.0 }),
         celebrationJump({ start: BEATS.equaliser / FPS + 0.05, duration: 1.0, height: 0.26, repeats: 2 }),
@@ -298,13 +328,24 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       setup: (app) => app.setArmbandVisible(false),
     },
   ],
-  onFrame: ({ frame, extra }) => {
+  onFrame: ({ frame, extra, actors }) => {
+    // Move every outfield actor along a deterministic, frame-locked route.
+    actors.forEach((actor) => {
+      const path = PLAYER_PATHS[actor.name];
+      if (!path) return;
+      const [x, z] = samplePath(path, frame);
+      actor.rig.position.x = x;
+      actor.rig.position.z = z;
+      const heading = faceAlongPath(path, frame);
+      if (heading !== null) actor.rig.rotation.y = heading;
+    });
+
     const ball = extra.ball?.group;
     if (!ball) return;
     const [x, z, y] = sampleBall(frame);
-    const roll = y <= 0.16 ? Math.abs(Math.sin(frame * 0.19)) * 0.03 : 0;
+    const roll = y <= 0.22 ? Math.abs(Math.sin(frame * 0.19)) * 0.025 : 0;
     ball.position.set(x, y + roll, z);
-    ball.rotation.z = frame * 0.08;
+    ball.rotation.z = frame * 0.11;
     ball.rotation.x = Math.sin(frame * 0.05) * 0.35;
   },
   camera: {
