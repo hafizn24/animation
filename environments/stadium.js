@@ -1040,6 +1040,32 @@ export class StadiumApp extends BaseEnvironmentApp {
     const scoreTex = new THREE.CanvasTexture(scoreCanvas);
     scoreTex.colorSpace = THREE.SRGBColorSpace;
 
+    /**
+     * Live score hook: scenes can call `scoreGroup.userData.setScore(home, away)`
+     * to redraw the digits (texture upload only happens when the label changes,
+     * so calling it every frame is cheap and render-deterministic).
+     */
+    const drawScore = (label) => {
+      scoreCtx.fillStyle = '#222222';
+      scoreCtx.fillRect(0, 0, 256, 128);
+      scoreCtx.fillStyle = '#ffffff';
+      scoreCtx.font = 'bold 24px monospace';
+      scoreCtx.textAlign = 'center';
+      scoreCtx.fillText('BULUH', 128, 30);
+      scoreCtx.font = 'bold 48px monospace';
+      scoreCtx.fillText(label, 128, 80);
+      scoreCtx.font = '18px monospace';
+      scoreCtx.fillText('VISITORS', 128, 115);
+      scoreTex.needsUpdate = true;
+    };
+    let scoreLabel = '0 - 0';
+    scoreGroup.userData.setScore = (home, away) => {
+      const next = `${home} - ${away}`;
+      if (next === scoreLabel) return;
+      scoreLabel = next;
+      drawScore(next);
+    };
+
     const scoreFaceGeom = new THREE.PlaneGeometry(1.8, 3.3);
     const scoreFaceMat = this.createStdMaterial(0xffffff);
     scoreFaceMat.map = scoreTex;

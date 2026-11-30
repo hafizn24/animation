@@ -81,6 +81,9 @@ Timing values are seconds relative to the scene director's local timeline. Keep 
 | `handGesture({ side, start, duration, lift, swing })` | Emphasis / explanation |
 | `disappointedSlump({ start, duration, amount, hold, recover })` | Disappointment / defeat; holds by default, optional recovery |
 | `walkCycle({ speed, stride, bob, start })` | Simple in-place walk cycle |
+| `athleticIdle({ phaseOffset, breathHz, swayHz, stance, elbowBend, shoulderRelax, headScan, lean })` | Standing state: planted athletic stance, breathing chest bob, weight shift, relaxed arms, head scan. NO leg swing — feet stay planted. Give each character a distinct `phaseOffset` (e.g. `index * 1.73`). |
+| `talkingUrgent({ side, start, duration, point, leanTorso, pulseHz })` | On-pitch urgent callout on top of `athleticIdle`: torso lean + pointing arm with syllable pulse. |
+| `coachTouchlineTalk({ start, duration, pressHz, pressDepth })` | Coach touchline state on top of `athleticIdle`: planted feet + two-hand palms-down tactical press. |
 
 ### Expressive acting beats
 

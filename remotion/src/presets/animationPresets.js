@@ -589,6 +589,200 @@ export const weightShift = ({ period = 3.4, amount = 0.05, sway = 0.035, phase =
   };
 };
 
+/* ------------------------------------------------------------------ *
+ * 4c. Standing states — planted athletic idles and talking callouts.
+ *
+ * These replace the frozen A-pose / arms-at-sides default for stationary
+ * characters. NOTHING here plays a leg-swing cycle: when a character's world
+ * (x, z) delta is zero, its feet stay planted on the turf. Every frequency is
+ * a slow human-scale rhythm and every offset is driven by `phaseOffset`
+ * (e.g. `index * 1.73` or the jersey number) so a group of players never
+ * breathes or sways in robotic unison. Pure functions of frame / t.
+ * ------------------------------------------------------------------ */
+
+/**
+ * On-pitch footballer standing idle: planted shoulder-width stance with a
+ * subtle knee flex, breathing chest bob (~0.45–0.65 Hz), lateral weight
+ * shift (~0.25 Hz), relaxed shoulders with slightly bent elbows and
+ * asynchronous micro-sway, and a slow deterministic head scan.
+ * Pair with transient presets (handGesture, headTurn, victoryPump…) —
+ * they are applied after this one and win during their windows.
+ */
+export const athleticIdle = ({
+  phaseOffset = 0,
+  breathAmp = 0.016,
+  breathHz = 0.55,
+  swayAmp = 0.025,
+  swayHz = 0.25,
+  stance = 0.05,
+  elbowBend = -0.18,
+  shoulderRelax = 0.1,
+  headScan = 0.11,
+  lean = 0,
+} = {}) => {
+  const rigKey = 'athleticIdle:rig';
+  const legKey = 'athleticIdle:legs';
+  const armKey = 'athleticIdle:arms';
+  const headKey = 'athleticIdle:head';
+  const torsoKey = 'athleticIdle:torso';
+  const TAU = Math.PI * 2;
+  return (context) => {
+    const { rig, parts } = context || {};
+    if (!rig) return;
+    const t = secondsAt(context) + phaseOffset;
+    const breath = Math.sin(t * TAU * breathHz);
+    const sway = Math.sin(t * TAU * swayHz);
+
+    const rigBase = baselineFor(context, rig, rigKey);
+    // Chest breathing bob + gentle lateral weight shift (whole body).
+    if (rigBase?.position) rig.position.y = rigBase.position.y + breath * breathAmp;
+    applyRotation(rig, rigBase?.rotation, NaN, NaN, sway * swayAmp);
+
+    // Planted athletic stance: slight leg splay + relaxed knee micro-flex.
+    // NO alternating swing — the feet never leave the turf.
+    const leftLeg = findPart(parts, LEFT_LEG_TOKENS);
+    const rightLeg = findPart(parts, RIGHT_LEG_TOKENS);
+    if (leftLeg?.rotation) {
+      applyRotation(leftLeg, baselineFor(context, leftLeg, legKey)?.rotation, 0.02 + breath * 0.008, NaN, stance);
+    }
+    if (rightLeg?.rotation) {
+      applyRotation(rightLeg, baselineFor(context, rightLeg, legKey)?.rotation, 0.02 - breath * 0.008, NaN, -stance);
+    }
+
+    // Arms: shoulders relaxed slightly outward, elbows bent a little forward,
+    // micro-sway asynchronous between the two arms (offset phases).
+    const leftArm = findPart(parts, LEFT_ARM_TOKENS);
+    const rightArm = findPart(parts, RIGHT_ARM_TOKENS);
+    if (leftArm?.rotation) {
+      applyRotation(
+        leftArm,
+        baselineFor(context, leftArm, armKey)?.rotation,
+        elbowBend + Math.sin(t * TAU * breathHz + 1.1) * 0.03,
+        NaN,
+        -shoulderRelax + sway * 0.02,
+      );
+    }
+    if (rightArm?.rotation) {
+      applyRotation(
+        rightArm,
+        baselineFor(context, rightArm, armKey)?.rotation,
+        elbowBend + Math.sin(t * TAU * breathHz + 2.6) * 0.03,
+        NaN,
+        shoulderRelax - sway * 0.02,
+      );
+    }
+
+    // Head / gaze life: slow scan drift, tiny vertical settles.
+    const head = findPart(parts, HEAD_TOKENS);
+    if (head?.rotation) {
+      applyRotation(
+        head,
+        baselineFor(context, head, headKey)?.rotation,
+        Math.sin(t * TAU * 0.21 + 0.7) * 0.03,
+        Math.sin(t * TAU * 0.13) * headScan,
+        NaN,
+      );
+    }
+
+    // Optional torso lean + counter-roll so the chest reads the weight shift.
+    const torso = findPart(parts, TORSO_TOKENS);
+    if (torso?.rotation) {
+      applyRotation(torso, baselineFor(context, torso, torsoKey)?.rotation, lean, NaN, -sway * 0.012);
+    }
+    if (torso?.position && baselineFor(context, torso, torsoKey)?.position) {
+      const torsoBase = baselineFor(context, torso, torsoKey);
+      torso.position.y = torsoBase.position.y + breath * 0.012;
+    }
+  };
+};
+
+/**
+ * On-pitch urgent callout (Rizal warning Azam, Azam covering the middle):
+ * plant the lower body with `athleticIdle` and add this on top — torso leaned
+ * slightly forward, one arm pointing toward the space/teammate with a soft
+ * syllable-emphasis pulse, the other arm balancing naturally.
+ */
+export const talkingUrgent = ({
+  side = 'right',
+  start = 0,
+  duration = 2.0,
+  point = -1.2,
+  leanTorso = 0.08,
+  pulseHz = 2.2,
+  phaseOffset = 0,
+} = {}) => {
+  const armKey = 'talkingUrgent:arm';
+  const torsoKey = 'talkingUrgent:torso';
+  const TAU = Math.PI * 2;
+  return (context) => {
+    const { parts } = context || {};
+    const t = secondsAt(context) + phaseOffset;
+    const elapsed = t - phaseOffset - start;
+    const env = pulseEnvelope(elapsed, { attack: 0.25, hold: Math.max(0, duration - 0.6), release: 0.35 });
+    if (env <= 0) return;
+    const torso = findPart(parts, TORSO_TOKENS);
+    if (torso?.rotation) {
+      applyRotation(torso, baselineFor(context, torso, torsoKey)?.rotation, leanTorso * env, NaN, NaN);
+    }
+    const tokens = side === 'left' ? LEFT_ARM_TOKENS : RIGHT_ARM_TOKENS;
+    const arm = findPart(parts, tokens);
+    if (arm?.rotation) {
+      const pulse = Math.sin(t * TAU * pulseHz) * 0.12;
+      applyRotation(arm, baselineFor(context, arm, armKey)?.rotation, (point + pulse) * env, NaN, NaN);
+    }
+  };
+};
+
+/**
+ * Coach on the touchline: feet firmly planted (combine with `athleticIdle`),
+ * calm breathing, and natural two-hand tactical gestures — a palms-down
+ * "calm down / press wide" press with slightly asynchronous arms instead of
+ * stiff straight arms twitching at the sides.
+ */
+export const coachTouchlineTalk = ({
+  start = 0,
+  duration = 3.0,
+  pressHz = 1.4,
+  pressDepth = 0.3,
+  phaseOffset = 0,
+} = {}) => {
+  const armKey = 'coachTouchlineTalk:arms';
+  const torsoKey = 'coachTouchlineTalk:torso';
+  const TAU = Math.PI * 2;
+  return (context) => {
+    const { parts } = context || {};
+    const t = secondsAt(context) + phaseOffset;
+    const elapsed = t - phaseOffset - start;
+    const env = pulseEnvelope(elapsed, { attack: 0.3, hold: Math.max(0, duration - 0.7), release: 0.4 });
+    if (env <= 0) return;
+    const press = Math.sin(t * TAU * pressHz) * pressDepth;
+    const leftArm = findPart(parts, LEFT_ARM_TOKENS);
+    const rightArm = findPart(parts, RIGHT_ARM_TOKENS);
+    if (leftArm?.rotation) {
+      applyRotation(
+        leftArm,
+        baselineFor(context, leftArm, armKey)?.rotation,
+        (-0.72 - press) * env,
+        NaN,
+        -0.16 * env,
+      );
+    }
+    if (rightArm?.rotation) {
+      applyRotation(
+        rightArm,
+        baselineFor(context, rightArm, armKey)?.rotation,
+        (-0.62 + Math.sin(t * TAU * pressHz + 0.9) * pressDepth) * env,
+        NaN,
+        0.16 * env,
+      );
+    }
+    const torso = findPart(parts, TORSO_TOKENS);
+    if (torso?.rotation) {
+      applyRotation(torso, baselineFor(context, torso, torsoKey)?.rotation, 0.06 * env, NaN, NaN);
+    }
+  };
+};
+
 /** Occasional quick glances left/right with deterministic (seeded) direction and size. */
 export const microGlance = ({ seed = 1, every = 2.6, glance = 0.55, angle = 0.4, torsoFollow = 0.18 } = {}) => {
   const headKey = 'microGlance:head';

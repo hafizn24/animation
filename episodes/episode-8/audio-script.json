@@ -129,7 +129,7 @@
           "type": "dialogue",
           "fromFrame": 355,
           "toFrame": 444,
-          "audioFrames": 108,
+          "audioFrames": 123,
           "text": "Azam! Belakang kau! Jangan bagi dia pusing!",
           "en": "Azam! Behind you! Don't let him turn!"
         }
@@ -149,7 +149,7 @@
           "type": "dialogue",
           "fromFrame": 458,
           "toFrame": 509,
-          "audioFrames": 71,
+          "audioFrames": 86,
           "text": "Aku nampak! Kau cover tengah!",
           "en": "I see him! You cover the middle!"
         },
@@ -180,7 +180,7 @@
           "type": "dialogue",
           "fromFrame": 628,
           "toFrame": 745,
-          "audioFrames": 137,
+          "audioFrames": 152,
           "text": "Tenang! Kita ikut plan. Main bola, jangan panik!",
           "en": "Stay calm! Stick to the plan. Play football, don't panic!"
         },

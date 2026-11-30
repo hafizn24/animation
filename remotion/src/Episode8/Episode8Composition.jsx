@@ -95,25 +95,26 @@ export const Episode8Composition = () => {
       {/* One whoosh per hard scene cut; kicks/net land on the goal beats.
           Goal SFX sit under the narration tail, never on a dialogue onset.
           Whooshes land ~8 frames BEFORE the cut so the transient never masks
-          the first syllable of the line that starts on the cut frame. */}
+          the first syllable, and are mixed low (<=0.12) so they texture the
+          cut instead of stamping on it. */}
       {[
-        [45, 'whoosh', 0.45],
-        [202, 'whoosh', 0.5],
-        [347, 'whoosh', 0.35],
-        [450, 'whoosh', 0.5],
-        [512, 'whoosh', 0.4],
+        [45, 'whoosh', 0.12],
+        [202, 'whoosh', 0.12],
+        [347, 'whoosh', 0.1],
+        [450, 'whoosh', 0.12],
+        [512, 'whoosh', 0.1],
         [590, 'kick', 0.62],
         [612, 'net', 0.8],
         [612, 'crowd-big', 0.42],
-        [620, 'whoosh', 0.45],
-        [748, 'whoosh', 0.5],
+        [620, 'whoosh', 0.12],
+        [748, 'whoosh', 0.12],
         [808, 'kick', 0.35],
         [840, 'kick', 0.75],
         [854, 'net', 0.85],
         [854, 'crowd-big', 0.5],
-        [892, 'whoosh', 0.4],
-        [1033, 'whoosh', 0.35],
-        [1131, 'whoosh', 0.35],
+        [892, 'whoosh', 0.1],
+        [1033, 'whoosh', 0.1],
+        [1131, 'whoosh', 0.1],
         [1243, 'whistle', 0.5],
       ].map(([at, name, vol]) => (
         <Sequence key={`${at}-${name}`} from={at} durationInFrames={36}>
