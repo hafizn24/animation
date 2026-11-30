@@ -85,7 +85,7 @@ export const Episode5Subtitles = ({
             style={{
               color: isNarration ? '#c9b38a' : '#c7c3b8',
               fontFamily: 'Arial, Helvetica, sans-serif',
-              fontSize: Math.round((isNarration ? 15 : 16) * S),
+              fontSize: Math.round(isNarration ? 15 * S : 23),
               fontStyle: isNarration ? 'italic' : 'normal',
               lineHeight: 1.3,
               marginTop: 9 * S,
