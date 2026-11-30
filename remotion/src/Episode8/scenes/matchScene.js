@@ -84,6 +84,44 @@ const harimauKit = (app) => {
   app.setBootsVisible(true);
 };
 
+const createNetRipple = () => {
+  const geometry = new THREE.PlaneGeometry(7.0, 2.25, 14, 8);
+  const material = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.2,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = 'Episode8GoalNetRipple';
+  mesh.position.set(0, 1.15, -51.55);
+  const base = geometry.attributes.position.array.slice();
+  return {
+    mesh,
+    update(frame) {
+      const pulse = (at) => {
+        const elapsed = frame - at;
+        return elapsed < 0 || elapsed > 22 ? 0 : Math.sin((elapsed / 22) * Math.PI) * Math.exp(-elapsed / 17);
+      };
+      const strength = Math.max(pulse(BEATS.conceded), pulse(BEATS.equaliser + 6));
+      const positions = geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        const x = base[i * 3];
+        const y = base[i * 3 + 1];
+        const envelope = Math.max(0, 1 - Math.abs(x) / 3.5) * Math.max(0, y / 1.125);
+        positions.setZ(i, base[i * 3 + 2] + strength * envelope * 0.42);
+      }
+      positions.needsUpdate = true;
+    },
+    dispose() {
+      geometry.dispose();
+      material.dispose();
+      mesh.parent?.remove(mesh);
+    },
+  };
+};
+
 const createMatchBall = (env) => {
   const group = new THREE.Group();
   group.name = 'Episode8MatchBall';
@@ -164,7 +202,7 @@ const faceAlongPath = (path, frame) => {
 };
 
 const sampleBall = (frame) => {
-  if (frame <= BALL_PATH[0][0]) return BALL_PATH[0];
+  if (frame <= BALL_PATH[0][0]) return [BALL_PATH[0][1], BALL_PATH[0][2], BALL_PATH[0][3]];
   for (let i = 0; i < BALL_PATH.length - 1; i++) {
     const from = BALL_PATH[i];
     const to = BALL_PATH[i + 1];
@@ -173,7 +211,8 @@ const sampleBall = (frame) => {
       return [lerp(from[1], to[1], k), lerp(from[2], to[2], k), lerp(from[3], to[3], k)];
     }
   }
-  return BALL_PATH[BALL_PATH.length - 1];
+  const last = BALL_PATH[BALL_PATH.length - 1];
+  return [last[1], last[2], last[3]];
 };
 
 /* ------------------------------------------------------------------ *
@@ -185,10 +224,14 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
   environment: StadiumApp,
   extra: (scene, { env }) => {
     const ball = createMatchBall(env);
-    scene.add(ball.group);
-    return { ball };
+    const netRipple = createNetRipple();
+    scene.add(ball.group, netRipple.mesh);
+    return { ball, netRipple };
   },
-  dispose: ({ extra }) => extra.ball?.dispose(),
+  dispose: ({ extra }) => {
+    extra.ball?.dispose();
+    extra.netRipple?.dispose();
+  },
   actors: [
     {
       name: 'coach',
@@ -340,6 +383,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       if (heading !== null) actor.rig.rotation.y = heading;
     });
 
+    extra.netRipple?.update(frame);
     const ball = extra.ball?.group;
     if (!ball) return;
     const [x, z, y] = sampleBall(frame);
@@ -363,12 +407,15 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
       // 96-219 | touchline, camera on the coach's back for e8_02.
       cameraPresets.slowPullBack(T(96), T(220), [-1.5, 2.2, -27.0], [COACH_AT[0], 1.5, COACH_AT[2]]),
       // 220-365 | high angle: Buluh look small under the press (e8_03).
-      cameraPresets.highAnglePressure(T(220), T(366), {
-        height: 8.0,
-        distance: -20.0,
-        side: -9.0,
-        target: [0.4, 1.0, -42.0],
-        fov: 46,
+      cameraShot({
+        from: T(220),
+        to: T(366),
+        positionFrom: [-13.5, 2.4, -39.0],
+        positionTo: [-12.0, 2.2, -42.0],
+        targetFrom: [1.2, 0.9, -44.0],
+        targetTo: [0.5, 0.9, -41.0],
+        fovFrom: 48,
+        fovTo: 44,
       }),
       // 366-475 | over Rizal's shoulder, name plate reads, goal beyond (e8_04).
       cameraPresets.reactionCloseUp(T(366), T(476), [2.6, 2.2, -31.5], [RIZAL_AT[0], 1.6, RIZAL_AT[2]]),
@@ -381,7 +428,16 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
         fov: 46,
       }),
       // 540-660 | over the defenders' shoulders: whole goal in frame (goal 600).
-      cameraPresets.slowPullBack(T(540), T(661), [3.6, 2.6, -33.0], [0.5, 0.7, -49.5]),
+      cameraShot({
+        from: T(540),
+        to: T(661),
+        positionFrom: [2.5, 1.2, -45.0],
+        positionTo: [2.3, 1.45, -43.8],
+        targetFrom: [1.6, 0.45, -44.0],
+        targetTo: [0.5, 0.2, -50.9],
+        fovFrom: 48,
+        fovTo: 43,
+      }),
       // 661-791 | coach three-quarter from the goal side (e8_07).
       cameraShot({
         from: T(661),
@@ -394,7 +450,16 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
         fovTo: 36,
       }),
       // 792-863 | down the pitch behind Azam's pass (e8_08).
-      cameraPresets.cinematicPushIn(T(792), T(864), [2.4, 2.4, -32.5], [-0.3, 1.5, -39.8]),
+      cameraShot({
+        from: T(792),
+        to: T(864),
+        positionFrom: [2.4, 2.4, -32.5],
+        positionTo: [1.8, 1.9, -34.0],
+        targetFrom: [-1.0, 0.45, -39.2],
+        targetTo: [0.7, 0.5, -46.5],
+        fovFrom: 47,
+        fovTo: 42,
+      }),
       // 864-887 | behind Rizal as he strikes — ball flies to the far goal (872).
       cameraShot({
         from: T(864),
@@ -407,14 +472,15 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
         fovTo: 45,
       }),
       // 888-1030 | slow arc in front of the squad for the summary (e8_09).
-      cameraPresets.orbitArc(T(888), T(1031), {
-        center: [0.3, 1.3, -38.0],
-        radius: 8.0,
-        height: 2.2,
-        startAngle: Math.PI,
-        endAngle: Math.PI - 0.4,
-        segments: 5,
-        fov: 48,
+      cameraShot({
+        from: T(888),
+        to: T(1031),
+        positionFrom: [0.0, 3.2, -57.0],
+        positionTo: [1.2, 3.0, -55.5],
+        targetFrom: [0.0, 1.4, -39.5],
+        targetTo: [0.4, 1.4, -39.0],
+        fovFrom: 54,
+        fovTo: 50,
       }),
       // 1031-1131 | Rizal's post-match line, other side from shot 5 (e8_10).
       cameraPresets.reactionCloseUp(T(1031), T(1132), [3.2, 2.4, -31.5], [RIZAL_AT[0], 1.6, RIZAL_AT[2]]),
@@ -451,7 +517,7 @@ export const createMatchdayScene = (renderer, size) => createStage(renderer, {
     const shakeA = dampedShake(opener);
     const zoomA = impactZoom({ startFrame: BEATS.conceded, durationFrames: 12, amount: 2.6 });
     const shakeB = dampedShake(equaliser);
-    const zoomB = impactZoom({ startFrame: BEATS.equaliser + 6, durationFrames: 10, amount: 2.2 });
+    const zoomB = impactZoom({ startFrame: BEATS.equaliser + 6, durationFrames: 16, amount: 2.8 });
     const whistle = { startFrame: 0, durationFrames: 8, intensity: 0.02, frequency: 4.0 };
     return (context) => {
       drift(context);
