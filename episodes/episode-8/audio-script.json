@@ -4,11 +4,11 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 43.7,
-  "totalFrames": 1311,
+  "totalDurationSeconds": 43.9,
+  "totalFrames": 1317,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 8 audio source. Every fromFrame/toFrame below is locked to the measured duration of the generated e8_* mp3 (natural speed, leading/trailing silence stripped): e8_01 2.76s, e8_02 3.38s, e8_03 4.40s, e8_04 2.94s, e8_05 1.62s, e8_06 3.35s, e8_07 3.86s, e8_08 2.41s, e8_09 4.28s, e8_10 2.87s, e8_11 3.22s. Gaps run 10-24 frames (0.33-0.80s); no overlap anywhere. Canonical result: Buluh FC 1-1 Harimau Lembah FC, both clubs one point. Score HUD first shows 0-1 at frame 600, flips to 1-1 at frame 872. Debt remains RM326,500.",
+  "notes": "Episode 8 audio source. Files regenerated with tail-preserving normalization: leading silence trimmed, natural consonant tail kept, +0.5s real silence appended. Measured (ffprobe) durations: e8_01 3.50s, e8_02 4.00s, e8_03 5.02s, e8_04 3.53s, e8_05 2.27s, e8_06 3.94s, e8_07 4.47s, e8_08 3.06s, e8_09 4.88s, e8_10 3.45s, e8_11 3.84s. `audioFrames` is ceil(seconds*30)+2 — NEVER lower than ceil(seconds*30), or the final consonant clips; each Remotion Audio Sequence must be audioFrames+12. fromFrame/toFrame bound the spoken content and subtitles. Canonical result: Buluh FC 1-1 Harimau Lembah FC. 0-1 net impact at frame 612; 1-1 net impact at frame 854. Debt remains RM326,500.",
   "cast": {
     "narrator": {
       "class": "Narrator",
@@ -33,13 +33,14 @@
   },
   "beats": {
     "kickoff": 0,
-    "sceneTwo": 220,
-    "conceded": 600,
-    "sceneThree": 476,
-    "sceneFour": 661,
-    "equaliser": 866,
-    "sceneFive": 888,
-    "finalWhistle": 1018
+    "sceneTwo": 210,
+    "sceneThree": 458,
+    "conceded": 612,
+    "sceneFour": 628,
+    "overlap": 756,
+    "equaliser": 854,
+    "sceneFive": 900,
+    "finalWhistle": 1242
   },
   "overlays": {
     "hook": {
@@ -49,23 +50,23 @@
       "toFrame": 45
     },
     "scoreFirst": {
-      "fromFrame": 600,
-      "toFrame": 871,
+      "fromFrame": 612,
+      "toFrame": 854,
       "fadeOut": false,
       "home": 0,
       "away": 1,
       "matchday": "MATCHDAY 1"
     },
     "scoreFinal": {
-      "fromFrame": 872,
-      "toFrame": 1238,
+      "fromFrame": 855,
+      "toFrame": 1244,
       "home": 1,
       "away": 1,
       "matchday": "MATCHDAY 1"
     },
     "outroCard": {
-      "fromFrame": 1239,
-      "toFrame": 1311,
+      "fromFrame": 1245,
+      "toFrame": 1317,
       "durationFrames": 72,
       "brand": "Buluh FC",
       "label": "EPISOD 8"
@@ -76,7 +77,7 @@
       "id": "scene-1-first-whistle",
       "name": "Scene 1 — First Whistle",
       "fromFrame": 0,
-      "durationFrames": 220,
+      "durationFrames": 210,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -85,7 +86,8 @@
           "label": "NARRATOR",
           "type": "narration",
           "fromFrame": 0,
-          "toFrame": 82,
+          "toFrame": 89,
+          "audioFrames": 107,
           "text": "Wisel pertama... terus terasa beza liga sebenar.",
           "en": "The first whistle... and the real league feels different."
         },
@@ -94,8 +96,9 @@
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 98,
-          "toFrame": 198,
+          "fromFrame": 100,
+          "toFrame": 202,
+          "audioFrames": 122,
           "text": "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!",
           "en": "Don't all chase the ball! Close the space and force them wide!"
         }
@@ -104,8 +107,8 @@
     {
       "id": "scene-2-high-press",
       "name": "Scene 2 — High Press",
-      "fromFrame": 220,
-      "durationFrames": 256,
+      "fromFrame": 210,
+      "durationFrames": 248,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -113,8 +116,9 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 220,
-          "toFrame": 351,
+          "fromFrame": 210,
+          "toFrame": 344,
+          "audioFrames": 153,
           "text": "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri.",
           "en": "Harimau Lembah press high. Buluh FC struggle to get out of their own half."
         },
@@ -123,8 +127,9 @@
           "speaker": "rizal",
           "label": "RIZAL",
           "type": "dialogue",
-          "fromFrame": 367,
-          "toFrame": 454,
+          "fromFrame": 355,
+          "toFrame": 444,
+          "audioFrames": 108,
           "text": "Azam! Belakang kau! Jangan bagi dia pusing!",
           "en": "Azam! Behind you! Don't let him turn!"
         }
@@ -133,8 +138,8 @@
     {
       "id": "scene-3-first-blow",
       "name": "Scene 3 — First Blow",
-      "fromFrame": 476,
-      "durationFrames": 185,
+      "fromFrame": 458,
+      "durationFrames": 170,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -142,8 +147,9 @@
           "speaker": "azam",
           "label": "AZAM",
           "type": "dialogue",
-          "fromFrame": 476,
-          "toFrame": 524,
+          "fromFrame": 458,
+          "toFrame": 509,
+          "audioFrames": 71,
           "text": "Aku nampak! Kau cover tengah!",
           "en": "I see him! You cover the middle!"
         },
@@ -152,8 +158,9 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 540,
-          "toFrame": 639,
+          "fromFrame": 520,
+          "toFrame": 621,
+          "audioFrames": 121,
           "text": "Satu hantaran terlepas. Harimau Lembah curi gol dulu.",
           "en": "One pass gets through. Harimau Lembah steal the first goal."
         }
@@ -162,8 +169,8 @@
     {
       "id": "scene-4-the-response",
       "name": "Scene 4 — The Response",
-      "fromFrame": 661,
-      "durationFrames": 227,
+      "fromFrame": 628,
+      "durationFrames": 272,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -171,8 +178,9 @@
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 661,
-          "toFrame": 776,
+          "fromFrame": 628,
+          "toFrame": 745,
+          "audioFrames": 137,
           "text": "Tenang! Kita ikut plan. Main bola, jangan panik!",
           "en": "Stay calm! Stick to the plan. Play football, don't panic!"
         },
@@ -181,8 +189,9 @@
           "speaker": "azam",
           "label": "AZAM",
           "type": "dialogue",
-          "fromFrame": 792,
-          "toFrame": 863,
+          "fromFrame": 756,
+          "toFrame": 830,
+          "audioFrames": 94,
           "text": "Rizal, overlap! Aku hantar sekarang!",
           "en": "Rizal, make the run! I'm sending it now!"
         }
@@ -191,8 +200,8 @@
     {
       "id": "scene-5-one-point",
       "name": "Scene 5 — One Point, More Work",
-      "fromFrame": 888,
-      "durationFrames": 351,
+      "fromFrame": 900,
+      "durationFrames": 345,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -200,8 +209,9 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 888,
-          "toFrame": 1015,
+          "fromFrame": 900,
+          "toFrame": 1029,
+          "audioFrames": 149,
           "text": "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama.",
           "en": "One clean move, one equaliser. Their league debut ends level."
         },
@@ -210,8 +220,9 @@
           "speaker": "rizal",
           "label": "RIZAL",
           "type": "dialogue",
-          "fromFrame": 1031,
-          "toFrame": 1116,
+          "fromFrame": 1041,
+          "toFrame": 1127,
+          "audioFrames": 106,
           "text": "Satu mata dulu. Minggu depan, kita baiki lagi.",
           "en": "One point for now. Next week, we'll do better."
         },
@@ -220,8 +231,9 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 1132,
-          "toFrame": 1228,
+          "fromFrame": 1139,
+          "toFrame": 1236,
+          "audioFrames": 118,
           "text": "Musim baru saja bermula. Sepuluh perlawanan lagi menanti.",
           "en": "The season has only just begun. Ten more matches await."
         }

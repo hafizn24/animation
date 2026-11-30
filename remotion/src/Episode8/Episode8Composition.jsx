@@ -83,7 +83,7 @@ export const Episode8Composition = () => {
       <HookTitleE5 title={HOOK.title} pill={HOOK.pill} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
       <ScoreHud frame={frame} score={FIRST_SCORE} />
       <ScoreHud frame={frame} score={FINAL_SCORE} />
-      <Episode5Subtitles lines={ALL_LINES} />
+      <Episode5Subtitles lines={ALL_LINES} bottomPx={158} compact />
       <Sequence from={OUTRO.fromFrame} durationInFrames={OUTRO.durationFrames}>
         <EndCard />
       </Sequence>
@@ -92,28 +92,43 @@ export const Episode8Composition = () => {
       <Sequence from={0} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx/whistle.wav')} volume={0.9} />
       </Sequence>
-      {/* One whoosh per hard scene cut; kicks/net land on the goal beats. */}
+      {/* One whoosh per hard scene cut; kicks/net land on the goal beats.
+          Goal SFX sit under the narration tail, never on a dialogue onset.
+          Whooshes land ~8 frames BEFORE the cut so the transient never masks
+          the first syllable of the line that starts on the cut frame. */}
       {[
-        [45, 'whoosh', 0.5],
-        [220, 'whoosh', 0.55],
-        [476, 'whoosh', 0.55],
-        [570, 'kick', 0.8],
-        [600, 'net', 0.85],
-        [661, 'whoosh', 0.55],
-        [864, 'kick', 0.85],
-        [871, 'net', 0.9],
-        [888, 'whoosh', 0.5],
-        [1018, 'whistle', 0.7],
+        [45, 'whoosh', 0.45],
+        [202, 'whoosh', 0.5],
+        [347, 'whoosh', 0.35],
+        [450, 'whoosh', 0.5],
+        [512, 'whoosh', 0.4],
+        [590, 'kick', 0.62],
+        [612, 'net', 0.8],
+        [612, 'crowd-big', 0.42],
+        [620, 'whoosh', 0.45],
+        [748, 'whoosh', 0.5],
+        [808, 'kick', 0.35],
+        [840, 'kick', 0.75],
+        [854, 'net', 0.85],
+        [854, 'crowd-big', 0.5],
+        [892, 'whoosh', 0.4],
+        [1033, 'whoosh', 0.35],
+        [1131, 'whoosh', 0.35],
+        [1243, 'whistle', 0.5],
       ].map(([at, name, vol]) => (
-        <Sequence key={`${at}-${name}`} from={at} durationInFrames={32}>
+        <Sequence key={`${at}-${name}`} from={at} durationInFrames={36}>
           <Audio src={staticFile(`audio/sfx/${name}.wav`)} volume={vol} />
         </Sequence>
       ))}
       <Sequence from={OUTRO.fromFrame} durationInFrames={30}>
-        <Audio src={staticFile('audio/sfx/bass-hit.wav')} volume={0.55} />
+        <Audio src={staticFile('audio/sfx/bass-hit.wav')} volume={0.5} />
       </Sequence>
       {ALL_LINES.map((line) => (
-        <Sequence key={line.id} from={line.fromFrame} durationInFrames={line.toFrame - line.fromFrame + 6}>
+        <Sequence
+          key={line.id}
+          from={line.fromFrame}
+          durationInFrames={(line.audioFrames ?? 90) + 12}
+        >
           <Audio src={staticFile(`audio/tts/${line.id}.mp3`)} volume={1} />
         </Sequence>
       ))}

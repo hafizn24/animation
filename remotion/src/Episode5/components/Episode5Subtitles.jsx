@@ -14,7 +14,9 @@ export const Episode5Subtitles = ({
   lines = [],
   bilingual = true,
   bottomPaddingRatio = 0.28,
+  bottomPx = null,
   sidePadding = 180,
+  compact = false,
 }) => {
   const frame = useCurrentFrame();
   const { height } = useVideoConfig();
@@ -33,7 +35,7 @@ export const Episode5Subtitles = ({
       style={{
         justifyContent: 'flex-end',
         alignItems: 'center',
-        padding: `0 ${sidePadding}px ${Math.round(height * bottomPaddingRatio)}px`,
+        padding: `0 ${sidePadding}px ${bottomPx ?? Math.round(height * bottomPaddingRatio)}px`,
         pointerEvents: 'none',
       }}
     >
@@ -46,8 +48,10 @@ export const Episode5Subtitles = ({
           transform: `translateY(${(1 - opacity) * 12 * S}px)`,
           background: 'rgba(5, 8, 16, 0.82)',
           border: `1px solid rgba(216, 178, 106, ${isNarration ? 0.32 : 0.24})`,
-          borderRadius: Math.round(10 * S),
-          padding: `${Math.round(14 * S)}px ${Math.round(18 * S)}px`,
+          borderRadius: Math.round((compact ? 9 : 10) * S),
+          padding: compact
+            ? `${Math.round(10 * S)}px ${Math.round(14 * S)}px`
+            : `${Math.round(14 * S)}px ${Math.round(18 * S)}px`,
           boxShadow: '0 9px 36px rgba(0, 0, 0, 0.7)',
         }}
       >
@@ -56,11 +60,11 @@ export const Episode5Subtitles = ({
             style={{
               color: GOLD,
               fontFamily: 'Arial, Helvetica, sans-serif',
-              fontSize: Math.round(17 * S),
+              fontSize: Math.round((compact ? 16 : 17) * S),
               fontWeight: 'bold',
-              letterSpacing: 5 * S,
+              letterSpacing: (compact ? 4 : 5) * S,
               textTransform: 'uppercase',
-              marginBottom: 10 * S,
+              marginBottom: (compact ? 6 : 10) * S,
             }}
           >
             {activeLine.speaker}
@@ -70,9 +74,9 @@ export const Episode5Subtitles = ({
           style={{
             color: isNarration ? GOLD : '#f7f4ea',
             fontFamily: isNarration ? 'Georgia, serif' : 'Arial, Helvetica, sans-serif',
-            fontSize: Math.round((isEmphasis ? 40 : isNarration ? 24 : 36) * S),
+            fontSize: Math.round((isEmphasis ? (compact ? 38 : 40) : isNarration ? (compact ? 23 : 24) : (compact ? 34 : 36)) * S),
             fontStyle: isNarration ? 'italic' : 'normal',
-            lineHeight: 1.26,
+            lineHeight: compact ? 1.2 : 1.26,
             fontWeight: isEmphasis ? 'bold' : 500,
             letterSpacing: 0.4 * S,
             textShadow: '0 3px 0 #000, 0 0 14px rgba(0,0,0,0.95), 0 4px 24px rgba(0,0,0,0.95)',
@@ -87,8 +91,8 @@ export const Episode5Subtitles = ({
               fontFamily: 'Arial, Helvetica, sans-serif',
               fontSize: Math.round((isNarration ? 15 : 16) * S),
               fontStyle: isNarration ? 'italic' : 'normal',
-              lineHeight: 1.3,
-              marginTop: 9 * S,
+              lineHeight: 1.25,
+              marginTop: (compact ? 6 : 9) * S,
               letterSpacing: 0.3 * S,
               textShadow: '0 2px 0 #000, 0 0 10px rgba(0,0,0,0.95)',
             }}

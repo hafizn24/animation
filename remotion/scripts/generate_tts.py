@@ -180,17 +180,17 @@ MANIFEST = [
     # Episode 8 — first official Division 5 fixture. Frames below are the
     # measured natural-speed slots from episodes/episode-8/audio-script.json
     # (TTS re-locked after generation); the e8_ path never fits or stretches.
-    ("e8_01", "narrator", 0, 82, "Wisel pertama... terus terasa beza liga sebenar."),
-    ("e8_02", "coach", 98, 198, "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!"),
-    ("e8_03", "narrator", 220, 351, "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri."),
-    ("e8_04", "rizal", 367, 454, "Azam! Belakang kau! Jangan bagi dia pusing!"),
-    ("e8_05", "azam", 476, 524, "Aku nampak! Kau cover tengah!"),
-    ("e8_06", "narrator", 540, 639, "Satu hantaran terlepas. Harimau Lembah curi gol dulu."),
-    ("e8_07", "coach", 661, 776, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
-    ("e8_08", "azam", 792, 863, "Rizal, overlap! Aku hantar sekarang!"),
-    ("e8_09", "narrator", 888, 1015, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
-    ("e8_10", "rizal", 1031, 1116, "Satu mata dulu. Minggu depan, kita baiki lagi."),
-    ("e8_11", "narrator", 1132, 1228, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
+    ("e8_01", "narrator", 0, 89, "Wisel pertama... terus terasa beza liga sebenar."),
+    ("e8_02", "coach", 100, 202, "Jangan kejar bola semua sekali! Tutup ruang, paksa diorang ke tepi!"),
+    ("e8_03", "narrator", 210, 344, "Harimau Lembah tekan tinggi. Buluh FC susah nak keluar dari kawasan sendiri."),
+    ("e8_04", "rizal", 355, 444, "Azam! Belakang kau! Jangan bagi dia pusing!"),
+    ("e8_05", "azam", 458, 509, "Aku nampak! Kau cover tengah!"),
+    ("e8_06", "narrator", 520, 621, "Satu hantaran terlepas. Harimau Lembah curi gol dulu."),
+    ("e8_07", "coach", 628, 745, "Tenang! Kita ikut plan. Main bola, jangan panik!"),
+    ("e8_08", "azam", 756, 830, "Rizal, overlap! Aku hantar sekarang!"),
+    ("e8_09", "narrator", 900, 1029, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
+    ("e8_10", "rizal", 1041, 1127, "Satu mata dulu. Minggu depan, kita baiki lagi."),
+    ("e8_11", "narrator", 1139, 1236, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
 ]
 
 
@@ -239,6 +239,46 @@ def normalize(source, destination, pitch=1.0):
          "-ar", "44100", "-b:a", "160k", str(destination)],
         check=True,
     )
+
+
+def normalize_e8(source, destination, pitch=1.0):
+    """Episode 8: trim leading silence only, keep the natural consonant tail,
+    then append 0.5s of real silence so no line ends on a hard sample edge."""
+    filt = "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB"
+    if pitch != 1.0:
+        rate = int(round(44100 * pitch))
+        filt += f",asetrate={rate},aresample=44100,atempo={44100 / rate:.6f}"
+    filt += ",loudnorm=I=-14:TP=-3:LRA=11,apad=pad_dur=0.5"
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error", "-i", str(source), "-af", filt,
+         "-ar", "44100", "-b:a", "160k", str(destination)],
+        check=True,
+    )
+
+
+def trim_leading_padded(path, floor_db=-45, min_seconds=0.1):
+    """Episode 8: some API takes open with a tick followed by up to 0.6s of
+    silence, so `silenceremove` stops at the tick and leaves the gap. Detect
+    it explicitly and trim to the first real speech onset, keeping the tail."""
+    result = subprocess.run(
+        [FFMPEG, "-hide_banner", "-i", str(path), "-af",
+         f"silencedetect=noise={floor_db}dB:d={min_seconds}", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    starts = [float(m.group(1)) for m in re.finditer(r"silence_start: ([\d.]+)", result.stderr)]
+    ends = [float(m.group(1)) for m in re.finditer(r"silence_end: ([\d.]+)", result.stderr)]
+    if not starts or starts[0] > 0.02 or not ends:
+        return
+    cut = max(0.0, ends[0] - 0.03)
+    if cut < 0.02:
+        return
+    temp = path.with_suffix(".leadtrim.mp3")
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error", "-i", str(path), "-ss", f"{cut:.3f}",
+         "-ar", "44100", "-b:a", "160k", str(temp)],
+        check=True,
+    )
+    temp.replace(path)
 
 
 def strip_leading_silence(path):
@@ -311,13 +351,14 @@ def main():
             continue
 
         if name.startswith("e8_"):
-            # Episode 8 follows the same natural-speed, measured-clip contract.
+            # Episode 8 keeps the full spoken tail: trim leading silence only and
+            # pad 0.5s of silence. The old both-ends trim cut final consonants.
             speed = E8_NATURAL_SPEEDS.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
-            normalize(raw, final, pitch)
-            strip_leading_silence(final)
+            normalize_e8(raw, final, pitch)
+            trim_leading_padded(final)
             length = duration(final)
-            flag = "NATURAL"
+            flag = "NATURAL+PAD"
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
             continue
 
