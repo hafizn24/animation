@@ -39,6 +39,8 @@ VOICES = {
     "azam": "voice_5",
     "teammate1": "voice_4",
     "teammate2": "voice_1",
+    # Episode 9 — Menara Gading captain: distinct measured, tactical voice.
+    "gading": "voice_4",
 }
 
 VOICE_STYLE = {
@@ -53,6 +55,7 @@ VOICE_STYLE = {
     "azam": {"speed": 1.06, "pitch": 1.06},
     "teammate1": {"speed": 1.06, "pitch": 1.05},
     "teammate2": {"speed": 1.08, "pitch": 1.05},
+    "gading": {"speed": 0.98, "pitch": 0.94},
 }
 
 # Episode 5 is generated at natural speed only. No fit-to-budget pass and no
@@ -82,6 +85,15 @@ E8_NATURAL_SPEEDS = {
     "coach": 1.0,
     "rizal": 1.06,
     "azam": 1.06,
+}
+
+# Episode 9 — same natural-speed, tail-preserving contract as Episode 8.
+E9_NATURAL_SPEEDS = {
+    "narrator": 1.0,
+    "coach": 1.0,
+    "rizal": 1.06,
+    "azam": 1.06,
+    "gading": 0.98,
 }
 
 MANIFEST = [
@@ -191,6 +203,20 @@ MANIFEST = [
     ("e8_09", "narrator", 900, 1029, "Satu gerakan kemas, satu jaringan balas. Debut liga berakhir satu sama."),
     ("e8_10", "rizal", 1041, 1127, "Satu mata dulu. Minggu depan, kita baiki lagi."),
     ("e8_11", "narrator", 1139, 1236, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
+    # Episode 9 — Matchday 2 vs Menara Gading FC. Natural-speed clips; the
+    # composition timeline is re-locked to measured durations after generation.
+    ("e9_01", "narrator", 0, 90, "Azam hantar, Rizal lari. Menara Gading dah baca."),
+    ("e9_02", "coach", 100, 190, "Weh! Jangan hantar! Diorang tunggu kat tengah!"),
+    ("e9_03", "narrator", 210, 310, "Satu mata minggu lepas. Hari ni, buku nota keluar."),
+    ("e9_04", "gading", 320, 410, "Nombor tujuh? Kami tunggu dari wisel."),
+    ("e9_05", "coach", 430, 550, "Latihan! Cuba lain. Jangan guna plan lama!"),
+    ("e9_06", "rizal", 570, 700, "Coach, kiri, kanan, tengah — semua ada orang dia."),
+    ("e9_07", "azam", 720, 820, "Boleh tak kita tendang je? Habis kita."),
+    ("e9_08", "coach", 840, 930, "Itu masalah kau! Fikir panjang, kalah!"),
+    ("e9_09", "narrator", 950, 1090, "Kita satu, diorang dua. Dua corner, dua gol."),
+    ("e9_10", "azam", 1110, 1200, "Salah aku. Aku bagi diorang baca."),
+    ("e9_11", "coach", 1220, 1320, "Padang Lalang pula. Diorang tak kenal takut."),
+    ("e9_12", "narrator", 1330, 1440, "Bukan nasib semata. Esok, siapa baca siapa?"),
 ]
 
 
@@ -351,11 +377,12 @@ def main():
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
             continue
 
-        if name.startswith("e8_"):
-            # Episode 8 keeps the full spoken tail: leading silence only + 300ms
-            # tail pad. No areverse/silenceremove/-ss pass — those cut the final
-            # -ng/-h/-k consonant (the bug that clipped e8_04/e8_05/e8_07).
-            speed = E8_NATURAL_SPEEDS.get(speaker, 1.0)
+        if name.startswith(("e8_", "e9_")):
+            # Episodes 8/9 keep the full spoken tail: leading silence only +
+            # 300ms tail pad. No areverse/silenceremove/-ss pass — those cut
+            # the final -ng/-h/-k consonant (the bug that clipped e8_04/05/07).
+            speeds = E9_NATURAL_SPEEDS if name.startswith("e9_") else E8_NATURAL_SPEEDS
+            speed = speeds.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
             normalize_e8(raw, final, pitch)
             length = duration(final)

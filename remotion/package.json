@@ -17,7 +17,8 @@
     "render:matchday": "remotion render FootballMatch out/matchday-v2.mp4",
     "render:still": "remotion still Episode1 out/episode-1-still.png",
     "render:ep7": "remotion render src/index.js Episode7 out/episode-7.mp4 --gl=angle --codec=h264",
-    "render:ep8": "remotion render src/index.js Episode8 out/episode-8.mp4 --gl=angle --codec=h264"
+    "render:ep8": "remotion render src/index.js Episode8 out/episode-8.mp4 --gl=angle --codec=h264",
+    "render:ep9": "remotion render src/index.js Episode9 out/episode-9.mp4 --gl=angle --codec=h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

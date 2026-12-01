@@ -28,7 +28,7 @@ screen; only on-screen results may be recorded here.
 
 ### Matchday 2
 
-- Buluh FC vs Menara Gading FC
+- **Played (Episode 9): Buluh FC vs Menara Gading FC → 1–2.** Gading score from two corners; Rizal equalises from a quick free-kick move. Buluh: P2, W0, D1, L1, GF2, GA3, GD−1, Pts1. Menara Gading: P1, W1, D0, L0, GF2, GA1, GD+1, Pts3.
 - Harimau Lembah FC vs Padang Lalang FC
 - Putra Pelabuhan FC vs Sungai Bunyi FC
 - Metro Selatan FC vs Rimba Raya FC
@@ -132,22 +132,22 @@ screen; only on-screen results may be recorded here.
 | 10 | Metro Selatan FC |
 | 11 | Putra Pelabuhan FC |
 
-## Standings (start of season — all zero)
+## Standings (after Matchday 2 — played results only)
 
 | Pos | Club | P | W | D | L | GF | GA | GD | Pts |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Buluh FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 1 | Menara Gading FC | 1 | 1 | 0 | 0 | 2 | 1 | +1 | 3 |
 | 2 | Harimau Lembah FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
-| 3 | Putra Pelabuhan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 4 | Metro Selatan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5 | Kota Tua FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 6 | Sri Anggerik FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 7 | Puncak Bumi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 8 | Bintang Timur FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 9 | Rimba Raya FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 10 | Sungai Bunyi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 11 | Padang Lalang FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 12 | Menara Gading FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | Buluh FC | 2 | 0 | 1 | 1 | 2 | 3 | −1 | 1 |
+| 4 | Putra Pelabuhan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | Metro Selatan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 6 | Kota Tua FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | Sri Anggerik FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8 | Puncak Bumi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | Bintang Timur FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 10 | Rimba Raya FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | Sungai Bunyi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 12 | Padang Lalang FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-> Initial seed order; re-sorted by points, then goal difference, then goals
-> for, after each played matchday.
+> Re-sorted by points, then goal difference, then goals for, after each
+> played matchday. Unplayed fixtures are not inferred.

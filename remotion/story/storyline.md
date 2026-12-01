@@ -106,5 +106,24 @@ Episodes 1–5 are the established backstory and remain described in their origi
 - **Continuity:** Debt unchanged at **RM326,500**; stadium seizure still frozen; captaincy still vacant (unworn armband shown on Boss's desk and the locker bench); Karim never appears; no Buluh FC player wears an armband.
 - **Cliffhanger:** The full 12-club Division 5 board — *"Siapa jatuh dulu?"*
 
-### Episodes 8–22 — The Division 5 Season
+### Episode 8 — *Perlawanan Pertama* (Published)
+- **Status:** Released — `remotion/src/Episode8/`; 1,317 frames / 43.9s @ 30fps, 1080x1920.
+- **Key Events:** Matchday 1 of 11. Harimau Lembah score first; Rizal equalises from Azam's pass. **Buluh FC 1–1 Harimau Lembah FC.**
+- **Cliffhanger:** Their first league point, and ten matches still to play — the Azam→Rizal pass is about to be read.
+
+### Episode 9 — *Bukan Nasib Semata* (Produced)
+- **Status:** Scripted and produced — `remotion/src/Episode9/`; 1,200 frames / 40.0s @ 30fps, 1080x1920.
+- **Context:** Matchday 2 of 11. Pays off Ep 8 immediately: the Azam→Rizal pass that earned the equaliser has been studied by Menara Gading FC and is cut out at frame 0.
+- **Key Events:** Gading's captain reads the pass and breaks; the coach calls an impromptu training drill where every lane is covered and Azam deadpans *"Boleh tak kita tendang je?"* Gading score from a corner, Rizal equalises from a quick free-kick move, then Gading win it late from a second corner.
+- **Result / table:** **Buluh FC 1–2 Menara Gading FC.** Buluh: P2, W0, D1, L1, GF2, GA3, GD−1, Pts1. Menara Gading: P1, W1, D0, L0, GF2, GA1, GD+1, Pts3.
+- **Continuity:** Debt unchanged at **RM326,500**; wage costs stay −35%; stadium seizure still frozen until season end; captaincy still vacant; no Buluh player wears an armband; Karim never appears; Azam #7 and Rizal #10 unchanged. Strict **no CTAs** — the closing line is an in-story stake, not an engagement prompt.
+- **Cliffhanger (exact — Ep 10 must pay this off immediately):** Jurulatih — *"Padang Lalang pula. Diorang tak kenal takut."* Narrator — *"Bukan nasib semata. Esok, siapa baca siapa?"* First defeat of the season and the arrival of a rival that plays with nothing to lose.
+
+#### Episode 9 — Metrics tracking (placeholder)
+| Track 6h / 7d | Stayed-to-watch % (vs Ep 3: **51.4%**) | Views | Shares | Net Subscribers |
+|---|---|---|---|---|
+| 6 hours | — | — | — | — |
+| 7 days | — | — | — | — |
+
+### Episodes 10–22 — The Division 5 Season
 See the [Episode 6–22 Season Roadmap](./episode-6-to-22-roadmap.md) and the locked [Division 5 fixtures](./division-5-fixtures.md) for the episode-by-episode plan, league format, financial continuity rules and development order.
