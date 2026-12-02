@@ -384,7 +384,7 @@ export class StadiumApp extends BaseEnvironmentApp {
       const goalTopD = 0.8; // top roof net depth
       const goalBotD = 2.0; // bottom ground depth
       const postR = 0.06;   // 12cm regulation diameter (radius = 0.06m)
-      const stanchionR = 0.035; // rear tension stanchion pipe
+      const stanchionR = 0.024; // slim rear tension stanchion pipe
       const frameR = 0.03;      // ground and support frame tubes
 
       // Helper to add a cylinder bar between two 3D points
@@ -454,7 +454,9 @@ export class StadiumApp extends BaseEnvironmentApp {
 
       // 4.3 Stanchion Net Supports (modern continental elbow / angled back posts)
       [-1, 1].forEach(side => {
-        const x = side * (goalW / 2 + 0.15); // slightly outside the posts for real tensioning
+        // Well outside the net mouth: a dark rear strut here used to cut a
+        // thick diagonal across the keeper in low side-angle shots.
+        const x = side * (goalW / 2 + 0.85);
         // Top horizontal roof brace from post back
         addBar(
           [side * (goalW / 2), goalH, 0],
@@ -463,12 +465,12 @@ export class StadiumApp extends BaseEnvironmentApp {
           mat.goalBaseBar
         );
 
-        // Angled stanchion pipe going down to the ground behind the net
+        // Angled stanchion pipe behind the net, light-coloured and outboard
         addBar(
           [x, goalH - 0.05, facingDir * goalTopD],
           [x, 0.02, facingDir * (goalBotD + 0.4)],
           stanchionR,
-          mat.goalTension
+          mat.goalBaseBar
         );
 
         // Ground anchor peg
@@ -485,7 +487,7 @@ export class StadiumApp extends BaseEnvironmentApp {
         [-goalW / 2, goalH - 0.05, facingDir * goalTopD],
         [goalW / 2, goalH - 0.05, facingDir * goalTopD],
         0.015,
-        mat.goalTension
+        mat.goalBaseBar
       );
 
       // 4.4 Realistic Box-Continental Netting (Top roof, Sloping back, Sides)

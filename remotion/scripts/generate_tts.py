@@ -87,13 +87,16 @@ E8_NATURAL_SPEEDS = {
     "azam": 1.06,
 }
 
-# Episode 9 — same natural-speed, tail-preserving contract as Episode 8.
+# Episode 9 — tail-preserving contract as Episode 8, with a snappier delivery
+# so the 12 longer colloquial beats still land inside the 36-42s target. The
+# speed is applied at synthesis time (not a post-hoc atempo), so the casual
+# Malay phrasing stays natural and every final consonant keeps its tail.
 E9_NATURAL_SPEEDS = {
-    "narrator": 1.0,
-    "coach": 1.0,
-    "rizal": 1.06,
-    "azam": 1.06,
-    "gading": 0.98,
+    "narrator": 1.17,
+    "coach": 1.15,
+    "rizal": 1.15,
+    "azam": 1.18,
+    "gading": 1.12,
 }
 
 MANIFEST = [
@@ -205,18 +208,19 @@ MANIFEST = [
     ("e8_11", "narrator", 1139, 1236, "Musim baru saja bermula. Sepuluh perlawanan lagi menanti."),
     # Episode 9 — Matchday 2 vs Menara Gading FC. Natural-speed clips; the
     # composition timeline is re-locked to measured durations after generation.
-    ("e9_01", "narrator", 0, 90, "Azam hantar, Rizal lari. Menara Gading dah baca."),
-    ("e9_02", "coach", 100, 190, "Weh! Jangan hantar! Diorang tunggu kat tengah!"),
-    ("e9_03", "narrator", 210, 310, "Satu mata minggu lepas. Hari ni, buku nota keluar."),
-    ("e9_04", "gading", 320, 410, "Nombor tujuh? Kami tunggu dari wisel."),
-    ("e9_05", "coach", 430, 550, "Latihan! Cuba lain. Jangan guna plan lama!"),
-    ("e9_06", "rizal", 570, 700, "Coach, kiri, kanan, tengah — semua ada orang dia."),
-    ("e9_07", "azam", 720, 820, "Boleh tak kita tendang je? Habis kita."),
-    ("e9_08", "coach", 840, 930, "Itu masalah kau! Fikir panjang, kalah!"),
-    ("e9_09", "narrator", 950, 1090, "Kita satu, diorang dua. Dua corner, dua gol."),
-    ("e9_10", "azam", 1110, 1200, "Salah aku. Aku bagi diorang baca."),
-    ("e9_11", "coach", 1220, 1320, "Padang Lalang pula. Diorang tak kenal takut."),
-    ("e9_12", "narrator", 1330, 1440, "Bukan nasib semata. Esok, siapa baca siapa?"),
+    # Casual bahasa padang / bilik persalinan, no literal English calques.
+    ("e9_01", "azam", 0, 94, "Rizal, ambil! — Weh, dia potong lagi?!"),
+    ("e9_02", "coach", 98, 170, "Jangan hantar tengah! Diorang dah tunggu kat situ!"),
+    ("e9_03", "narrator", 174, 300, "Minggu lepas curi satu mata. Hari ni? Semua taktik kita diorang dah hafal."),
+    ("e9_04", "gading", 304, 405, "Nombor tujuh? Dari awal game kitorang dah kunci kau lah."),
+    ("e9_05", "coach", 409, 511, "Tukar pelan! Jangan main cara lama — diorang dah baca habis!"),
+    ("e9_06", "rizal", 515, 632, "Coach, kiri kanan tengah semua dia tutup! Nak pass kat siapa?"),
+    ("e9_07", "azam", 636, 717, "Kita lambung jauh je lah Coach! Main pendek memang makan diri!"),
+    ("e9_08", "coach", 721, 818, "Jangan gelabah! Kau teragak-agak sesaat je, memang kena ratah!"),
+    ("e9_09", "narrator", 822, 937, "Buluh FC dapat sebiji... tapi dua sepakan penjuru, dua gol kita bocor."),
+    ("e9_10", "azam", 941, 1034, "Salah aku, Coach. Hantaran aku senang sangat diorang nak agak."),
+    ("e9_11", "coach", 1038, 1135, "Minggu depan lawan Padang Lalang. Budak-budak tu jenis hati kering."),
+    ("e9_12", "narrator", 1139, 1244, "Taktik dah bocor, moral tengah koyak. Macam mana nak hidup minggu depan?"),
 ]
 
 
@@ -267,15 +271,15 @@ def normalize(source, destination, pitch=1.0):
     )
 
 
-def normalize_e8(source, destination, pitch=1.0):
-    """Episode 8: leading silence only, NEVER areverse/silenceremove on the
-    tail — that trims the final -ng/-h/-k consonant. Append 300ms of real
-    silence so no line ends on a hard sample edge."""
+def normalize_e8(source, destination, pitch=1.0, tail_pad=0.3):
+    """Episode 8/9: leading silence only, NEVER areverse/silenceremove on the
+    tail — that trims the final -ng/-h/-k consonant. Append real silence so no
+    line ends on a hard sample edge (Episode 9 uses a shorter 120ms pad)."""
     filt = "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB"
     if pitch != 1.0:
         rate = int(round(44100 * pitch))
         filt += f",asetrate={rate},aresample=44100,atempo={44100 / rate:.6f}"
-    filt += ",loudnorm=I=-14:TP=-3:LRA=11,apad=pad_dur=0.3"
+    filt += f",loudnorm=I=-14:TP=-3:LRA=11,apad=pad_dur={tail_pad}"
     subprocess.run(
         [FFMPEG, "-y", "-loglevel", "error", "-i", str(source), "-af", filt,
          "-ar", "44100", "-b:a", "160k", str(destination)],
@@ -381,10 +385,11 @@ def main():
             # Episodes 8/9 keep the full spoken tail: leading silence only +
             # 300ms tail pad. No areverse/silenceremove/-ss pass — those cut
             # the final -ng/-h/-k consonant (the bug that clipped e8_04/05/07).
-            speeds = E9_NATURAL_SPEEDS if name.startswith("e9_") else E8_NATURAL_SPEEDS
+            is_e9 = name.startswith("e9_")
+            speeds = E9_NATURAL_SPEEDS if is_e9 else E8_NATURAL_SPEEDS
             speed = speeds.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
-            normalize_e8(raw, final, pitch)
+            normalize_e8(raw, final, pitch, tail_pad=0.12 if is_e9 else 0.3)
             length = duration(final)
             flag = "NATURAL+PAD"
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")

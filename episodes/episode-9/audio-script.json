@@ -1,14 +1,14 @@
 {
   "episode": 9,
-  "title": "Bukan Nasib Semata",
+  "title": "Taktik Kena Baca!",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 37.7,
-  "totalFrames": 1131,
+  "totalDurationSeconds": 41.5,
+  "totalFrames": 1245,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 9 audio source of truth (v2 QA pass). Matchday 2 vs Menara Gading FC. Scenes 3 and 5 play inside the Buluh FC dressing room (LockerRoomApp); the match montage stays on the pitch. Natural-speed, tail-preserving normalization (leading silence trimmed, 300ms real tail kept). Measured (ffmpeg) clip durations: e9_01 3.97s, e9_02 2.98s, e9_03 3.59s, e9_04 3.17s, e9_05 3.26s, e9_06 3.96s, e9_07 2.32s, e9_08 2.94s, e9_09 3.06s, e9_10 2.83s, e9_11 2.73s, e9_12 2.78s. `audioFrames` is ceil(seconds*30)+2; each Remotion Audio Sequence is audioFrames+12 and enters 4 frames after fromFrame. fromFrame/toFrame bound spoken content and subtitles. Inter-line gaps are 6 frames (0.20s). Canonical result: Buluh FC 1-2 Menara Gading FC. Scoreboard sync: 0-1 at frame 792, 1-1 at 818 (Buluh goal inside the first half of the narration line), 1-2 at 850 on the second corner impact, all BEFORE the cut back inside at 873; FULL TIME HUD 873-918. No black end card: the composition holds the final cliffhanger frame and hard-cuts to end at 1131 so Shorts loops seamlessly. Debt remains RM326,500.",
+  "notes": "Episode 9 audio source of truth (v3 colloquial rewrite). Matchday 2 vs Menara Gading FC; 12 beats of casual bahasa padang / bilik persalinan, no literal English calques and no CTAs. All e9_* clips were regenerated at synthesis-time speeds (narrator 1.17, coach 1.15, rizal 1.15, azam 1.18, gading 1.12) with a 120ms real tail pad — no time-stretching and no clipped final consonants. Measured (ffmpeg/wav) clip durations: e9_01 3.139s, e9_02 2.429s, e9_03 4.203s, e9_04 3.389s, e9_05 3.411s, e9_06 3.904s, e9_07 2.719s, e9_08 3.240s, e9_09 3.843s, e9_10 3.121s, e9_11 3.235s, e9_12 3.529s. audioFrames is ceil(seconds*30)+2; each Remotion Audio Sequence is audioFrames+12 and enters 4 frames after fromFrame. fromFrame/toFrame bound spoken content and subtitles; inter-line gaps are 4 frames (0.13s). Canonical result: Buluh FC 1-2 Menara Gading FC. Scoreboard sync: 0-1 at 834, 1-1 at 872, 1-2 at 910, all BEFORE the cut back inside at 941; FULL TIME HUD 941-986. The PADANG LALANG FC card is hidden until Beat 11 (frame 1038) — halftime shows only the clean tactical diagram. No black end card: the composition holds the final cliffhanger frame and hard-cuts to end at 1245 so Shorts loops seamlessly. Debt remains RM326,500.",
   "cast": {
     "narrator": {
       "class": "Narrator",
@@ -37,45 +37,53 @@
     }
   },
   "beats": {
-    "interception": 14,
-    "sceneTwo": 208,
-    "sceneThree": 410,
-    "sceneFour": 782,
-    "sceneFive": 873,
-    "gadingGoalOne": 792,
-    "buluhGoal": 818,
-    "gadingGoalTwo": 850,
-    "finalWhistle": 1040,
-    "end": 1131
+    "interception": 12,
+    "hookCut": 45,
+    "touchline": 98,
+    "sceneTwo": 174,
+    "gadingCloseUp": 304,
+    "sceneThree": 409,
+    "rizalSpeak": 515,
+    "azamSpeak": 636,
+    "coachSnap": 721,
+    "sceneFour": 822,
+    "gadingGoalOne": 834,
+    "buluhGoal": 872,
+    "gadingGoalTwo": 910,
+    "sceneFive": 941,
+    "fullTime": 941,
+    "cardReveal": 1038,
+    "cliffhanger": 1139,
+    "end": 1245
   },
   "overlays": {
     "scoreFirst": {
-      "fromFrame": 792,
-      "toFrame": 818,
+      "fromFrame": 834,
+      "toFrame": 872,
       "fadeOut": false,
       "home": 0,
       "away": 1,
       "matchday": "MATCHDAY 2"
     },
     "scoreEqual": {
-      "fromFrame": 819,
-      "toFrame": 850,
+      "fromFrame": 873,
+      "toFrame": 910,
       "fadeOut": false,
       "home": 1,
       "away": 1,
       "matchday": "MATCHDAY 2"
     },
     "scoreFinal": {
-      "fromFrame": 851,
-      "toFrame": 873,
+      "fromFrame": 911,
+      "toFrame": 941,
       "fadeOut": true,
       "home": 1,
       "away": 2,
       "matchday": "MATCHDAY 2"
     },
     "fullTime": {
-      "fromFrame": 873,
-      "toFrame": 918,
+      "fromFrame": 941,
+      "toFrame": 986,
       "brand": "FULL TIME",
       "home": "BULUH FC 1",
       "away": "2 MENARA GADING FC"
@@ -83,41 +91,41 @@
   },
   "scenes": [
     {
-      "id": "scene-1-dah-dibaca",
-      "name": "Scene 1 — Dah Dibaca",
+      "id": "scene-1-live-intercept",
+      "name": "Scene 1 — Live Intercept (pitch)",
       "fromFrame": 0,
-      "durationFrames": 208,
+      "durationFrames": 174,
       "environment": "StadiumApp",
       "lines": [
         {
           "id": "e9_01",
-          "speaker": "narrator",
-          "label": "NARRATOR",
-          "type": "narration",
+          "speaker": "azam",
+          "label": "AZAM",
+          "type": "dialogue",
           "fromFrame": 0,
-          "toFrame": 113,
-          "audioFrames": 122,
-          "text": "Azam hantar, Rizal lari. Menara Gading dah baca.",
-          "en": "Azam passes, Rizal runs. Menara Gading have read it."
+          "toFrame": 94,
+          "audioFrames": 97,
+          "text": "Rizal, ambil! — Weh, dia potong lagi?!",
+          "en": "Rizal, take it! — Wait, he cut it off again?!"
         },
         {
           "id": "e9_02",
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 119,
-          "toFrame": 202,
-          "audioFrames": 92,
-          "text": "Weh! Jangan hantar! Diorang tunggu kat tengah!",
-          "en": "Hey! Stop passing! They're waiting in the middle!"
+          "fromFrame": 98,
+          "toFrame": 170,
+          "audioFrames": 75,
+          "text": "Jangan hantar tengah! Diorang dah tunggu kat situ!",
+          "en": "Stop passing mid! They're already waiting there!"
         }
       ]
     },
     {
-      "id": "scene-2-buku-nota",
-      "name": "Scene 2 — Buku Nota",
-      "fromFrame": 208,
-      "durationFrames": 202,
+      "id": "scene-2-dah-hafal",
+      "name": "Scene 2 — Dah Hafal (pitch)",
+      "fromFrame": 174,
+      "durationFrames": 235,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -125,30 +133,30 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 208,
-          "toFrame": 309,
-          "audioFrames": 110,
-          "text": "Satu mata minggu lepas. Hari ni, buku nota keluar.",
-          "en": "One point last week. Today, out comes the notebook."
+          "fromFrame": 174,
+          "toFrame": 300,
+          "audioFrames": 129,
+          "text": "Minggu lepas curi satu mata. Hari ni? Semua taktik kita diorang dah hafal.",
+          "en": "Stole one point last week. Today? They've memorized every play we have."
         },
         {
           "id": "e9_04",
           "speaker": "gading",
           "label": "GADING",
           "type": "dialogue",
-          "fromFrame": 315,
-          "toFrame": 404,
-          "audioFrames": 98,
-          "text": "Nombor tujuh? Kami tunggu dari wisel.",
-          "en": "Number seven? We've waited since the whistle."
+          "fromFrame": 304,
+          "toFrame": 405,
+          "audioFrames": 104,
+          "text": "Nombor tujuh? Dari awal game kitorang dah kunci kau lah.",
+          "en": "Number seven? We've had you locked down since kickoff."
         }
       ]
     },
     {
-      "id": "scene-3-latihan-gila",
-      "name": "Scene 3 — Latihan Gila (dressing room)",
-      "fromFrame": 410,
-      "durationFrames": 372,
+      "id": "scene-3-bilik-persalinan",
+      "name": "Scene 3 — Halftime Tactical Reset (dressing room)",
+      "fromFrame": 409,
+      "durationFrames": 413,
       "environment": "LockerRoomApp",
       "lines": [
         {
@@ -156,52 +164,52 @@
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 410,
-          "toFrame": 501,
-          "audioFrames": 100,
-          "text": "Latihan! Cuba lain. Jangan guna plan lama!",
-          "en": "Training! Try something else. No more old plans!"
+          "fromFrame": 409,
+          "toFrame": 511,
+          "audioFrames": 105,
+          "text": "Tukar pelan! Jangan main cara lama — diorang dah baca habis!",
+          "en": "Switch the plan! Drop the old routine — they've read us completely!"
         },
         {
           "id": "e9_06",
           "speaker": "rizal",
           "label": "RIZAL",
           "type": "dialogue",
-          "fromFrame": 507,
-          "toFrame": 619,
-          "audioFrames": 121,
-          "text": "Coach, kiri, kanan, tengah — semua ada orang dia.",
-          "en": "Coach, left, right, middle — they've got someone everywhere."
+          "fromFrame": 515,
+          "toFrame": 632,
+          "audioFrames": 120,
+          "text": "Coach, kiri kanan tengah semua dia tutup! Nak pass kat siapa?",
+          "en": "Coach, left, right, middle — they've shut it all down! Who do we pass to?"
         },
         {
           "id": "e9_07",
           "speaker": "azam",
           "label": "AZAM",
           "type": "dialogue",
-          "fromFrame": 625,
-          "toFrame": 688,
-          "audioFrames": 72,
-          "text": "Boleh tak kita tendang je? Habis kita.",
-          "en": "Can we just kick it? Settle it."
+          "fromFrame": 636,
+          "toFrame": 717,
+          "audioFrames": 84,
+          "text": "Kita lambung jauh je lah Coach! Main pendek memang makan diri!",
+          "en": "Let's just hoof it long, Coach! Playing short is killing us!"
         },
         {
           "id": "e9_08",
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 694,
-          "toFrame": 776,
-          "audioFrames": 91,
-          "text": "Itu masalah kau! Fikir panjang, kalah!",
-          "en": "That's your problem! Overthink it, you lose!"
+          "fromFrame": 721,
+          "toFrame": 818,
+          "audioFrames": 100,
+          "text": "Jangan gelabah! Kau teragak-agak sesaat je, memang kena ratah!",
+          "en": "Don't panic! Hesitate for one second out there and they'll eat you alive!"
         }
       ]
     },
     {
       "id": "scene-4-dua-corner",
       "name": "Scene 4 — Dua Corner (pitch montage)",
-      "fromFrame": 782,
-      "durationFrames": 91,
+      "fromFrame": 822,
+      "durationFrames": 119,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -209,19 +217,19 @@
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 782,
-          "toFrame": 867,
-          "audioFrames": 94,
-          "text": "Kita satu, diorang dua. Dua corner, dua gol.",
-          "en": "We get one, they get two. Two corners, two goals."
+          "fromFrame": 822,
+          "toFrame": 937,
+          "audioFrames": 118,
+          "text": "Buluh FC dapat sebiji... tapi dua sepakan penjuru, dua gol kita bocor.",
+          "en": "Buluh FC grab one back... but two corners, and we concede twice."
         }
       ]
     },
     {
-      "id": "scene-5-siapa-baca-siapa",
-      "name": "Scene 5 — Siapa Baca Siapa? (dressing room)",
-      "fromFrame": 873,
-      "durationFrames": 258,
+      "id": "scene-5-hati-kering",
+      "name": "Scene 5 — Hati Kering (dressing room)",
+      "fromFrame": 941,
+      "durationFrames": 304,
       "environment": "LockerRoomApp",
       "lines": [
         {
@@ -229,33 +237,33 @@
           "speaker": "azam",
           "label": "AZAM",
           "type": "dialogue",
-          "fromFrame": 873,
-          "toFrame": 951,
-          "audioFrames": 87,
-          "text": "Salah aku. Aku bagi diorang baca.",
-          "en": "My fault. I let them read it."
+          "fromFrame": 941,
+          "toFrame": 1034,
+          "audioFrames": 96,
+          "text": "Salah aku, Coach. Hantaran aku senang sangat diorang nak agak.",
+          "en": "My fault, Coach. My passes were way too predictable."
         },
         {
           "id": "e9_11",
           "speaker": "coach",
           "label": "JURULATIH",
           "type": "dialogue",
-          "fromFrame": 957,
-          "toFrame": 1032,
-          "audioFrames": 84,
-          "text": "Padang Lalang pula. Diorang tak kenal takut.",
-          "en": "Padang Lalang next. They don't know fear."
+          "fromFrame": 1038,
+          "toFrame": 1135,
+          "audioFrames": 100,
+          "text": "Minggu depan lawan Padang Lalang. Budak-budak tu jenis hati kering.",
+          "en": "Next week is Padang Lalang. Those boys play fearless, reckless football."
         },
         {
           "id": "e9_12",
           "speaker": "narrator",
           "label": "NARRATOR",
           "type": "narration",
-          "fromFrame": 1038,
-          "toFrame": 1115,
-          "audioFrames": 86,
-          "text": "Bukan nasib semata. Esok, siapa baca siapa?",
-          "en": "Not just luck. Tomorrow — who reads whom?"
+          "fromFrame": 1139,
+          "toFrame": 1244,
+          "audioFrames": 108,
+          "text": "Taktik dah bocor, moral tengah koyak. Macam mana nak hidup minggu depan?",
+          "en": "Tactics exposed, morale shaken. How do they survive next week?"
         }
       ]
     }

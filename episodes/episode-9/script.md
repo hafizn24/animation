@@ -1,103 +1,98 @@
-# Episode 9 — *Bukan Nasib Semata* (Script — v2 QA pass)
+# Episode 9 — *Taktik Kena Baca!* (Script — v3 colloquial / visual QA pass)
 
-> Governed by [`PRODUCTION_RULES.md`](../../PRODUCTION_RULES.md) and the cleaned [`GROWTH_RULES.md`](../../GROWTH_RULES.md). Matchday 2 of 11: Buluh FC vs Menara Gading FC. Strict no-CTAs.
+> Governed by [`PRODUCTION_RULES.md`](../../PRODUCTION_RULES.md) and [`GROWTH_RULES.md`](../../GROWTH_RULES.md). Matchday 2 of 11: Buluh FC vs Menara Gading FC. Strict **no CTAs**.
 
-**YouTube Shorts title:** `Buluh FC Ep. 9: Bukan Nasib Semata #malaysia #animation #shorts`
+**YouTube Shorts title:** `Buluh FC Ep. 9: Taktik Kena Baca! #malaysia #animation #shorts`
 
 **Upload notes**
 - **Playlist:** *Buluh FC*, ordered from Ep 1.
 - **Related video:** `Ep 1` for new viewers (99.6% of the feed). Update to `Ep 10` once Ep 10 is published.
 
-**HOOK:** `0.0s–3.0s — frame 0 is already mid-action: the ball is threading between Azam and Rizal, and Menara Gading #4 steps into the lane and strips it cleanly at frame 14 (0.47s) with a whistle + ball-thud transient. Urgent narrator reaction in the first second; no banner, no title card, no slow exposition. One-line context at 3.2s lets a brand-new viewer understand the stakes.`
+**HOOK (0.0s–3.0s):** Live mid-pass on the pitch. Frame 0 is already in motion: Azam (#7, 3/4 view) strikes a crisp ground pass toward Rizal (#10); Menara Gading #4 darts across the lane and strips the moving ball cleanly by frame 12 (0.4s) with a whistle + ball-thud transient. Azam shouts *"Rizal, ambil! — Weh, dia potong lagi?!"* inside 0.13s and the coach answers from the touchline at 3.27s. No narrator scene-setting at 0.0s, no banner, no title card, no static back of a head.
 
-- **Runtime:** 37.7s (1,131 frames @ 30fps), 1080x1920 vertical (9:16). No dead end card — the composition hard-cuts straight out for seamless Shorts looping.
-- **Language:** casual spoken Malaysian Malay (*bahasa pasar* / mamak-padang banter) with an accurate English line under every subtitle. Dual subtitles on every single line.
-- **Structure:** NARRATOR + JURULATIH / RIZAL / AZAM / GADING, alternating; no narrator-only stretch.
-- **Voice map:** NARRATOR `voice_5`, JURULATIH `voice_2`, RIZAL `voice_3`, AZAM `voice_5`, GADING `voice_4`. No TTS regeneration was needed — all 12 measured clips are unchanged.
+- **Runtime:** 41.5s (1,245 frames @ 30fps), 1080x1920 vertical (9:16). No dead end card — hard cut straight out for seamless Shorts looping.
+- **Language:** authentic casual Malaysian *bahasa padang / bilik persalinan* — `je lah`, `kitorang`, `diorang`, `kat situ`, `makan diri`, `kena ratah`, `hati kering`, `bocor`. Zero literal English translations, zero stiff textbook idioms, zero CTAs. Every line carries an accurate English subtitle.
+- **Structure:** AZAM → JURULATIH → NARRATOR → GADING → JURULATIH → RIZAL → AZAM → JURULATIH → NARRATOR → AZAM → JURULATIH → NARRATOR. Multi-voice, no narrator-only stretch.
+- **Voice map (unchanged IDs):** NARRATOR `voice_5`, JURULATIH `voice_2`, RIZAL `voice_3`, AZAM `voice_5`, GADING `voice_4`.
+- **Audio:** all 12 `e9_*` clips regenerated from this script. Synthesis-time speed 1.12–1.18x (no atempo), 120ms real tail pad, leading silence trimmed. Total speech 40.16s + eleven 0.13s gaps.
 - **Result:** Buluh FC 1–2 Menara Gading FC. Gading score from two corners; Rizal equalises from a quick free-kick move; Gading win it late from a second corner. Buluh: P2 W0 D1 L1 GF2 GA3 GD−1 Pts1. Debt unchanged at **RM326,500**.
 - **Continuity:** Matchday 2 of 11; Harimau Lembah 1–1 from Ep 8 referenced in one line only; Karim absent; captaincy vacant; **no Buluh player wears an armband**; Azam #7, Rizal #10.
 
-**Machine-readable source of truth:** [`audio-script.json`](./audio-script.json). All frames below are the measured lengths of the generated `e9_*` clips — natural-speed, tail-preserving, inter-line gaps 6 frames (0.20s).
+**Machine-readable source of truth:** [`audio-script.json`](./audio-script.json). Frames below are the measured clip lengths with 4-frame (0.13s) inter-line gaps.
 
-| Line | Speaker | Frames | Seconds |
+| Line | Beat / Speaker | Frames | Seconds |
 |---|---|---|---|
-| e9_01 | NARRATOR | 0–113 | 0.00–3.77 |
-| e9_02 | JURULATIH | 119–202 | 3.97–6.73 |
-| e9_03 | NARRATOR | 208–309 | 6.93–10.30 |
-| e9_04 | GADING | 315–404 | 10.50–13.47 |
-| e9_05 | JURULATIH | 410–501 | 13.67–16.70 |
-| e9_06 | RIZAL | 507–619 | 16.90–20.63 |
-| e9_07 | AZAM | 625–688 | 20.83–22.93 |
-| e9_08 | JURULATIH | 694–776 | 23.13–25.87 |
-| e9_09 | NARRATOR | 782–867 | 26.07–28.90 |
-| e9_10 | AZAM | 873–951 | 29.10–31.70 |
-| e9_11 | JURULATIH | 957–1032 | 31.90–34.40 |
-| e9_12 | NARRATOR | 1038–1115 | 34.60–37.17 |
+| e9_01 | 1 · AZAM | 0–94 | 0.00–3.13 |
+| e9_02 | 2 · JURULATIH | 98–170 | 3.27–5.67 |
+| e9_03 | 3 · NARRATOR | 174–300 | 5.80–10.00 |
+| e9_04 | 4 · GADING | 304–405 | 10.13–13.50 |
+| e9_05 | 5 · JURULATIH | 409–511 | 13.63–17.03 |
+| e9_06 | 6 · RIZAL | 515–632 | 17.17–21.07 |
+| e9_07 | 7 · AZAM | 636–717 | 21.20–23.90 |
+| e9_08 | 8 · JURULATIH | 721–818 | 24.03–27.27 |
+| e9_09 | 9 · NARRATOR | 822–937 | 27.40–31.23 |
+| e9_10 | 10 · AZAM | 941–1034 | 31.37–34.47 |
+| e9_11 | 11A · JURULATIH | 1038–1135 | 34.60–37.83 |
+| e9_12 | 11B · NARRATOR | 1139–1244 | 37.97–41.47 |
 
-**Beats:** intercept 14 · camera cuts 45 / 119 / 208 / 315 / **410 (pitch → dressing room)** / 507 / 625 / 694 / **782 (dressing room → pitch)** / 806 / 826 / **873 (pitch → dressing room)** / 957 / 1038 · Gading corner goal 792 (0–1) · Rizal equaliser 818 (1–1) · Gading winner 850 (1–2) · final whistle 1040 · end of composition 1131.
+**Beats:** intercept 12 · camera cuts 45 / 98 / 174 / 304 / **409 (pitch → dressing room)** / 515 / 636 / 721 / **822 (dressing room → pitch)** / **941 (pitch → dressing room)** / 1038 (Padang Lalang card) / 1139 · Gading corner goal 834 (0–1) · Rizal equaliser 872 (1–1) · Gading winner 910 (1–2) · full-time HUD 941–986 · end of composition 1245.
 
 ---
 
-## Scene 1 — *Dah Dibaca* (00:00–00:06.9) | StadiumApp
+## Beat-by-beat script and dual subtitles
 
-- **Frame 0:** tight, mid-intercept at full brightness — the ball threads toward Rizal and Gading #4 steps into the lane; whistle + kick transient on frame 0, clean strip at frame 14. **No HookTitle banner** (user QA override of the usual 1.5s overlay).
-- Cuts: 45 (smooth pan across the break), 119 (touchline coach, `reactionCloseUp`). All dialogue cameras are steady, locked-off or gently eased — zero high-frequency shake.
-- New-viewer context: the narrator explains the Azam→Rizal plan in one breath.
+| # | Scene | Speaker | Malay | English |
+|---|---|---|---|---|
+| 1 | Pitch — live intercept | **AZAM** (urgent, mid-play) | "Rizal, ambil! — Weh, dia potong lagi?!" | "Rizal, take it! — Wait, he cut it off again?!" |
+| 2 | Pitch — touchline | **JURULATIH** | "Jangan hantar tengah! Diorang dah tunggu kat situ!" | "Stop passing mid! They're already waiting there!" |
+| 3 | Pitch — wide/medium context | **NARRATOR** | "Minggu lepas curi satu mata. Hari ni? Semua taktik kita diorang dah hafal." | "Stole one point last week. Today? They've memorized every play we have." |
+| 4 | Pitch — 3/4 front on MG #4 | **GADING** | "Nombor tujuh? Dari awal game kitorang dah kunci kau lah." | "Number seven? We've had you locked down since kickoff." |
+| 5 | Dressing room — halftime, board | **JURULATIH** | "Tukar pelan! Jangan main cara lama — diorang dah baca habis!" | "Switch the plan! Drop the old routine — they've read us completely!" |
+| 6 | Dressing room — Rizal frustrated | **RIZAL** | "Coach, kiri kanan tengah semua dia tutup! Nak pass kat siapa?" | "Coach, left, right, middle — they've shut it all down! Who do we pass to?" |
+| 7 | Dressing room — Azam desperate | **AZAM** | "Kita lambung jauh je lah Coach! Main pendek memang makan diri!" | "Let's just hoof it long, Coach! Playing short is killing us!" |
+| 8 | Dressing room — coach snaps | **JURULATIH** | "Jangan gelabah! Kau teragak-agak sesaat je, memang kena ratah!" | "Don't panic! Hesitate for one second out there and they'll eat you alive!" |
+| 9 | Pitch — second-half set-piece montage | **NARRATOR** | "Buluh FC dapat sebiji... tapi dua sepakan penjuru, dua gol kita bocor." | "Buluh FC grab one back... but two corners, and we concede twice." |
+| 10 | Dressing room — full time, accountability | **AZAM** | "Salah aku, Coach. Hantaran aku senang sangat diorang nak agak." | "My fault, Coach. My passes were way too predictable." |
+| 11A | Dressing room — next opponent | **JURULATIH** | "Minggu depan lawan Padang Lalang. Budak-budak tu jenis hati kering." | "Next week is Padang Lalang. Those boys play fearless, reckless football." |
+| 11B | Dressing room — cliffhanger | **NARRATOR** | "Taktik dah bocor, moral tengah koyak. Macam mana nak hidup minggu depan?" | "Tactics exposed, morale shaken. How do they survive next week?" |
 
-| Speaker | Malay | English |
-|---|---|---|
-| NARRATOR | "Azam hantar, Rizal lari. Menara Gading dah baca." | "Azam passes, Rizal runs. Menara Gading have read it." |
-| JURULATIH | "Weh! Jangan hantar! Diorang tunggu kat tengah!" | "Hey! Stop passing! They're waiting in the middle!" |
+---
 
-## Scene 2 — *Buku Nota* (00:06.9–00:13.7) | StadiumApp
+## Scene 1 — *Live Intercept* (00:00–00:05.8) | StadiumApp
 
-- High-pressure wide on Buluh, then a 3/4-front low-angle on the Gading captain for his smug line — **his face/front reads, never the back of his head**. The 3D pitch scoreboard text is hidden (garbled at frame 0); the match score lives only in the clean 2D HUD.
+- **Frame 0:** bright, mid-motion, Azam (#7) in 3/4 view striking the ground pass toward Rizal (#10); MG #4 enters the lane and strips the ball at frame 12. Whistle + kick transient on frame 0. No back-of-head opening, no HookTitle banner (QA override of the usual overlay).
+- Cuts: 45 (smooth pan across the break), 98 (touchline coach). All dialogue cameras steady, locked-off or gently eased — zero high-frequency shake.
+- The 3D pitch scoreboard text stays hidden (garbled at frame 0); the match score lives only in the clean 2D HUD.
 
-| Speaker | Malay | English |
-|---|---|---|
-| NARRATOR | "Satu mata minggu lepas. Hari ni, buku nota keluar." | "One point last week. Today, out comes the notebook." |
-| GADING | "Nombor tujuh? Kami tunggu dari wisel." | "Number seven? We've waited since the whistle." |
+## Scene 2 — *Dah Hafal* (00:05.8–00:13.6) | StadiumApp
 
-## Scene 3 — *Latihan Gila* (00:13.7–00:26.1) | **LockerRoomApp (dressing room)**
+- One line of context for new viewers, then a 3/4-front low-angle on the Gading captain for his smug line — his face/front reads, never the back of his head.
 
-- Hard cut at 410 into the authentic Buluh dressing room: wooden benches, lockers, towels and the tactics whiteboard. Coach stands in front of the board; Rizal and Azam face him. Tactical-board blocking makes *"Latihan! Cuba lain..."* read as a halftime instruction — the audio is unchanged.
-- Shot-reverse-shot, all steady and 3/4-front: Shot A coach at the board (410–507), Shot B Rizal (507–625), Shot C Azam medium (625–694), Shot D low-angle coach punch-in (694–782).
+## Scene 3 — *Tukar Pelan* (00:13.6–00:27.4) | **LockerRoomApp (halftime dressing room)**
 
-| Speaker | Malay | English |
-|---|---|---|
-| JURULATIH | "Latihan! Cuba lain. Jangan guna plan lama!" | "Training! Try something else. No more old plans!" |
-| RIZAL | "Coach, kiri, kanan, tengah — semua ada orang dia." | "Coach, left, right, middle — they've got someone everywhere." |
-| AZAM | "Boleh tak kita tendang je? Habis kita." | "Can we just kick it? Settle it." |
-| JURULATIH | "Itu masalah kau! Fikir panjang, kalah!" | "That's your problem! Overthink it, you lose!" |
+- Hard cut at 409 into the Buluh dressing room: wooden benches, lockers, towels and the tactics whiteboard. Coach stands at the board; Rizal and Azam face him. The whiteboard shows **only the clean tactical diagram — no opponent nameplate** while Buluh are still playing Menara Gading.
+- Shot-reverse-shot, all steady and 3/4-front: Shot A coach at the board (409–515), Shot B Rizal (515–636), Shot C Azam medium (636–721), Shot D low-angle coach punch-in (721–822).
+- Rizal's arms rest naturally at ~15–25° from his torso with small bent talking gestures aimed left/right on *"kiri kanan tengah"* — never a horizontal 90° T-pose.
 
-## Scene 4 — *Dua Corner* (00:26.1–00:29.1) | StadiumApp (pitch montage)
+## Scene 4 — *Dua Corner* (00:27.4–00:31.4) | StadiumApp (pitch montage)
 
-- Hard cut at 782 back to the pitch. Three rapid goal beats synced to the HUD: Gading corner 792 → **0–1**, Rizal's quick free kick 818 → **1–1**, second Gading corner 850 → **1–2** — the 1–2 flip lands BEFORE the cut back inside at 873. Micro-shake allowed only on the two corner net impacts: ≤0.04 world units, ≤5 frames each.
+- Hard cut at 822 back to the pitch. Three rapid goal beats synced to the HUD: Gading corner 834 → **0–1**, Rizal's quick free kick 872 → **1–1**, second Gading corner 910 → **1–2** — the 1–2 flip lands BEFORE the cut back inside at 941. Micro-shake allowed only on the two corner net impacts: ≤0.04 world units, ≤5 frames each.
+- The goal net renders clean: no black diagonal stanchion cuts across the keeper. The rear tension poles sit outside the net mouth.
 
-| Speaker | Malay | English |
-|---|---|---|
-| NARRATOR | "Kita satu, diorang dua. Dua corner, dua gol." | "We get one, they get two. Two corners, two goals." |
+## Scene 5 — *Hati Kering* (00:31.4–00:41.5) | **LockerRoomApp (full-time dressing room)**
 
-## Scene 5 — *Siapa Baca Siapa?* (00:29.1–00:37.7) | **LockerRoomApp (dressing room)**
-
-- Cut back inside at 873 with dimmer, warmer post-match contrast. Azam's accountability in a pulled-back 3/4-front medium shot (zero mesh clipping), coach's warning, then the coach slaps a **"PADANG LALANG FC"** card onto the tactics board at 1038 as the narrator asks the final question.
-- HUD: `FULL TIME · BULUH FC 1 — 2 MENARA GADING FC` for 1.5s from 873. Both HUD and subtitles sit inside the Shorts safe zones: top HUD `top: 280px`, subtitles `bottom: 400px`, side margins ≥90px.
-- **No black title card.** The final dramatic frame holds ~0.5s then the composition hard-cuts to end — YouTube Shorts loops straight back into the frame-0 intercept. **Zero CTAs.**
-
-| Speaker | Malay | English |
-|---|---|---|
-| AZAM | "Salah aku. Aku bagi diorang baca." | "My fault. I let them read it." |
-| JURULATIH | "Padang Lalang pula. Diorang tak kenal takut." | "Padang Lalang next. They don't know fear." |
-| NARRATOR | "Bukan nasib semata. Esok, siapa baca siapa?" | "Not just luck. Tomorrow — who reads whom?" |
+- Cut back inside at 941 with dimmer, warmer post-match contrast. Azam's accountability in a pulled-back 3/4-front medium shot. At frame 1038 the coach announces Padang Lalang and slaps a **"PADANG LALANG FC"** card onto the tactics board — the FIRST time that nameplate appears. The card sits clearly in front of the board's frame with the full string legible and clean padding.
+- HUD: `FULL TIME · BULUH FC 1 — 2 MENARA GADING FC` for 1.5s from 941. Both HUD and subtitles sit inside the Shorts safe zones: top HUD `top: 280px`, subtitles `bottom: 400px`, side margins ≥90px.
+- **No black title card.** The final dramatic frame holds ~0.5s then hard-cuts to end — Shorts loops straight back into the frame-0 intercept. **Zero CTAs.**
 
 ## Matchday 2 continuity update
 
 - **Buluh FC 1–2 Menara Gading FC**; Buluh P2 W0 D1 L1 GF2 GA3 GD−1 Pts1; Gading P1 W1 GF2 GA1 GD+1 Pts3.
 - Debt **RM326,500** unchanged; wage costs −35%; stadium seizure frozen to season end; captaincy vacant; Karim never appears.
-- **Cliffhanger for Ep 10:** *"Bukan nasib semata. Esok, siapa baca siapa?"* — first defeat, and a Padang Lalang side that plays with nothing to lose. Ep 10 (*Musuh Mula Kenal*, Matchday 3 vs Padang Lalang FC) pays it off immediately.
+- **Cliffhanger for Ep 10:** *"Taktik dah bocor, moral tengah koyak. Macam mana nak hidup minggu depan?"* — tactics exposed, morale shaken, and Padang Lalang FC's fearless, reckless football waiting in Matchday 3. Ep 10 (*Musuh Mula Kenal*) pays it off immediately.
 
-## Camera standard (QA pass)
+## Camera / QA standard
 
 - All dialogue beats: steady, locked-off or gentle eased dolly/pan; **no handheld noise, oscillation or transition shake**.
-- Only micro impact shake at the two corner net hits (frames 792, 850), amplitude ≤0.04 units, 5 frames.
+- Only micro impact shake at the two corner net hits (frames 834, 910), amplitude ≤0.04 units, 5 frames.
 - Every speaker framed 3/4 front, head and upper torso visible; feet grounded at y=0; no clipping. Dressing-room rigs scaled to room proportions (0.7).

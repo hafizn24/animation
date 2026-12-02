@@ -17,6 +17,7 @@ import {
   disappointedSlump,
   dampedShake,
   doubleHandGesture,
+  findBodyPart,
   headNod,
   headShake,
   headTurn,
@@ -32,6 +33,14 @@ import {
 const FPS = 30;
 const sec = (frames) => frames / FPS;
 const T = (frames) => (frames - 0.01) / FPS;
+
+/** Montage-local goal beats, derived from the audio-script timeline. */
+const M = {
+  goalOne: BEATS.gadingGoalOne - BEATS.sceneFour,
+  equaliser: BEATS.buluhGoal - BEATS.sceneFour,
+  winner: BEATS.gadingGoalTwo - BEATS.sceneFour,
+  end: BEATS.sceneFive - BEATS.sceneFour,
+};
 
 /** Dialogue windows in SEQUENCE-LOCAL seconds (offset = sequence fromFrame). */
 const win = (id, offset) => {
@@ -56,13 +65,15 @@ const P = (x, z, rot = 0) => ({ x, z, rot });
 
 /* Buluh defend the z = -50 goal and attack the z = +50 goal. */
 const STAGE_OPENING = {
+  // Frame 0: Azam (#7) strikes toward Rizal (#10) in 3/4 view while Gading
+  // #4 starts wide and darts into the passing lane (QA fix: no static back).
   s1a: {
     coach: P(COACH_AT[0], COACH_AT[2], Math.PI / 2),
-    azam: P(-6, -14, 0.18),
-    rizal: P(5, -9, -0.12),
-    gadingCaptain: P(0.5, -12, Math.PI),
-    gadingWinger: P(10, -6, Math.PI),
-    buluhRunner: P(-15, -17, 0.2),
+    azam: P(-1.0, -16.5, 0.6),
+    rizal: P(-0.5, -11.5, -0.1),
+    gadingCaptain: P(-3.2, -14.0, 2.1),
+    gadingWinger: P(7, -6, Math.PI),
+    buluhRunner: P(-6, -18, 0.2),
     buluhKeeper: P(0, -48.5, 0),
     gadingKeeper: P(0, 48.5, Math.PI),
   },
@@ -100,24 +111,37 @@ const STAGE_OPENING = {
 };
 
 const stageOpening = (frame) => {
-  if (frame < 119) return STAGE_OPENING.s1a;
-  if (frame < 208) return STAGE_OPENING.s1b;
-  if (frame < 315) return STAGE_OPENING.s2;
+  if (frame < BEATS.touchline) return STAGE_OPENING.s1a;
+  if (frame < BEATS.sceneTwo) return STAGE_OPENING.s1b;
+  if (frame < BEATS.gadingCloseUp) return STAGE_OPENING.s2;
   return STAGE_OPENING.s2b;
 };
 
-/* QA fix #1: no MOVES/shake drift; only the opening breakaway runs. */
+/* Only the opening breakaway runs; the Gading captain crosses the passing
+ * lane between frames 0 and 12, exactly on the ball-thud SFX. */
 const MOVES_OPENING = [
-  { name: 'azam', from: 0, to: 119, keys: [[0, [-6, -14]], [119, [-4, -19]]] },
-  { name: 'rizal', from: 0, to: 119, keys: [[0, [5, -9]], [119, [9, -13]]] },
-  { name: 'gadingCaptain', from: 0, to: 119, keys: [[0, [0.5, -12]], [14, [0.6, -11.6]], [119, [-5, -18]]] },
-  { name: 'gadingWinger', from: 0, to: 119, keys: [[0, [10, -6]], [119, [5, -12]]] },
-  { name: 'buluhRunner', from: 0, to: 119, keys: [[0, [-15, -17]], [119, [-11, -23]]] },
+  { name: 'azam', from: 0, to: BEATS.touchline, keys: [[0, [-1.0, -16.5]], [BEATS.touchline, [-3.5, -19]]] },
+  { name: 'rizal', from: 0, to: BEATS.touchline, keys: [[0, [-0.5, -11.5]], [BEATS.touchline, [6, -13]]] },
+  {
+    name: 'gadingCaptain', from: 0, to: BEATS.touchline,
+    keys: [
+      [0, [-3.2, -14.0]], [BEATS.interception, [-0.3, -14.0]],
+      [BEATS.hookCut, [-1.5, -16.0]], [BEATS.touchline, [-5, -18]],
+    ],
+  },
+  { name: 'gadingWinger', from: 0, to: BEATS.touchline, keys: [[0, [7, -6]], [BEATS.touchline, [5, -12]]] },
+  { name: 'buluhRunner', from: 0, to: BEATS.touchline, keys: [[0, [-6, -18]], [BEATS.touchline, [-11, -23]]] },
 ];
 
 const MOVES_MONTAGE = [
-  { name: 'rizal', from: 24, to: 36, keys: [[24, [2.7, 26.0]], [36, [2.6, 40.5]]] },
-  { name: 'gadingCaptain', from: 0, to: 24, keys: [[0, [1.2, -40.0]], [10, [1.4, -47.0]], [24, [1.4, -47.0]]] },
+  {
+    name: 'rizal', from: M.equaliser - 12, to: M.equaliser + 6,
+    keys: [[M.equaliser - 12, [2.7, 26.0]], [M.equaliser + 6, [2.6, 40.5]]],
+  },
+  {
+    name: 'gadingCaptain', from: 0, to: M.goalOne + 14,
+    keys: [[0, [1.2, -40.0]], [M.goalOne, [1.4, -47.0]], [M.goalOne + 14, [1.4, -47.0]]],
+  },
 ];
 
 const sampleMove = (keys, frame) => {
@@ -220,38 +244,51 @@ const createMatchBall = (env) => {
 
 /**
  * [frame, x, z, y] in SEQUENCE-LOCAL frames.
- * Opening: pass in flight at frame 0, Gading #4 strips it at frame 14.
- * Montage: 0-1 at 10, Buluh 1-1 at 36, Gading winner 1-2 at 68 — the HUD
- * flips on each impact and the 1-2 lands BEFORE the cut back inside (91).
+ * Opening: the ball is leaving Azam's boot at frame 0 and Gading #4 strips
+ * it at BEATS.interception (frame 12), mid-shot.
+ * Montage: goal beats are taken from the audio script so the HUD flips on
+ * each impact and the 1-2 lands BEFORE the cut back inside.
  */
 const BALL_OPENING = [
-  [0, -1.2, -12.8, 0.14],
-  [8, -0.5, -12.4, 0.3],
-  [14, 0.3, -12.2, 0.14],
-  [40, -1.5, -13.5, 0.14],
-  [119, -5.0, -17.5, 0.14],
-  [208, -2.5, -28.0, 0.14],
-  [409, -1.0, -30.0, 0.14],
+  [0, 0.25, -15.7, 0.18],
+  [6, 0.2, -15.0, 0.22],
+  [BEATS.interception, -0.1, -13.8, 0.14],
+  [BEATS.hookCut, -1.5, -16.0, 0.14],
+  [BEATS.touchline, -5.0, -17.5, 0.14],
+  [BEATS.sceneTwo, -2.5, -28.0, 0.14],
+  [BEATS.sceneThree - 1, -1.0, -30.0, 0.14],
 ];
 
 const BALL_MONTAGE = [
   [0, 1.2, -38.0, 0.14],
-  [6, 1.3, -47.0, 0.5],
-  [10, 1.5, -50.6, 0.82],
-  [16, 1.5, -50.7, 0.16],
-  [20, 2.5, -30.0, 0.14],
-  [30, 2.7, 30.0, 0.14],
-  [36, 2.6, 50.6, 0.88],
-  [42, 2.6, 50.7, 0.16],
-  [50, -1.0, -30.0, 0.14],
-  [62, -1.4, -47.0, 0.5],
-  [68, -1.5, -50.6, 0.82],
-  [74, -1.5, -50.7, 0.16],
-  [91, -1.5, -50.7, 0.16],
+  [M.goalOne - 4, 1.3, -47.0, 0.5],
+  [M.goalOne, 1.5, -50.6, 0.82],
+  [M.goalOne + 6, 1.5, -50.7, 0.16],
+  [M.equaliser - 30, 2.5, -30.0, 0.14],
+  [M.equaliser - 20, 2.7, 30.0, 0.14],
+  [M.equaliser, 2.6, 50.6, 0.88],
+  [M.equaliser + 6, 2.6, 50.7, 0.16],
+  [M.winner - 32, -1.0, -30.0, 0.14],
+  [M.winner - 20, -1.4, -47.0, 0.5],
+  [M.winner, -1.5, -50.6, 0.82],
+  [M.winner + 6, -1.5, -50.7, 0.16],
+  [M.end, -1.5, -50.7, 0.16],
 ];
 
+/** One crisp boot swing for the frame-0 pass, read from the frozen rest pose
+ * so it stays deterministic even when Remotion renders frames out of order. */
+const passKick = ({ from = 0, to = 14, swing = 0.6 } = {}) => ({ frame, rig, parts }) => {
+  const leg = findBodyPart(parts, ['rightleg', 'legright', 'r_leg', 'leftleg', 'legleft']);
+  if (!leg?.rotation) return;
+  const rest = rig?.userData?.__buluhRestSnapshot?.get(leg);
+  const base = rest?.rotation?.x ?? leg.rotation.x;
+  const p = clamp((frame - from) / Math.max(1, to - from), 0, 1);
+  leg.rotation.x = base - Math.sin(Math.PI * (0.25 + p * 0.75)) * swing;
+};
+
+const coordsOf = (key) => [key[1], key[2], key[3]];
 const sampleBall = (path, frame) => {
-  if (frame <= path[0][0]) return path[0];
+  if (frame <= path[0][0]) return coordsOf(path[0]);
   for (let i = 0; i < path.length - 1; i++) {
     const from = path[i];
     const to = path[i + 1];
@@ -260,7 +297,7 @@ const sampleBall = (path, frame) => {
       return [lerp(from[1], to[1], k), lerp(from[2], to[2], k), lerp(from[3], to[3], k)];
     }
   }
-  return path[path.length - 1];
+  return coordsOf(path[path.length - 1]);
 };
 
 const divePose = (frame, { start, end, z, dir = 1, recover = 20 }) => {
@@ -304,11 +341,12 @@ const buildActors = (offset, mode) => {
     scale: 0.96,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 1.9 }),
-      runDuring(spans([], [[0, 119]]), { speed: 3.1, stride: 0.3, bob: 0.016, start: 0.4 }),
+      runDuring(spans([], [[0, BEATS.touchline]]), { speed: 3.1, stride: 0.3, bob: 0.016, start: 0.4 }),
+      mode === 'opening' ? passKick({ from: 0, to: BEATS.interception + 2, swing: 0.55 }) : null,
       surpriseFlinch({ start: mode === 'opening' ? sec(BEATS.interception) : 1e9, duration: 0.6, recoil: 0.18, stepBack: 0.1 }),
       headShake({ start: mode === 'opening' ? sec(BEATS.interception) + 0.7 : 1e9, duration: 0.9, angle: 0.2 }),
-      dejectedHeadHang({ start: mode === 'opening' ? sec(300) : 1e9, drop: 0.3, duration: 0.7, hold: 3.0, recover: 0.9 }),
-      surpriseFlinch({ start: mb(10), duration: 0.6, recoil: 0.16, stepBack: 0.1 }),
+      dejectedHeadHang({ start: mode === 'opening' ? sec(BEATS.gadingCloseUp) : 1e9, drop: 0.3, duration: 0.7, hold: 3.0, recover: 0.9 }),
+      surpriseFlinch({ start: mb(M.goalOne), duration: 0.6, recoil: 0.16, stepBack: 0.1 }),
     ),
     setup: (app) => app.setArmbandVisible?.(false),
   },
@@ -319,12 +357,12 @@ const buildActors = (offset, mode) => {
     scale: 0.96,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 3.4, lean: 0 }),
-      runDuring(spans([[24, 36]], [[0, 119]]), { speed: 3.4, stride: 0.32, bob: 0.018, start: 1.0 }),
+      runDuring(spans([[M.equaliser - 12, M.equaliser + 6]], [[0, BEATS.touchline]]), { speed: 3.4, stride: 0.32, bob: 0.018, start: 1.0 }),
       talkingUrgent({ side: 'left', start: gwin('e9_01').start + 0.6, duration: gwin('e9_01').duration, phaseOffset: 3.4 }),
       headShake({ start: mode === 'opening' ? sec(BEATS.interception) + 0.5 : 1e9, duration: 0.9, angle: 0.22 }),
-      celebrationJump({ start: sec(36), duration: 1.1, height: 0.3, repeats: 2 }),
-      victoryPump({ side: 'left', start: sec(36) + 0.3, duration: 1.4, lift: 1.3 }),
-      dejectedHeadHang({ start: sec(68), drop: 0.36, duration: 0.8, hold: Infinity, torsoSlump: 0.13 }),
+      celebrationJump({ start: sec(M.equaliser), duration: 1.1, height: 0.3, repeats: 2 }),
+      victoryPump({ side: 'left', start: sec(M.equaliser) + 0.3, duration: 1.4, lift: 1.3 }),
+      dejectedHeadHang({ start: sec(M.winner), drop: 0.36, duration: 0.8, hold: Infinity, torsoSlump: 0.13 }),
     ),
     setup: (app) => {
       app.setPlayerPrint('RIZAL', 10);
@@ -338,13 +376,13 @@ const buildActors = (offset, mode) => {
     scale: 0.97,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 5.1 }),
-      runDuring(spans([[0, 24]], [[0, 119]]), { speed: 3.2, stride: 0.3, bob: 0.016, start: 0.6 }),
+      runDuring(spans([[0, M.goalOne + 14]], [[0, BEATS.touchline]]), { speed: 3.2, stride: 0.3, bob: 0.016, start: 0.6 }),
       // 3/4 INTO the lens for the smug line (QA fix #3).
       talkingUrgent({ side: 'left', start: gwin('e9_04').start, duration: gwin('e9_04').duration, point: -1.2, phaseOffset: 5.1 }),
       headNod({ start: gwin('e9_04').start + 0.4, duration: 1.0, repeats: 2, angle: 0.16 }),
-      celebrationJump({ start: sec(10), duration: 1.2, height: 0.3, repeats: 2 }),
-      celebrationJump({ start: sec(68), duration: 1.2, height: 0.3, repeats: 2 }),
-      victoryPump({ side: 'right', start: sec(68) + 0.2, duration: 1.5, lift: 1.35 }),
+      celebrationJump({ start: sec(M.goalOne), duration: 1.2, height: 0.3, repeats: 2 }),
+      celebrationJump({ start: sec(M.winner), duration: 1.2, height: 0.3, repeats: 2 }),
+      victoryPump({ side: 'right', start: sec(M.winner) + 0.2, duration: 1.5, lift: 1.35 }),
       idleFidget({ seed: 4, every: 3.4, twitch: 0.1, amount: 0.04 }),
     ),
     setup: (app) => gadingKit(app, 4),
@@ -356,10 +394,10 @@ const buildActors = (offset, mode) => {
     scale: 0.97,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 6.7 }),
-      runDuring(spans([], [[0, 119]]), { speed: 2.9, stride: 0.27, bob: 0.014, start: 1.4 }),
-      celebrationJump({ start: sec(10), duration: 1.1, height: 0.26, repeats: 1 }),
-      surpriseFlinch({ start: sec(36), duration: 0.6, recoil: 0.2, stepBack: 0.12 }),
-      dejectedHeadHang({ start: sec(36) + 0.4, drop: 0.34, duration: 0.8, hold: 2.4, recover: 1.0 }),
+      runDuring(spans([], [[0, BEATS.touchline]]), { speed: 2.9, stride: 0.27, bob: 0.014, start: 1.4 }),
+      celebrationJump({ start: sec(M.goalOne), duration: 1.1, height: 0.26, repeats: 1 }),
+      surpriseFlinch({ start: sec(M.equaliser), duration: 0.6, recoil: 0.2, stepBack: 0.12 }),
+      dejectedHeadHang({ start: sec(M.equaliser) + 0.4, drop: 0.34, duration: 0.8, hold: 2.4, recover: 1.0 }),
       crowdWave({ start: 24.0, phase: 1.6, amplitude: 0.09, speed: 1.5, armLift: 0.55 }),
       microGlance({ seed: 12, every: 3.1, glance: 0.4, angle: 0.32 }),
     ),
@@ -372,10 +410,10 @@ const buildActors = (offset, mode) => {
     scale: 0.94,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 8.2 }),
-      runDuring(spans([], [[0, 119]]), { speed: 3.0, stride: 0.28, bob: 0.015, start: 2.0 }),
+      runDuring(spans([], [[0, BEATS.touchline]]), { speed: 3.0, stride: 0.28, bob: 0.015, start: 2.0 }),
       surpriseFlinch({ start: mode === 'opening' ? sec(BEATS.interception) : 1e9, duration: 0.6, recoil: 0.16, stepBack: 0.1 }),
-      disappointedSlump({ start: sec(10) + 0.4, duration: 0.7, amount: 0.15, hold: 3.0, recover: 1.0 }),
-      celebrationJump({ start: sec(36) + 0.05, duration: 1.0, height: 0.26, repeats: 2 }),
+      disappointedSlump({ start: sec(M.goalOne) + 0.4, duration: 0.7, amount: 0.15, hold: 3.0, recover: 1.0 }),
+      celebrationJump({ start: sec(M.equaliser) + 0.05, duration: 1.0, height: 0.26, repeats: 2 }),
       crowdWave({ start: 24.4, phase: 0.3, amplitude: 0.1, speed: 1.5, armLift: 0.6 }),
       microGlance({ seed: 21, every: 3.7, glance: 0.45, angle: 0.36 }),
       idleFidget({ seed: 6, every: 4.6, twitch: 0.09, amount: 0.035 }),
@@ -392,8 +430,8 @@ const buildActors = (offset, mode) => {
     scale: 0.96,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 0.9, breathHz: 0.5 }),
-      disappointedSlump({ start: sec(10) + 0.3, duration: 0.8, amount: 0.18, hold: 2.4, recover: 1.0 }),
-      disappointedSlump({ start: sec(68) + 0.3, duration: 0.8, amount: 0.2, hold: Infinity }),
+      disappointedSlump({ start: sec(M.goalOne) + 0.3, duration: 0.8, amount: 0.18, hold: 2.4, recover: 1.0 }),
+      disappointedSlump({ start: sec(M.winner) + 0.3, duration: 0.8, amount: 0.2, hold: Infinity }),
     ),
     setup: (app) => buluhKeeperKit(app),
   },
@@ -404,7 +442,7 @@ const buildActors = (offset, mode) => {
     scale: 0.96,
     animate: combineActorPresets(
       athleticIdle({ phaseOffset: 2.5, breathHz: 0.5 }),
-      dejectedHeadHang({ start: sec(36) + 0.3, drop: 0.35, duration: 0.8, hold: 2.4, recover: 1.0 }),
+      dejectedHeadHang({ start: sec(M.equaliser) + 0.3, drop: 0.35, duration: 0.8, hold: 2.4, recover: 1.0 }),
     ),
     setup: (app) => gadingKeeperKit(app),
   },
@@ -412,47 +450,47 @@ const buildActors = (offset, mode) => {
 };
 
 const openCam = stitchKeys(
-  // 0-44 | hook: TIGHT on the pass lane — the strip happens mid-shot at
-  // frame 14 with the whistle/ball-thud transient on frame 0 (QA fix #4).
-  cameraShot({ from: T(0), to: T(45),
-    positionFrom: [4.5, 2.2, -16.5], positionTo: [4.3, 2.2, -16.3],
-    targetFrom: [0.3, 1.2, -12.5], targetTo: [0.3, 1.22, -12.5], fovFrom: 42, fovTo: 39 }),
-  // 45-118 | wider, smooth pan across the Gading break and Buluh's reaction.
-  cameraShot({ from: T(45), to: T(119),
-    positionFrom: [-10.0, 2.6, -12.0], positionTo: [-8.0, 2.4, -14.0],
-    targetFrom: [-1.5, 1.1, -14.0], targetTo: [-4.5, 1.1, -17.5], fovFrom: 48, fovTo: 44 }),
-  // 119-207 | coach on the touchline.
-  cameraShot({ from: T(119), to: T(208),
+  // 0-45 | HOOK: 3/4 on Azam striking the pass. Gading #4 cuts the lane at
+  // frame 12; the whistle + ball-thud land on frame 0. No static back-of-head.
+  cameraShot({ from: T(0), to: T(BEATS.hookCut),
+    positionFrom: [-1.0, 2.5, -25.0], positionTo: [-0.8, 2.5, -24.5],
+    targetFrom: [-1.0, 1.2, -15.0], targetTo: [-1.0, 1.22, -14.8], fovFrom: 42, fovTo: 40 }),
+  // hookCut–touchline | wider, smooth pan across the break and Buluh's reaction.
+  cameraShot({ from: T(BEATS.hookCut), to: T(BEATS.touchline),
+    positionFrom: [-6.0, 2.6, -13.0], positionTo: [-5.0, 2.5, -15.0],
+    targetFrom: [-1.0, 1.1, -15.0], targetTo: [-3.0, 1.1, -18.0], fovFrom: 50, fovTo: 46 }),
+  // touchline–sceneTwo | coach on the touchline.
+  cameraShot({ from: T(BEATS.touchline), to: T(BEATS.sceneTwo),
     positionFrom: [-21.5, 2.1, -9.5], positionTo: [-22.2, 2.06, -9.1],
     targetFrom: [COACH_AT[0], 1.15, COACH_AT[2]], targetTo: [COACH_AT[0], 1.18, COACH_AT[2]], fovFrom: 42, fovTo: 38 }),
-  // 208-314 | high pressure: Buluh small, Gading patient.
-  cameraShot({ from: T(208), to: T(315),
+  // sceneTwo–gadingCloseUp | high pressure: Buluh small, Gading patient.
+  cameraShot({ from: T(BEATS.sceneTwo), to: T(BEATS.gadingCloseUp),
     positionFrom: [-16.0, 7.0, -20.0], positionTo: [-14.0, 6.6, -18.0],
     targetFrom: [-1.0, 1.0, -32.0], targetTo: [-1.5, 1.0, -33.0], fovFrom: 50, fovTo: 46 }),
-  // 315-409 | 3/4 FRONT on the Gading captain (was his back — QA fix #3).
-  cameraShot({ from: T(315), to: T(410),
+  // gadingCloseUp–sceneThree | 3/4 FRONT on the Gading captain.
+  cameraShot({ from: T(BEATS.gadingCloseUp), to: T(BEATS.sceneThree),
     positionFrom: [4.2, 1.55, -30.5], positionTo: [4.0, 1.6, -31.0],
     targetFrom: [0.2, 1.3, -36.0], targetTo: [0.2, 1.32, -36.0], fovFrom: 38, fovTo: 35 }),
 );
 
 const montageCam = stitchKeys(
-  // 0-23 | Gading corner, behind the Buluh goal.
-  cameraShot({ from: T(0), to: T(24),
+  // Gading corner, behind the Buluh goal.
+  cameraShot({ from: T(0), to: T(39),
     positionFrom: [1.5, 3.4, -31.5], positionTo: [1.6, 3.3, -32.2],
     targetFrom: [1.0, 1.0, -46.5], targetTo: [1.1, 0.95, -47.0], fovFrom: 48, fovTo: 45 }),
-  // 24-43 | Buluh quick free kick, behind the Gading goal.
-  cameraShot({ from: T(24), to: T(44),
+  // Buluh quick free kick, behind the Gading goal.
+  cameraShot({ from: T(39), to: T(76),
     positionFrom: [3.2, 2.5, 17.5], positionTo: [3.0, 2.4, 18.5],
     targetFrom: [2.8, 1.0, 47.5], targetTo: [2.8, 0.95, 48.0], fovFrom: 45, fovTo: 42 }),
-  // 44-91 | second Gading corner, low side angle.
-  cameraShot({ from: T(44), to: T(92),
+  // Second Gading corner, low side angle with a clean net (no black strut).
+  cameraShot({ from: T(76), to: T(M.end),
     positionFrom: [-8.0, 1.8, -38.0], positionTo: [-7.0, 1.8, -39.0],
     targetFrom: [0.0, 1.1, -49.0], targetTo: [0.5, 1.05, -49.5], fovFrom: 46, fovTo: 43 }),
 );
 
-/** Factory: `opening` runs global frames 0-409, `montage` runs 782-872. */
+/** Factory: `opening` runs global 0–408, `montage` runs 822–940. */
 const buildStadiumDirector = (mode) => (renderer, size) => {
-  const offset = mode === 'montage' ? 782 : 0;
+  const offset = mode === 'montage' ? BEATS.sceneFour : 0;
   const ballPath = mode === 'montage' ? BALL_MONTAGE : BALL_OPENING;
   const moves = mode === 'montage' ? MOVES_MONTAGE : MOVES_OPENING;
   const stageOf = mode === 'montage' ? () => null : stageOpening;
@@ -477,8 +515,8 @@ const buildStadiumDirector = (mode) => (renderer, size) => {
     extra: (scene, { env }) => {
       const ball = createMatchBall(env);
       ball.group.position.set(0, 0.14, -14);
-      const nearRipple = createNetRipple(-50, mode === 'montage' ? [10, 68] : []);
-      const farRipple = createNetRipple(50, mode === 'montage' ? [36] : []);
+      const nearRipple = createNetRipple(-50, mode === 'montage' ? [M.goalOne, M.winner] : []);
+      const farRipple = createNetRipple(50, mode === 'montage' ? [M.equaliser] : []);
       scene.add(ball.group, nearRipple.mesh, farRipple.mesh);
       return { ball, nearRipple, farRipple };
     },
@@ -504,11 +542,11 @@ const buildStadiumDirector = (mode) => (renderer, size) => {
         // Keeper dives own x/y/roll after staging (goal impacts only).
         const dive = actor.name === 'buluhKeeper'
           ? (mode === 'montage'
-            ? (divePose(frame, { start: 4, end: 10, z: -48.5, dir: 1 })
-               || divePose(frame, { start: 62, end: 68, z: -48.5, dir: -1 }))
+            ? (divePose(frame, { start: M.goalOne - 6, end: M.goalOne, z: -48.5, dir: 1 })
+               || divePose(frame, { start: M.winner - 6, end: M.winner, z: -48.5, dir: -1 }))
             : null)
           : actor.name === 'gadingKeeper' && mode === 'montage'
-            ? divePose(frame, { start: 30, end: 36, z: 48.5, dir: 1 })
+            ? divePose(frame, { start: M.equaliser - 6, end: M.equaliser, z: 48.5, dir: 1 })
             : null;
         if (dive) {
           actor.rig.position.set(dive.x, dive.y, dive.z);
@@ -540,8 +578,8 @@ const buildStadiumDirector = (mode) => (renderer, size) => {
     // <=0.04-unit, <=5-frame micro impact at the two corner-goal net hits.
     postCamera: mode === 'montage'
       ? (() => {
-        const hitA = dampedShake({ startFrame: 10, durationFrames: 5, intensity: 0.028, frequency: 4 });
-        const hitB = dampedShake({ startFrame: 68, durationFrames: 5, intensity: 0.032, frequency: 4 });
+        const hitA = dampedShake({ startFrame: M.goalOne, durationFrames: 5, intensity: 0.028, frequency: 4 });
+        const hitB = dampedShake({ startFrame: M.winner, durationFrames: 5, intensity: 0.032, frequency: 4 });
         return (context) => {
           hitA(context);
           hitB(context);

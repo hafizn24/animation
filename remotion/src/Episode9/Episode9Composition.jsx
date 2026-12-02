@@ -11,15 +11,17 @@ import { ALL_LINES, BEATS, FULL_TIME, SCORES, TOTAL_FRAMES } from './timings.js'
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const GOLD = '#d8b26a';
 
-/* Hard-cut flash envelope for every cut, including the four sequence
- * boundaries (410 pitch→dressing room, 782 dressing room→pitch,
- * 873 pitch→dressing room) and the interior shot-reverse-shot cuts. */
+/* Hard-cut flash envelope. Every cut is derived from BEATS in the audio
+ * script, so the flashes stay locked to the measured TTS timeline. */
 const CUT_FLASHES = [
-  { at: 45, peak: 0.16 }, { at: 119, peak: 0.1 }, { at: 208, peak: 0.16 },
-  { at: 315, peak: 0.09 }, { at: 410, peak: 0.14 }, { at: 507, peak: 0.09 },
-  { at: 625, peak: 0.11 }, { at: 694, peak: 0.12 }, { at: 782, peak: 0.15 },
-  { at: 806, peak: 0.1 }, { at: 826, peak: 0.1 }, { at: 873, peak: 0.14 },
-  { at: 957, peak: 0.1 }, { at: 1038, peak: 0.1 },
+  { at: BEATS.hookCut, peak: 0.16 }, { at: BEATS.touchline, peak: 0.1 },
+  { at: BEATS.sceneTwo, peak: 0.16 }, { at: BEATS.gadingCloseUp, peak: 0.09 },
+  { at: BEATS.sceneThree, peak: 0.14 }, { at: BEATS.rizalSpeak, peak: 0.09 },
+  { at: BEATS.azamSpeak, peak: 0.11 }, { at: BEATS.coachSnap, peak: 0.12 },
+  { at: BEATS.sceneFour, peak: 0.15 },
+  { at: BEATS.sceneFour + 39, peak: 0.1 }, { at: BEATS.sceneFour + 76, peak: 0.1 },
+  { at: BEATS.sceneFive, peak: 0.14 }, { at: BEATS.cardReveal, peak: 0.1 },
+  { at: BEATS.cliffhanger, peak: 0.1 },
 ];
 
 const cutFlashOpacity = (frame) => CUT_FLASHES.reduce(
@@ -96,20 +98,22 @@ export const EPISODE_9_FRAMES = TOTAL_FRAMES;
 
 export const Episode9Composition = () => {
   const frame = useCurrentFrame();
-  const bgmVolume = interpolate(frame, [0, 15, 1100, 1126], [0, 0.14, 0.14, 0], clampOpts);
+  const bgmVolume = interpolate(
+    frame, [0, 15, TOTAL_FRAMES - 31, TOTAL_FRAMES - 5], [0, 0.14, 0.14, 0], clampOpts,
+  );
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      {/* QA fix #2: pitch → dressing room → pitch montage → dressing room. */}
-      <Sequence from={0} durationInFrames={410}>
+      {/* Pitch → halftime dressing room → pitch montage → full-time dressing room. */}
+      <Sequence from={0} durationInFrames={BEATS.sceneThree}>
         <Scene3D director={createStadiumOpening} />
       </Sequence>
-      <Sequence from={410} durationInFrames={372}>
+      <Sequence from={BEATS.sceneThree} durationInFrames={BEATS.sceneFour - BEATS.sceneThree}>
         <Scene3D director={createDressingRoomHalftime} />
       </Sequence>
-      <Sequence from={782} durationInFrames={91}>
+      <Sequence from={BEATS.sceneFour} durationInFrames={BEATS.sceneFive - BEATS.sceneFour}>
         <Scene3D director={createStadiumMontage} />
       </Sequence>
-      <Sequence from={873} durationInFrames={TOTAL_FRAMES - 873}>
+      <Sequence from={BEATS.sceneFive} durationInFrames={TOTAL_FRAMES - BEATS.sceneFive}>
         <Scene3D director={createDressingRoomPostMatch} />
       </Sequence>
       <SafeArea />
@@ -130,22 +134,22 @@ export const Episode9Composition = () => {
       <Sequence from={0} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx/kick.wav')} volume={0.9} />
       </Sequence>
-      <Sequence from={12} durationInFrames={36}>
+      <Sequence from={BEATS.interception} durationInFrames={36}>
         <Audio src={staticFile('audio/sfx/kick.wav')} volume={0.75} />
       </Sequence>
       {/* Match montage: kick → net → crowd on each scored goal, tightly synced
-          to the HUD flips (792 → 818 → 850). */}
+          to the HUD flips (834 → 872 → 910). */}
       {[
-        [786, 'kick', 0.5],
-        [792, 'net', 0.8],
-        [792, 'crowd-big', 0.45],
-        [812, 'kick', 0.7],
-        [818, 'net', 0.85],
-        [818, 'crowd-big', 0.5],
-        [844, 'kick', 0.5],
-        [850, 'net', 0.85],
-        [850, 'crowd-big', 0.55],
-        [BEATS.finalWhistle, 'whistle', 0.6],
+        [BEATS.gadingGoalOne - 6, 'kick', 0.5],
+        [BEATS.gadingGoalOne, 'net', 0.8],
+        [BEATS.gadingGoalOne, 'crowd-big', 0.45],
+        [BEATS.buluhGoal - 6, 'kick', 0.7],
+        [BEATS.buluhGoal, 'net', 0.85],
+        [BEATS.buluhGoal, 'crowd-big', 0.5],
+        [BEATS.gadingGoalTwo - 6, 'kick', 0.5],
+        [BEATS.gadingGoalTwo, 'net', 0.85],
+        [BEATS.gadingGoalTwo, 'crowd-big', 0.55],
+        [BEATS.fullTime, 'whistle', 0.6],
       ].map(([at, name, vol]) => (
         <Sequence key={`${at}-${name}`} from={at} durationInFrames={36}>
           <Audio src={staticFile(`audio/sfx/${name}.wav`)} volume={vol} />
