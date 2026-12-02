@@ -5,8 +5,8 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 43,
-  "totalFrames": 1290,
+  "totalDurationSeconds": 45,
+  "totalFrames": 1350,
   "language": "ms",
   "subtitles": "ms+en",
   "notes": "INCOMPLETE DRAFT. All line frame ranges are provisional editorial estimates, not measured audio durations. Generate TTS, measure each clip with ffmpeg, then replace audioFrames and frame boundaries before creating Remotion scenes. Proposed Matchday 3 result: Buluh FC 2-2 Padang Lalang FC. No TTS files or composition are included yet.",
@@ -51,8 +51,8 @@
     "azamInterception": 900,
     "buluhEqualiserLate": 1040,
     "fullTime": 1190,
-    "endCard": 1218,
-    "end": 1290
+    "endCard": 1285,
+    "end": 1350
   },
   "overlays": {
     "hook": {
@@ -96,8 +96,8 @@
       "away": "2 PADANG LALANG FC"
     },
     "endCard": {
-      "fromFrame": 1218,
-      "toFrame": 1290,
+      "fromFrame": 1285,
+      "toFrame": 1350,
       "brand": "Buluh FC",
       "label": "EPISOD 10"
     }
@@ -275,7 +275,7 @@
       "id": "scene-5-bukan-lawan-biasa",
       "name": "Scene 5 — Bukan Lawan Biasa",
       "fromFrame": 1091,
-      "durationFrames": 199,
+      "durationFrames": 259,
       "environment": "LockerRoomApp",
       "lines": [
         {
