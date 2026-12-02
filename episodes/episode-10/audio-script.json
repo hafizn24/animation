@@ -1,0 +1,306 @@
+{
+  "episode": 10,
+  "title": "Musuh Mula Kenal",
+  "status": "draft_pending_tts",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSeconds": 45,
+  "totalFrames": 1350,
+  "language": "ms",
+  "subtitles": "ms+en",
+  "notes": "INCOMPLETE DRAFT. All line frame ranges are provisional editorial estimates, not measured audio durations. Generate TTS, measure each clip with ffmpeg, then replace audioFrames and frame boundaries before creating Remotion scenes. Proposed Matchday 3 result: Buluh FC 2-2 Padang Lalang FC. No TTS files or composition are included yet.",
+  "cast": {
+    "narrator": {
+      "class": "Narrator",
+      "voice": "voice_5",
+      "label": "NARRATOR"
+    },
+    "coach": {
+      "class": "SoccerCoachOutfitApp",
+      "voice": "voice_2",
+      "label": "JURULATIH"
+    },
+    "rizal": {
+      "class": "SoccerOutfitApp",
+      "voice": "voice_3",
+      "label": "RIZAL"
+    },
+    "azam": {
+      "class": "AzamApp",
+      "voice": "voice_5",
+      "label": "AZAM"
+    },
+    "padangPlayer": {
+      "class": "SoccerOutfitApp",
+      "voice": "voice_4",
+      "label": "PEMAIN PADANG",
+      "notes": "Unidentified opponent player; do not lock a captain identity."
+    }
+  },
+  "beats": {
+    "firstContact": 0,
+    "firstCut": 45,
+    "sceneTwo": 252,
+    "sceneThree": 527,
+    "sceneFour": 791,
+    "sceneFive": 1091,
+    "padangGoalOne": 560,
+    "buluhEqualiser": 650,
+    "padangGoalTwo": 820,
+    "azamInterception": 900,
+    "buluhEqualiserLate": 1040,
+    "fullTime": 1190,
+    "endCard": 1285,
+    "end": 1350
+  },
+  "overlays": {
+    "hook": {
+      "title": "DIORANG TAK GENTAR",
+      "fromFrame": 0,
+      "toFrame": 45
+    },
+    "scoreFirst": {
+      "fromFrame": 560,
+      "toFrame": 650,
+      "home": 0,
+      "away": 1,
+      "matchday": "MATCHDAY 3"
+    },
+    "scoreEqual": {
+      "fromFrame": 650,
+      "toFrame": 820,
+      "home": 1,
+      "away": 1,
+      "matchday": "MATCHDAY 3"
+    },
+    "scorePadangLead": {
+      "fromFrame": 820,
+      "toFrame": 1040,
+      "home": 1,
+      "away": 2,
+      "matchday": "MATCHDAY 3"
+    },
+    "scoreFinal": {
+      "fromFrame": 1040,
+      "toFrame": 1190,
+      "home": 2,
+      "away": 2,
+      "matchday": "MATCHDAY 3"
+    },
+    "fullTime": {
+      "fromFrame": 1190,
+      "toFrame": 1235,
+      "brand": "FULL TIME",
+      "home": "BULUH FC 2",
+      "away": "2 PADANG LALANG FC"
+    },
+    "endCard": {
+      "fromFrame": 1285,
+      "toFrame": 1350,
+      "brand": "Buluh FC",
+      "label": "EPISOD 10"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene-1-tak-bagi-ruang",
+      "name": "Scene 1 — Tak Bagi Ruang",
+      "fromFrame": 0,
+      "durationFrames": 252,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e10_01",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 0,
+          "toFrame": 84,
+          "audioFrames": null,
+          "text": "Baru mula, Padang Lalang dah rempuh. Diorang tak tunggu kita.",
+          "en": "Straight from the start, Padang Lalang come charging. They don't wait for us."
+        },
+        {
+          "id": "e10_02",
+          "speaker": "azam",
+          "label": "AZAM",
+          "type": "dialogue",
+          "fromFrame": 90,
+          "toFrame": 158,
+          "audioFrames": null,
+          "text": "Weh, laju gila budak ni!",
+          "en": "Whoa, these guys are seriously quick!"
+        },
+        {
+          "id": "e10_03",
+          "speaker": "padangPlayer",
+          "label": "PEMAIN PADANG",
+          "type": "dialogue",
+          "fromFrame": 164,
+          "toFrame": 246,
+          "audioFrames": null,
+          "text": "Kami tak pandai simpan bola lama. Kami kejar sampai dapat.",
+          "en": "We're not good at keeping the ball. We'll chase until we win it."
+        }
+      ]
+    },
+    {
+      "id": "scene-2-cara-padang",
+      "name": "Scene 2 — Cara Padang",
+      "fromFrame": 252,
+      "durationFrames": 275,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e10_04",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 252,
+          "toFrame": 344,
+          "audioFrames": null,
+          "text": "Bukan main cantik. Tapi setiap bola, diorang lawan.",
+          "en": "It isn't pretty football. But they fight for every ball."
+        },
+        {
+          "id": "e10_05",
+          "speaker": "coach",
+          "label": "JURULATIH",
+          "type": "dialogue",
+          "fromFrame": 350,
+          "toFrame": 433,
+          "audioFrames": null,
+          "text": "Jangan ikut rentak diorang! Buka ruang, jangan panik!",
+          "en": "Don't play at their pace! Find space, don't panic!"
+        },
+        {
+          "id": "e10_06",
+          "speaker": "rizal",
+          "label": "RIZAL",
+          "type": "dialogue",
+          "fromFrame": 439,
+          "toFrame": 521,
+          "audioFrames": null,
+          "text": "Coach, diorang tekan sampai keeper pun tak sempat tarik nafas!",
+          "en": "Coach, they're pressing so hard even the keeper can't breathe!"
+        }
+      ]
+    },
+    {
+      "id": "scene-3-dua-sama",
+      "name": "Scene 3 — Dua Sama",
+      "fromFrame": 527,
+      "durationFrames": 264,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e10_07",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 527,
+          "toFrame": 616,
+          "audioFrames": null,
+          "text": "Padang curi gol dulu. Buluh balas, satu sama.",
+          "en": "Padang strike first. Buluh hit back to level it."
+        },
+        {
+          "id": "e10_08",
+          "speaker": "padangPlayer",
+          "label": "PEMAIN PADANG",
+          "type": "dialogue",
+          "fromFrame": 622,
+          "toFrame": 698,
+          "audioFrames": null,
+          "text": "Satu gol tak cukup. Kita jalan lagi!",
+          "en": "One goal isn't enough. Keep going!"
+        },
+        {
+          "id": "e10_09",
+          "speaker": "azam",
+          "label": "AZAM",
+          "type": "dialogue",
+          "fromFrame": 704,
+          "toFrame": 785,
+          "audioFrames": null,
+          "text": "Aku cover sini! Rizal, gerak!",
+          "en": "I've got this side! Rizal, move!"
+        }
+      ]
+    },
+    {
+      "id": "scene-4-satu-lagi-larian",
+      "name": "Scene 4 — Satu Lagi Larian",
+      "fromFrame": 791,
+      "durationFrames": 300,
+      "environment": "StadiumApp",
+      "lines": [
+        {
+          "id": "e10_10",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 791,
+          "toFrame": 902,
+          "audioFrames": null,
+          "text": "Padang mendahului lagi. Azam tahan serangan, Buluh terus mara.",
+          "en": "Padang take the lead again. Azam stops the attack, and Buluh push on."
+        },
+        {
+          "id": "e10_11",
+          "speaker": "coach",
+          "label": "JURULATIH",
+          "type": "dialogue",
+          "fromFrame": 908,
+          "toFrame": 988,
+          "audioFrames": null,
+          "text": "Sekarang! Hantar awal, jangan tunggu!",
+          "en": "Now! Play it early, don't wait!"
+        },
+        {
+          "id": "e10_12",
+          "speaker": "rizal",
+          "label": "RIZAL",
+          "type": "dialogue",
+          "fromFrame": 994,
+          "toFrame": 1085,
+          "audioFrames": null,
+          "text": "Dapat! Kali ni kita tak bagi bola tu lepas!",
+          "en": "Got it! This time we're not letting that ball get away!"
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bukan-lawan-biasa",
+      "name": "Scene 5 — Bukan Lawan Biasa",
+      "fromFrame": 1091,
+      "durationFrames": 259,
+      "environment": "LockerRoomApp",
+      "lines": [
+        {
+          "id": "e10_13",
+          "speaker": "narrator",
+          "label": "NARRATOR",
+          "type": "narration",
+          "fromFrame": 1091,
+          "toFrame": 1190,
+          "audioFrames": null,
+          "text": "Dua-dua tak mengalah. Wisel tamat — dua sama.",
+          "en": "Neither side gives in. The whistle goes — two apiece."
+        },
+        {
+          "id": "e10_14",
+          "speaker": "coach",
+          "label": "JURULATIH",
+          "type": "dialogue",
+          "fromFrame": 1196,
+          "toFrame": 1284,
+          "audioFrames": null,
+          "text": "Diorang bukan lawan biasa. Lepas ni, kita kena bersedia.",
+          "en": "They're no ordinary opponents. We need to be ready next time."
+        }
+      ]
+    }
+  ]
+}
