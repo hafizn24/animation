@@ -112,7 +112,7 @@ Episodes 1–5 are the established backstory and remain described in their origi
 - **Cliffhanger:** Their first league point, and ten matches still to play — the Azam→Rizal pass is about to be read.
 
 ### Episode 9 — *Bukan Nasib Semata* (Produced)
-- **Status:** Scripted and produced — `remotion/src/Episode9/`; 1,200 frames / 40.0s @ 30fps, 1080x1920.
+- **Status:** Scripted and produced — `remotion/src/Episode9/`; 1,131 frames / 37.7s @ 30fps, 1080x1920. Halftime debrief and post-match accountability staged inside the Buluh dressing room (`LockerRoomApp`); match montage stays on the pitch. No end card — the final dressing-room frame hard-cuts to end for seamless Shorts looping.
 - **Context:** Matchday 2 of 11. Pays off Ep 8 immediately: the Azam→Rizal pass that earned the equaliser has been studied by Menara Gading FC and is cut out at frame 0.
 - **Key Events:** Gading's captain reads the pass and breaks; the coach calls an impromptu training drill where every lane is covered and Azam deadpans *"Boleh tak kita tendang je?"* Gading score from a corner, Rizal equalises from a quick free-kick move, then Gading win it late from a second corner.
 - **Result / table:** **Buluh FC 1–2 Menara Gading FC.** Buluh: P2, W0, D1, L1, GF2, GA3, GD−1, Pts1. Menara Gading: P1, W1, D0, L0, GF2, GA1, GD+1, Pts3.

@@ -4,11 +4,11 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 40.0,
-  "totalFrames": 1200,
+  "totalDurationSeconds": 37.7,
+  "totalFrames": 1131,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 9 audio source of truth. Matchday 2 vs Menara Gading FC. Natural-speed, tail-preserving normalization (leading silence trimmed, 300ms real tail kept) so final -ng/-h/-k consonants survive. Measured (ffmpeg) clip durations: e9_01 3.97s, e9_02 2.98s, e9_03 3.59s, e9_04 3.17s, e9_05 3.26s, e9_06 3.96s, e9_07 2.32s, e9_08 2.94s, e9_09 3.06s, e9_10 2.83s, e9_11 2.73s, e9_12 2.78s. `audioFrames` is ceil(seconds*30)+2; each Remotion Audio Sequence is audioFrames+12 and enters 4 frames after fromFrame. fromFrame/toFrame bound spoken content and subtitles. Inter-line gaps are 6 frames (0.20s). Canonical result: Buluh FC 1-2 Menara Gading FC. Goal impacts: 792 (0-1), 840 (1-1), 928 (1-2). Debt remains RM326,500.",
+  "notes": "Episode 9 audio source of truth (v2 QA pass). Matchday 2 vs Menara Gading FC. Scenes 3 and 5 play inside the Buluh FC dressing room (LockerRoomApp); the match montage stays on the pitch. Natural-speed, tail-preserving normalization (leading silence trimmed, 300ms real tail kept). Measured (ffmpeg) clip durations: e9_01 3.97s, e9_02 2.98s, e9_03 3.59s, e9_04 3.17s, e9_05 3.26s, e9_06 3.96s, e9_07 2.32s, e9_08 2.94s, e9_09 3.06s, e9_10 2.83s, e9_11 2.73s, e9_12 2.78s. `audioFrames` is ceil(seconds*30)+2; each Remotion Audio Sequence is audioFrames+12 and enters 4 frames after fromFrame. fromFrame/toFrame bound spoken content and subtitles. Inter-line gaps are 6 frames (0.20s). Canonical result: Buluh FC 1-2 Menara Gading FC. Scoreboard sync: 0-1 at frame 792, 1-1 at 818 (Buluh goal inside the first half of the narration line), 1-2 at 850 on the second corner impact, all BEFORE the cut back inside at 873; FULL TIME HUD 873-918. No black end card: the composition holds the final cliffhanger frame and hard-cuts to end at 1131 so Shorts loops seamlessly. Debt remains RM326,500.",
   "cast": {
     "narrator": {
       "class": "Narrator",
@@ -37,53 +37,48 @@
     }
   },
   "beats": {
-    "interception": 20,
+    "interception": 14,
     "sceneTwo": 208,
     "sceneThree": 410,
     "sceneFour": 782,
-    "sceneFive": 957,
+    "sceneFive": 873,
     "gadingGoalOne": 792,
-    "buluhGoal": 840,
-    "gadingGoalTwo": 928,
+    "buluhGoal": 818,
+    "gadingGoalTwo": 850,
     "finalWhistle": 1040,
-    "endCard": 1128
+    "end": 1131
   },
   "overlays": {
-    "hook": {
-      "title": "DIORANG BACA PLAN KITA!",
-      "pill": "EP. 9 • BUKAN NASIB SEMATA",
-      "fromFrame": 0,
-      "toFrame": 45
-    },
     "scoreFirst": {
       "fromFrame": 792,
-      "toFrame": 840,
+      "toFrame": 818,
       "fadeOut": false,
       "home": 0,
       "away": 1,
       "matchday": "MATCHDAY 2"
     },
     "scoreEqual": {
-      "fromFrame": 841,
-      "toFrame": 928,
+      "fromFrame": 819,
+      "toFrame": 850,
       "fadeOut": false,
       "home": 1,
       "away": 1,
       "matchday": "MATCHDAY 2"
     },
     "scoreFinal": {
-      "fromFrame": 929,
-      "toFrame": 1128,
+      "fromFrame": 851,
+      "toFrame": 873,
+      "fadeOut": true,
       "home": 1,
       "away": 2,
       "matchday": "MATCHDAY 2"
     },
-    "outroCard": {
-      "fromFrame": 1128,
-      "toFrame": 1200,
-      "durationFrames": 72,
-      "brand": "Buluh FC",
-      "label": "EPISOD 9"
+    "fullTime": {
+      "fromFrame": 873,
+      "toFrame": 918,
+      "brand": "FULL TIME",
+      "home": "BULUH FC 1",
+      "away": "2 MENARA GADING FC"
     }
   },
   "scenes": [
@@ -151,10 +146,10 @@
     },
     {
       "id": "scene-3-latihan-gila",
-      "name": "Scene 3 — Latihan Gila",
+      "name": "Scene 3 — Latihan Gila (dressing room)",
       "fromFrame": 410,
       "durationFrames": 372,
-      "environment": "StadiumApp",
+      "environment": "LockerRoomApp",
       "lines": [
         {
           "id": "e9_05",
@@ -204,9 +199,9 @@
     },
     {
       "id": "scene-4-dua-corner",
-      "name": "Scene 4 — Dua Corner",
+      "name": "Scene 4 — Dua Corner (pitch montage)",
       "fromFrame": 782,
-      "durationFrames": 175,
+      "durationFrames": 91,
       "environment": "StadiumApp",
       "lines": [
         {
@@ -219,7 +214,16 @@
           "audioFrames": 94,
           "text": "Kita satu, diorang dua. Dua corner, dua gol.",
           "en": "We get one, they get two. Two corners, two goals."
-        },
+        }
+      ]
+    },
+    {
+      "id": "scene-5-siapa-baca-siapa",
+      "name": "Scene 5 — Siapa Baca Siapa? (dressing room)",
+      "fromFrame": 873,
+      "durationFrames": 258,
+      "environment": "LockerRoomApp",
+      "lines": [
         {
           "id": "e9_10",
           "speaker": "azam",
@@ -230,16 +234,7 @@
           "audioFrames": 87,
           "text": "Salah aku. Aku bagi diorang baca.",
           "en": "My fault. I let them read it."
-        }
-      ]
-    },
-    {
-      "id": "scene-5-siapa-baca-siapa",
-      "name": "Scene 5 — Siapa Baca Siapa?",
-      "fromFrame": 957,
-      "durationFrames": 171,
-      "environment": "StadiumApp",
-      "lines": [
+        },
         {
           "id": "e9_11",
           "speaker": "coach",

@@ -11,12 +11,11 @@ export const ALL_LINES = SCENES.flatMap((scene) => (scene.lines || []).map((line
   translation: line.en,
   narration: line.type === 'narration' || line.type === 'narrator',
 })));
-export const HOOK = script.overlays.hook;
 export const BEATS = script.beats;
 export const SCORES = [
   script.overlays.scoreFirst,
   script.overlays.scoreEqual,
   script.overlays.scoreFinal,
 ];
-export const OUTRO = script.overlays.outroCard;
+export const FULL_TIME = script.overlays.fullTime;
 export const isTalking = (frame) => ALL_LINES.some((line) => frame >= line.fromFrame && frame <= line.toFrame);
