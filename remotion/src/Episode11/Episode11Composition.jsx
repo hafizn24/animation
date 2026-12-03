@@ -2,17 +2,19 @@ import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Scene3D } from '../components/Scene3D.jsx';
 import { SafeArea } from '../components/SafeArea.jsx';
-import { Episode5Subtitles } from '../Episode5/components/Episode5Subtitles.jsx';
 import { HookTitleE5 } from '../Episode5/components/HookTitleE5.jsx';
+import { Episode11Subtitles } from './components/Episode11Subtitles.jsx';
 import { cutFlashEnvelope } from '../presets/index.js';
 import { createLockerRoomScene } from './scenes/lockerRoomScene.js';
 import {
   ALL_LINES,
+  AUDIO_BEDS,
   BEATS,
   END_CARD,
   HOOK,
+  SFX_CUES,
   TOTAL_FRAMES,
-  DEFAULT_TAIL_BUFFER,
+  activeLineAt,
   isTalking,
 } from './timings.js';
 
@@ -61,13 +63,18 @@ export const Episode11Composition = () => {
   const talkingCoach = isTalking(frame, 'coach');
   const talkingAzam = isTalking(frame, 'azam');
   const talkingRizal = isTalking(frame, 'rizal');
+  const activeLine = activeLineAt(frame);
 
-  const activeLine = ALL_LINES.find((line) => frame >= line.fromFrame && frame <= line.toFrame);
-  const bgmVolume = (f) => {
-    // Drop music bed during the 0.5s midpoint reaction beat (379-394) and end card.
-    if (f >= BEATS.reactionBeatOne && f < BEATS.midpointDrop) return 0.01;
-    if (f >= BEATS.endCard) return 0.0;
-    return 0.12;
+  const room = AUDIO_BEDS.roomTone;
+  const tension = AUDIO_BEDS.tension;
+  const roomVolume = (f) => interpolate(f, [BEATS.endCard - 12, BEATS.endCard], [room.volume, 0], clampOpts);
+  const tensionVolume = (f) => {
+    if (f < tension.enterFrame || f >= BEATS.endCard) return 0;
+    const enter = interpolate(f, [tension.enterFrame, tension.enterFrame + 20], [0, tension.volume], clampOpts);
+    const swell = interpolate(f, [tension.swellFrame, tension.swellFrame + 24], [1, 1.35], clampOpts);
+    // Duck under every dialogue line; breathe on the narration/silent beats.
+    const duck = activeLineAt(f) && !activeLineAt(f).isNarration ? 0.42 : 1;
+    return enter * swell * duck;
   };
 
   return (
@@ -80,22 +87,23 @@ export const Episode11Composition = () => {
           talkingRizal={talkingRizal}
         />
       </Sequence>
+      {/* SafeArea draws the vignette/gradients but ignores children — overlays
+          must be siblings, not nested inside it. */}
+      <SafeArea />
 
       <Sequence from={0} durationInFrames={HOOK.toFrame}>
-        <SafeArea>
-          <HookTitleE5 title={HOOK.title} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
-        </SafeArea>
+        <HookTitleE5 title={HOOK.title} fromFrame={HOOK.fromFrame} toFrame={HOOK.toFrame} />
       </Sequence>
 
       {activeLine && (
-        <SafeArea>
-          <Episode5Subtitles
-            text={activeLine.text}
-            en={activeLine.en}
-            speaker={activeLine.isNarration ? null : activeLine.speakerLabel}
-            isNarration={activeLine.isNarration}
-          />
-        </SafeArea>
+        <Episode11Subtitles
+          text={activeLine.text}
+          en={activeLine.en}
+          speaker={activeLine.isNarration ? null : activeLine.speakerLabel}
+          isNarration={activeLine.isNarration}
+          fromFrame={activeLine.fromFrame}
+          toFrame={activeLine.toFrame}
+        />
       )}
 
       <CutFlash />
@@ -104,13 +112,27 @@ export const Episode11Composition = () => {
         <EndCard />
       </Sequence>
 
-      <Audio src={staticFile('audio/bgm/locker-room.wav')} volume={bgmVolume} loop />
+      {/* Room tone at 0.08 + tension bed at 0.14 (ducked under dialogue, swelling
+          on the stadium line, cut as the card snaps to black). */}
+      <Audio src={staticFile(`audio/${room.directory}/${room.file}`)} volume={roomVolume} loop />
+      <Audio src={staticFile(`audio/${tension.directory}/${tension.file}`)} volume={tensionVolume} loop />
 
+      {/* Frame-0 transient, marker taps, cloth foley, bench shift and the
+          percussive resolution — all timed from audio-script.json. */}
+      {SFX_CUES.map((cue, index) => (
+        <Sequence key={`${cue.frame}-${cue.file}-${index}`} from={cue.frame} durationInFrames={45}>
+          <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume} />
+        </Sequence>
+      ))}
+
+      {/* Real measured clip lengths + a mandatory 6-frame (0.2s) tail. No
+          overlap tricks: the 'bola tu' -> 'Itu sekali' hand-off uses the
+          natural decay baked into the generated clips. */}
       {ALL_LINES.map((line) => (
         <Sequence
           key={line.id}
           from={line.fromFrame}
-          durationInFrames={line.audioFrames + (line.tailBufferFrames ?? DEFAULT_TAIL_BUFFER)}
+          durationInFrames={line.audioFrames + line.tailBufferFrames}
         >
           <Audio src={staticFile(`audio/tts/${line.id}.mp3`)} volume={1.0} />
         </Sequence>

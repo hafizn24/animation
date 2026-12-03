@@ -259,22 +259,25 @@ MANIFEST = [
     ("e10_14", "coach", 1196, 1284, "Diorang bukan lawan biasa. Lepas ni, kita kena bersedia."),
 
     # Episode 11 — Nombor Tujuh (Bottle Episode: Locker Room)
-    ("e11_01", "coach", 0, 75, "Minggu lepas nasib je ke, Azam?"),
-    ("e11_02", "azam", 80, 165, "Gaji lima ringgit pun dah cukup, Coach."),
-    ("e11_03", "coach", 170, 275, "Sungai Bunyi bukan Padang Lalang. Diorang aim kau."),
-    ("e11_04", "azam", 280, 355, "Aim saya? Saya defender je, Coach."),
-    ("e11_05", "coach", 360, 445, "Sebab tu diorang target bahagian kanan kita."),
-    ("e11_06", "narrator11", 450, 515, "Satu silap, habis semua."),
-    ("e11_07", "coach", 530, 610, "Hari ni takde siapa cover kau."),
-    ("e11_08", "azam", 615, 700, "Tapi minggu lepas saya block bola tu."),
-    ("e11_09", "coach", 705, 810, "Itu sekali. Sungai Bunyi lari sembilan puluh minit."),
-    ("e11_10", "narrator11", 815, 900, "Kali ni, takde ruang untuk alasan."),
-    ("e11_11", "azam", 905, 965, "Kalau saya gagal?"),
-    ("e11_12", "coach", 970, 1055, "Kita kalah lagi. Tiga mata lagi hilang."),
-    ("e11_13", "coach", 1060, 1145, "Dan stadium ni makin dekat kena tarik."),
-    ("e11_14", "azam", 1150, 1225, "Bagi saya nombor tujuh tu, Coach."),
-    ("e11_15", "azam", 1230, 1310, "Saya jaga bahagian kanan sampai habis."),
-    ("e11_16", "rizal", 1315, 1410, "Nombor tujuh memang kau punya. Jangan bocor je."),
+    # Frames mirror episodes/episode-11/audio-script.json (NOT the old 1410f draft).
+    # "aim" is spelled "eym" for the TTS engine only: Malay voices read "aim" as
+    # "a-im". Subtitles keep the real word "aim" from audio-script.json.
+    ("e11_01", "coach", 0, 50, "Minggu lepas nasib je ke, Azam?"),
+    ("e11_02", "azam", 54, 120, "Gaji lima ringgit pun dah cukup, Coach."),
+    ("e11_03", "coach", 124, 203, "Sungai Bunyi bukan Padang Lalang. Diorang eym kau."),
+    ("e11_04", "azam", 207, 266, "Eym saya? Saya defender je, Coach."),
+    ("e11_05", "coach", 270, 325, "Sebab tu diorang target bahagian kanan kita."),
+    ("e11_06", "narrator11", 329, 379, "Satu silap, habis semua."),
+    ("e11_07", "coach", 394, 436, "Hari ni takde siapa cover kau."),
+    ("e11_08", "azam", 441, 501, "Tapi minggu lepas saya block bola tu."),
+    ("e11_09", "coach", 505, 581, "Itu sekali. Sungai Bunyi lari sembilan puluh minit."),
+    ("e11_10", "narrator11", 585, 636, "Kali ni, takde ruang untuk alasan."),
+    ("e11_11", "azam", 640, 689, "Kalau saya gagal?"),
+    ("e11_12", "coach", 694, 757, "Kita kalah lagi. Tiga mata lagi hilang."),
+    ("e11_13", "coach", 761, 813, "Dan stadium ni makin dekat kena tarik."),
+    ("e11_14", "azam", 818, 875, "Bagi saya nombor tujuh tu, Coach."),
+    ("e11_15", "azam", 879, 945, "Saya jaga bahagian kanan sampai habis."),
+    ("e11_16", "rizal", 950, 1034, "Nombor tujuh memang kau punya. Jangan bocor je."),
 ]
 
 
@@ -451,7 +454,11 @@ def main():
             # e10_11 ("-gu") and e10_14 ("-a") end on a hard cut. Relax their
             # tail from 120ms to 300ms so the final consonant decays inside a
             # real silence pad instead of the frame boundary.
-            tail_pad = 0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
+            # Episode 11 needs a 0.22s (~7-frame) tail: "bola tu", "hilang" and
+            # "kena tarik" used to end on a hard sample edge at 120ms.
+            tail_pad = 0.22 if name.startswith("e11_") else (
+                0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
+            )
             normalize_e8(raw, final, pitch, tail_pad=tail_pad)
             length = duration(final)
             flag = "NATURAL+PAD"

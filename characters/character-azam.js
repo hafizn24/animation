@@ -252,10 +252,21 @@ export class AzamApp extends BaseCharacterApp {
     frontPanel.position.set(0, 0.06, 0.255);
     torsoGroup.add(frontPanel);
 
-    const collar = this.createOutlinedMesh(new THREE.TorusGeometry(0.15, 0.032, 16, 28), this.materials.white, 0.035);
-    collar.position.set(0, 0.41, 0.01);
+    // Collar seam: the BackSide outline hull used to poke tiny black triangles
+    // through the white torus (z-fighting at 00:00/00:11). Thin the hull, lift
+    // the collar 0.004 units clear of the upper chest and push the hull back
+    // with polygonOffset — no visible outline change elsewhere on the kit.
+    const collar = this.createOutlinedMesh(new THREE.TorusGeometry(0.15, 0.032, 16, 28), this.materials.white, 0.02);
+    collar.position.set(0, 0.414, 0.014);
     collar.rotation.x = Math.PI / 2 + 0.08;
-    collar.scale.set(1.05, 0.95, 1);
+    collar.scale.set(1.045, 0.945, 1);
+    collar.children.forEach((child) => {
+      if (child.material?.side === THREE.BackSide) {
+        child.material.polygonOffset = true;
+        child.material.polygonOffsetFactor = 1;
+        child.material.polygonOffsetUnits = 1;
+      }
+    });
     torsoGroup.add(collar);
     group.add(torsoGroup);
 

@@ -19,7 +19,8 @@
     "render:ep7": "remotion render src/index.js Episode7 out/episode-7.mp4 --gl=angle --codec=h264",
     "render:ep8": "remotion render src/index.js Episode8 out/episode-8.mp4 --gl=angle --codec=h264",
     "render:ep9": "remotion render src/index.js Episode9 out/episode-9.mp4 --gl=angle --codec=h264",
-    "render:ep10": "remotion render src/index.js Episode10 out/episode-10.mp4 --gl=angle --codec=h264"
+    "render:ep10": "remotion render src/index.js Episode10 out/episode-10.mp4 --gl=angle --codec=h264",
+    "render:ep11": "remotion render src/index.js Episode11 out/episode-11.mp4 --gl=angle --codec=h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

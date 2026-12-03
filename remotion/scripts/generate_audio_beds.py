@@ -355,6 +355,91 @@ def locker_tone(seconds=14.0):
     return out
 
 
+def locker_thud(seconds=0.9):
+    """Episode 11 frame-0 transient: locker door slams, latch rattles."""
+    rnd = random.Random(601)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        body = math.sin(TAU * 64 * t - t * 18) * math.exp(-t * 15) * 0.85
+        metal = rnd.uniform(-1, 1) * math.exp(-t * 55) * 0.28
+        ring = math.sin(TAU * 430 * t) * math.exp(-t * 26) * 0.12
+        out.append((body + metal + ring) * 0.9)
+    return out
+
+
+def marker_tap(seconds=0.5):
+    """Episode 11 whiteboard marker taps twice on the right-flank diagram."""
+    rnd = random.Random(613)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        sample = 0.0
+        for at in (0.0, 0.17):
+            local = t - at
+            if local < 0:
+                continue
+            click = rnd.uniform(-1, 1) * math.exp(-local * 130) * 0.3
+            tick = math.sin(TAU * 1150 * local) * math.exp(-local * 90) * 0.45
+            sample += click + tick
+        out.append(sample * 0.8)
+    return out
+
+
+def cloth_rustle(seconds=0.55):
+    """Episode 11 arm-gesture foley: high-passed cloth movement."""
+    rnd = random.Random(617)
+    prev = 0.0
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        env = math.sin(math.pi * min(1.0, t / seconds)) ** 1.2
+        noise = rnd.uniform(-1, 1)
+        high = noise - prev * 0.86
+        prev = noise
+        out.append(high * env * 0.35)
+    return out
+
+
+def bench_shift(seconds=0.8):
+    """Episode 11: Rizal steps in and a teammate shifts on the bench."""
+    rnd = random.Random(631)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        scrape = rnd.uniform(-1, 1) * math.exp(-t * 9) * 0.22
+        wood = math.sin(TAU * 118 * t) * math.exp(-t * 19) * 0.4
+        step = math.sin(TAU * 88 * max(0.0, t - 0.24)) * math.exp(-max(0.0, t - 0.24) * 28) * 0.32
+        out.append((wood + scrape + step) * 0.8)
+    return out
+
+
+def impact_hit(seconds=1.5):
+    """Episode 11: sharp percussive hit resolving the tension into the title card."""
+    rnd = random.Random(647)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        crack = rnd.uniform(-1, 1) * math.exp(-t * 42) * 0.4
+        sub = math.sin(TAU * 46 * t - t * 10) * math.exp(-t * 5) * 0.8
+        body = math.sin(TAU * 92 * t) * math.exp(-t * 12) * 0.35
+        out.append((sub + body + crack) * 0.85)
+    return out
+
+
+def tension_pulse(seconds=14.0):
+    """Episode 11 minimalist low synth pulse + heartbeat under the confrontation."""
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        phase = (t % 1.2) / 1.2
+        beat = math.exp(-phase * 16) + 0.55 * math.exp(-((phase - 0.28) % 1) * 16)
+        bass = math.sin(TAU * 55 * t) * 0.5 + math.sin(TAU * 82.4 * t) * 0.3
+        air = math.sin(TAU * 164.8 * t) * 0.06 * (0.5 + 0.5 * math.sin(TAU * 0.11 * t))
+        out.append((bass * 0.5 + air + beat * 0.22) * 0.42)
+    return out
+
+
 def main():
     write_wav(SFX_DIR / "stamp.wav", stamp())
     write_wav(SFX_DIR / "paper.wav", paper())
@@ -388,6 +473,16 @@ def main():
     write_wav(SFX_DIR / "footsteps.wav", footsteps())
     write_wav(SFX_DIR / "block.wav", block())
     write_wav(BGM_DIR / "locker-room.wav", locker_tone())
+
+    # Episode 11 — bottle-episode foley, frame-0 transient, tension underscore
+    # and the percussive resolution into the black title card. Additive: the
+    # Episode 1-10 beds above keep their deterministic content.
+    write_wav(SFX_DIR / "locker-thud.wav", locker_thud())
+    write_wav(SFX_DIR / "marker-tap.wav", marker_tap())
+    write_wav(SFX_DIR / "cloth-rustle.wav", cloth_rustle())
+    write_wav(SFX_DIR / "bench-shift.wav", bench_shift())
+    write_wav(SFX_DIR / "impact-hit.wav", impact_hit())
+    write_wav(BGM_DIR / "tension-pulse.wav", tension_pulse())
     print("Wrote SFX and BGM beds to public/audio/sfx and public/audio/bgm")
 
 
