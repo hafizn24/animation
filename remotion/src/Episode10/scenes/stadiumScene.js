@@ -147,17 +147,18 @@ const slideLunge = ({ from = 0, to = 20 }) => (context) => {
   if (torso) setPart(torso, beatBase(torso, 'slide'), -0.35 * e, 0, 0);
 };
 
-/** Azam's interception: boot across the pass, then the forward release. */
+/** Azam's interception: one boot across the pass, plant cleat nailed to y=0. */
 const blockLunge = ({ at, duration = 18 }) => (context) => {
   const d = context.frame - at;
   if (d < -4 || d > duration) return;
   const block = Math.sin(Math.PI * clamp((d + 4) / 14, 0, 1));
   const pass = d > 10 ? Math.sin(Math.PI * clamp((d - 10) / (duration - 10), 0, 1)) : 0;
   const boot = findBodyPart(context.parts, RIGHT_LEG);
-  const plant = findBodyPart(context.parts, LEFT_LEG);
   const torso = findBodyPart(context.parts, TORSO);
-  if (boot) setPart(boot, beatBase(boot, 'block'), 0.9 * block + 0.75 * pass, 0, 0);
-  if (plant) setPart(plant, beatBase(plant, 'block'), -0.35 * block, 0, 0);
+  // The left leg is deliberately left at baseline: its cleat stays at turf
+  // level while the right boot steps across the passing lane. No rig lift is
+  // applied in onFrame either, so Azam never floats at the contact frame.
+  if (boot) setPart(boot, beatBase(boot, 'block'), 0.78 * block + 0.55 * pass, 0, 0);
   if (torso) setPart(torso, beatBase(torso, 'block'), -0.28 * block, 0, 0);
 };
 
@@ -449,8 +450,9 @@ const CONFIG = {
       if (frame < ALL_LINES[10].fromFrame) return {
         coach: P(COACH_AT[0], COACH_AT[2], Math.PI / 2),
         azam: P(-1, -38.2, 0.3), rizal: P(-0.4, -33, -Math.PI / 2),
-        // Opponent runs off the sightline so Azam, not his back, owns the shot.
-        padangPlayer: P(4.5, -40.0, Math.PI), padangWinger: P(5.5, -34.5, Math.PI),
+        // One red/green attacker stays inside the 3/4 shot, 1.3-1.6m from
+        // Azam, driving the pass forward into the blocking boot.
+        padangPlayer: P(0.0, -39.3, -0.46), padangWinger: P(5.5, -34.5, Math.PI),
         buluhRunner: P(-6, -36, 0.2), buluhKeeper: P(0, -48.5, 0),
         padangKeeper: P(0, 48.5, Math.PI),
       };
@@ -478,13 +480,20 @@ const CONFIG = {
       };
     },
     moves: [
-      { name: 'padangPlayer', keys: [[738, [1.2, -46]], [770, [1.4, -48]], [785, [4.5, -40.0]], [905, [-2, 38]], [988, [-1.0, -28.8]]] },
+      // The cut at 780 hides the sprint into the interception lane. From there
+      // the attacker drives a short pass from his boot into Azam's block.
+      { name: 'padangPlayer', keys: [[738, [1.2, -46]], [770, [1.4, -48]], [779, [1.4, -48]], [780, [0.15, -39.6]], [785, [0.0, -39.3]], [800, [0.2, -37.2]], [805, [0.3, -36.6]], [905, [-2, 38]], [988, [-1.0, -28.8]]] },
       { name: 'rizal', keys: [[738, [-8, -34]], [785, [-0.4, -33]], [844, [-4, -30]], [905, [2.5, 42]], [988, [1.8, -30.0]]] },
       { name: 'azam', keys: [[738, [-3, -38]], [785, [-1, -38.2]], [844, [-4, -30]], [988, [0.5, -27.5]]] },
     ],
-    // Boot contact at 801, a crisp forward release by 806 — no slow roll.
+    // Contact at 785, deflected upfield and clear by 806 — no slow roll.
+    // Padang's short pass leaves the attacker's boot at 780, meets Azam's
+    // outstretched boot on the 785 contact frame (~2cm clear of the mesh), then
+    // deflects upfield into Buluh's counter lane. No foot-inside-ball clipping.
     ball: [[738, 1.2, -38, 0.14], [764, 1.4, -46, 0.5], [770, 1.5, -50.6, 0.82], [776, 1.5, -50.7, 0.16],
-      [785, -0.2, -38, 0.14], [795, -0.9, -35.0, 0.14], [801, -1.1, -34.2, 0.14], [806, 0.6, -28.0, 0.18],
+      [780, -0.12, -39.35, 0.30], [782, -0.35, -39.0, 0.27], [783, -0.50, -38.82, 0.25],
+      [785, -0.675, -38.375, 0.20], [786, -0.50, -38.30, 0.26], [787, -0.30, -38.0, 0.26],
+      [790, 0.0, -36.8, 0.22], [800, 0.2, -34.2, 0.16], [806, 0.6, -28.0, 0.18],
       [812, 0.9, -26.0, 0.14], [844, 0, -28, 0.14], [905, 2.5, 42, 0.14],
       [912, 2.5, 49, 0.8], [916, 2.5, 50.6, 0.85], [922, 2.5, 50.7, 0.16], [988, 0, 0, 0.14], [1082, 0, 0, 0.14]],
     ripples: [{ z: BULUH_GOAL, beats: [BEATS.padangGoalTwo] }, { z: PADANG_GOAL, beats: [BEATS.buluhEqualiserLate + 4] }],
@@ -546,7 +555,7 @@ const buildActors = (index) => {
       name: 'azam', Class: AzamApp, outfit: 'matchJersey', scale: 0.96,
       animate: combineActorPresets(
         athleticIdle({ phaseOffset: 1.9 }),
-        runDuring(index === 1 ? [[0, 45]] : index === 4 ? [[localBeat(BEATS.azamInterception, offset) - 4, localBeat(BEATS.azamInterception, offset) + 14]] : [],
+        runDuring(index === 1 ? [[0, 45]] : index === 4 ? [[localBeat(BEATS.azamInterception, offset) - 6, localBeat(BEATS.azamInterception, offset) - 1]] : [],
           { speed: 3.0, stride: 0.28, bob: 0.015, start: 0.4 }),
         // Cut at frame 45 lands on a live head snap, not a held back-of-head.
         index === 1 ? headTurn({ start: sec(BEATS.firstCut), duration: 0.22, angle: 0.32, hold: 0.35, returnDuration: 0.3 }) : null,
@@ -714,7 +723,7 @@ const buildStadiumDirector = (index) => (renderer, size) => {
           const e = 1 - smooth(clamp(Math.abs(frame - at) / 10, 0, 1));
           actor.rig.rotation.z = -0.46 * e;
           actor.rig.position.x += 0.32 * e;
-          actor.rig.position.y = 0.07 * e;
+          // No vertical lift here: the plant cleat stays on the turf at y=0.
         }
       }
 

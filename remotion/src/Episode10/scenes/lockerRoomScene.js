@@ -32,8 +32,11 @@ const win = (id) => {
 const COACH_AT = [5.6, 0, -1.2];
 // Foreground/midground edge: the two players face the coach, giving him
 // someone to address instead of an empty tactics-board corner.
-const RIZAL_AT = [4.19, 0, -1.50];
-const AZAM_AT = [4.99, 0, -2.39];
+// Pushed to the frame edges along the camera's lateral axis (right ≈ [-0.66,0,0.75]):
+// Azam 0.4m camera-left, Rizal 0.2m camera-right. Coach's full head and torso now
+// sit in the clear centre gap for the whole of e10_14.
+const RIZAL_AT = [4.06, 0, -1.35];
+const AZAM_AT = [5.25, 0, -2.69];
 
 const HOME = {
   coach: [...COACH_AT, -Math.PI / 2],

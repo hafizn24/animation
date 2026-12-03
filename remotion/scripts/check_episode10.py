@@ -38,6 +38,25 @@ def seconds(path):
     raise AssertionError(f"no PCM data in {path}")
 
 
+def trailing_silence(path, threshold=200, block=2205):
+    """Seconds of quiet at the very end of a clip (50ms blocks, 44100Hz mono)."""
+    pcm = path.with_suffix(".tail.raw")
+    subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error", "-i", str(path), "-f", "s16le",
+         "-acodec", "pcm_s16le", "-ar", "44100", "-ac", "1", str(pcm)],
+        check=True,
+    )
+    data = pcm.read_bytes()
+    pcm.unlink()
+    samples = len(data) // 2
+    last_loud = 0
+    for offset in range(0, samples, block):
+        chunk = data[offset * 2:(offset + block) * 2]
+        if max(abs(v) for v in struct.unpack(f"<{len(chunk) // 2}h", chunk)) > threshold:
+            last_loud = offset + block
+    return (samples - last_loud) / 44100
+
+
 def main():
     raw = SCRIPT.read_text(encoding="utf-8")
     script = json.loads(raw)
@@ -64,6 +83,18 @@ def main():
         if index:
             gap = (line["fromFrame"] - lines[index - 1]["toFrame"]) / fps
             assert 0.10 <= gap <= 0.22, f"gap before {line['id']} is {gap:.3f}s"
+
+    # Coach's two hardest landings must keep their real vocal decay. Only
+    # leading silence was trimmed at synthesis; a reverse/tail silenceremove
+    # would shave "-gu" and "-a" and fail this guard.
+    for line_id in ("e10_11", "e10_14"):
+        line = next(line for line in lines if line["id"] == line_id)
+        assert line.get("tailBufferFrames", 0) >= 8, f"{line_id} lost its sequence tail buffer"
+        tail = trailing_silence(TTS / f"{line_id}.mp3")
+        assert tail >= 0.25, f"{line_id} final vowel trimmed: only {tail:.3f}s of decay"
+        assert line["fromFrame"] + 4 + line["audioFrames"] + line["tailBufferFrames"] > line["toFrame"], (
+            f"{line_id} audio sequence ends before its subtitle"
+        )
 
     # Canonical distinct voices: the draft's narrator/azam voice_5 collision is gone.
     voices = {name: info["voice"] for name, info in script["cast"].items()}
