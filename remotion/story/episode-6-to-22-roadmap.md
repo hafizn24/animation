@@ -29,8 +29,8 @@ The tone is balanced: grassroots football comedy, dressing-room relationships, c
 | **7** | 12 Pasukan, Satu Impian | Introduce the expanded Division 5 and establish the scale of the challenge. Build anticipation around the other clubs without overwhelming the audience with exposition. | Confirm 12 clubs, 11 matchdays and one promotion place. The captaincy remains vacant. |
 | **8** | Perlawanan Pertama | Begin the official league campaign. Show nerves, a practical tactical plan and the difference between a friendly and a competitive fixture. | **Matchday 1 of 11.** Record the result and update the table consistently. |
 | **9** | Taktik Kena Baca! | The first defeat: Menara Gading have memorized the Azam→Rizal pass. A sharp halftime dressing-room argument turns into accountability after full time. | **Matchday 2 of 11.** Opponents are adapting to Buluh FC; Buluh lose 1–2 and Padang Lalang loom as Matchday 3. |
-| **10** | Musuh Mula Kenal | Establish the first meaningful rivalry with a club whose style or attitude clashes with Buluh FC. | **Matchday 3 of 11.** Give the opponent a recognizable identity; avoid making every rival arrogant in the same way. |
-| **11** | Nombor Tujuh | Put Azam under pressure. His confidence and RM5 salary joke should not make him instantly brilliant; let him earn trust through a clear defensive contribution. | **Matchday 4 of 11.** Develop Azam's role and the team's defensive chemistry. |
+| **10** | Musuh Mula Kenal | **Produced / rendered.** Establishes the first meaningful rivalry with a promoted Divisyen 6 grassroots club whose relentless pressing clashes with Buluh FC — fearless and sincere, not arrogant. | **Matchday 3 of 11 — played and recorded:** Buluh FC **2–2** Padang Lalang FC (`0–1`, `1–1`, `1–2`, `2–2`). Buluh exit P3, W0, D2, L1, GF4, GA5, GD−1, Pts2. Debt stays **RM326,500**; captaincy vacant; no armband; Azam #7, Rizal #10. Speaking opponent credited only as **PEMAIN PADANG** in the locked red/green kit. |
+| **11** | Nombor Tujuh | Put Azam under pressure. His confidence and RM5 salary joke should not make him instantly brilliant; let him earn trust through a clear defensive contribution. **Handoff from Ep 10:** his grounded block and outlet pass for the 2–2 equaliser are the first step — Matchday 4 tests whether that trust holds. | **Matchday 4 of 11** vs Sungai Bunyi FC. Develop Azam's role and the team's defensive chemistry; do not hand him the captaincy. |
 | **12** | Siapa Ketua? | Bring the vacant captaincy into the open. Players disagree on what leadership means; Boss and Coach should not appoint someone casually. | **Matchday 5 of 11.** Leadership is tested on the pitch; the armband remains unresolved unless the story earns a decision. |
 | **13** | Duit Tak Tunggu | Bring the debt back into the foreground through a bill, payment discussion or lawyer update. Kek Maju remains a supporter, not an unlimited source of money. | **Matchday 6 of 11.** Do not deduct the RM5,000 contribution again. Any new income or expense needs a stated source and amount. |
 | **14** | Separuh Musim, Separuh Harapan | Mid-season checkpoint. Show the league table, points gap and the team's honest assessment of its promotion chances. | **Matchday 7 of 11.** Make standings mathematically consistent with all recorded results. |
@@ -55,6 +55,16 @@ The tone is balanced: grassroots football comedy, dressing-room relationships, c
 | Azam | Defender / #7 / RM5 salary | Joined in Episode 5. Do not change position, number or salary without a story event. |
 | Captaincy | Vacant | No successor has been named on screen. |
 | Legal extension | Conditional | Stadium seizure frozen until the end of the Division 5 season, under written conditions. |
+
+### Recorded matchday results (production ledger)
+
+| Matchday | Fixture | Result | Buluh table after |
+|---|---|---|---|
+| 1 | Buluh FC vs Harimau Lembah FC | 1–1 | P1 W0 D1 L0 GF1 GA1 GD0 Pts1 |
+| 2 | Buluh FC vs Menara Gading FC | 1–2 | P2 W0 D1 L1 GF2 GA3 GD−1 Pts1 |
+| 3 | Buluh FC vs Padang Lalang FC | 2–2 | P3 W0 D2 L1 GF4 GA5 GD−1 Pts2 |
+
+Results do not change the ledger: the debt remains **RM326,500** after Matchday 3 (no sponsor, prize or payment was received). Matchday 4 is vs Sungai Bunyi FC; the captaincy stays vacant and no player wears an armband.
 
 ### Financial bookkeeping rules
 

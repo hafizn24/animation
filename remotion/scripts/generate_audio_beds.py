@@ -288,6 +288,73 @@ def triumph_bed(seconds=4.0):
     return out
 
 
+def slide_tackle(seconds=0.85):
+    """Episode 10 frame-0 transient: boot scrapes grass, then a solid thud."""
+    rnd = random.Random(503)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        scuff = rnd.uniform(-1, 1) * math.exp(-t * 9) * (0.25 + 0.75 * min(1.0, t / 0.06))
+        scuff *= max(0.0, 1.0 - (t - 0.45) / 0.4)
+        thud = math.sin(TAU * 82 * t - t * 26) * math.exp(-t * 16) * 0.8
+        dirt = rnd.uniform(-1, 1) * math.exp(-t * 26) * 0.32
+        out.append((thud + dirt + scuff * 0.5) * 0.9)
+    return out
+
+
+def footsteps(seconds=6.0, seed=509):
+    """Episode 10 looping grass-footfall bed for Padang's relentless press.
+
+    Irregular pairs (never a rigid march) so the loop feels like several
+    players chasing loose balls rather than one metronome.
+    """
+    rnd = random.Random(seed)
+    out = [0.0] * int(SR * seconds)
+    at = 0.06
+    side = 0
+    while at < seconds - 0.16:
+        start = int(at * SR)
+        weight = 0.55 + 0.45 * rnd.random()
+        for i in range(min(int(0.16 * SR), len(out) - start)):
+            t = i / SR
+            dirt = rnd.uniform(-1, 1) * math.exp(-t * 48) * 0.22
+            body = math.sin(TAU * (96 + side * 14) * t) * math.exp(-t * 24) * 0.5
+            out[start + i] += (body + dirt) * weight * (1 if side == 0 else -1) * 0.55
+        side = 1 - side
+        at += 0.27 + 0.13 * rnd.random()
+    return out
+
+
+def block(seconds=0.75):
+    """Episode 10 grounded body/ball block — a dull thump, not a hero hit."""
+    rnd = random.Random(521)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        thump = math.sin(TAU * 68 * t - t * 12) * math.exp(-t * 19) * 0.72
+        leather = math.sin(TAU * 168 * t) * math.exp(-t * 30) * 0.2
+        grit = rnd.uniform(-1, 1) * math.exp(-t * 40) * 0.18
+        out.append((thump + leather + grit) * 0.85)
+    return out
+
+
+def locker_tone(seconds=14.0):
+    """Episode 10 post-match dressing-room room tone: low hum + distant chatter.
+
+    Deliberately quiet and unmusical; the composition ducks it under e10_14
+    and fades it out into the silent black end card.
+    """
+    rnd = random.Random(541)
+    out = []
+    for i in range(int(SR * seconds)):
+        t = i / SR
+        hum = math.sin(TAU * 52 * t) * 0.16 + math.sin(TAU * 104 * t) * 0.04
+        air = math.sin(TAU * 196 * t) * 0.02 * (0.5 + 0.5 * math.sin(TAU * 0.07 * t))
+        murmur = rnd.uniform(-1, 1) * 0.012 * (0.6 + 0.4 * math.sin(TAU * 0.23 * t) ** 2)
+        out.append((hum + air + murmur) * 0.34)
+    return out
+
+
 def main():
     write_wav(SFX_DIR / "stamp.wav", stamp())
     write_wav(SFX_DIR / "paper.wav", paper())
@@ -313,6 +380,14 @@ def main():
     write_wav(BGM_DIR / "office.wav", office_bed())
     write_wav(SFX_DIR / "bass-hit.wav", bass_hit())
     write_wav(SFX_DIR / "pen-tap.wav", pen_tap())
+
+    # Episode 10 — frame-0 slide tackle, looping press footfalls, the grounded
+    # Azam interception block and a ducked post-match dressing-room room tone.
+    # Additive: none of the Episode 1-9 beds above are modified.
+    write_wav(SFX_DIR / "slide.wav", slide_tackle())
+    write_wav(SFX_DIR / "footsteps.wav", footsteps())
+    write_wav(SFX_DIR / "block.wav", block())
+    write_wav(BGM_DIR / "locker-room.wav", locker_tone())
     print("Wrote SFX and BGM beds to public/audio/sfx and public/audio/bgm")
 
 

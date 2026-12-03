@@ -1,8 +1,10 @@
-# Episode 10 — *Musuh Mula Kenal* (Story / production draft)
+# Episode 10 — *Musuh Mula Kenal* (COMPLETE / RENDERED)
 
-> **Status: INCOMPLETE — script-first foundation only.** This is a working story and dialogue draft. TTS has not been generated, clip durations have not been measured, and all frame positions in `audio-script.json` are provisional. Do not treat the timeline as render-ready.
+> **Status: COMPLETE / RENDERED.** TTS generated and measured, `audio-script.json` locked at 1,250 frames / 41.67s, composition built, stills QA'd, and `remotion/out/episode-10.mp4` rendered and verified (1080×1920, 30fps, H.264/AAC). No CTAs.
 >
 > Governed by [`PRODUCTION_RULES.md`](../../PRODUCTION_RULES.md), [`GROWTH_RULES.md`](../../GROWTH_RULES.md), and the [Episode 6–22 roadmap](../../remotion/story/episode-6-to-22-roadmap.md).
+
+**HOOK:** 0:00–0:02 — a red/green Padang Lalang player slides in to win a loose ball just ahead of Azam (#7), low tracking camera, already bright and moving. `DIORANG TAK GENTAR` spring-pops in the upper safe zone. First camera cut at frame 45 (1.5s) to a tight 3/4-front Azam reaction. No recap, no establishing shot, no CTA.
 
 **Working title:** *Musuh Mula Kenal*  
 **Match:** Matchday 3 of 11 — Buluh FC vs Padang Lalang FC  
@@ -20,6 +22,8 @@
 - Proposed 2–2 result takes Buluh to P3, W0, D2, L1, GF4, GA5, GD−1, Pts2.
 - Debt remains **RM326,500**. No new payment, prize or sponsor income is introduced.
 - Karim remains departed; captaincy remains vacant; no Buluh player wears an armband. Azam is #7; Rizal is #10.
+- **Voice map (Episode 10, resolved):** NARRATOR `voice_1` (episode-only `narrator10` generator key), JURULATIH `voice_2`, RIZAL `voice_3`, AZAM `voice_5` (canonical), PEMAIN PADANG `voice_4`. The collision between the draft's two `voice_5` speakers is gone; Episodes 1–9 keep their original narrator voice.
+- **Scene 4 → 5 transition:** `e10_13` (full-time whistle, `FULL TIME  BULUH FC 2 - 2 PADANG LALANG FC`) stays on the pitch and resolves at frame 1078; the LockerRoomApp cut lands on `e10_14` at frame 1082. The HUD never overlaps Coach's dressing-room dialogue, and the room tone ducks under his line before fading to the black end card.
 
 ## Hook (0:00–0:02)
 
@@ -53,6 +57,16 @@ Frame 0 is already bright and moving: a Padang Lalang player slides in to win a 
 | 13 | NARRATOR | “Dua-dua tak mengalah. Wisel tamat — dua sama.” | “Neither side gives in. The whistle goes — two apiece.” |
 | 14 | JURULATIH | “Diorang bukan lawan biasa. Lepas ni, kita kena bersedia.” | “They're no ordinary opponents. We need to be ready next time.” |
 
+## Line-to-scene map (matches `audio-script.json` exactly)
+
+| Scene id | Environment | Lines |
+|---|---|---|
+| `scene-1-tak-bagi-ruang` | StadiumApp | `e10_01` NARRATOR, `e10_02` AZAM, `e10_03` PEMAIN PADANG |
+| `scene-2-cara-padang` | StadiumApp | `e10_04` NARRATOR, `e10_05` JURULATIH, `e10_06` RIZAL |
+| `scene-3-dua-sama` | StadiumApp | `e10_07` NARRATOR, `e10_08` PEMAIN PADANG, `e10_09` AZAM |
+| `scene-4-satu-lagi-larian` | StadiumApp | `e10_10` NARRATOR, `e10_11` JURULATIH, `e10_12` RIZAL, `e10_13` NARRATOR (full-time) |
+| `scene-5-bukan-lawan-biasa` | LockerRoomApp | `e10_14` JURULATIH |
+
 ## Scene / visual plan
 
 ### Scene 1 — *Tak Bagi Ruang* | StadiumApp
@@ -61,34 +75,34 @@ Frame 0 is already bright and moving: a Padang Lalang player slides in to win a 
 - Keep dialogue shots steady and 3/4-front; no repeated static angle.
 
 ### Scene 2 — *Cara Padang* | StadiumApp
-- Show the Padang player's grassroots kit and determined body language. Avoid expensive-club visual tropes.
-- Opponent speaks without a name or captain designation.
-- Buluh players are forced into rushed touches; the camera follows the press.
+- Buluh players are forced into rushed touches; the camera follows the relentless red/green press.
+- Coach calls from the touchline not to match the frantic tempo (`e10_05`); Rizal feels the pressure and says even the keeper can't breathe (`e10_06`).
+- Never repeat a static angle back-to-back: press tracking → touchline 3/4 → pressured pitch/keeper shot.
 
-### Scene 3 — *Jangan Ikut Rentak* | StadiumApp
-- Coach calls from the touchline; Rizal reacts to the pressure.
-- Show Padang's first goal and Buluh's equaliser as clear, readable match beats. Score HUD must sync to the final measured audio / animation frames.
+### Scene 3 — *Dua Sama* | StadiumApp
+- Padang's `0–1` opener and Buluh's `1–1` equaliser are clear, readable beats inside `e10_07`, synced to the measured in-clause pause (0–1 at frame 546, 1–1 at frame 572).
+- A determined PEMAIN PADANG rallies (`e10_08`), then Azam (#7) communicates defensively and points cover for Rizal (`e10_09`).
 
 ### Scene 4 — *Satu Lagi Larian* | StadiumApp
 - Padang take the lead again. Azam blocks/intercepts the next attack with a grounded, believable defensive action.
-- Azam's first touch after the block starts the counter. Coach calls for the early pass; Rizal finishes the move.
-- Show the 2–2 equaliser and a brief full-time HUD.
+- Azam's first touch after the block starts the counter. Coach calls for the early pass; Rizal finishes the move for `2–2` (frame 912).
+- `e10_13` plays on the pitch over the full-time whistle: `FULL TIME / BULUH FC 2 - 2 PADANG LALANG FC` at frame 1040, cleared by 1078 before the cut inside.
 
 ### Scene 5 — *Bukan Lawan Biasa* | LockerRoomApp
 - Post-match dressing-room reaction. No celebration as if Buluh won; the draw is a hard-earned point.
-- Coach acknowledges Padang's identity and signals that the team must prepare properly.
-- End on the coach's final line, then black title card: `Buluh FC / EPISOD 10`.
+- Steady 3/4-front shot of Coach delivering `e10_14` — he acknowledges Padang's identity and signals that the team must prepare properly. Room tone is ducked under the line.
+- End on the coach's final line, then a clean black title card: `Buluh FC / EPISOD 10` (frames 1186–1250). Zero CTAs.
 
-## Production checklist — intentionally pending
+## Production checklist — complete
 
-- [ ] Confirm / revise the proposed 2–2 result and exact goal sequence.
-- [ ] Finalise dialogue and English translations.
-- [ ] Generate TTS clips using the project's voice map.
-- [ ] Measure every clip with ffmpeg; trim leading silence and preserve the real audio tail.
-- [ ] Replace provisional frame timings in `audio-script.json` with measured timings.
-- [ ] Build the Remotion composition and scene directors only after the audio script is locked.
-- [ ] Register Episode 10 in `remotion/src/Root.jsx`.
-- [ ] Render and inspect hook, every cut, score changes, subtitles, final line and title card.
-- [ ] Run project tests / build and verify the final MP4.
+- [x] Confirm the 2–2 result and exact goal sequence (`0–1`, `1–1`, `1–2`, `2–2`).
+- [x] Finalise dialogue and English translations (14 casual Malay lines, dual subtitles).
+- [x] Generate TTS clips with the project's voice map — distinct narrator / Azam voices.
+- [x] Measure every clip with ffmpeg; trim leading silence, preserve the real consonant tail.
+- [x] Replace provisional frame timings in `audio-script.json` with measured timings (locked).
+- [x] Build the five Remotion scene directors and master composition after locking audio.
+- [x] Register Episode 10 in `remotion/src/Root.jsx` (1080×1920, 30fps, 1,250 frames).
+- [x] Render and inspect hook, every cut, four score HUD flips, FULL TIME card, subtitles, locker room and title card.
+- [x] Run `node test.mjs`, `check_episode8_fixes.py`, `check_episode9.py`, `check_episode10.py`; verify the final MP4 streams, duration and loudness.
 
-**Important:** No Episode 10 composition, TTS assets, timing module, or rendered video is included in this commit. This commit establishes the story/script starting point only.
+**Delivery:** `remotion/out/episode-10.mp4` — 1,250 frames @ 30fps (41.69s container), 1080×1920 9:16, H.264 High / AAC stereo, integrated loudness −17.8 LUFS, true peak 0.1 dBFS. Debt stays **RM326,500**; captaincy vacant; no armband; no CTA.

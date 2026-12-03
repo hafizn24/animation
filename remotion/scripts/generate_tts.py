@@ -41,6 +41,11 @@ VOICES = {
     "teammate2": "voice_1",
     # Episode 9 — Menara Gading captain: distinct measured, tactical voice.
     "gading": "voice_4",
+    # Episode 10 — separate narrator key so Azam keeps his canonical voice_5
+    # without the two ever colliding on adjacent lines. The global `narrator`
+    # (voice_5) is left untouched for Episodes 1-9.
+    "narrator10": "voice_1",
+    "padangPlayer": "voice_4",
 }
 
 VOICE_STYLE = {
@@ -56,6 +61,8 @@ VOICE_STYLE = {
     "teammate1": {"speed": 1.06, "pitch": 1.05},
     "teammate2": {"speed": 1.08, "pitch": 1.05},
     "gading": {"speed": 0.98, "pitch": 0.94},
+    "narrator10": {"speed": 1.0, "pitch": 1.0},
+    "padangPlayer": {"speed": 1.0, "pitch": 1.0},
 }
 
 # Episode 5 is generated at natural speed only. No fit-to-budget pass and no
@@ -97,6 +104,16 @@ E9_NATURAL_SPEEDS = {
     "rizal": 1.15,
     "azam": 1.18,
     "gading": 1.12,
+}
+
+# Episode 10 — snappy presentation-speech speeds applied at synthesis time.
+# narrator10 uses voice_1 so it never collides with Azam's canonical voice_5.
+E10_NATURAL_SPEEDS = {
+    "narrator10": 1.15,
+    "coach": 1.14,
+    "rizal": 1.14,
+    "azam": 1.16,
+    "padangPlayer": 1.12,
 }
 
 MANIFEST = [
@@ -221,6 +238,23 @@ MANIFEST = [
     ("e9_10", "azam", 941, 1034, "Salah aku, Coach. Hantaran aku senang sangat diorang nak agak."),
     ("e9_11", "coach", 1038, 1135, "Minggu depan lawan Padang Lalang. Budak-budak tu jenis hati kering."),
     ("e9_12", "narrator", 1139, 1244, "Taktik dah bocor, moral tengah koyak. Macam mana nak hidup minggu depan?"),
+    # Episode 10 — Matchday 3 vs Padang Lalang FC. The `budget` columns are
+    # provisional editorial slots only: E10 uses the natural-speed path and the
+    # composition re-locks every frame to the measured clip length below.
+    ("e10_01", "narrator10", 0, 84, "Baru mula, Padang Lalang dah rempuh. Diorang tak tunggu kita."),
+    ("e10_02", "azam", 90, 158, "Weh, laju gila budak ni!"),
+    ("e10_03", "padangPlayer", 164, 246, "Kami tak pandai simpan bola lama. Kami kejar sampai dapat."),
+    ("e10_04", "narrator10", 252, 344, "Bukan main cantik. Tapi setiap bola, diorang lawan."),
+    ("e10_05", "coach", 350, 433, "Jangan ikut rentak diorang! Buka ruang, jangan panik!"),
+    ("e10_06", "rizal", 439, 521, "Coach, diorang tekan sampai keeper pun tak sempat tarik nafas!"),
+    ("e10_07", "narrator10", 527, 616, "Padang curi gol dulu. Buluh balas, satu sama."),
+    ("e10_08", "padangPlayer", 622, 698, "Satu gol tak cukup. Kita jalan lagi!"),
+    ("e10_09", "azam", 704, 785, "Aku cover sini! Rizal, gerak!"),
+    ("e10_10", "narrator10", 791, 902, "Padang mendahului lagi. Azam tahan serangan, Buluh terus mara."),
+    ("e10_11", "coach", 908, 988, "Sekarang! Hantar awal, jangan tunggu!"),
+    ("e10_12", "rizal", 994, 1085, "Dapat! Kali ni kita tak bagi bola tu lepas!"),
+    ("e10_13", "narrator10", 1091, 1190, "Dua-dua tak mengalah. Wisel tamat — dua sama."),
+    ("e10_14", "coach", 1196, 1284, "Diorang bukan lawan biasa. Lepas ni, kita kena bersedia."),
 ]
 
 
@@ -381,15 +415,22 @@ def main():
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
             continue
 
-        if name.startswith(("e8_", "e9_")):
-            # Episodes 8/9 keep the full spoken tail: leading silence only +
-            # 300ms tail pad. No areverse/silenceremove/-ss pass — those cut
+        if name.startswith(("e8_", "e9_", "e10_")):
+            # Episodes 8/9/10 keep the full spoken tail: leading silence only +
+            # a real silence pad. No areverse/silenceremove/-ss pass — those cut
             # the final -ng/-h/-k consonant (the bug that clipped e8_04/05/07).
-            is_e9 = name.startswith("e9_")
-            speeds = E9_NATURAL_SPEEDS if is_e9 else E8_NATURAL_SPEEDS
+            speeds = (
+                E10_NATURAL_SPEEDS if name.startswith("e10_")
+                else E9_NATURAL_SPEEDS if name.startswith("e9_")
+                else E8_NATURAL_SPEEDS
+            )
             speed = speeds.get(speaker, 1.0)
             synthesize(key, text, VOICES[speaker], speed, raw)
-            normalize_e8(raw, final, pitch, tail_pad=0.12 if is_e9 else 0.3)
+            # e10_11 ("-gu") and e10_14 ("-a") end on a hard cut. Relax their
+            # tail from 120ms to 300ms so the final consonant decays inside a
+            # real silence pad instead of the frame boundary.
+            tail_pad = 0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
+            normalize_e8(raw, final, pitch, tail_pad=tail_pad)
             length = duration(final)
             flag = "NATURAL+PAD"
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")

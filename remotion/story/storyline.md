@@ -125,5 +125,14 @@ Episodes 1–5 are the established backstory and remain described in their origi
 | 6 hours | — | — | — | — |
 | 7 days | — | — | — | — |
 
+### Episode 10 — *Musuh Mula Kenal* (Published)
+- **Status:** Produced — `remotion/src/Episode10/`; 1,250 frames / 41.67s @ 30fps, 1080×1920. `episodes/episode-10/audio-script.json` locked; final MP4 verified.
+- **Context:** Matchday 3 of 11. Pays off Episode 9's cliffhanger immediately: the opening frame is a red/green Padang Lalang player sliding in ahead of Azam (#7), with the `DIORANG TAK GENTAR` hook. They are a promoted Divisyen 6 grassroots side — fearless and sincere, not arrogant villains. The speaking opponent is credited only as **PEMAIN PADANG** (no invented name, no captain armband).
+- **Key Events:** Padang's relentless press forces rushed Buluh touches and a keeper under pressure; Coach tells the side not to copy their frantic tempo. Padang score first, Buluh equalise (`0–1`, `1–1`), Padang go ahead again (`1–2`), then Azam makes a grounded defensive block and starts the counter. Rizal (#10) finishes for `2–2`. The whistle goes, both sides accept a hard-earned point, and Coach acknowledges they are no ordinary opponents.
+- **Result / table:** **Buluh FC 2–2 Padang Lalang FC.** Buluh: P3, W0, D2, L1, GF4, GA5, GD−1, Pts2. Padang Lalang: P1, W0, D1, L0, GF2, GA2, GD0, Pts1.
+- **Azam's step-up:** His first genuinely defensive contribution — a believable block plus the first pass of the equaliser, not an instant transformation into a star. Payoff for Episode 11 (*Nombor Tujuh*), where his role and the defensive chemistry are tested further.
+- **Continuity:** Debt unchanged at **RM326,500**; no sponsor, prize or payment income; wage costs still −35%; stadium seizure still frozen until season end; captaincy still vacant; no Buluh player wears an armband; Karim never appears; Azam #7 and Rizal #10 unchanged. Dual Malay + English subtitles throughout, distinct narrator/Azam voices, strict **no CTAs**, and a clean black `Buluh FC / EPISOD 10` end card.
+- **Cliffhanger / handoff to Episode 11 (Matchday 4):** The 2–2 feels like a lesson rather than a win — *"Diorang bukan lawan biasa. Lepas ni, kita kena bersedia."* Next up: the pressure falls squarely on the number seven, Azam, to turn that defensive contribution into trust.
+
 ### Episodes 10–22 — The Division 5 Season
 See the [Episode 6–22 Season Roadmap](./episode-6-to-22-roadmap.md) and the locked [Division 5 fixtures](./division-5-fixtures.md) for the episode-by-episode plan, league format, financial continuity rules and development order.

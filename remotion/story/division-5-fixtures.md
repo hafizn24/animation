@@ -132,22 +132,24 @@ screen; only on-screen results may be recorded here.
 | 10 | Metro Selatan FC |
 | 11 | Putra Pelabuhan FC |
 
-## Standings (after Matchday 2 — played results only)
+## Standings (after Matchday 3 — played results only)
 
 | Pos | Club | P | W | D | L | GF | GA | GD | Pts |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Menara Gading FC | 1 | 1 | 0 | 0 | 2 | 1 | +1 | 3 |
-| 2 | Harimau Lembah FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
-| 3 | Buluh FC | 2 | 0 | 1 | 1 | 2 | 3 | −1 | 1 |
-| 4 | Putra Pelabuhan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5 | Metro Selatan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 6 | Kota Tua FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 7 | Sri Anggerik FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 8 | Puncak Bumi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 9 | Bintang Timur FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 10 | Rimba Raya FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 11 | Sungai Bunyi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 12 | Padang Lalang FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | Buluh FC | 3 | 0 | 2 | 1 | 4 | 5 | −1 | 2 |
+| 3 | Padang Lalang FC | 1 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
+| 4 | Harimau Lembah FC | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 5 | Putra Pelabuhan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 6 | Metro Selatan FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | Kota Tua FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8 | Sri Anggerik FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | Puncak Bumi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 10 | Bintang Timur FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | Rimba Raya FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 12 | Sungai Bunyi FC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Matchday 3 recorded: Buluh FC 2–2 Padang Lalang FC (Buluh's goals in the 1–1 and 2–2 equalisers). Debt is unaffected and stays RM326,500.
 
 > Re-sorted by points, then goal difference, then goals for, after each
 > played matchday. Unplayed fixtures are not inferred.
