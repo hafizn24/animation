@@ -1,0 +1,203 @@
+{
+  "episode": 11,
+  "title": "Nombor Tujuh",
+  "status": "locked",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSeconds": 38.0,
+  "totalFrames": 1140,
+  "language": "ms",
+  "subtitles": "ms+en",
+  "notes": "Episode 11 audio source of truth — LOCKED after real TTS generation. 16 e11_* clips synthesised at presentation speeds with NATURAL+PAD. Exact measured durations: e11_01 1.64s, e11_02 2.17s, e11_03 2.62s, e11_04 1.96s, e11_05 1.81s, e11_06 1.65s, e11_07 1.37s, e11_08 1.97s, e11_09 2.52s, e11_10 1.67s, e11_11 1.63s, e11_12 2.08s, e11_13 1.72s, e11_14 1.88s, e11_15 2.17s, e11_16 2.78s. Includes 2 intentional 15-frame (0.5s) reaction beats (379-394 and 1034-1049). End card 1049-1140 on black. Debt remains RM326,500; no CTA.",
+  "cast": {
+    "narrator": {
+      "class": "Narrator",
+      "voice": "voice_1",
+      "label": "NARRATOR",
+      "generatorKey": "narrator11"
+    },
+    "coach": {
+      "class": "SoccerCoachOutfitApp",
+      "voice": "voice_2",
+      "label": "JURULATIH"
+    },
+    "azam": {
+      "class": "AzamApp",
+      "voice": "voice_5",
+      "label": "AZAM",
+      "number": 7
+    },
+    "rizal": {
+      "class": "SoccerOutfitApp",
+      "voice": "voice_3",
+      "label": "RIZAL",
+      "number": 10
+    }
+  },
+  "beats": {
+    "coldHook": 0,
+    "firstCut": 50,
+    "escalation": 207,
+    "reactionBeatOne": 379,
+    "midpointDrop": 394,
+    "climax": 640,
+    "rizalEntry": 950,
+    "reactionBeatTwo": 1034,
+    "endCard": 1049,
+    "end": 1140
+  },
+  "overlays": {
+    "hook": {
+      "title": "NASIB JE KE?",
+      "fromFrame": 0,
+      "toFrame": 45
+    }
+  },
+  "lines": [
+    {
+      "id": "e11_01",
+      "speaker": "coach",
+      "text": "Minggu lepas nasib je ke, Azam?",
+      "en": "Was last week just luck, Azam?",
+      "fromFrame": 0,
+      "toFrame": 50,
+      "audioFrames": 50
+    },
+    {
+      "id": "e11_02",
+      "speaker": "azam",
+      "text": "Gaji lima ringgit pun dah cukup, Coach.",
+      "en": "Five ringgit salary is already enough, Coach.",
+      "fromFrame": 54,
+      "toFrame": 120,
+      "audioFrames": 66
+    },
+    {
+      "id": "e11_03",
+      "speaker": "coach",
+      "text": "Sungai Bunyi bukan Padang Lalang. Diorang aim kau.",
+      "en": "Sungai Bunyi isn't Padang Lalang. They're targeting you.",
+      "fromFrame": 124,
+      "toFrame": 203,
+      "audioFrames": 79
+    },
+    {
+      "id": "e11_04",
+      "speaker": "azam",
+      "text": "Aim saya? Saya defender je, Coach.",
+      "en": "Targeting me? I'm just a defender, Coach.",
+      "fromFrame": 207,
+      "toFrame": 266,
+      "audioFrames": 59
+    },
+    {
+      "id": "e11_05",
+      "speaker": "coach",
+      "text": "Sebab tu diorang target bahagian kanan kita.",
+      "en": "That's why they're targeting our right flank.",
+      "fromFrame": 270,
+      "toFrame": 325,
+      "audioFrames": 55
+    },
+    {
+      "id": "e11_06",
+      "speaker": "narrator",
+      "text": "Satu silap, habis semua.",
+      "en": "One mistake, it's all over.",
+      "fromFrame": 329,
+      "toFrame": 379,
+      "audioFrames": 50
+    },
+    {
+      "id": "e11_07",
+      "speaker": "coach",
+      "text": "Hari ni takde siapa cover kau.",
+      "en": "Today, nobody's covering you.",
+      "fromFrame": 394,
+      "toFrame": 436,
+      "audioFrames": 42
+    },
+    {
+      "id": "e11_08",
+      "speaker": "azam",
+      "text": "Tapi minggu lepas saya block bola tu.",
+      "en": "But last week I blocked that ball.",
+      "fromFrame": 441,
+      "toFrame": 501,
+      "audioFrames": 60
+    },
+    {
+      "id": "e11_09",
+      "speaker": "coach",
+      "text": "Itu sekali. Sungai Bunyi lari sembilan puluh minit.",
+      "en": "That was once. Sungai Bunyi runs for ninety minutes.",
+      "fromFrame": 505,
+      "toFrame": 581,
+      "audioFrames": 76
+    },
+    {
+      "id": "e11_10",
+      "speaker": "narrator",
+      "text": "Kali ni, takde ruang untuk alasan.",
+      "en": "This time, no room for excuses.",
+      "fromFrame": 585,
+      "toFrame": 636,
+      "audioFrames": 51
+    },
+    {
+      "id": "e11_11",
+      "speaker": "azam",
+      "text": "Kalau saya gagal?",
+      "en": "What if I fail?",
+      "fromFrame": 640,
+      "toFrame": 689,
+      "audioFrames": 49
+    },
+    {
+      "id": "e11_12",
+      "speaker": "coach",
+      "text": "Kita kalah lagi. Tiga mata lagi hilang.",
+      "en": "We lose again. Three more points gone.",
+      "fromFrame": 694,
+      "toFrame": 757,
+      "audioFrames": 63
+    },
+    {
+      "id": "e11_13",
+      "speaker": "coach",
+      "text": "Dan stadium ni makin dekat kena tarik.",
+      "en": "And this stadium gets closer to being seized.",
+      "fromFrame": 761,
+      "toFrame": 813,
+      "audioFrames": 52
+    },
+    {
+      "id": "e11_14",
+      "speaker": "azam",
+      "text": "Bagi saya nombor tujuh tu, Coach.",
+      "en": "Give me that number seven, Coach.",
+      "fromFrame": 818,
+      "toFrame": 875,
+      "audioFrames": 57
+    },
+    {
+      "id": "e11_15",
+      "speaker": "azam",
+      "text": "Saya jaga bahagian kanan sampai habis.",
+      "en": "I'll guard the right flank till the end.",
+      "fromFrame": 879,
+      "toFrame": 945,
+      "audioFrames": 66
+    },
+    {
+      "id": "e11_16",
+      "speaker": "rizal",
+      "text": "Nombor tujuh memang kau punya. Jangan bocor je.",
+      "en": "Number seven is yours. Just don't leak goals.",
+      "fromFrame": 950,
+      "toFrame": 1034,
+      "audioFrames": 84
+    }
+  ]
+}

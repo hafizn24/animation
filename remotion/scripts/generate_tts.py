@@ -45,6 +45,7 @@ VOICES = {
     # without the two ever colliding on adjacent lines. The global `narrator`
     # (voice_5) is left untouched for Episodes 1-9.
     "narrator10": "voice_1",
+    "narrator11": "voice_1",
     "padangPlayer": "voice_4",
 }
 
@@ -62,6 +63,7 @@ VOICE_STYLE = {
     "teammate2": {"speed": 1.08, "pitch": 1.05},
     "gading": {"speed": 0.98, "pitch": 0.94},
     "narrator10": {"speed": 1.0, "pitch": 1.0},
+    "narrator11": {"speed": 1.0, "pitch": 1.0},
     "padangPlayer": {"speed": 1.0, "pitch": 1.0},
 }
 
@@ -255,6 +257,24 @@ MANIFEST = [
     ("e10_12", "rizal", 994, 1085, "Dapat! Kali ni kita tak bagi bola tu lepas!"),
     ("e10_13", "narrator10", 1091, 1190, "Dua-dua tak mengalah. Wisel tamat — dua sama."),
     ("e10_14", "coach", 1196, 1284, "Diorang bukan lawan biasa. Lepas ni, kita kena bersedia."),
+
+    # Episode 11 — Nombor Tujuh (Bottle Episode: Locker Room)
+    ("e11_01", "coach", 0, 75, "Minggu lepas nasib je ke, Azam?"),
+    ("e11_02", "azam", 80, 165, "Gaji lima ringgit pun dah cukup, Coach."),
+    ("e11_03", "coach", 170, 275, "Sungai Bunyi bukan Padang Lalang. Diorang aim kau."),
+    ("e11_04", "azam", 280, 355, "Aim saya? Saya defender je, Coach."),
+    ("e11_05", "coach", 360, 445, "Sebab tu diorang target bahagian kanan kita."),
+    ("e11_06", "narrator11", 450, 515, "Satu silap, habis semua."),
+    ("e11_07", "coach", 530, 610, "Hari ni takde siapa cover kau."),
+    ("e11_08", "azam", 615, 700, "Tapi minggu lepas saya block bola tu."),
+    ("e11_09", "coach", 705, 810, "Itu sekali. Sungai Bunyi lari sembilan puluh minit."),
+    ("e11_10", "narrator11", 815, 900, "Kali ni, takde ruang untuk alasan."),
+    ("e11_11", "azam", 905, 965, "Kalau saya gagal?"),
+    ("e11_12", "coach", 970, 1055, "Kita kalah lagi. Tiga mata lagi hilang."),
+    ("e11_13", "coach", 1060, 1145, "Dan stadium ni makin dekat kena tarik."),
+    ("e11_14", "azam", 1150, 1225, "Bagi saya nombor tujuh tu, Coach."),
+    ("e11_15", "azam", 1230, 1310, "Saya jaga bahagian kanan sampai habis."),
+    ("e11_16", "rizal", 1315, 1410, "Nombor tujuh memang kau punya. Jangan bocor je."),
 ]
 
 
@@ -415,16 +435,18 @@ def main():
             print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
             continue
 
-        if name.startswith(("e8_", "e9_", "e10_")):
-            # Episodes 8/9/10 keep the full spoken tail: leading silence only +
+        if name.startswith(("e8_", "e9_", "e10_", "e11_")):
+            # Episodes 8/9/10/11 keep the full spoken tail: leading silence only +
             # a real silence pad. No areverse/silenceremove/-ss pass — those cut
             # the final -ng/-h/-k consonant (the bug that clipped e8_04/05/07).
             speeds = (
-                E10_NATURAL_SPEEDS if name.startswith("e10_")
+                E10_NATURAL_SPEEDS if name.startswith(("e10_", "e11_"))
                 else E9_NATURAL_SPEEDS if name.startswith("e9_")
                 else E8_NATURAL_SPEEDS
             )
             speed = speeds.get(speaker, 1.0)
+            if name.startswith("e11_") and speaker == "narrator11":
+                speed = E10_NATURAL_SPEEDS["narrator10"]
             synthesize(key, text, VOICES[speaker], speed, raw)
             # e10_11 ("-gu") and e10_14 ("-a") end on a hard cut. Relax their
             # tail from 120ms to 300ms so the final consonant decays inside a
