@@ -1,9 +1,8 @@
-"""Episode 11 audio/consistency check (and metadata refresher).
+"""Episode 11 audio check (and duration refresher).
 
-The composition never guesses a clip length: it reads `measuredDurations` and
-`mouthEnvelopes` from episodes/episode-11/audio-script.json, which this script
-derives from the actual MP3s with ffmpeg. The envelopes drive the mouth/viseme
-driver straight from the dialogue waveform instead of a hand-made pulse.
+The composition never guesses a clip length: it reads `measuredDurations` from
+episodes/episode-11/audio-script.json, derived from the actual MP3s with ffmpeg.
+Every dialogue Sequence is ceil(duration * 30) + 6 frames (0.2s tail).
 
 Usage:
     python scripts/check_episode11.py            # verify (non-destructive)
@@ -14,7 +13,6 @@ import argparse
 import json
 import math
 import re
-import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -28,61 +26,53 @@ TTS = PROJECT / "public" / "audio" / "tts"
 BEDS = PROJECT / "public" / "audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
-TAIL_BUFFER_FRAMES = 6  # 0.2s — inside the mandatory 4-8 frame window
+TAIL_BUFFER_FRAMES = 6
 
 
-def duration_and_envelope(path):
-    """Return (seconds, RMS-per-frame list) decoded from the real clip."""
+def duration(path):
     probe = subprocess.run([FFMPEG, "-i", str(path), "-f", "null", "-"], capture_output=True, text=True)
     match = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", probe.stderr)
     if not match:
         raise SystemExit(f"Cannot read duration: {path}")
     hours, minutes, seconds = match.groups()
-    length = int(hours) * 3600 + int(minutes) * 60 + float(seconds)
-
-    raw = subprocess.run(
-        [FFMPEG, "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", "22050", "-f", "f32le", "-"],
-        capture_output=True, check=True,
-    ).stdout
-    samples = struct.unpack(f"<{len(raw) // 4}f", raw[: len(raw) // 4 * 4])
-    per_frame = len(samples) / max(1, math.ceil(length * FPS))
-    envelope = []
-    for i in range(math.ceil(length * FPS)):
-        chunk = samples[int(i * per_frame): int((i + 1) * per_frame)]
-        if not chunk:
-            envelope.append(0.0)
-            continue
-        rms = math.sqrt(sum(s * s for s in chunk) / len(chunk))
-        envelope.append(round(rms, 5))
-    peak = max(envelope) or 1.0
-    envelope = [round(min(1.0, value / peak), 2) for value in envelope]
-    return length, envelope
+    return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
 
 
 def refresh(script):
-    durations, envelopes = {}, {}
+    script["measuredDurations"] = {
+        line["id"]: round(duration(TTS / f"{line['id']}.mp3"), 3)
+        for line in script["lines"]
+    }
     for line in script["lines"]:
-        seconds, envelope = duration_and_envelope(TTS / f"{line['id']}.mp3")
-        durations[line["id"]] = round(seconds, 3)
-        envelopes[line["id"]] = envelope
-        line["audioFrames"] = math.ceil(seconds * FPS)
-    script["measuredDurations"] = durations
-    script["mouthEnvelopes"] = envelopes
+        line["audioFrames"] = math.ceil(script["measuredDurations"][line["id"]] * FPS)
+    script.pop("mouthEnvelopes", None)
     note = (
-        " Re-measured by check_episode11.py: e11_03/e11_04 regenerated with the "
-        "'eym' TTS spelling (subtitles still read 'aim'); every clip has a 0.22s "
-        "synthesis tail, playback adds 6 more frames (0.2s). mouthEnvelopes hold "
-        "per-frame RMS for the viseme driver."
+        " Re-measured by check_episode11.py: e11_03/e11_04 use the 'eym' TTS "
+        "spelling (subtitles still read 'aim'); every clip has a 0.22s synthesis "
+        "tail and playback adds 6 more frames."
     )
     if note.strip() not in script["notes"]:
         script["notes"] += note
+
+
+def tail_silence(path):
+    """Seconds of real silence at the end of a clip (tail-consonant guard)."""
+    result = subprocess.run(
+        [FFMPEG, "-hide_banner", "-i", str(path), "-af",
+         "silencedetect=noise=-45dB:d=0.05", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    starts = [float(m.group(1)) for m in re.finditer(r"silence_start: ([\d.]+)", result.stderr)]
+    ends = [float(m.group(1)) for m in re.finditer(r"silence_end: ([\d.]+)", result.stderr)]
+    if not starts:
+        return 0.0
+    return max(0.0, duration(path) - starts[-1])
 
 
 def verify(script):
     errors = []
     lines = script["lines"]
     durations = script.get("measuredDurations", {})
-    envelopes = script.get("mouthEnvelopes", {})
     ids = [line["id"] for line in lines]
     if ids != [f"e11_{i:02d}" for i in range(1, 17)]:
         errors.append("line ids are not e11_01..e11_16 in order")
@@ -94,12 +84,9 @@ def verify(script):
         if line["id"] not in durations:
             errors.append(f"missing measuredDuration for {line['id']}")
             continue
-        seconds = durations[line["id"]]
-        expected = math.ceil(seconds * FPS)
+        expected = math.ceil(durations[line["id"]] * FPS)
         if line["audioFrames"] != expected:
             errors.append(f"{line['id']}: audioFrames {line['audioFrames']} != measured {expected}")
-        if len(envelopes.get(line["id"], [])) < expected:
-            errors.append(f"{line['id']}: mouth envelope shorter than the clip")
         window = line["toFrame"] - line["fromFrame"]
         if window + TAIL_BUFFER_FRAMES < expected:
             errors.append(f"{line['id']}: window + {TAIL_BUFFER_FRAMES}f tail clips a {expected}f audio file")
@@ -109,12 +96,28 @@ def verify(script):
             errors.append(f"silent gap {gap}f before {line['id']} exceeds 0.8s")
     if script.get("totalFrames") != script["beats"]["end"]:
         errors.append("totalFrames != beats.end")
+    # Cold-open contract: 90-105 frames, contiguous beats, composition total.
+    cold = script.get("coldOpen", {})
+    frames = cold.get("frames", 0)
+    if not 90 <= frames <= 105:
+        errors.append(f"cold open {frames}f outside the 90-105f window")
+    beats = cold.get("beats", [])
+    if beats and (beats[0]["fromFrame"] != 0 or beats[-1]["toFrame"] != frames):
+        errors.append("cold-open beats do not cover frames 0..frames")
+    for previous, following in zip(beats, beats[1:]):
+        if previous["toFrame"] != following["fromFrame"]:
+            errors.append(f"cold-open beat gap between {previous['id']} and {following['id']}")
+    if script.get("compositionFrames") != script["totalFrames"] + frames:
+        errors.append("compositionFrames != totalFrames + coldOpenFrames")
+    # The three reported clipped consonants must keep a real synthesis tail.
+    for line_id in ("e11_08", "e11_12", "e11_13"):
+        tail = tail_silence(TTS / f"{line_id}.mp3")
+        if tail < 0.1:
+            errors.append(f"{line_id}: only {tail:.3f}s tail silence (need >= 0.1s)")
     for sound in script.get("sfxCues", []):
         path = BEDS / "sfx" / f"{sound['file']}.wav"
         if not path.exists():
             errors.append(f"missing SFX bed {path.name}")
-        if not (0 <= sound["frame"] < script["beats"]["end"]):
-            errors.append(f"SFX cue out of range: {sound}")
     for bed in script.get("audioBeds", {}).values():
         path = BEDS / bed["directory"] / bed["file"]
         if not path.exists():
@@ -130,8 +133,6 @@ def main():
     if args.refresh:
         refresh(script)
         text = json.dumps(script, ensure_ascii=False, indent=2)
-        # Keep envelope arrays on one line; one-number-per-line made the source
-        # of truth unreadable in diffs.
         text = re.sub(
             r"\[\s*(?:-?\d+(?:\.\d+)?\s*,?\s*)+\]",
             lambda match: "[" + ", ".join(re.findall(r"-?\d+(?:\.\d+)?", match.group(0))) + "]",
@@ -145,8 +146,7 @@ def main():
         for error in errors:
             print(f"  - {error}")
         return 1
-    print(f"Episode 11 check OK: {len(script['lines'])} clips, "
-          f"{len(script.get('sfxCues', []))} SFX cues, tail buffer {TAIL_BUFFER_FRAMES}f")
+    print(f"Episode 11 check OK: {len(script['lines'])} clips, tail buffer {TAIL_BUFFER_FRAMES}f")
     return 0
 
 

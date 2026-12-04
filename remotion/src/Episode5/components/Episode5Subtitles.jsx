@@ -10,6 +10,16 @@ const S = 1.5;
  * an uppercase gold speaker label. The plate is lifted well above the Shorts
  * bottom-25% caption zone and the right-15% button zone.
  */
+const renderHighlighted = (text, words) => {
+  if (!words?.length) return text;
+  const pattern = new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return text.split(pattern).map((part, index) => (
+    words.some((word) => word.toLowerCase() === part.toLowerCase())
+      ? <span key={index} style={{ color: GOLD, fontWeight: 900 }}>{part}</span>
+      : part
+  ));
+};
+
 export const Episode5Subtitles = ({
   lines = [],
   bilingual = true,
@@ -17,6 +27,7 @@ export const Episode5Subtitles = ({
   bottomPx = null,
   sidePadding = 180,
   compact = false,
+  highlightWords = null,
 }) => {
   const frame = useCurrentFrame();
   const { height } = useVideoConfig();
@@ -82,7 +93,7 @@ export const Episode5Subtitles = ({
             textShadow: '0 3px 0 #000, 0 0 14px rgba(0,0,0,0.95), 0 4px 24px rgba(0,0,0,0.95)',
           }}
         >
-          {activeLine.text}
+          {highlightWords ? renderHighlighted(activeLine.text, highlightWords) : activeLine.text}
         </div>
         {bilingual && activeLine.translation ? (
           <div

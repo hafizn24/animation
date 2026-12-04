@@ -4,24 +4,24 @@ import { LockerRoomApp } from '../../../../environments/locker-room.js';
 import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js';
 import { SoccerOutfitApp } from '../../../../characters/character-soccer.js';
 import { AzamApp } from '../../../../characters/character-azam.js';
-import { ALL_LINES, BEATS, FPS, mouthOpenAt } from '../timings.js';
+import { ALL_LINES, BEATS } from '../timings.js';
 import {
   athleticIdle,
   cameraShot,
   combineActorPresets,
-  dampedShake,
-  easeOutCubic,
+  dejectedHeadHang,
+  handGesture,
   headNod,
   headShake,
   leanIn,
   microGlance,
-  pulseEnvelope,
   shoulderShrug,
   stitchKeys,
   surpriseFlinch,
   talkingUrgent,
 } from '../../presets/index.js';
 
+const FPS = 30;
 const sec = (frames) => frames / FPS;
 // Keep a 0.01f gap at each boundary so stitchKeys sees a real hard cut.
 const T = (frames) => (frames - 0.01) / FPS;
@@ -36,38 +36,34 @@ const win = (id) => {
   const line = lineById(id);
   return { start: sec(line.fromFrame), duration: sec(line.toFrame - line.fromFrame) };
 };
-const inLine = (id, frame) => {
-  const line = lineById(id);
-  return frame >= line.fromFrame && frame <= line.toFrame;
-};
 
 /*
- * Facing convention (verified in character-azam.js / character-coach.js):
- * the face, front jersey print and whistle are mounted on local +Z; the
- * "AZAM 7" back panel sits on local -Z. With forward = +Z, rotation.y = +θ
- * points the face toward +X, and -θ toward -X.
- *
- * Open V: Coach (left) faces +X/+Z, Azam (right) faces -X/+Z. Both faces read
- * in three-quarter profile from a camera that never leaves the +Z half-space.
+ * Canonical rig convention (character-azam.js / character-coach.js): the face
+ * and front jersey print live on local +Z; the "AZAM 7" back plaque on -Z.
+ * Coach (left) and Azam (right) face each other in an open V at +-0.65,
+ * rotation.y +-Math.PI * 0.35, so both faces read in three-quarter profile.
+ * Scale stays at the series-standard 0.7; framing is achieved with camera
+ * distance (3.7-5.3m), exactly like Episodes 9 and 10.
  */
-// 0.5 rather than the 0.65 example: 1080x1920 at FOV 45 has only ~24deg of
-// horizontal FOV, so 0.65 would crop both heads out of the establishing shot.
-const COACH_AT = [-0.5, 0, 0];
-const AZAM_AT = [0.5, 0, 0];
-const RIZAL_AT = [-0.1, 0, -1.5];
-const TEAMMATE_ATS = [[-1.55, 0, -2.45], [1.55, 0, -2.45]];
-const COACH_FACING = Math.PI * 0.35;   // ~63deg: toward Azam + camera
-const AZAM_FACING = -Math.PI * 0.35;   // ~63deg: toward Coach + camera
-const MIN_CAMERA_DISTANCE = 1.1;       // world units, head centre to camera
+const COACH_AT = [-0.65, 0, 0];
+const AZAM_AT = [0.65, 0, 0];
+// Clear of the portable tactics board (0.05, -1.7), benches and lockers.
+const RIZAL_AT = [1.6, 0, 0.15];
+const TEAMMATE_ATS = [[-1.9, 0, -2.15], [2.4, 0, -2.15]]; // clear of the bench at z=-3.55
+const COACH_FACING = Math.PI * 0.35;
+const AZAM_FACING = -Math.PI * 0.35;
+const MIN_CAMERA_DISTANCE = 1.1;
 
 const L1 = win('e11_01');
 const L2 = win('e11_02');
 const L3 = win('e11_03');
 const L4 = win('e11_04');
 const L5 = win('e11_05');
+const L6 = win('e11_06');
 const L7 = win('e11_07');
 const L8 = win('e11_08');
 const L9 = win('e11_09');
+const L10 = win('e11_10');
 const L11 = win('e11_11');
 const L12 = win('e11_12');
 const L13 = win('e11_13');
@@ -82,9 +78,10 @@ const shot = (from, to, positionFrom, positionTo, target, fovFrom = 40, fovTo = 
   fovFrom, fovTo,
 });
 
-/** Easing.out(Easing.cubic) push: 87.5% of the travel lands in the first half. */
+/** Easing.out(Easing.cubic) push-in. NOTE: pass as ONE argument to stitchKeys
+ *  (not spread) — stitchKeys expects an array of keys per shot. */
 const cubicPush = (from, to, positionFrom, positionTo, target, fovFrom = 42, fovTo = 38) => {
-  const k = easeOutCubic(0.5);
+  const k = 0.875; // easeOutCubic(0.5)
   const at = (amount) => positionFrom.map((value, index) => lerp(value, positionTo[index], amount));
   return [
     [T(from), positionFrom, target, fovFrom],
@@ -94,174 +91,68 @@ const cubicPush = (from, to, positionFrom, positionTo, target, fovFrom = 42, fov
 };
 
 /*
- * Every camera position below is >= 1.65 units in front of the actors (z = 0)
- * and never sits on the -Z/back side. No blind OTS, no foreground shoulder or
- * inverted-hull head inside the frustum. Fog/near stay at 0.1 / stageKit.
+ * Every camera sits on the +Z side, >= 3.5 units from a head, FOV 38-45.
+ * No blind OTS, no foreground shoulder/head inside the frustum. Each shot has
+ * a small dolly or lateral drift — nothing is locked off.
  */
 const LOCKER_CAM = stitchKeys(
   // Shot A — establishing locker-room two-shot, slow dolly-in (00:00-00:01.8).
-  // Look targets are in WORLD units: the rigs are scaled to 0.42, so a head
-  // centre sits at y ~0.97, not 1.45. All shots aim there.
-  shot(0, 54, [0, 1.45, 3.2], [0, 1.45, 2.95], [0, 0.88, 0], 45, 44),
+  shot(0, 54, [0, 1.6, 5.3], [0, 1.6, 5.05], [0, 1.25, 0], 45, 44),
   // Shot C — clean single on Azam (e11_02).
-  shot(54, 124, [-0.35, 1.5, 1.75], [-0.35, 1.5, 1.65], [0.5, 0.95, 0], 40, 39),
+  shot(54, 124, [-0.35, 1.75, 4.05], [-0.35, 1.75, 3.85], [0.65, 1.45, 0], 40, 39),
   // Shot B — clean single on Coach, camera past Azam's sight line (e11_03).
-  shot(124, 207, [0.35, 1.52, 1.75], [0.35, 1.52, 1.65], [-0.5, 0.95, 0], 40, 39),
-  // Shot C — Azam, defensive "Aim saya?" with a chest tap (e11_04).
-  shot(207, 270, [-0.35, 1.5, 1.72], [-0.35, 1.5, 1.65], [0.5, 0.94, 0], 40, 39),
-  // Shot D — tactical board insert: centred angle keeps Coach (left) and his
-  // pointing arm in front of the board; Azam sits at the right edge, never in
-  // the foreground. The old right-side angle put Azam's head in the frustum.
-  shot(270, 329, [0.1, 1.45, 2.6], [0.05, 1.45, 2.45], [0.05, 0.95, -1.05], 45, 43),
-  // Narration breath — medium two-shot drift (e11_06).
-  shot(329, 379, [0.1, 1.45, 2.8], [0.05, 1.45, 2.55], [0, 0.88, 0], 43, 41),
-  // Reaction beat — clean push-in on Azam through the 0.5s silence (379-394).
-  shot(379, 394, [-0.3, 1.5, 1.9], [-0.3, 1.46, 1.65], [0.5, 0.9, 0], 40, 38),
+  shot(124, 207, [0.35, 1.75, 4.05], [0.35, 1.75, 3.85], [-0.65, 1.45, 0], 40, 39),
+  // Shot C — Azam, defensive "Aim saya?" (e11_04).
+  shot(207, 270, [-0.35, 1.75, 4.0], [-0.35, 1.75, 3.8], [0.65, 1.44, 0], 40, 39),
+  // Shot D — tactical board insert; Coach + board, no foreground head.
+  shot(270, 329, [0.15, 1.7, 4.7], [0.1, 1.7, 4.45], [0.05, 1.4, -1.7], 44, 42),
+  // Narration "Satu silap..." + the 0.5s silent beat — continuous slow push on
+  // Azam looking down tense (internal-pressure voiceover, not a physical guest).
+  shot(329, 394, [0.1, 1.75, 4.5], [-0.1, 1.7, 3.8], [0.65, 1.45, 0], 40, 36),
   // Shot B — Coach, impact beat (e11_07, e11_09).
-  shot(394, 441, [0.35, 1.52, 1.9], [0.35, 1.52, 1.72], [-0.5, 0.95, 0], 41, 40),
-  shot(441, 505, [-0.35, 1.5, 1.9], [-0.35, 1.5, 1.7], [0.5, 0.95, 0], 41, 40),
-  shot(505, 585, [0.35, 1.52, 1.9], [0.35, 1.52, 1.7], [-0.5, 0.95, 0], 41, 40),
-  // Narration breath — two-shot (e11_10).
-  shot(585, 640, [0.05, 1.45, 2.75], [0.05, 1.45, 2.55], [0, 0.88, 0], 43, 41),
-  // Shot C — Azam, vulnerable "Kalau saya gagal?" (e11_11).
-  shot(640, 694, [-0.35, 1.5, 1.82], [-0.35, 1.48, 1.68], [0.5, 0.9, 0], 40, 38),
-  // Shot E — cubic-ease climax push-in on Coach across e11_12 + e11_13.
-  ...cubicPush(694, 818, [0.35, 1.52, 2.6], [0.35, 1.48, 1.85], [-0.5, 0.92, 0], 42, 38),
-  // Shot D (second use) — dramatic three-quarter on Azam: face + front #7 print.
-  shot(818, 879, [0.1, 1.45, 2.1], [-0.15, 1.38, 1.7], [0.5, 0.9, 0], 43, 39),
+  shot(394, 441, [0.35, 1.75, 4.1], [0.35, 1.75, 3.85], [-0.65, 1.45, 0], 41, 40),
+  shot(441, 505, [-0.35, 1.75, 4.1], [-0.35, 1.75, 3.85], [0.65, 1.45, 0], 41, 40),
+  shot(505, 585, [0.35, 1.75, 4.1], [0.35, 1.75, 3.85], [-0.65, 1.45, 0], 41, 40),
+  // Narration "Kali ni..." + "Kalau saya gagal?" — one slow Azam push-in.
+  shot(585, 694, [0.05, 1.75, 4.5], [-0.15, 1.68, 3.75], [0.65, 1.45, 0], 41, 37),
+  // Shot E1 — "Kita kalah lagi. Tiga mata lagi hilang." Coach push-in (00:23-00:25).
+  cubicPush(694, 761, [0.35, 1.78, 4.6], [0.35, 1.68, 3.85], [-0.65, 1.45, 0], 42, 38),
+  // Shot E2 — "Dan stadium ni makin dekat kena tarik." tense Azam reaction.
+  // Panned +0.18 on camera AND lookAt: Coach is off-screen here and his sleeve
+  // used to poke into the far-left border. The whole framing shifts right.
+  shot(761, 818, [-0.22, 1.72, 4.2], [-0.17, 1.65, 3.9], [0.83, 1.45, 0], 39, 37),
+  // Shot D (second use) — dramatic three-quarter on Azam's determined face.
+  shot(818, 879, [0.1, 1.7, 4.3], [-0.15, 1.62, 3.85], [0.65, 1.45, 0], 43, 39),
   // Shot C — Azam taps his chest, locked in (e11_15).
-  shot(879, 950, [-0.35, 1.5, 1.9], [-0.35, 1.48, 1.75], [0.5, 0.94, 0], 41, 39),
-  // Closing — low-angle hero medium two-shot; Rizal + teammates in depth (00:31.7-35s).
-  shot(950, 1049, [0.4, 0.82, 3.05], [0.4, 0.92, 2.85], [0, 1.0, -0.25], 45, 44),
+  shot(879, 950, [-0.35, 1.75, 4.1], [-0.35, 1.7, 3.85], [0.65, 1.45, 0], 41, 39),
+  // Closing — dedicated Rizal shot: he turns toward Azam with a supportive
+  // gesture, standing in open floor space clear of the tactical board.
+  shot(950, 1049, [2.6, 1.7, 4.4], [2.45, 1.62, 4.05], [1.6, 1.45, 0.15], 41, 38),
 );
 
-/** Last-resort guard: hide a rig if any head centre ever breaches 1.1 units. */
+/** Last-resort guard: hide a rig if a head centre ever breaches 1.1 units. */
 const guardActorDistance = ({ camera, actors }) => {
   const headCentre = new THREE.Vector3();
   actors.forEach(({ rig }) => {
-    if (!rig) return;
-    const head = rig.getObjectByName('Head');
+    const head = rig?.getObjectByName('Head');
     if (!head) return;
     head.getWorldPosition(headCentre);
-    headCentre.y += 0.36 * rig.scale.y;
-    // Only ever hides — onFrame owns the scripted entrances.
+    headCentre.y += 0.37 * rig.scale.y;
     if (camera.position.distanceTo(headCentre) < MIN_CAMERA_DISTANCE) rig.visible = false;
   });
 };
 
-/*
- * Faceless rigs still need readable acting. A tiny mouth + brow pair sits on
- * the +Z face plane; the mouth is scaled by the clip's real RMS envelope and
- * the brows encode emotion per beat. Built once in `setup`, registered in
- * `parts` so the preset baseline bookkeeping can see them.
- */
-const buildFace = () => (app) => {
-  // createStage passes { scene, env, rig } to setup — parts live on the app.
-  const parts = app.characterParts;
-  const head = parts?.head;
-  if (!head) return;
-  const mouth = new THREE.Mesh(
-    new THREE.SphereGeometry(0.075, 16, 12),
-    new THREE.MeshBasicMaterial({ color: 0x3b201c }),
-  );
-  mouth.name = 'Mouth';
-  mouth.position.set(0, 0.24, 0.448);
-  mouth.scale.set(1.25, 0.14, 0.35);
-  head.add(mouth);
-
-  const browMaterial = new THREE.MeshBasicMaterial({ color: 0x1a1410 });
-  const brow = (x) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.026, 0.02), browMaterial);
-    mesh.position.set(x, 0.47, 0.44);
-    head.add(mesh);
-    return mesh;
-  };
-  const browL = brow(-0.15);
-  const browR = brow(0.15);
-  parts.mouth = mouth;
-  parts.browL = browL;
-  parts.browR = browR;
-  mouth.userData.e11RestY = mouth.scale.y;
-  browL.userData.e11RestY = browL.position.y;
-  head.userData.e11RestZ = head.rotation.z;
-  head.userData.e11RestY = head.rotation.y;
-  if (parts.leftArm) handRest(parts.leftArm);
-  if (parts.rightArm) handRest(parts.rightArm);
-};
-
-const emotionFor = (speaker, frame) => {
-  if (speaker === 'azam') {
-    if (inLine('e11_11', frame)) return { raise: 0.018, furrow: -0.06, roll: -0.05 }; // anxious
-    if (inLine('e11_14', frame) || inLine('e11_15', frame)) return { raise: -0.02, furrow: 0.16, roll: 0.02 }; // fierce
-    if (inLine('e11_04', frame)) return { raise: 0.022, furrow: -0.1, roll: 0.03 }; // defensive
-    return { raise: 0, furrow: 0, roll: 0 }; // relaxed / joking
-  }
-  if (speaker === 'coach') {
-    if (frame >= BEATS.rizalEntry) return { raise: -0.004, furrow: 0.06, roll: 0 }; // softens
-    return { raise: -0.012, furrow: 0.13, roll: 0 }; // stern, unblinking
-  }
-  return { raise: 0, furrow: 0, roll: 0 };
-};
-
-const faceActing = (speaker) => ({ frame, parts }) => {
-  const { mouth, browL, browR, head } = parts || {};
-  if (!mouth || !browL || !browR) return;
-  const rest = mouth.userData.e11RestY;
-  mouth.scale.y = rest * (1 + mouthOpenAt(frame) * 5.5);
-  const { raise, furrow, roll } = emotionFor(speaker, frame);
-  browL.position.y = browL.userData.e11RestY + raise;
-  browR.position.y = browR.userData.e11RestY + raise;
-  browL.rotation.z = furrow;
-  browR.rotation.z = -furrow;
-  if (head) head.rotation.z = (head.userData.e11RestZ ?? 0) + roll;
-};
-
-const handRest = (part) => {
-  if (!part) return { x: 0, z: 0 };
-  if (!part.userData.e11Rest) {
-    part.userData.e11Rest = { x: part.rotation.x, y: part.rotation.y, z: part.rotation.z };
-  }
-  return part.userData.e11Rest;
-};
-
-const chestTap = ({ start, duration }) => ({ frame, parts }) => {
-  const arm = parts?.rightArm;
-  if (!arm) return;
-  const rest = handRest(arm);
-  const elapsed = sec(frame) - start;
-  const env = pulseEnvelope(elapsed, { attack: 0.14, hold: Math.max(0, duration - 0.4), release: 0.22 });
-  if (env <= 0) return;
-  const tap = Math.sin(Math.max(0, elapsed) * Math.PI * 2 * 4.2) * 0.22;
-  arm.rotation.x = rest.x + (-0.78 + tap) * env;
-  arm.rotation.z = rest.z - 0.16 * env;
-};
-
-const pointAtBoard = ({ start, duration }) => ({ frame, parts }) => {
-  const arm = parts?.rightArm;
-  const head = parts?.head;
-  if (!arm) return;
-  const rest = handRest(arm);
-  const elapsed = sec(frame) - start;
-  const env = pulseEnvelope(elapsed, { attack: 0.18, hold: Math.max(0, duration - 0.45), release: 0.24 });
-  if (env <= 0) return;
-  // Raise the right arm outward: local +X after the 63deg yaw lands toward
-  // world +X / -Z — the highlighted right flank on the board behind them.
-  arm.rotation.x = rest.x + 0.35 * env;
-  arm.rotation.z = rest.z + 1.0 * env;
-  if (head) {
-    head.rotation.y = (head.userData.e11RestY ?? head.rotation.y) + 0.2 * env;
-  }
-};
-
-/** Portable tactics board + drinks crate, staged inside the narrow 9:16 frustum. */
+/** Portable tactics board + drinks crate (same extra-callback pattern as Ep9). */
 const dressSet = (scene, { env }) => {
   const board = new THREE.Group();
   board.name = 'E11TacticsBoard';
-  board.position.set(0.05, 0.95, -1.35);
+  board.position.set(0.05, 1.45, -1.7);
   board.rotation.y = -0.08;
   scene.add(board);
-  const frameMat = env.createStdMaterial(0x243b2c, { roughness: 0.6 });
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.56, 0.06), frameMat);
+  const frame = new THREE.Mesh(
+    new THREE.BoxGeometry(0.86, 0.56, 0.06),
+    env.createStdMaterial(0x243b2c, { roughness: 0.6 }),
+  );
   board.add(frame);
   const texture = env.makeCanvasTexture(512, 320, (ctx, w, h) => {
     ctx.fillStyle = '#2f8b45';
@@ -276,27 +167,24 @@ const dressSet = (scene, { env }) => {
     ctx.beginPath();
     ctx.arc(w / 2, h / 2, 48, 0, Math.PI * 2);
     ctx.stroke();
-    // Right flank highlighted — the "bahagian kanan" Coach points at.
     ctx.fillStyle = '#f2c33c';
     ctx.fillRect(w * 0.78, h * 0.28, 16, h * 0.44);
-    ctx.fillStyle = '#c0272d';
-    ctx.beginPath();
-    ctx.arc(w * 0.78, h * 0.5, 14, 0, Math.PI * 2);
-    ctx.fill();
   });
   const panel = new THREE.Mesh(
     new THREE.PlaneGeometry(0.78, 0.48),
-    env.createStdMaterial(0xffffff, { roughness: 0.35, map: texture }),
+    env.createStdMaterial(0xffffff, { roughness: 0.3, map: texture }),
   );
   panel.position.z = 0.035;
   board.add(panel);
 
   const bottles = new THREE.Group();
   bottles.name = 'E11WaterBottles';
-  bottles.position.set(-1.05, 0, -1.25);
+  bottles.position.set(-1.05, 0, -1.3);
   scene.add(bottles);
-  const crateMat = env.createStdMaterial(0x1f3a5f, { roughness: 0.8 });
-  const crate = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.2, 0.34), crateMat);
+  const crate = new THREE.Mesh(
+    new THREE.BoxGeometry(0.58, 0.2, 0.34),
+    env.createStdMaterial(0x1f3a5f, { roughness: 0.8 }),
+  );
   crate.position.y = 0.1;
   bottles.add(crate);
   const water = env.createStdMaterial(0xcfe4ea, { roughness: 0.18, transparent: true, opacity: 0.75 });
@@ -315,106 +203,120 @@ const dressSet = (scene, { env }) => {
 export const createLockerRoomScene = (renderer, size) => createStage(renderer, {
   ...size,
   environment: LockerRoomApp,
+  // Same dim indoor contrast as Episodes 9/10 — no bespoke relighting.
   grade: (scene) => {
-    // Cool overhead key + warm rim so the navy hoodie separates from the lockers.
-    // The old blanket 0.78 multiplier flattened every light into a dim wash.
     scene.traverse((child) => {
-      if (!child.isLight) return;
-      if (child.isAmbientLight) child.intensity = 0.62;
-      else if (child.isHemisphereLight) child.intensity = 0.38;
-      else if (child.isPointLight) child.intensity = 14;
-      else if (child.isDirectionalLight) child.intensity = child.position.x > 0 ? 1.32 : 0.42;
+      if (child.isLight) child.intensity = (child.intensity ?? 1) * 0.72;
     });
-    const rim = new THREE.DirectionalLight(0xffb877, 0.62);
-    rim.position.set(-2.6, 2.2, -1.8);
-    rim.name = 'E11WarmRim';
-    scene.add(rim);
   },
   actors: [
     {
       name: 'coach',
       Class: SoccerCoachOutfitApp,
       outfit: 'navyCoach',
-      hair: 'buzz',
-      scale: 0.42,
+      scale: 0.7,
       position: COACH_AT,
       rotationY: COACH_FACING,
-      setup: buildFace(),
       animate: combineActorPresets(
-        athleticIdle({ phaseOffset: 0.7, breathHz: 0.45, swayAmp: 0.03, headScan: 0.09 }),
+        athleticIdle({ phaseOffset: 0.7, breathHz: 0.45, lean: 0 }),
         talkingUrgent({ side: 'right', start: L1.start, duration: L1.duration, leanTorso: 0.09 }),
-        leanIn({ start: L1.start, duration: L1.duration, amount: 0.09, stepForward: 0.1, release: 0.3 }),
+        leanIn({ start: L1.start, duration: L1.duration, amount: 0.1, release: 0.3 }),
         headShake({ start: L3.start, duration: 0.8, angle: 0.15, frequency: 2.5 }),
-        talkingUrgent({ side: 'left', start: L5.start, duration: L5.duration, leanTorso: 0.05 }),
+        handGesture({ side: 'right', start: L5.start, duration: L5.duration, lift: 0.62, swing: 0.24 }),
         talkingUrgent({ side: 'right', start: L7.start, duration: L7.duration, leanTorso: 0.08 }),
         talkingUrgent({ side: 'right', start: L9.start, duration: L9.duration, leanTorso: 0.06 }),
         talkingUrgent({ side: 'right', start: L12.start, duration: L13.start + L13.duration - L12.start, leanTorso: 0.07 }),
+        // Softening nod while Rizal delivers the final line.
         headNod({ start: sec(BEATS.rizalEntry) + 1.0, duration: 0.45, repeats: 1, angle: 0.16 }),
         microGlance({ seed: 11, every: 3.2, angle: 0.14 }),
-        pointAtBoard({ start: L5.start, duration: L5.duration }),
-        faceActing('coach'),
       ),
     },
     {
       name: 'azam',
       Class: AzamApp,
-      scale: 0.42,
+      outfit: 'matchJersey',
+      scale: 0.7,
       position: AZAM_AT,
       rotationY: AZAM_FACING,
-      setup: buildFace(),
+      setup: (app) => {
+        // Canonical #7 usage: back plaque only, clean striped front.
+        if (app.characterParts?.frontPanel) app.characterParts.frontPanel.visible = false;
+        app.setArmbandVisible?.(false);
+        // Swept cap sits ~0.003 below the head sphere; lift it a hair so no
+        // skin-tone bald patch pokes through at any angle.
+        if (app.hairGroup) app.hairGroup.position.y += 0.006;
+      },
       animate: combineActorPresets(
-        athleticIdle({ phaseOffset: 2.1, breathHz: 0.47, swayAmp: 0.03, headScan: 0.1 }),
+        athleticIdle({ phaseOffset: 2.1, breathHz: 0.47, lean: 0 }),
         shoulderShrug({ start: L2.start, duration: L2.duration, lift: 0.09, headTilt: 0.1 }),
         talkingUrgent({ side: 'left', start: L4.start, duration: L4.duration, leanTorso: 0.05 }),
-        chestTap({ start: L4.start, duration: L4.duration }),
+        handGesture({ side: 'right', start: L4.start, duration: L4.duration, lift: 0.34, swing: 0.08 }),
+        // Internal-pressure narration beats: head drops, camera pushes in.
+        dejectedHeadHang({ start: L6.start, drop: 0.2, duration: 0.5, hold: 1.0, recover: 0.4 }),
+        dejectedHeadHang({ start: L10.start, drop: 0.18, duration: 0.5, hold: 1.0, recover: 0.4 }),
         surpriseFlinch({ start: sec(BEATS.reactionBeatOne), duration: 0.5, recoil: 0.07, armSpread: 0.09, stepBack: 0 }),
         talkingUrgent({ side: 'right', start: L8.start, duration: L8.duration, leanTorso: 0.05 }),
         talkingUrgent({ side: 'left', start: L11.start, duration: L11.duration, leanTorso: -0.02 }),
-        leanIn({ start: L14.start, duration: L14.duration + L15.duration, amount: 0.1, stepForward: 0.1, release: 0.3 }),
+        leanIn({ start: L14.start, duration: L14.duration + L15.duration, amount: 0.1, release: 0.3 }),
         headNod({ start: L14.start, duration: 0.7, repeats: 2, angle: 0.14 }),
         talkingUrgent({ side: 'right', start: L15.start, duration: L15.duration, leanTorso: 0.06 }),
-        chestTap({ start: L15.start, duration: L15.duration }),
+        handGesture({ side: 'right', start: L15.start, duration: L15.duration, lift: 0.4, swing: 0.1 }),
         microGlance({ seed: 7, every: 2.9, angle: 0.16 }),
-        faceActing('azam'),
       ),
     },
     {
       name: 'rizal',
       Class: SoccerOutfitApp,
       outfit: 'soccerRedWhite',
-      scale: 0.42,
+      scale: 0.7,
       position: RIZAL_AT,
-      rotationY: 0.1,
-      setup: buildFace(),
+      rotationY: 0.12,
+      setup: (app) => {
+        // Back plaque only — clean striped front, matching Azam's kit fix.
+        app.setPlayerPrint('RIZAL', 10);
+        if (app.characterParts?.frontPanel) app.characterParts.frontPanel.visible = false;
+        app.setArmbandVisible(false);
+      },
       animate: combineActorPresets(
-        athleticIdle({ phaseOffset: 3.4, breathHz: 0.42, headScan: 0.07 }),
+        athleticIdle({ phaseOffset: 3.4, breathHz: 0.42, lean: 0 }),
         talkingUrgent({ side: 'right', start: L16.start, duration: L16.duration, leanTorso: 0.05 }),
+        handGesture({ side: 'left', start: L16.start + 0.3, duration: L16.duration - 0.5, lift: 0.45, swing: 0.16 }),
         headNod({ start: L16.start + 0.8, duration: 0.7, repeats: 1, angle: 0.12 }),
-        faceActing('rizal'),
       ),
     },
     ...TEAMMATE_ATS.map((position, index) => ({
       name: `teammate${index + 1}`,
       Class: SoccerOutfitApp,
       outfit: 'soccerRedWhite',
-      scale: 0.38,
+      scale: 0.7,
       position,
       rotationY: index === 0 ? 0.25 : -0.25,
-      animate: athleticIdle({ phaseOffset: 5.1 + index * 1.7, breathHz: 0.38, headScan: 0.05 }),
+      animate: athleticIdle({ phaseOffset: 5.1 + index * 1.7, breathHz: 0.38, lean: 0 }),
     })),
   ],
   extra: dressSet,
-  // Rizal and the teammates stay off-stage until the final reveal.
-  onFrame: ({ frame, actors }) => {
+  // Re-assert canonical yaw every frame (Episodes 9/10 pattern) so no preset
+  // or app.update() can drift Coach's hoodie around between solo shots.
+  onFrame: ({ frame, actors, extra }) => {
+    const home = {
+      coach: [COACH_AT[0], COACH_AT[2], COACH_FACING],
+      azam: [AZAM_AT[0], AZAM_AT[2], AZAM_FACING],
+      rizal: [RIZAL_AT[0], RIZAL_AT[2], 0.12],
+      teammate1: [TEAMMATE_ATS[0][0], TEAMMATE_ATS[0][2], 0.25],
+      teammate2: [TEAMMATE_ATS[1][0], TEAMMATE_ATS[1][2], -0.25],
+    };
     actors.forEach((actor) => {
       if (actor.name === 'rizal' || actor.name.startsWith('teammate')) {
         actor.rig.visible = frame >= BEATS.rizalEntry;
       }
+      const placement = home[actor.name];
+      if (!placement) return;
+      actor.rig.position.x = placement[0];
+      actor.rig.rotation.y = placement[2];
     });
+    // Keep the drinks crate out of the closing Rizal shot's foreground.
+    if (extra?.bottles) extra.bottles.visible = frame < BEATS.rizalEntry;
   },
-  camera: { keys: LOCKER_CAM },
-  postCamera: ({ camera, frame, actors }) => {
-    guardActorDistance({ camera, actors });
-    dampedShake({ startFrame: BEATS.midpointDrop, durationFrames: 14, intensity: 0.028 })({ camera, frame });
-  },
+  camera: { fov: 40, keys: LOCKER_CAM },
+  postCamera: ({ camera, actors }) => guardActorDistance({ camera, actors }),
 });
