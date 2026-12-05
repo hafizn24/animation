@@ -2,17 +2,17 @@
 const script = {
   "episode": 12,
   "title": "Siapa Ketua?",
-  "status": "draft",
+  "status": "in-production",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 42,
-  "totalFrames": 1260,
+  "totalDurationSeconds": 25.7,
+  "totalFrames": 815,
   "coldOpenFrames": 144,
-  "compositionFrames": 1404,
+  "compositionFrames": 959,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 12 audio script source of truth - DRAFT. 7 lines (e12_01..e12_07) to be generated. Exact measured durations will replace estimated values after TTS generation. Includes 144-frame cold open prepended in composition. Captaincy discussion theme: vacant armband remains unresolved. Casual Malaysian Malay dialogue verified against LINGUISTIC_AUDIT.md. Zero CTA, ends on hard cut to title card. Matchday 5 of 11 - Harimau Lembah FC opponent.",
+  "notes": "Episode 12 audio script source of truth - IN PRODUCTION. 7 lines (e12_01..e12_07) generated. Measured durations from TTS generation (2026-12-05). Includes 144-frame cold open prepended in composition. Captaincy discussion theme: vacant armband remains unresolved. Casual Malaysian Malay dialogue verified against LINGUISTIC_AUDIT.md. Zero CTA, ends on hard cut to title card. Matchday 5 of 11 - Harimau Lembah FC opponent.",
   "cast": {
     "narrator": {
       "class": "Narrator",
@@ -45,8 +45,8 @@ const script = {
     "midpointDrop": 500,
     "climax": 600,
     "rizalEntry": 410,
-    "endCard": 780,
-    "end": 1260
+    "endCard": 920,
+    "end": 959
   },
   "overlays": {
     "hook": {
@@ -105,7 +105,7 @@ const script = {
       "volume": 0.12,
       "enterFrame": 320,
       "swellFrame": 600,
-      "exitFrame": 780
+      "exitFrame": 920
     }
   },
   "sfxCues": [
@@ -115,7 +115,7 @@ const script = {
     {"frame": 500, "file": "marker-tap", "volume": 0.65},
     {"frame": 500, "file": "cloth-rustle", "volume": 0.35},
     {"frame": 700, "file": "cloth-rustle", "volume": 0.3},
-    {"frame": 780, "file": "impact-hit", "volume": 0.8}
+    {"frame": 920, "file": "impact-hit", "volume": 0.8}
   ],
   "lines": [
     {
@@ -124,75 +124,75 @@ const script = {
       "text": "Siapa nak jadi pemain kapten?",
       "en": "Who wants to be team captain?",
       "fromFrame": 144,
-      "toFrame": 238,
-      "audioFrames": 94
+      "toFrame": 196,
+      "audioFrames": 51
     },
     {
       "id": "e12_02",
       "speaker": "azam",
       "text": "Defender je saya, Coach. Tak patut saya jadi kapten.",
       "en": "I'm just a defender, Coach. I shouldn't be captain.",
-      "fromFrame": 238,
-      "toFrame": 320,
-      "audioFrames": 82
+      "fromFrame": 196,
+      "toFrame": 295,
+      "audioFrames": 99
     },
     {
       "id": "e12_03",
       "speaker": "coach",
       "text": "Leadership bukan bermaksud kau tolak semua. Cuba tengok sisi lain.",
       "en": "Leadership doesn't mean rejecting everything. Look at the other side.",
-      "fromFrame": 320,
-      "toFrame": 410,
-      "audioFrames": 90
+      "fromFrame": 295,
+      "toFrame": 402,
+      "audioFrames": 106
     },
     {
       "id": "e12_04",
       "speaker": "rizal",
       "text": "Kepala pasukan parut masa kepala Karim pergi. Kita nak sorang je.",
       "en": "The captaincy is scarred after Karim left. We need someone.",
-      "fromFrame": 410,
-      "toFrame": 500,
-      "audioFrames": 90
+      "fromFrame": 402,
+      "toFrame": 551,
+      "audioFrames": 149
     },
     {
       "id": "e12_05",
       "speaker": "coach",
       "text": "Boss tak bagi jawapan sekarang. Lihat di padang. Orang akan tunjuk.",
       "en": "Boss won't answer right now. Let's see on the pitch. People will show.",
-      "fromFrame": 500,
-      "toFrame": 600,
-      "audioFrames": 100
+      "fromFrame": 551,
+      "toFrame": 676,
+      "audioFrames": 124
     },
     {
       "id": "e12_06",
       "speaker": "azam",
       "text": "Saja jaga bahagian kanan. Tak perlu arban, saya tunjuk saja.",
       "en": "I'll guard the right flank. No need for the armband, I'll show it.",
-      "fromFrame": 600,
-      "toFrame": 700,
-      "audioFrames": 100
+      "fromFrame": 676,
+      "toFrame": 804,
+      "audioFrames": 128
     },
     {
       "id": "e12_07",
       "speaker": "coach",
       "text": "Baiklah. Lihat minggu depan. Harimau Lembah lawan kita.",
       "en": "Okay then. Let's see next week. Harimau Lembah plays us.",
-      "fromFrame": 700,
-      "toFrame": 780,
-      "audioFrames": 80
+      "fromFrame": 804,
+      "toFrame": 920,
+      "audioFrames": 116
     }
   ],
   "measuredDurations": {
-    "e12_01": 1.6,
-    "e12_02": 1.8,
-    "e12_03": 2,
-    "e12_04": 1.9,
-    "e12_05": 2.2,
-    "e12_06": 1.9,
-    "e12_07": 1.6
+    "e12_01": 1.68,
+    "e12_02": 3.27,
+    "e12_03": 3.52,
+    "e12_04": 4.96,
+    "e12_05": 4.12,
+    "e12_06": 4.25,
+    "e12_07": 3.86
   },
   "estimatedTotalFrames": {
-    "note": "Estimated until measuredDurations are filled after TTS generation. Use actual durations for final frame counts."
+    "note": "Measured by generate_tts.py on 2026-12-05. Total Duration: 25.7s. Total Frames: 815. Composition Frames: 959 (cold open 144 + episode 815)."
   }
 };
 

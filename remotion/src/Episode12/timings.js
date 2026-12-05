@@ -20,7 +20,7 @@ export const HIGHLIGHT_WORDS = ['nano kapten', 'defender', 'kanan', 'arbana'];
 // Internal-pressure/flashback echoes — currently none for Ep 12, but kept for consistency
 export const FLASHBACK_LINES = [];
 
-// Lengths are measured from the real MP3s (scripts/check_episode12.py), never
+// Lengths are measured from the real MP3s (generate_tts.py), never
 // guessed. Every dialogue sequence = ceil(duration * fps) + 6 frames.
 export const ALL_LINES = audioScript.lines.map((line) => ({
   ...line,

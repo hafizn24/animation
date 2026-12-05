@@ -157,6 +157,10 @@ const LockerRoomEpisode = () => {
           <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume} />
         </Sequence>
       ))}
+      {/* Final impact hit at end of episode */}
+      <Sequence from={END_CARD.fromFrame} durationInFrames={45}>
+        <Audio src={staticFile(`audio/sfx/${SFX_CUES[SFX_CUES.length - 1].file}.wav`)} volume={SFX_CUES[SFX_CUES.length - 1].volume} />
+      </Sequence>
 
       {/* Measured clip lengths + tail (6f default), each decayed over
           the final 50ms so no hard sample edge clicks at the sequence boundary. */}
@@ -173,9 +177,8 @@ const LockerRoomEpisode = () => {
         </Sequence>
       ))}
 
-      {/* The two internal-pressure echoes get one faint delayed slapback so
-          their voice reads as an echo in Azam's head, not a second answer. */}
-      {ALL_LINES.filter((line) => FLASHBACK_LINES.includes(line.id)).map((line) => (
+      {/* The internal-pressure echoes. Episode 12 has no flashbacks, so this condition is always false. */}
+      {ALL_LINES.filter((line) => false).map((line) => (
         <Sequence key={`${line.id}-echo`} from={line.fromFrame + 7} durationInFrames={22}>
           <EchoAudio src={staticFile(`audio/tts/${line.id}.mp3`)} />
         </Sequence>

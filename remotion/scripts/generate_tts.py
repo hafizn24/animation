@@ -65,6 +65,8 @@ VOICE_STYLE = {
     "narrator10": {"speed": 1.0, "pitch": 1.0},
     "narrator11": {"speed": 1.0, "pitch": 1.0},
     "padangPlayer": {"speed": 1.0, "pitch": 1.0},
+    # Episode 12 captaincy discussion
+    "narrator12": {"speed": 1.0, "pitch": 1.0},
 }
 
 # Episode 5 is generated at natural speed only. No fit-to-budget pass and no
@@ -116,6 +118,14 @@ E10_NATURAL_SPEEDS = {
     "rizal": 1.14,
     "azam": 1.16,
     "padangPlayer": 1.12,
+}
+
+# Episode 12 — Siapa Ketua? (captaincy discussion)
+E12_NATURAL_SPEEDS = {
+    "narrator12": 1.0,
+    "coach": 1.06,
+    "azam": 1.08,
+    "rizal": 1.05,
 }
 
 MANIFEST = [
@@ -278,6 +288,16 @@ MANIFEST = [
     ("e11_14", "azam", 818, 875, "Bagi saya nombor tujuh tu, Coach."),
     ("e11_15", "azam", 879, 945, "Saya jaga bahagian kanan sampai habis."),
     ("e11_16", "rizal", 950, 1034, "Nombor tujuh memang kau punya. Jangan bocor je."),
+    # Episode 12 — Siapa Ketua? (Bottle Episode: Captaincy Discussion)
+    # Casual Malaysian Malay dialogue verified against LINGUISTIC_AUDIT.md.
+    # Natural-speed clips with tail padding to preserve final consonants.
+    ("e12_01", "coach", 144, 238, "Siapa nak jadi pemain kapten?"),
+    ("e12_02", "azam", 238, 320, "Defender je saya, Coach. Tak patut saya jadi kapten."),
+    ("e12_03", "coach", 320, 410, "Leadership bukan bermaksud kau tolak semua. Cuba tengok sisi lain."),
+    ("e12_04", "rizal", 410, 500, "Kepala pasukan parut masa kepala Karim pergi. Kita nak sorang je."),
+    ("e12_05", "coach", 500, 600, "Boss tak bagi jawapan sekarang. Lihat di padang. Orang akan tunjuk."),
+    ("e12_06", "azam", 600, 700, "Saja jaga bahagian kanan. Tak perlu arban, saya tunjuk saja."),
+    ("e12_07", "coach", 700, 780, "Baiklah. Lihat minggu depan. Harimau Lembah lawan kita."),
 ]
 
 
@@ -465,6 +485,19 @@ def main():
                 tail_pad = 0.4 if name in problematic_lines else 0.28
             else:
                 tail_pad = 0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
+            normalize_e8(raw, final, pitch, tail_pad=tail_pad)
+            length = duration(final)
+            flag = "NATURAL+PAD"
+            print(f"{name + '.mp3':20} {'n/a':>7} {length:8.2f}s {speed:5.2f}x {flag}")
+            continue
+
+        if name.startswith("e12_"):
+            # Episode 12 captaincy discussion: natural-speed with tail padding.
+            speeds = E12_NATURAL_SPEEDS
+            speed = speeds.get(speaker, 1.0)
+            synthesize(key, text, VOICES[speaker], speed, raw)
+            # Use E12_NATURAL_SPEEDS-style tail padding to preserve final consonants.
+            tail_pad = 0.3  # Conservative padding for episode dialogue
             normalize_e8(raw, final, pitch, tail_pad=tail_pad)
             length = duration(final)
             flag = "NATURAL+PAD"
