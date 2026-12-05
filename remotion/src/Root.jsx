@@ -12,6 +12,7 @@ import { Episode8Composition, EPISODE_8_FRAMES } from './Episode8/Episode8Compos
 import { Episode9Composition, EPISODE_9_FRAMES } from './Episode9/Episode9Composition.jsx';
 import { Episode10Composition, EPISODE_10_FRAMES } from './Episode10/Episode10Composition.jsx';
 import { Episode11Composition, EPISODE_11_FRAMES } from './Episode11/Episode11Composition.jsx';
+import { Episode12Composition, EPISODE_12_FRAMES } from './Episode12/Episode12Composition.jsx';
 
 export const RemotionRoot = () => {
   return (
@@ -108,6 +109,14 @@ export const RemotionRoot = () => {
         id="Episode11"
         component={Episode11Composition}
         durationInFrames={EPISODE_11_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Episode12"
+        component={Episode12Composition}
+        durationInFrames={EPISODE_12_FRAMES}
         fps={30}
         width={1080}
         height={1920}
