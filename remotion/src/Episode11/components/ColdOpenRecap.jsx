@@ -1,189 +1,226 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { cutFlashEnvelope, overshootProgress, revealProgress, snapProgress } from '../../presets/index.js';
-import { COLD_OPEN } from '../timings.js';
 
 const GOLD = '#d8b26a';
 const RED = '#de1326';
+const ORANGE = '#ff8c42';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
-const [BEAT_1, BEAT_2, BEAT_3] = COLD_OPEN.beats;
-const CARD = { left: 70, right: 170, top: 250 };
 
-const Bilingual = ({ ms, en, color = '#f7f4ea', msSize = 22, enSize = 19 }) => (
-  <div style={{ textAlign: 'center', lineHeight: 1.25 }}>
-    <div style={{ color, fontSize: msSize, fontWeight: 900, letterSpacing: 1.2 }}>{ms}</div>
-    <div style={{ color: 'rgba(247,244,234,0.72)', fontSize: enSize, fontWeight: 600, letterSpacing: 0.7, marginTop: 3 }}>{en}</div>
-  </div>
-);
+const BEATS = {
+  CARD_1_START: 0,
+  CARD_1_END: 53,
+  CARD_2_START: 54,
+  CARD_2_END: 144,
+};
 
-/** Beat 1 — last-match fallout: bright, snappy HUD flash, never a fade-in. */
-const LastMatch = ({ frame }) => {
-  const local = frame - BEAT_1.fromFrame;
-  const pop = overshootProgress(frame, { fromFrame: BEAT_1.fromFrame, durationFrames: 11 });
-  const exit = interpolate(local, [BEAT_1.toFrame - BEAT_1.fromFrame - 6, BEAT_1.toFrame - BEAT_1.fromFrame], [1, 0], clamp);
-  const shake = Math.sin(local * 2.6) * (1 - snapProgress(frame, { fromFrame: BEAT_1.fromFrame, durationFrames: 12 })) * 7;
+const CARD_SIZES = {
+  width: 956,
+  padding: 24,
+  borderRadius: 16,
+  headerFontSize: 26,
+  rowFontSize: 28,
+};
+
+interface TeamRow {
+  pos: number;
+  club: string;
+  p: number;
+  w: number;
+  d: number;
+  l: number;
+  gf: number;
+  ga: number;
+  gd: string | number;
+  pts: number;
+  highlight?: boolean;
+  danger?: boolean;
+  isDivider?: boolean;
+  opponentTag?: string;
+}
+
+const STANDINGS_ROWS: TeamRow[] = [
+  { pos: 1, club: 'Sungai Bunyi FC', p: 3, w: 2, d: 1, l: 0, gf: 8, ga: 4, gd: '+4', pts: 7, highlight: true, opponentTag: 'LAWAN HARI INI' },
+  { pos: 2, club: 'Menara Gading FC', p: 3, w: 2, d: 0, l: 1, gf: 6, ga: 3, gd: '+3', pts: 6 },
+  { pos: 3, club: 'Padang Lalang FC', p: 3, w: 1, d: 2, l: 0, gf: 5, ga: 4, gd: '+1', pts: 5 },
+  { pos: 4, club: 'Harimau Lembah FC', p: 3, w: 1, d: 2, l: 0, gf: 4, ga: 4, gd: 0, pts: 5 },
+  { pos: 5, club: 'Putra Pelabuhan FC', p: 3, w: 1, d: 1, l: 1, gf: 3, ga: 3, gd: 0, pts: 4 },
+  { pos: 0, club: '• • •  ZON BAWAH  • • •', p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0, isDivider: true },
+  { pos: 10, club: 'BULUH FC', p: 3, w: 0, d: 2, l: 1, gf: 4, ga: 5, gd: -1, pts: 2, highlight: true, danger: true },
+  { pos: 11, club: 'Sri Anggerik FC', p: 3, w: 0, d: 1, l: 2, gf: 2, ga: 5, gd: -3, pts: 1 },
+  { pos: 12, club: 'Rimba Raya FC', p: 3, w: 0, d: 0, l: 3, gf: 0, ga: 7, gd: -7, pts: 0 },
+];
+
+const Card1LastMatch = ({ frame }: { frame: number }) => {
+  const local = frame - BEATS.CARD_1_START;
+  const pop = overshootProgress(frame, { fromFrame: BEATS.CARD_1_START, durationFrames: 8 });
+  const exit = interpolate(local, [BEATS.CARD_1_END - BEATS.CARD_1_START - 6, BEATS.CARD_1_END - BEATS.CARD_1_START], [1, 0], clamp);
+  const shake = Math.sin(local * 2.6) * (1 - local / 15) * 6;
+
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', pointerEvents: 'none' }}>
       <div style={{
-        width: 840,
-        transform: `translateX(${shake}px) scale(${0.86 + 0.14 * pop})`,
+        width: CARD_SIZES.width,
+        transform: `translateX(${shake}px) scale(${0.94 + 0.06 * pop})`,
         opacity: exit,
-        background: `linear-gradient(135deg, rgba(90,14,18,0.96), rgba(8,12,20,0.94))`,
+        background: 'linear-gradient(135deg, rgba(90,14,18,0.96), rgba(8,12,20,0.94))',
         border: `3px solid ${GOLD}`,
-        borderRadius: 16,
-        padding: '26px 30px 30px',
-        boxShadow: `0 18px 70px rgba(0,0,0,0.85), 0 0 44px rgba(222,19,38,0.35)`,
+        borderRadius: CARD_SIZES.borderRadius,
+        padding: CARD_SIZES.padding,
+        boxShadow: '0 18px 70px rgba(0,0,0,0.85), 0 0 44px rgba(222,19,38,0.35)',
       }}>
         <div style={{
-          display: 'inline-block', background: GOLD, color: '#0c1016',
-          fontSize: 22, fontWeight: 900, letterSpacing: 3, padding: '8px 18px',
-          borderRadius: 5, marginBottom: 22,
+          display: 'inline-block',
+          background: GOLD, color: '#0c1016',
+          fontSize: CARD_SIZES.headerFontSize,
+          fontWeight: 900, letterSpacing: 3, padding: '8px 18px',
+          borderRadius: 5, marginBottom: 20,
         }}>
-          {BEAT_1.labelMs} / {BEAT_1.labelEn}
+          IMBASAN EPISOD LEPAS / LAST MATCH
         </div>
         <div style={{
-          color: '#fff8e8', fontFamily: 'Arial Black, Arial, sans-serif',
-          fontSize: 62, fontWeight: 900, lineHeight: 1.05, letterSpacing: 1,
+          color: '#fff8e8', fontFamily: "Arial Black, Arial, sans-serif",
+          fontSize: 58, fontWeight: 900, lineHeight: 1.05, letterSpacing: 1,
           textShadow: '0 5px 0 rgba(0,0,0,0.6)',
         }}>
           BULUH FC <span style={{ color: GOLD }}>2 – 2</span> PADANG LALANG FC
         </div>
-        <div style={{ height: 2, background: GOLD, margin: '22px 0 18px', opacity: 0.6 }} />
-        <Bilingual ms={BEAT_1.captionMs} en={BEAT_1.captionEn} msSize={26} enSize={22} />
-        <div style={{ marginTop: 16, color: 'rgba(247,244,234,0.55)', fontSize: 18, letterSpacing: 2, textAlign: 'center' }}>
-          MATCHDAY {BEAT_1.matchday} / 11
+        <div style={{ height: 2, background: GOLD, margin: '18px 0 14px', opacity: 0.6 }} />
+        <div style={{ textAlign: 'center', color: 'rgba(247,244,234,0.72)', fontSize: 18, fontWeight: 600, letterSpacing: 0.7, marginTop: 3 }}>
+          AZAM #7: SEKATAN & HANTARAN<br />AZAM #7: BLOCK & OUTLET PASS
+        </div>
+        <div style={{ marginTop: 14, color: 'rgba(247,244,234,0.55)', fontSize: 16, letterSpacing: 2, textAlign: 'center' }}>
+          MATCHDAY 3 / 11
         </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-/** Beat 2 — canon standings: rows around Buluh, promotion target + stadium risk. */
-const Standings = ({ frame }) => {
-  const local = frame - BEAT_2.fromFrame;
-  const span = BEAT_2.toFrame - BEAT_2.fromFrame;
-  const enter = snapProgress(frame, { fromFrame: BEAT_2.fromFrame, durationFrames: 7 });
-  const exit = interpolate(local, [span - 5, span], [1, 0], clamp);
-  const bullet = 0.55 + 0.45 * Math.sin(local * 0.85);
+const Card2Standings = ({ frame }: { frame: number }) => {
+  const local = frame - BEATS.CARD_2_START;
+  const cardDuration = BEATS.CARD_2_END - BEATS.CARD_2_START;
+  const span = cardDuration;
+  const enter = snapProgress(frame, { fromFrame: BEATS.CARD_2_START, durationFrames: 10 });
+  const exit = interpolate(local, [span - 6, span], [1, 0], clamp);
+  const opacity = Math.min(interpolate(frame, [BEATS.CARD_2_START, BEATS.CARD_2_START + 4], [0, 1], clamp), exit);
+  const pulse = 0.55 + 0.45 * Math.sin(local * 0.85);
+  const dangerPulse = pulse * (frame >= 140 ? snapProgress(frame, { fromFrame: 140, durationFrames: 4 }) : 0);
+
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <div style={{
-        position: 'absolute', top: CARD.top, left: CARD.left, right: CARD.right,
-        opacity: exit,
-        transform: `translateX(${(1 - enter) * -52}px) scale(${0.94 + 0.06 * enter})`,
-        transformOrigin: 'left top',
-        background: 'rgba(6,10,18,0.94)',
-        border: `2px solid rgba(216,178,106,0.75)`,
-        borderRadius: 12,
-        padding: '18px 20px 16px',
-        boxShadow: '0 16px 60px rgba(0,0,0,0.85)',
+        position: 'absolute', top: 60, left: 62, right: 62,
+        opacity, transform: `translateY(${(1 - enter) * -24}px) scale(${0.94 + 0.06 * enter})`,
+        transformOrigin: 'center top',
+        background: 'rgba(6,10,18,0.96)',
+        border: `3px solid rgba(216,178,106,0.85)`,
+        borderRadius: CARD_SIZES.borderRadius,
+        padding: CARD_SIZES.padding,
+        boxShadow: '0 16px 60px rgba(0,0,0,0.85), inset 0 0 60px rgba(218,170,102,0.05)',
       }}>
-        <Bilingual ms={BEAT_2.labelMs} en={BEAT_2.labelEn} msSize={28} enSize={21} color={GOLD} />
         <div style={{
-          margin: '14px 0 8px', color: 'rgba(247,244,234,0.7)', fontSize: 17,
-          letterSpacing: 2, textAlign: 'center',
+          color: GOLD, fontFamily: 'Arial, Helvetica, sans-serif',
+          fontSize: CARD_SIZES.headerFontSize, fontWeight: 900, letterSpacing: 2,
+          textAlign: 'center', marginBottom: 8,
         }}>
-          MINGGU KE-{BEAT_2.matchday} / MATCHDAY {BEAT_2.matchday} OF 11
+          CARTA LIGA DIVISYEN 5 / DIVISION 5 STANDINGS
         </div>
         <div style={{
-          display: 'grid', gridTemplateColumns: '54px 1fr 46px 108px 62px 66px', gap: 4,
-          padding: '8px 10px', color: 'rgba(216,178,106,0.85)', fontSize: 17,
-          fontWeight: 800, letterSpacing: 1, borderBottom: `2px solid ${GOLD}`,
+          display: 'grid', gridTemplateColumns: '44px 1fr 42px 120px 80px 72px', gap: 6,
+          padding: '10px 0', color: 'rgba(216,178,106,0.85)', fontSize: 16,
+          fontWeight: 800, letterSpacing: 1, borderBottom: `2px solid rgba(216,178,106,0.6)`,
         }}>
           <span>#</span><span>KELAB / CLUB</span><span>P</span><span>W-D-L</span><span>GD</span><span style={{ textAlign: 'right' }}>PTS</span>
         </div>
-        {BEAT_2.rows.map((row, index) => {
-          const rowIn = revealProgress(frame, { fromFrame: BEAT_2.fromFrame + 3 + index * 3, durationFrames: 6 });
+        {STANDINGS_ROWS.map((row, index) => {
+          const rowIn = snapProgress(frame, { fromFrame: BEATS.CARD_2_START + index * 0.5, durationFrames: 3 });
+          const rowDanger = row.danger && dangerPulse > 0;
+          const rowHighlight = row.highlight;
+
+          if (row.isDivider) {
+            return (
+              <div key={row.club} style={{
+                gridTemplateColumns: '1fr', alignItems: 'center', justifyContent: 'center',
+                padding: 12, color: 'rgba(247,244,234,0.45)', fontSize: CARD_SIZES.rowFontSize,
+                fontWeight: 600, letterSpacing: 4, textAlign: 'center', fontStyle: 'italic',
+                borderBottom: '1px dashed rgba(247,244,234,0.3)',
+              }}>
+                {row.club}
+              </div>
+            );
+          }
+
           return (
             <div key={row.club} style={{
-              display: 'grid', gridTemplateColumns: '54px 1fr 46px 108px 62px 66px', gap: 4,
-              alignItems: 'center', padding: '11px 10px', fontSize: 20,
+              display: 'grid', gridTemplateColumns: '44px 1fr 42px 120px 80px 72px', gap: 6,
+              alignItems: 'center', padding: '10px 0', fontSize: CARD_SIZES.rowFontSize,
+              fontWeight: rowDanger ? 900 : (rowHighlight ? 800 : 600),
+              color: rowDanger ? '#fff8e8' : (rowHighlight ? GOLD : '#f7f4ea'),
+              borderBottom: `1px solid ${rowDanger ? 'rgba(222,19,38,0.6)' : (rowHighlight ? 'rgba(216,178,106,0.4)' : 'transparent')}`,
+              background: rowDanger ? `rgba(222,19,38,${0.18 + 0.22 * dangerPulse})` : (rowHighlight ? 'rgba(216,178,106,0.08)' : 'transparent'),
+              transform: `scale(${rowDanger ? 1.01 + 0.01 * dangerPulse : 1})`,
               opacity: rowIn,
-              transform: `translateX(${(1 - rowIn) * 18}px)`,
-              background: row.highlight ? `rgba(222,19,38,${0.20 + 0.16 * bullet})` : (index % 2 ? 'rgba(255,255,255,0.04)' : 'transparent'),
-              border: row.highlight ? `2px solid ${RED}` : '2px solid transparent',
-              borderRadius: 7,
-              color: row.highlight ? '#fff8e8' : '#f7f4ea',
-              fontWeight: row.highlight ? 900 : 600,
             }}>
-              <span style={{ color: row.highlight ? GOLD : 'rgba(247,244,234,0.65)' }}>{row.pos}</span>
-              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.club}</span>
+              <span style={{ color: rowDanger ? GOLD : (rowHighlight ? GOLD : 'rgba(247,244,234,0.65)'), fontWeight: rowDanger ? 900 : (rowHighlight ? 800 : 600) }}>{row.pos}</span>
+              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontWeight: rowDanger ? 900 : (row.highlight ? 800 : 600) }}>
+                {row.club}
+                {row.opponentTag && (
+                  <span style={{ display: 'inline-block', marginLeft: 6, background: ORANGE, color: '#0c1016',
+                    fontSize: 18, fontWeight: 900, padding: '2px 8px', borderRadius: 4, marginLeft: 8 }}>
+                    {row.opponentTag}
+                  </span>
+                )}
+              </span>
               <span>{row.p}</span>
               <span>{row.w}-{row.d}-{row.l}</span>
               <span>{row.gd}</span>
-              <span style={{ textAlign: 'right', color: row.highlight ? GOLD : '#f7f4ea', fontWeight: 900 }}>{row.pts}</span>
+              <span style={{ textAlign: 'right', color: rowDanger ? GOLD : '#f7f4ea', fontWeight: 900 }}>{row.pts}</span>
             </div>
           );
         })}
         <div style={{
-          marginTop: 10, padding: '9px 12px', borderRadius: 7,
-          border: `1px solid ${GOLD}`, background: 'rgba(216,178,106,0.12)',
-          color: GOLD, fontSize: 18, fontWeight: 800, letterSpacing: 0.8, textAlign: 'center',
+          marginTop: 12, padding: '10px 14px', borderRadius: 8,
+          opacity: dangerPulse, transform: `scale(${0.95 + 0.05 * dangerPulse})`,
+          background: `rgba(222,19,38,${0.28 + 0.12 * dangerPulse})`,
+          border: `2px solid ${RED}`, textAlign: 'center',
         }}>
-          {BEAT_2.promotionLine}
-        </div>
-        <div style={{
-          marginTop: 8, padding: '9px 12px', borderRadius: 7,
-          border: `1px solid ${RED}`, background: `rgba(222,19,38,${0.14 + 0.12 * bullet})`,
-          color: '#ffd7d7', fontSize: 18, fontWeight: 800, letterSpacing: 0.8, textAlign: 'center',
-        }}>
-          {BEAT_2.riskLine}
+          <div style={{ color: '#fff', fontSize: 18, fontWeight: 900, letterSpacing: 1.2 }}>
+            KALAH LAGI = RISIKO STADIUM DITARIK / STADIUM AT RISK
+          </div>
         </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-/** Beat 3 — crisis stamp, then a whoosh smash-cut into the locker room. */
-const Stakes = ({ frame }) => {
-  const local = frame - BEAT_3.fromFrame;
-  const pop = overshootProgress(frame, { fromFrame: BEAT_3.fromFrame, durationFrames: 9 });
-  const smash = snapProgress(frame, { fromFrame: BEAT_3.toFrame - 2, durationFrames: 2 });
-  const flash = cutFlashEnvelope(frame, { atFrame: BEAT_3.toFrame - 2, attackFrames: 1, decayFrames: 3, peak: 0.5 });
-  return (
-    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', pointerEvents: 'none' }}>
-      <div style={{
-        width: 840,
-        transform: `rotate(-3deg) scale(${0.7 + 0.3 * pop}) translateX(${smash * -140}px)`,
-        opacity: 1 - smash,
-        background: `linear-gradient(135deg, rgba(8,12,20,0.96), rgba(96,12,18,0.96))`,
-        border: `4px solid ${RED}`,
-        borderRadius: 10,
-        padding: '30px 26px 34px',
-        boxShadow: `0 20px 80px rgba(0,0,0,0.9), 0 0 60px rgba(222,19,38,0.45)`,
-      }}>
-        <Bilingual ms={BEAT_3.labelMs} en={BEAT_3.labelEn} msSize={52} enSize={28} color="#ff6b6b" />
-        <div style={{
-          margin: '26px 0', height: 3, background: GOLD, opacity: 0.7,
-        }} />
-        <div style={{
-          color: GOLD, fontFamily: 'Arial Black, Arial, sans-serif',
-          fontSize: 66, fontWeight: 900, lineHeight: 1.1, textAlign: 'center',
-        }}>
-          −3 MATA
-        </div>
-        <Bilingual ms={BEAT_3.captionMs} en={BEAT_3.captionEn} msSize={26} enSize={21} />
-      </div>
-      {flash > 0.001 ? (
-        <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${flash})` }} />
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-/** 100-frame visual-only recap. Rendered inside its own Sequence at frame 0. */
 export const ColdOpenRecap = () => {
   const frame = useCurrentFrame();
   const cut = cutFlashEnvelope(frame, { atFrame: 0, attackFrames: 1, decayFrames: 5, peak: 0.22 });
+
   return (
-    <AbsoluteFill style={{
-      background: 'radial-gradient(ellipse at 50% 40%, #161d2b 0%, #05070d 78%)',
-      pointerEvents: 'none',
-    }}>
-      {frame < BEAT_2.fromFrame ? <LastMatch frame={frame} /> : null}
-      {frame >= BEAT_2.fromFrame && frame < BEAT_3.fromFrame ? <Standings frame={frame} /> : null}
-      {frame >= BEAT_3.fromFrame ? <Stakes frame={frame} /> : null}
-      {cut > 0.001 ? <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${cut})` }} /> : null}
+    <AbsoluteFill style={{ background: '#000', pointerEvents: 'none' }}>
+      {/* Broadcast visual depth layer */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+        background: 'radial-gradient(ellipse 80% 50% at 50% 30%, rgba(30,35,50,0.3) 0%, rgba(8,12,20,0.8) 60%, rgba(4,6,12,1) 100%)',
+        pointerEvents: 'none',
+      }} />
+      
+      {/* Subtle tactical pitch grid lines */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+        backgroundImage: `linear-gradient(rgba(40,50,70,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(40,50,70,0.06) 1px, transparent 1px)`,
+        backgroundSize: `${1920 / 4}px ${1080 / 4}px`,
+        pointerEvents: 'none',
+      }} />
+      
+      {/* Cards - Card 1 for frames 0-53, Card 2 for frames 54-144 */}
+      {frame < BEATS.CARD_2_START && <Card1LastMatch frame={frame} />}
+      {frame >= BEATS.CARD_2_START && frame < BEATS.CARD_2_END && <Card2Standings frame={frame} />}
+      
+      {/* Cut flash transition */}
+      {cut > 0.001 && <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${cut})` }} />}
     </AbsoluteFill>
   );
 };

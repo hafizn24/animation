@@ -9,6 +9,15 @@ import { ColdOpenRecap } from './components/ColdOpenRecap.jsx';
 import { StandingsHUD } from './components/StandingsHUD.jsx';
 import { createLockerRoomScene } from './scenes/lockerRoomScene.js';
 import {
+  AFTER_MATCHDAY_3_STANDINGS,
+  type StandingsData,
+} from '../../data/standings.js';
+import {
+  LeagueTableCard,
+  RecapCard,
+  CrisisCard,
+} from '../../components/LeagueTableCard.js';
+import {
   ALL_LINES,
   AUDIO_BEDS,
   BEATS,

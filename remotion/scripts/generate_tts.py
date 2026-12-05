@@ -454,11 +454,17 @@ def main():
             # e10_11 ("-gu") and e10_14 ("-a") end on a hard cut. Relax their
             # tail from 120ms to 300ms so the final consonant decays inside a
             # real silence pad instead of the frame boundary.
-            # Episode 11 needs a 0.22s (~7-frame) tail: "bola tu", "hilang" and
-            # "kena tarik" used to end on a hard sample edge at 120ms.
-            tail_pad = 0.22 if name.startswith("e11_") else (
-                0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
-            )
+            # Episode 11 needs enhanced tail padding: "bola tu", "hilang" and
+            # "kena tarik" end on a hard sample edge. These specific lines need
+            # longer tail to prevent clipping of the final syllable.
+            # Also e11_08 ("block bola tu") and e11_13 ("kena tarik") need 0.4s
+            # pad to ensure the "u" vowel and final "-k" consonant are heard.
+            if name.startswith("e11_"):
+                # Check if this is a problematic line (based on TTS clipping)
+                problematic_lines = ["e11_08", "e11_13"]  # Lines with clipped endings
+                tail_pad = 0.4 if name in problematic_lines else 0.28
+            else:
+                tail_pad = 0.3 if name.startswith("e8_") or name in ("e10_11", "e10_14") else 0.12
             normalize_e8(raw, final, pitch, tail_pad=tail_pad)
             length = duration(final)
             flag = "NATURAL+PAD"

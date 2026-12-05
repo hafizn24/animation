@@ -7,8 +7,8 @@
   "height": 1920,
   "totalDurationSeconds": 38.0,
   "totalFrames": 1140,
-  "coldOpenFrames": 100,
-  "compositionFrames": 1240,
+  "coldOpenFrames": 144,
+  "compositionFrames": 1284,
   "language": "ms",
   "subtitles": "ms+en",
   "notes": "Episode 11 audio source of truth — LOCKED after real TTS generation. 16 e11_* clips synthesised at presentation speeds with NATURAL+PAD. Exact measured durations: e11_01 1.64s, e11_02 2.17s, e11_03 2.79s, e11_04 1.74s, e11_05 1.81s, e11_06 1.65s, e11_07 1.37s, e11_08 1.97s, e11_09 2.52s, e11_10 1.67s, e11_11 1.63s, e11_12 2.08s, e11_13 1.72s, e11_14 1.88s, e11_15 2.17s, e11_16 2.78s. Includes 2 intentional 15-frame (0.5s) reaction beats (379-394 and 1034-1049). End card 1049-1140 on black. Debt remains RM326,500; no CTA. Re-measured by check_episode11.py: e11_03/e11_04 regenerated with the 'eym' TTS spelling (subtitles still read 'aim'); every clip has a 0.22s synthesis tail, playback adds 6 more frames (0.2s). mouthEnvelopes hold per-frame RMS for the viseme driver. Re-measured by check_episode11.py: e11_03/e11_04 use the 'eym' TTS spelling (subtitles still read 'aim'); every clip has a 0.22s synthesis tail and playback adds 6 more frames. A 100-frame (3.33s) visual-only bilingual cold open is prepended in the composition: all line/beat/SFX frames below are episode-local, so the composition total is 1240 frames (41.33s). Cold-open standings are copied verbatim from remotion/story/division-5-fixtures.md (table after Matchday 3); no VO is added and the existing dialogue resumes uncut at global frame 100.",
@@ -57,12 +57,12 @@
     }
   },
   "coldOpen": {
-    "frames": 100,
+    "frames": 144,
     "beats": [
       {
         "id": "recapLastMatch",
         "fromFrame": 0,
-        "toFrame": 34,
+        "toFrame": 53,
         "labelMs": "IMBASAN EPISOD LEPAS",
         "labelEn": "LAST MATCH",
         "scoreline": "BULUH FC 2–2 PADANG LALANG FC",
@@ -72,35 +72,26 @@
       },
       {
         "id": "recapStandings",
-        "fromFrame": 34,
-        "toFrame": 68,
+        "fromFrame": 54,
+        "toFrame": 144,
         "labelMs": "CARTA LIGA DIVISYEN 5",
         "labelEn": "DIVISION 5 STANDINGS",
         "matchday": 4,
         "rows": [
-          { "pos": 1, "club": "Menara Gading FC", "p": 1, "w": 1, "d": 0, "l": 0, "gd": "+1", "pts": 3 },
-          { "pos": 2, "club": "Buluh FC", "p": 3, "w": 0, "d": 2, "l": 1, "gd": "−1", "pts": 2, "highlight": true },
-          { "pos": 3, "club": "Padang Lalang FC", "p": 1, "w": 0, "d": 1, "l": 0, "gd": "0", "pts": 1 },
-          { "pos": 4, "club": "Harimau Lembah FC", "p": 1, "w": 0, "d": 1, "l": 0, "gd": "0", "pts": 1 }
+          { "pos": 1, "club": "Sungai Bunyi FC", "p": 3, "w": 2, "d": 1, "l": 0, "gf": 8, "ga": 4, "gd": "+4", "pts": 7, "highlight": true },
+          { "pos": 2, "club": "Menara Gading FC", "p": 3, "w": 2, "d": 0, "l": 1, "gf": 6, "ga": 3, "gd": "+3", "pts": 6 },
+          { "pos": 3, "club": "Padang Lalang FC", "p": 3, "w": 1, "d": 2, "l": 0, "gf": 5, "ga": 4, "gd": "+1", "pts": 5 },
+          { "pos": 4, "club": "Harimau Lembah FC", "p": 3, "w": 1, "d": 2, "l": 0, "gf": 4, "ga": 4, "gd": "0", "pts": 5 },
+          { "pos": 5, "club": "Putra Pelabuhan FC", "p": 3, "w": 1, "d": 1, "l": 1, "gf": 3, "ga": 3, "gd": "0", "pts": 4 }
         ],
         "promotionLine": "SASARAN: NAIK DIVISYEN 4 / TARGET: PROMOTION",
-        "riskLine": "RISIKO STADIUM / STADIUM AT RISK"
-      },
-      {
-        "id": "recapStakes",
-        "fromFrame": 68,
-        "toFrame": 100,
-        "labelMs": "STADIUM MAKIN DEKAT",
-        "labelEn": "STADIUM SEIZURE CLOSER",
-        "captionMs": "BAHAYA TARIK STADIUM",
-        "captionEn": "STADIUM AT RISK"
+        "riskLine": "KALAH LAGI = RISIKO STADIUM DITARIK / STADIUM AT RISK"
       }
     ],
     "sfxCues": [
       { "frame": 0, "file": "locker-thud", "volume": 0.8 },
-      { "frame": 34, "file": "marker-tap", "volume": 0.55 },
-      { "frame": 68, "file": "impact-hit", "volume": 0.7 },
-      { "frame": 98, "file": "whoosh", "volume": 0.85 }
+      { "frame": 54, "file": "marker-tap", "volume": 0.55 },
+      { "frame": 144, "file": "whoosh", "volume": 0.85 }
     ]
   },
   "audioBeds": {
@@ -311,12 +302,12 @@
     "e11_05": 1.81,
     "e11_06": 1.65,
     "e11_07": 1.37,
-    "e11_08": 1.97,
+    "e11_08": 2.24,
     "e11_09": 2.52,
     "e11_10": 1.67,
     "e11_11": 1.63,
     "e11_12": 2.08,
-    "e11_13": 1.72,
+    "e11_13": 2.00,
     "e11_14": 1.88,
     "e11_15": 2.17,
     "e11_16": 2.78
