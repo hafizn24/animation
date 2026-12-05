@@ -134,5 +134,18 @@ Episodes 1–5 are the established backstory and remain described in their origi
 - **Continuity:** Debt unchanged at **RM326,500**; no sponsor, prize or payment income; wage costs still −35%; stadium seizure still frozen until season end; captaincy still vacant; no Buluh player wears an armband; Karim never appears; Azam #7 and Rizal #10 unchanged. Dual Malay + English subtitles throughout, distinct narrator/Azam voices, strict **no CTAs**, and a clean black `Buluh FC / EPISOD 10` end card.
 - **Cliffhanger / handoff to Episode 11 (Matchday 4):** The 2–2 feels like a lesson rather than a win — *"Diorang bukan lawan biasa. Lepas ni, kita kena bersedia."* Next up: the pressure falls squarely on the number seven, Azam, to turn that defensive contribution into trust.
 
+### Episode 11 — *Nombor Tujuh* (Produced)
+- **Status:** Produced — `remotion/src/Episode11/`; 1,240 frames / 41.33s @ 30fps, 1080×1920.
+- **Context:** Matchday 4 of 11 vs Sungai Bunyi FC. Pre-match dressing-room pressure test for Azam (#7); the match result is **not recorded** in the continuity ledger.
+- **Continuity:** Debt **RM326,500**; captaincy vacant; no armband; Azam #7, Rizal #10 unchanged.
+- **Cliffhanger:** Azam's defensive trust is tested for real on Matchday 5.
+
+### Episode 12 — *Siapa Ketua?* (Produced)
+- **Status:** Produced — `remotion/src/Episode12/`; 1,215 frames / 40.5s @ 30fps, 1080×1920. Two acts: locker room → floodlit right-flank pitch. Rendered to `remotion/out/episode-12.mp4`.
+- **Context:** Matchday 5 of 11 vs **Rimba Raya FC**. Divisyen 5, next Matchday 6 vs **Bintang Timur FC**. The recap uses the last **recorded** result (Matchday 3, Buluh FC 2–2 Padang Lalang FC) and the locked after-Matchday-3 standings — no invented Matchday 4 scoreline.
+- **Key Events:** Coach holds the vacant gold armband and refuses to pick a leader in the locker room. Rizal says the team is shaky; Coach orders them to prove it on the pitch. On the floodlit right flank a Rimba Raya winger breaks down Buluh's side, Azam (#7) calls Rizal to cover the middle, makes a sliding block and drives the counter pass. Coach watches from the technical area, armband still in hand.
+- **Canon:** Debt unchanged at **RM326,500**; captaincy **still vacant** — nobody wears the armband; Karim never appears; no final scoreline recorded for Matchday 5. No CTA; clean `Buluh FC / EPISOD 12` end card.
+- **Cliffhanger / handoff to Episode 13:** *"Kanan kawasan aku, Coach. Tak payah armband pun—aku buktikan atas padang!"* — Azam has earned a defensive moment but not the armband; Matchday 6 against Bintang Timur and the debt reminder in Episode 13 will test whether that trust is enough.
+
 ### Episodes 10–22 — The Division 5 Season
 See the [Episode 6–22 Season Roadmap](./episode-6-to-22-roadmap.md) and the locked [Division 5 fixtures](./division-5-fixtures.md) for the episode-by-episode plan, league format, financial continuity rules and development order.

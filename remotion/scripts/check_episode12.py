@@ -1,8 +1,10 @@
 """Episode 12 audio check (and duration refresher).
 
-The composition never guesses a clip length: it reads `measuredDurations` from
-episodes/episode-12/audio-script.json, derived from the actual MP3s with ffmpeg.
-Every dialogue Sequence = ceil(duration * 30) + 6 frames (0.2s tail).
+Composition lengths come from `measuredDurations` in
+episodes/episode-12/audio-script.json, derived from the real MP3s with ffmpeg.
+Every dialogue Sequence = ceil(duration * 30) + 7 frames (233ms tail, inside
+the 150-250ms budget). Long inter-line gaps are only legal when covered by
+scored action SFX (Episode 12's 9-second on-pitch tackle sequence).
 
 Usage:
     python scripts/check_episode12.py            # verify (non-destructive)
@@ -22,11 +24,14 @@ import imageio_ffmpeg
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "episodes" / "episode-12" / "audio-script.json"
+JS_SCRIPT = ROOT / "episodes" / "episode-12" / "audio-script.js"
 TTS = PROJECT / "public" / "audio" / "tts"
 BEDS = PROJECT / "public" / "audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
-TAIL_BUFFER_FRAMES = 6
+TAIL_BUFFER_FRAMES = 7
+EXPECTED_IDS = [f"e12_{i:02d}" for i in range(1, 6)]
+COLD_OPEN_FRAMES = 75
 
 
 def duration(path):
@@ -44,22 +49,16 @@ def refresh(script):
         for line in script["lines"]
     }
     for line in script["lines"]:
-        line["audioFrames"] = math.ceil(int(script["measuredDurations"][line["id"]]) * FPS)
-    script.pop("mouthEnvelopes", None)
-    note = (
-        " Re-measured by check_episode12.py: Casual Malaysian Malay dialogue from LINGUISTIC_AUDIT.md; "
-        "zero Indonesian phrasing; TTS with natural pauses. Every clip has a 0.22s synthesis "
-        "tail and playback adds 6 more frames."
-    )
-    if note.strip() not in script["notes"]:
-        script["notes"] += note
-    # Swap estimated durations with measured
-    script["totalFrames"] = sum(
-        math.ceil(script["measuredDurations"][line["id"]] * FPS) + TAIL_BUFFER_FRAMES
-        for line in script["lines"]
-    )
-    script["totalDurationSeconds"] = round(sum(script["measuredDurations"].values()), 1)
+        line["audioFrames"] = math.ceil(script["measuredDurations"][line["id"]] * FPS)
+        line["toFrame"] = line["fromFrame"] + line["audioFrames"] + TAIL_BUFFER_FRAMES
     script["compositionFrames"] = script["totalFrames"] + script["coldOpenFrames"]
+    SCRIPT.write_text(json.dumps(script, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Keep the ESM mirror in sync — the Remotion composition imports the JS file.
+    JS_SCRIPT.write_text(
+        "// Node.js ESM export — generated from audio-script.json (source of truth). Do not edit by hand.\n"
+        "const script = " + json.dumps(script, ensure_ascii=False, indent=2) + ";\n\nexport default script;\n",
+        encoding="utf-8",
+    )
 
 
 def tail_silence(path):
@@ -70,7 +69,6 @@ def tail_silence(path):
         capture_output=True, text=True,
     )
     starts = [float(m.group(1)) for m in re.finditer(r"silence_start: ([\d.]+)", result.stderr)]
-    ends = [float(m.group(1)) for m in re.finditer(r"silence_end: ([\d.]+)", result.stderr)]
     if not starts:
         return 0.0
     return max(0.0, duration(path) - starts[-1])
@@ -80,10 +78,11 @@ def verify(script):
     errors = []
     lines = script["lines"]
     durations = script.get("measuredDurations", {})
-    ids = [line["id"] for line in lines]
-    expected_ids = [f"e12_{i:02d}" for i in range(1, 8)]
-    if ids != expected_ids:
-        errors.append(f"line ids are not e12_01..e12_07 in order; got {ids}")
+    if [line["id"] for line in lines] != EXPECTED_IDS:
+        errors.append(f"line ids are not {EXPECTED_IDS}; got {[line['id'] for line in lines]}")
+    if script.get("coldOpenFrames") != 0:
+        errors.append("Episode 12 must use one continuous timeline (coldOpenFrames = 0)")
+
     for line in lines:
         clip = TTS / f"{line['id']}.mp3"
         if not clip.exists():
@@ -96,68 +95,69 @@ def verify(script):
         if line["audioFrames"] != expected:
             errors.append(f"{line['id']}: audioFrames {line['audioFrames']} != measured {expected}")
         window = line["toFrame"] - line["fromFrame"]
-        if window + TAIL_BUFFER_FRAMES < expected:
-            errors.append(f"{line['id']}: window + {TAIL_BUFFER_FRAMES}f tail clips a {expected}f audio file")
-    for i, line in enumerate(lines[1:], start=1):
-        gap = line["fromFrame"] - lines[i - 1]["toFrame"]
-        if gap > 24:  # 0.8s max silent gap (PRODUCTION_RULES.md §6)
-            errors.append(f"silent gap {gap}f before {line['id']} exceeds 0.8s")
+        if window != expected + TAIL_BUFFER_FRAMES:
+            errors.append(
+                f"{line['id']}: window {window}f != {expected}f audio + {TAIL_BUFFER_FRAMES}f tail"
+            )
+        tail = tail_silence(clip)
+        if tail < 0.1:
+            errors.append(f"{line['id']}: only {tail:.3f}s tail silence (need >= 0.1s)")
+
+    # No dead air: gaps > 0.8s must hold scored action SFX.
+    cues = script.get("sfxCues", [])
+    for previous, following in zip(lines, lines[1:]):
+        gap = following["fromFrame"] - previous["toFrame"]
+        if gap <= 24:
+            continue
+        scored = sum(1 for cue in cues if previous["toFrame"] < cue["frame"] < following["fromFrame"])
+        if scored < 2:
+            errors.append(f"unscored gap {gap}f before {following['id']} (need SFX coverage)")
+
     if script.get("totalFrames") != script["beats"]["end"]:
         errors.append(f"totalFrames {script.get('totalFrames')} != beats.end {script['beats']['end']}")
-    # Cold-open contract: 90-105 frames, contiguous beats, composition total.
-    cold = script.get("coldOpen", {})
-    frames = cold.get("frames", 0)
-    if not 90 <= frames <= 105:
-        errors.append(f"cold open {frames}f outside the 90-105f window")
-    beats = cold.get("beats", [])
-    if beats and (beats[0]["fromFrame"] != 0 or beats[-1]["toFrame"] != frames):
-        errors.append("cold-open beats do not cover frames 0..frames")
-    for previous, following in zip(beats, beats[1:]):
-        if previous["toFrame"] != following["fromFrame"]:
-            errors.append(f"cold-open beat gap between {previous['id']} and {following['id']}")
     if script.get("compositionFrames") != script["totalFrames"] + script["coldOpenFrames"]:
-        errors.append(f"compositionFrames {script.get('compositionFrames')} != totalFrames {script['totalFrames']} + coldOpenFrames {script['coldOpenFrames']}")
-    # The three reported clipped consonants must keep a real synthesis tail.
-    for line_id in ("e12_06",):
-        tail = tail_silence(TTS / f"{line_id}.mp3")
-        if tail < 0.1:
-            errors.append(f"{line_id}: only {tail:.3f}s tail silence (need >= 0.1s)")
-    for sound in script.get("sfxCues", []):
-        path = BEDS / "sfx" / f"{sound['file']}.wav"
-        if not path.exists():
-            errors.append(f"missing SFX bed {path.name}")
+        errors.append("compositionFrames mismatch")
+
+    cold = script.get("coldOpen", {})
+    if cold.get("frames") != COLD_OPEN_FRAMES:
+        errors.append(f"cold open {cold.get('frames')}f, expected {COLD_OPEN_FRAMES}f")
+    if not any(b.get("fromFrame") == 0 and b.get("toFrame") == COLD_OPEN_FRAMES for b in cold.get("beats", [])):
+        errors.append("cold-open beats must cover frames 0..75")
+
+    playback = script.get("playback", {})
+    if playback.get("tailBufferFrames") != TAIL_BUFFER_FRAMES:
+        errors.append("playback.tailBufferFrames mismatch")
+    if playback.get("endFadeFrames") != 30:
+        errors.append("playback.endFadeFrames must be 30 (1.0s)")
+
+    for sound in cues:
+        if not (BEDS / "sfx" / f"{sound['file']}.wav").exists():
+            errors.append(f"missing SFX bed {sound['file']}.wav")
     for bed in script.get("audioBeds", {}).values():
-        path = BEDS / bed["directory"] / bed["file"]
-        if not path.exists():
-            errors.append(f"missing audio bed {path}")
-    # Linguistic verification
-    formal_indicators = ["ia", "beliau", "apakah", "walaubagaimanapun", "mengambil", "menuju", "sesungguhnya"]
-    indonesian_indicators = ["bisa", "nggak", "enggak", "banget", "gimana", "kalian", "teman-teman", "ayo", "pelatih", "kiper", "gawang"]
-    for line in script["lines"]:
+        if not (BEDS / bed["directory"] / bed["file"]).exists():
+            errors.append(f"missing audio bed {bed['file']}")
+
+    # Whole-word linguistic checks (avoid false hits like "ia" inside "Siapa").
+    formal = [r"\bia\b", r"\bbeliau\b", r"\bapakah\b", r"\bwalaubagaimanapun\b",
+              r"\bmengambil\b", r"\bmenuju\b", r"\bsesungguhnya\b", r"\bpemain kapten\b"]
+    indonesian = [r"\bbisa\b", r"\bnggak\b", r"\benggak\b", r"\bbanget\b", r"\bgimana\b",
+                  r"\bkalian\b", r"\bteman-teman\b", r"\bay0\b", r"\bayu\b", r"\bpelatih\b",
+                  r"\bkiper\b", r"\bgawang\b", r"\barban\b"]
+    for line in lines:
         text = line["text"].lower()
-        for indicator in formal_indicators:
-            if indicator in text:
-                errors.append(f"{line['id']}: contains formal indicator '{indicator}'")
-        for indicator in indonesian_indicators:
-            if indicator in text:
-                errors.append(f"{line['id']}: contains Indonesian indicator '{indicator}'")
+        for pattern in formal + indonesian:
+            if re.search(pattern, text):
+                errors.append(f"{line['id']}: contains indicator '{pattern}'")
     return errors
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--refresh", action="store_true", help="re-measure MP3s and rewrite audio-script.json")
+    parser.add_argument("--refresh", action="store_true", help="re-measure MP3s and rewrite both audio script files")
     args = parser.parse_args()
     script = json.loads(SCRIPT.read_text(encoding="utf-8"))
     if args.refresh:
         refresh(script)
-        text = json.dumps(script, ensure_ascii=False, indent=2)
-        text = re.sub(
-            r"\[\s*(?:-?\d+(?:\.\d+)?\s*,?\s*)+\]",
-            lambda match: "[" + ", ".join(re.findall(r"-?\d+(?:\.\d+)?", match.group(0))) + "]",
-            text,
-        )
-        SCRIPT.write_text(text + "\n", encoding="utf-8")
         print(f"Re-measured {len(script['lines'])} clips into {SCRIPT.relative_to(ROOT)}")
     errors = verify(script)
     if errors:

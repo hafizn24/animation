@@ -6,6 +6,7 @@ export {
   COLD_OPEN_FRAMES,
   EPISODE_FRAMES,
   DEFAULT_TAIL_BUFFER,
+  END_FADE_FRAMES,
   COLD_OPEN,
   COLD_OPEN_SFX,
   HOOK,
@@ -22,3 +23,4 @@ export {
   SUBTITLE_LINES,
 } from './timings.js';
 export { createLockerRoomScene } from './scenes/lockerRoomScene.js';
+export { createPitchScene } from './scenes/pitchScene.js';

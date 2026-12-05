@@ -288,16 +288,14 @@ MANIFEST = [
     ("e11_14", "azam", 818, 875, "Bagi saya nombor tujuh tu, Coach."),
     ("e11_15", "azam", 879, 945, "Saya jaga bahagian kanan sampai habis."),
     ("e11_16", "rizal", 950, 1034, "Nombor tujuh memang kau punya. Jangan bocor je."),
-    # Episode 12 — Siapa Ketua? (Bottle Episode: Captaincy Discussion)
-    # Casual Malaysian Malay dialogue verified against LINGUISTIC_AUDIT.md.
-    # Natural-speed clips with tail padding to preserve final consonants.
-    ("e12_01", "coach", 144, 238, "Siapa nak jadi pemain kapten?"),
-    ("e12_02", "azam", 238, 320, "Defender je saya, Coach. Tak patut saya jadi kapten."),
-    ("e12_03", "coach", 320, 410, "Leadership bukan bermaksud kau tolak semua. Cuba tengok sisi lain."),
-    ("e12_04", "rizal", 410, 500, "Kepala pasukan parut masa kepala Karim pergi. Kita nak sorang je."),
-    ("e12_05", "coach", 500, 600, "Boss tak bagi jawapan sekarang. Lihat di padang. Orang akan tunjuk."),
-    ("e12_06", "azam", 600, 700, "Saja jaga bahagian kanan. Tak perlu arban, saya tunjuk saja."),
-    ("e12_07", "coach", 700, 780, "Baiklah. Lihat minggu depan. Harimau Lembah lawan kita."),
+    # Episode 12 — SIAPA KETUA? (Two acts: locker room -> floodlit right flank).
+    # Casual Malaysian Malay, 3 distinct voices. The e12_05 spoken text uses
+    # full stops where the subtitle uses an em dash, so "padang" keeps its tail.
+    ("e12_01", "coach", 75, 187, "Lepas Karim blah, armband ni kosong. Siapa berani pegang?"),
+    ("e12_02", "rizal", 195, 346, "Team kita goyang lepas Karim takde, Coach. Kita kena ada ketua sekarang!"),
+    ("e12_03", "coach", 354, 472, "Aku tak pilih kat bilik persalinan. Tunjuk kat aku atas padang!"),
+    ("e12_04", "azam", 480, 592, "Rizal, tutup ruang tengah! Kanan biar aku kunci!"),
+    ("e12_05", "azam", 870, 1015, "Kanan kawasan aku, Coach. Tak payah armband pun. Aku buktikan atas padang!"),
 ]
 
 

@@ -1,71 +1,49 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, interpolate } from 'remotion';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
-export const StandingsHUD = ({ fromFrame, warningFrame, outFrame }) => {
+const CRIMSON = '#991B1B';
+const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
+
+/**
+ * Live top alert pill. Pure white bold text on deep crimson (#991B1B) with a
+ * light border and dark text-shadow — WCAG AAA on mobile. No red-on-salmon.
+ */
+export const StandingsHUD = ({ windows = [], text = 'KAPTENSI TERBUKA · STADIUM AT RISK' }) => {
   const frame = useCurrentFrame();
+  const active = windows.some(([from, to]) => frame >= from && frame < to);
+  if (!active) return null;
 
-  const isActive = frame >= fromFrame && frame <= outFrame;
-  const isWarning = frame >= warningFrame && frame <= outFrame;
-  const opacity = isActive ? 1 : 0;
-
-  // Pulsing animation for warning state
-  const pulseScale = isWarning
-    ? interpolate(Math.sin((frame - warningFrame) * 0.5 * Math.PI / (outFrame - warningFrame)), [-1, 1], [1, 1.02])
-    : 1;
-
-  if (!isActive) return null;
+  const opacity = Math.min(
+    interpolate(frame, [windows[0][0], windows[0][0] + 8], [0, 1], clampOpts),
+    1,
+  );
 
   return (
-    <AbsoluteFill
-      style={{
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <div style={{
         position: 'absolute',
-        top: 80,
-        left: 40,
-        right: 40,
-        opacity: opacity,
-        transform: `scale(${pulseScale})`,
-        pointerEvents: 'none',
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: isWarning ? 'rgba(239, 68, 68, 0.85)' : 'rgba(30, 40, 60, 0.85)',
-          borderRadius: 12,
-          padding: 16,
-          border: isWarning ? '2px solid #ef4444' : '1px solid rgba(216, 178, 106, 0.3)',
-          backdropFilter: 'blur(8px)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 14,
-            color: isWarning ? '#ff6b6b' : '#d8b26a',
-            fontWeight: 600,
-            marginBottom: 8,
-            textTransform: 'uppercase',
-            letterSpacing: 1,
-          }}
-        >
-          {isWarning ? '⚠ KAPITENSI TERBUKA - STADIUM AT RISK' : 'LEADERSHIP STATUS'}
-        </div>
-
+        top: 46,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        opacity,
+      }}>
         <div style={{
-          fontSize: 12,
-          color: '#fff',
-          lineHeight: 1.8,
+          backgroundColor: CRIMSON,
+          border: '3px solid #FCA5A5',
+          borderRadius: 999,
+          padding: '12px 30px',
+          color: '#FFFFFF',
+          fontFamily: 'Arial, Helvetica, sans-serif',
+          fontSize: 34,
+          fontWeight: 900,
+          letterSpacing: 1.4,
+          textShadow: '0 2px 5px rgba(0,0,0,0.9)',
+          boxShadow: '0 8px 28px rgba(0,0,0,0.75)',
+          whiteSpace: 'nowrap',
         }}>
-          <div>
-            <span style={{ color: '#888' }}>Kapten:</span>{' '}
-            <span style={{ color: isWarning ? '#ef4444' : '#fff' }}>Tidak Ditetapkan</span>
-          </div>
-          <div>
-            <span style={{ color: '#888' }}>Sarangan:</span>{' '}
-            <span style={{ color: '#4ade80' }}>Azam #7 - Bahagian Kanan</span>
-          </div>
-          <div>
-            <span style={{ color: '#888' }}>Arbana:</span>{' '}
-            <span style={{ color: isWarning ? '#ef4444' : '#fbbf24' }}>Belum Diberikan</span>
-          </div>
+          {text}
         </div>
       </div>
     </AbsoluteFill>

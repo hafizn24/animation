@@ -1,242 +1,206 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { staticFile } from 'remotion';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
-// Episode 12 cold open recap structure mirrors Episode 11's approach
+const GOLD = '#d8b26a';
+const CRIMSON = '#991B1B';
+const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
+
+/**
+ * 75-frame (2.5s) full-screen recap / standings hook.
+ * Scaled ~2.7x from the old tiny table: the card stack fills ~75% of the
+ * 1080x1920 safe area, centred, with the Buluh row highlighted and a
+ * WCAG-AAA alert pill (pure white on deep crimson).
+ */
 export const ColdOpenRecap = () => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 190, mass: 0.72 } });
+  const scale = interpolate(pop, [0, 1], [0.82, 1], clampOpts);
+  const fadeIn = interpolate(frame, [0, 6], [0, 1], clampOpts);
+  const cardIn = interpolate(frame, [8, 18], [0, 1], clampOpts);
+  const tableIn = interpolate(frame, [16, 28], [0, 1], clampOpts);
+  const bottomIn = interpolate(frame, [26, 38], [0, 1], clampOpts);
+  const fadeOut = interpolate(frame, [68, 75], [1, 0], clampOpts);
+  const opacity = Math.min(fadeIn, fadeOut);
 
-  // Helper function for clip progress
-  const clipProgress = (fromFrame, toFrame) => {
-    if (frame < fromFrame || frame > toFrame) return 0;
-    if (frame >= toFrame) return 1;
-    return (frame - fromFrame) / (toFrame - fromFrame);
-  };
-
-  // Beat 1: Last match fallout (0-54)
-  const beat1Progress = clipProgress(0, 54);
-
-  // Beat 2: Standings snapshot (54-144)
-  const beat2Progress = clipProgress(54, 144);
+  const rows = [
+    { pos: 1, club: 'Menara Gading FC', p: 1, wdl: '1-0-0', gd: '+1', pts: 3 },
+    { pos: 2, club: 'Buluh FC', p: 3, wdl: '0-2-1', gd: '−1', pts: 2, highlight: true },
+    { pos: 3, club: 'Padang Lalang FC', p: 1, wdl: '0-1-0', gd: '0', pts: 1 },
+    { pos: 4, club: 'Harimau Lembah FC', p: 1, wdl: '0-1-0', gd: '0', pts: 1 },
+  ];
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: '#0a0a12',
+    <AbsoluteFill style={{
+      backgroundColor: '#070d1a',
+      fontFamily: 'Arial, Helvetica, sans-serif',
+      overflow: 'hidden',
+    }}>
+      {/* Depth instead of an empty black void: soft pitch glow + faint stripes. */}
+      <AbsoluteFill style={{
+        background: 'radial-gradient(ellipse 80% 45% at 50% 24%, rgba(216,178,106,0.22) 0%, rgba(11,20,38,0) 70%)',
+      }} />
+      <AbsoluteFill style={{
+        background: 'repeating-linear-gradient(115deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, transparent 2px, transparent 96px)',
+        opacity: 0.8,
+      }} />
+      <AbsoluteFill style={{
+        background: 'linear-gradient(180deg, rgba(6,10,22,0) 55%, rgba(3,7,15,0.9) 100%)',
+      }} />
+
+      <div style={{
+        position: 'absolute',
+        top: 190,
+        left: 72,
+        right: 72,
+        bottom: 300,
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: 'Arial, sans-serif',
-      }}
-    >
-      {/* Hook Title - only visible at start */}
-      {frame < 45 && (
+        justifyContent: 'space-between',
+        opacity,
+      }}>
+        {/* Hook title — big, gold, spring-popped, clear of the safe-area edges. */}
         <div style={{
-          position: 'absolute',
-          top: 80,
-          left: 40,
-          right: 40,
           textAlign: 'center',
-          opacity: clipProgress(0, 45),
-          transform: `scale(${clipProgress(0, 45)})`,
-          animation: 'spring-pop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+          transform: `scale(${scale})`,
+          opacity: fadeIn,
         }}>
           <div style={{
-            fontSize: 32,
-            fontWeight: 700,
-            color: '#d8b26a',
-            textShadow: '0 4px 12px rgba(0,0,0,0.5)',
-            textTransform: 'uppercase',
+            display: 'inline-block',
+            color: '#0c1016',
+            backgroundColor: GOLD,
+            fontSize: 30,
+            fontWeight: 900,
+            letterSpacing: 6,
+            padding: '10px 28px',
+            borderRadius: 8,
+            marginBottom: 22,
+          }}>
+            DIVISYEN 5 · MATCHDAY 5
+          </div>
+          <div style={{
+            color: '#fff8e8',
+            fontSize: 92,
+            lineHeight: 1,
+            fontWeight: 900,
             letterSpacing: 2,
+            textTransform: 'uppercase',
+            textShadow: '0 8px 0 #7a1c12, 0 14px 40px rgba(0,0,0,0.95)',
+            borderLeft: `10px solid ${GOLD}`,
+            padding: '10px 0 10px 30px',
           }}>
             SIAPA KETUA?
           </div>
         </div>
-      )}
 
-      {/* Beat 1: Last Match Recap */}
-      <div style={{
-        position: 'absolute',
-        top: 120,
-        left: 40,
-        right: 40,
-        opacity: beat1Progress,
-        transform: `scale(${beat1Progress})`,
-      }}>
+        {/* Last recorded result + Division 5 standings. */}
         <div style={{
-          fontSize: 20,
-          color: '#fff',
-          marginBottom: 8,
-          textShadow: '0 2px 8px rgba(0,0,0,0.8)',
+          opacity: cardIn,
+          transform: `translateY(${(1 - cardIn) * 24}px)`,
+          background: 'rgba(8,14,26,0.94)',
+          border: `3px solid ${GOLD}`,
+          borderRadius: 22,
+          padding: '26px 28px',
+          boxShadow: '0 22px 70px rgba(0,0,0,0.85)',
         }}>
-          IMBASAN EPISOD LEPAS / LAST MATCH
-        </div>
-        <div style={{
-          fontSize: 28,
-          fontWeight: 700,
-          color: '#d8b26a',
-          marginBottom: 12,
-          textShadow: '0 2px 8px rgba(0,0,0,0.8)',
-        }}>
-          BULUH FC 2–2 PADANG LALANG FC
-        </div>
-        <div style={{
-          fontSize: 16,
-          color: '#ccc',
-        }}>
-          AZAM #7: DEFENSIVE BLOCK & EQUALISER
-        </div>
-      </div>
-
-      {/* Matchday indicator */}
-      <div style={{
-        position: 'absolute',
-        bottom: 200,
-        left: 40,
-        right: 40,
-        textAlign: 'center',
-        opacity: beat1Progress + beat2Progress * 0.5,
-        transform: `scale(${beat1Progress + beat2Progress * 0.5})`,
-      }}>
-        <div style={{
-          fontSize: 14,
-          color: '#888',
-          textTransform: 'uppercase',
-          letterSpacing: 1,
-        }}>
-          MATCHDAY 3 / NEXT: MATCHDAY 5
-        </div>
-      </div>
-
-      {/* Beat 2: League Standings */}
-      <div style={{
-        position: 'absolute',
-        top: 140,
-        left: 40,
-        right: 40,
-        opacity: beat2Progress,
-        transform: `scale(${beat2Progress})`,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-      }}>
-        <div style={{
-          fontSize: 16,
-          color: '#d8b26a',
-          marginBottom: 6,
-          fontWeight: 600,
-        }}>
-          CARTA LIGA DIVISYEN 5 / DIVISION 5 STANDINGS
-        </div>
-        
-        {/* Standings table */}
-        <div style={{
-          backgroundColor: 'rgba(20, 30, 50, 0.9)',
-          borderRadius: 8,
-          padding: 12,
-          border: '1px solid rgba(216, 178, 106, 0.3)',
-        }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'min-content repeat(4, min-content) min-content',
-            gap: 8,
-            fontSize: 12,
-            color: '#ccc',
-          }}>
-            <div style={{ color: '#888', fontWeight: 600 }}>POS</div>
-            <div style={{ fontWeight: 600 }}>KELAB</div>
-            <div>PWDL</div>
-            <div>GD</div>
-            <div>PTS</div>
-            <div></div> {/* Column separator */}
-            <div style={{ color: '#888', fontWeight: 600 }}>POS</div>
-            <div style={{ fontWeight: 600 }}>KELAB</div>
-            <div>PWDL</div>
-            <div>GD</div>
-            <div>PTS</div>
+          <div style={{ color: 'rgba(255,255,255,0.72)', fontSize: 28, fontWeight: 700, letterSpacing: 3 }}>
+            IMBASAN · MATCHDAY 3 / LAST RECORDED RESULT
           </div>
-          {/* Standings rows */}
+          <div style={{ color: GOLD, fontSize: 60, fontWeight: 900, margin: '8px 0 6px' }}>
+            BULUH FC 2–2 PADANG LALANG FC
+          </div>
+          <div style={{ color: '#e6e3d8', fontSize: 30, fontWeight: 600 }}>
+            AZAM #7: SEKATAN &amp; HANTARAN / BLOCK &amp; OUTLET PASS
+          </div>
+        </div>
+
+        <div style={{
+          opacity: tableIn,
+          transform: `translateY(${(1 - tableIn) * 26}px)`,
+          background: 'rgba(8,14,26,0.94)',
+          border: `3px solid ${GOLD}`,
+          borderRadius: 22,
+          padding: '24px 26px',
+          boxShadow: '0 22px 70px rgba(0,0,0,0.85)',
+        }}>
+          <div style={{
+            color: GOLD,
+            fontSize: 38,
+            fontWeight: 900,
+            letterSpacing: 2,
+            textAlign: 'center',
+            marginBottom: 14,
+          }}>
+            CARTA LIGA DIVISYEN 5
+          </div>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'min-content repeat(4, min-content) min-content',
-            gap: 8,
-            fontSize: 12,
-            color: '#fff',
-            marginTop: 4,
+            gridTemplateColumns: '70px 1fr 60px 120px 70px 80px',
+            gap: 6,
+            color: 'rgba(216,178,106,0.9)',
+            fontSize: 27,
+            fontWeight: 800,
+            padding: '0 8px 10px',
+            borderBottom: `3px solid ${GOLD}`,
           }}>
-            <div style={{ color: '#4ade80' }}>1</div>
-            <div>Sungai Bunyi</div>
-            <div>3-1-0</div>
-            <div>+5</div>
-            <div style={{ color: '#4ade80' }}>10</div>
-            <div style={{ color: '#ef4444' }}>5</div>
-            <div>Buluh FC</div>
-            <div>0-2-3</div>
-            <div>-1</div>
-            <div style={{ color: '#ef4444' }}>2</div>
+            <span>#</span><span>KELAB</span><span>P</span><span>W-D-L</span><span>GD</span><span style={{ textAlign: 'right' }}>PTS</span>
+          </div>
+          {rows.map((row, index) => (
+            <div key={row.club} style={{
+              display: 'grid',
+              gridTemplateColumns: '70px 1fr 60px 120px 70px 80px',
+              gap: 6,
+              alignItems: 'center',
+              padding: '12px 8px',
+              marginTop: 8,
+              minHeight: 74,
+              borderRadius: 10,
+              color: row.highlight ? '#fff8e8' : '#f2f0e6',
+              fontSize: 35,
+              fontWeight: row.highlight ? 900 : 700,
+              background: row.highlight ? 'rgba(222,19,38,0.36)' : 'rgba(255,255,255,0.035)',
+              border: row.highlight ? '3px solid #ef4444' : '2px solid transparent',
+              opacity: interpolate(frame, [20 + index * 4, 30 + index * 4], [0, 1], clampOpts),
+            }}>
+              <span style={{ color: row.highlight ? GOLD : 'rgba(247,244,234,0.65)' }}>{row.pos}</span>
+              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.club}</span>
+              <span>{row.p}</span>
+              <span>{row.wdl}</span>
+              <span>{row.gd}</span>
+              <span style={{ textAlign: 'right', color: row.highlight ? GOLD : '#fff', fontWeight: 900 }}>{row.pts}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Matchday strip + WCAG-AAA crimson alert pill. */}
+        <div style={{
+          opacity: bottomIn,
+          transform: `scale(${0.94 + 0.06 * bottomIn})`,
+          textAlign: 'center',
+        }}>
+          <div style={{ color: '#fff', fontSize: 34, fontWeight: 800, marginBottom: 8 }}>
+            MATCHDAY 5: BULUH FC vs RIMBA RAYA FC
+          </div>
+          <div style={{ color: GOLD, fontSize: 29, fontWeight: 700, marginBottom: 18 }}>
+            SASARAN: NAIK DIVISYEN 4 · NEXT MD6: BINTANG TIMUR FC
+          </div>
+          <div style={{
+            display: 'inline-block',
+            backgroundColor: CRIMSON,
+            border: '3px solid #fca5a5',
+            borderRadius: 999,
+            padding: '14px 34px',
+            color: '#FFFFFF',
+            fontSize: 36,
+            fontWeight: 900,
+            letterSpacing: 1.5,
+            textShadow: '0 2px 4px rgba(0,0,0,0.85)',
+            boxShadow: '0 10px 34px rgba(0,0,0,0.8)',
+          }}>
+            KAPTENSI TERBUKA · STADIUM AT RISK
           </div>
         </div>
       </div>
-
-      {/* Promotion & Risk lines */}
-      <div style={{
-        position: 'absolute',
-        bottom: 160,
-        left: 40,
-        right: 40,
-        textAlign: 'center',
-        opacity: beat2Progress,
-        transform: `scale(${beat2Progress})`,
-      }}>
-        <div style={{
-          fontSize: 14,
-          color: '#4ade80',
-          marginBottom: 4,
-        }}>
-          SASARAN: NAIK DIVISYEN 4 / TARGET: PROMOTION
-        </div>
-        <div style={{
-          fontSize: 14,
-          color: '#ef4444',
-        }}>
-          KALAH LAGI = RISIKO STADIUM DITARIK / STADIUM AT RISK
-        </div>
-      </div>
-
-      {/* Whoosh transition at frame 144 */}
-      {frame >= 144 && (
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.8) 100%)',
-          opacity: clipProgress(144, 155),
-        }}>
-          {/* Optional whoosh sound visual cue */}
-          <div style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            width: frame > 144 ? Math.min((frame - 144) * 30, 400) : 0,
-            height: 4,
-            background: 'linear-gradient(90deg, rgba(216, 178, 106, 0.8), transparent)',
-            transform: 'translate(-50%, -50%)',
-            opacity: clipProgress(144, 155),
-          }} />
-        </div>
-      )}
-
-      {/* Style for spring animation */}
-      <style>{`
-        @keyframes spring-pop {
-          0% { transform: scale(0.5); opacity: 0; }
-          50% { transform: scale(1.1); }
-          100% { transform: scale(1); opacity: 1; }
-        }
-      `}</style>
     </AbsoluteFill>
   );
 };

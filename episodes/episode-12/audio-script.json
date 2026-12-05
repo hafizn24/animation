@@ -1,196 +1,153 @@
 {
   "episode": 12,
   "title": "Siapa Ketua?",
-  "status": "draft",
+  "status": "locked",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "totalDurationSeconds": 42,
-  "totalFrames": 1260,
-  "coldOpenFrames": 144,
-  "compositionFrames": 1404,
+  "totalDurationSeconds": 40.5,
+  "totalFrames": 1215,
+  "coldOpenFrames": 0,
+  "compositionFrames": 1215,
   "language": "ms",
   "subtitles": "ms+en",
-  "notes": "Episode 12 audio script source of truth - DRAFT. 7 lines (e12_01..e12_07) to be generated. Exact measured durations will replace estimated values after TTS generation. Includes 144-frame cold open prepended in composition. Captaincy discussion theme: vacant armband remains unresolved. Casual Malaysian Malay dialogue verified against LINGUISTIC_AUDIT.md. Zero CTA, ends on hard cut to title card. Matchday 5 of 11 - Harimau Lembah FC opponent.",
+  "notes": "Episode 12 two-act source of truth, LOCKED to real TTS durations measured 2026-12-05 by scripts/generate_tts.py (e12_01 3.49s, e12_02 4.79s, e12_03 3.70s, e12_04 3.50s, e12_05 4.58s). Single continuous timeline: 0-75 full-screen standings/scoreline hook; Act 1 locker room 75-472; Act 2 floodlit right-flank pitch 480-1045; end card 1075-1215 with a 1.0s audio fade. Divisyen 5, Matchday 5 of 11 vs Rimba Raya FC; next Matchday 6 vs Bintang Timur FC. Last RECORDED result = Matchday 3, Buluh FC 2-2 Padang Lalang FC (Matchday 4 has no result in the ledger). Casual Malaysian Malay, 3 named voices, no CTA. Each line gets the generator's 0.30s synthesis tail plus 7 frames (233ms) playback padding; every SFX/bed name exists in public/audio.",
   "cast": {
-    "narrator": {
-      "class": "Narrator",
-      "voice": "voice_1",
-      "label": "NARRATOR",
-      "generatorKey": "narrator12"
-    },
-    "coach": {
-      "class": "SoccerCoachOutfitApp",
-      "voice": "voice_2",
-      "label": "JURULATIH"
-    },
-    "azam": {
-      "class": "AzamApp",
-      "voice": "voice_5",
-      "label": "AZAM",
-      "number": 7
-    },
-    "rizal": {
-      "class": "SoccerOutfitApp",
-      "voice": "voice_3",
-      "label": "RIZAL",
-      "number": 10
-    }
+    "coach": { "class": "SoccerCoachOutfitApp", "voice": "voice_2", "label": "JURULATIH" },
+    "azam": { "class": "AzamApp", "voice": "voice_5", "label": "AZAM", "number": 7 },
+    "rizal": { "class": "SoccerOutfitApp", "voice": "voice_3", "label": "RIZAL", "number": 10 }
   },
   "beats": {
     "coldHook": 0,
-    "firstCut": 45,
-    "escalation": 410,
-    "midpointDrop": 500,
-    "climax": 600,
-    "rizalEntry": 410,
-    "endCard": 780,
-    "end": 1260
+    "firstCut": 75,
+    "lockerRoom": 75,
+    "rizalEntry": 195,
+    "smashCut": 472,
+    "pitch": 480,
+    "tackle": 682,
+    "hero": 870,
+    "heroHold": 1015,
+    "coachGlance": 1045,
+    "endCard": 1075,
+    "audioFadeStart": 1185,
+    "end": 1215
   },
   "overlays": {
-    "hook": {
-      "title": "SIAPA KETUA?",
-      "fromFrame": 0,
-      "toFrame": 45
-    }
+    "hook": { "title": "SIAPA KETUA?", "fromFrame": 0, "toFrame": 75 }
   },
   "coldOpen": {
-    "frames": 144,
+    "frames": 75,
     "beats": [
       {
-        "id": "recapLastMatch",
+        "id": "recapScoreline",
         "fromFrame": 0,
-        "toFrame": 53,
-        "labelMs": "IMBASAN EPISOD LEPAS",
-        "labelEn": "LAST MATCH",
-        "scoreline": "BULUH FC 2-2 PADANG LALANG FC (MATCHDAY 3)",
-        "captionMs": "AZAM #7: DEFENSIVE BLOCK & EQUALISER",
-        "captionEn": "AZAM #7: BLOCK & EQUALISER",
+        "toFrame": 75,
+        "labelMs": "IMBASAN · MATCHDAY 3",
+        "labelEn": "LAST RECORDED RESULT",
+        "scoreline": "BULUH FC 2–2 PADANG LALANG FC",
+        "captionMs": "AZAM #7: SEKATAN & HANTARAN",
+        "captionEn": "AZAM #7: BLOCK & OUTLET PASS",
         "matchday": 3
       },
       {
         "id": "recapStandings",
-        "fromFrame": 54,
-        "toFrame": 144,
+        "fromFrame": 0,
+        "toFrame": 75,
         "labelMs": "CARTA LIGA DIVISYEN 5",
         "labelEn": "DIVISION 5 STANDINGS",
         "matchday": 5,
         "rows": [
-          {"pos": 1, "club": "Sungai Bunyi FC", "p": 4, "w": 3, "d": 1, "l": 0, "gf": 10, "ga": 5, "gd": "+5", "pts": 10, "highlight": true},
-          {"pos": 2, "club": "Menara Gading FC", "p": 3, "w": 2, "d": 1, "l": 0, "gf": 6, "ga": 3, "gd": "+3", "pts": 7},
-          {"pos": 3, "club": "Buluh FC", "p": 5, "w": 0, "d": 2, "l": 3, "gf": 4, "ga": 5, "gd": "-1", "pts": 2, "highlight": true},
-          {"pos": 4, "club": "Padang Lalang FC", "p": 3, "w": 1, "d": 2, "l": 0, "gf": 5, "ga": 4, "gd": "+1", "pts": 5},
-          {"pos": 5, "club": "Harimau Lembah FC", "p": 4, "w": 1, "d": 1, "l": 2, "gf": 4, "ga": 5, "gd": "-1", "pts": 4}
+          { "pos": 1, "club": "Menara Gading FC", "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 1, "gd": "+1", "pts": 3 },
+          { "pos": 2, "club": "Buluh FC", "p": 3, "w": 0, "d": 2, "l": 1, "gf": 4, "ga": 5, "gd": "−1", "pts": 2, "highlight": true },
+          { "pos": 3, "club": "Padang Lalang FC", "p": 1, "w": 0, "d": 1, "l": 0, "gf": 2, "ga": 2, "gd": "0", "pts": 1 },
+          { "pos": 4, "club": "Harimau Lembah FC", "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": "0", "pts": 1 }
         ],
         "promotionLine": "SASARAN: NAIK DIVISYEN 4 / TARGET: PROMOTION",
-        "riskLine": "KALAH LAGI = RISIKO STADIUM DITARIK / STADIUM AT RISK"
+        "riskLine": "KAPTENSI TERBUKA · STADIUM AT RISK",
+        "nextFixture": "MATCHDAY 5: BULUH FC vs RIMBA RAYA FC · NEXT MD6: BINTANG TIMUR FC"
       }
     ],
     "sfxCues": [
-      {"frame": 0, "file": "locker-thud", "volume": 0.8},
-      {"frame": 54, "file": "marker-tap", "volume": 0.55},
-      {"frame": 144, "file": "whoosh", "volume": 0.85}
+      { "frame": 0, "file": "locker-thud", "volume": 0.8 },
+      { "frame": 24, "file": "marker-tap", "volume": 0.55 },
+      { "frame": 48, "file": "marker-tap", "volume": 0.55 },
+      { "frame": 72, "file": "whoosh", "volume": 0.85 }
     ]
   },
   "audioBeds": {
-    "roomTone": {
-      "directory": "bgm",
-      "file": "locker-room.wav",
-      "volume": 0.035
-    },
-    "tension": {
-      "directory": "bgm",
-      "file": "tension-pulse.wav",
-      "volume": 0.12,
-      "enterFrame": 320,
-      "swellFrame": 600,
-      "exitFrame": 780
-    }
+    "roomTone": { "directory": "bgm", "file": "locker-room.wav", "volume": 0.035 },
+    "tension": { "directory": "bgm", "file": "tension-pulse.wav", "volume": 0.11, "enterFrame": 75, "swellFrame": 354, "exitFrame": 472 },
+    "stadium": { "directory": "bgm", "file": "match.wav", "volume": 0.16, "enterFrame": 480, "exitFrame": 1075 }
   },
   "sfxCues": [
-    {"frame": 0, "file": "locker-thud", "volume": 0.9},
-    {"frame": 320, "file": "cloth-rustle", "volume": 0.3},
-    {"frame": 410, "file": "bench-shift", "volume": 0.5},
-    {"frame": 500, "file": "marker-tap", "volume": 0.65},
-    {"frame": 500, "file": "cloth-rustle", "volume": 0.35},
-    {"frame": 700, "file": "cloth-rustle", "volume": 0.3},
-    {"frame": 780, "file": "impact-hit", "volume": 0.8}
+    { "frame": 472, "file": "whistle", "volume": 0.9 },
+    { "frame": 472, "file": "whoosh", "volume": 0.85 },
+    { "frame": 592, "file": "footsteps", "volume": 0.55 },
+    { "frame": 652, "file": "footsteps", "volume": 0.55 },
+    { "frame": 682, "file": "slide", "volume": 0.7 },
+    { "frame": 682, "file": "block", "volume": 0.9 },
+    { "frame": 772, "file": "kick", "volume": 0.8 },
+    { "frame": 1045, "file": "impact-hit", "volume": 0.7 }
   ],
   "lines": [
     {
       "id": "e12_01",
       "speaker": "coach",
-      "text": "Siapa nak jadi pemain kapten?",
-      "en": "Who wants to be team captain?",
-      "fromFrame": 144,
-      "toFrame": 238,
-      "audioFrames": 94
+      "text": "Lepas Karim blah, armband ni kosong. Siapa berani pegang?",
+      "en": "Since Karim left, this armband is vacant. Who dares to take it?",
+      "fromFrame": 75,
+      "toFrame": 187,
+      "audioFrames": 105
     },
     {
       "id": "e12_02",
-      "speaker": "azam",
-      "text": "Defender je saya, Coach. Tak patut saya jadi kapten.",
-      "en": "I'm just a defender, Coach. I shouldn't be captain.",
-      "fromFrame": 238,
-      "toFrame": 320,
-      "audioFrames": 82
+      "speaker": "rizal",
+      "text": "Team kita goyang lepas Karim takde, Coach. Kita kena ada ketua sekarang!",
+      "en": "Our team's been shaky since Karim left, Coach. We need a leader now!",
+      "fromFrame": 195,
+      "toFrame": 346,
+      "audioFrames": 144
     },
     {
       "id": "e12_03",
       "speaker": "coach",
-      "text": "Leadership bukan bermaksud kau tolak semua. Cuba tengok sisi lain.",
-      "en": "Leadership doesn't mean rejecting everything. Look at the other side.",
-      "fromFrame": 320,
-      "toFrame": 410,
-      "audioFrames": 90
+      "text": "Aku tak pilih kat bilik persalinan. Tunjuk kat aku atas padang!",
+      "en": "I'm not choosing in the locker room. Show me on the pitch!",
+      "fromFrame": 354,
+      "toFrame": 472,
+      "audioFrames": 111
     },
     {
       "id": "e12_04",
-      "speaker": "rizal",
-      "text": "Kepala pasukan parut masa kepala Karim pergi. Kita nak sorang je.",
-      "en": "The captaincy is scarred after Karim left. We need someone.",
-      "fromFrame": 410,
-      "toFrame": 500,
-      "audioFrames": 90
+      "speaker": "azam",
+      "text": "Rizal, tutup ruang tengah! Kanan biar aku kunci!",
+      "en": "Rizal, close down the middle! Leave the right flank to me!",
+      "fromFrame": 480,
+      "toFrame": 592,
+      "audioFrames": 105
     },
     {
       "id": "e12_05",
-      "speaker": "coach",
-      "text": "Boss tak bagi jawapan sekarang. Lihat di padang. Orang akan tunjuk.",
-      "en": "Boss won't answer right now. Let's see on the pitch. People will show.",
-      "fromFrame": 500,
-      "toFrame": 600,
-      "audioFrames": 100
-    },
-    {
-      "id": "e12_06",
       "speaker": "azam",
-      "text": "Saja jaga bahagian kanan. Tak perlu arban, saya tunjuk saja.",
-      "en": "I'll guard the right flank. No need for the armband, I'll show it.",
-      "fromFrame": 600,
-      "toFrame": 700,
-      "audioFrames": 100
-    },
-    {
-      "id": "e12_07",
-      "speaker": "coach",
-      "text": "Baiklah. Lihat minggu depan. Harimau Lembah lawan kita.",
-      "en": "Okay then. Let's see next week. Harimau Lembah plays us.",
-      "fromFrame": 700,
-      "toFrame": 780,
-      "audioFrames": 80
+      "text": "Kanan kawasan aku, Coach. Tak payah armband pun—aku buktikan atas padang!",
+      "ttsText": "Kanan kawasan aku, Coach. Tak payah armband pun. Aku buktikan atas padang!",
+      "en": "The right flank is mine, Coach. I don't even need the armband—I'll prove it on the pitch!",
+      "fromFrame": 870,
+      "toFrame": 1015,
+      "audioFrames": 138
     }
   ],
   "measuredDurations": {
-    "e12_01": 1.6,
-    "e12_02": 1.8,
-    "e12_03": 2,
-    "e12_04": 1.9,
-    "e12_05": 2.2,
-    "e12_06": 1.9,
-    "e12_07": 1.6
+    "e12_01": 3.49,
+    "e12_02": 4.79,
+    "e12_03": 3.70,
+    "e12_04": 3.50,
+    "e12_05": 4.58
   },
-  "estimatedTotalFrames": {
-    "note": "Estimated until measuredDurations are filled after TTS generation. Use actual durations for final frame counts."
+  "playback": {
+    "tailBufferFrames": 7,
+    "tailBufferNote": "233ms playback padding inside the 150-250ms budget, on top of the generator's 0.30s synthesis tail",
+    "endFadeFrames": 30,
+    "endFadeNote": "1.0s audio fade from frame 1185 to 1215"
   }
 }

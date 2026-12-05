@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Remotion project \u2013 Buluh FC cinematic football stories",
+  "description": "Remotion project – Buluh FC cinematic football stories",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Episode1 out/episode-1.mp4",
@@ -25,9 +25,12 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",
-    "remotion": "4.0.543",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "remotion": "4.0.543",
     "three": "0.162.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }

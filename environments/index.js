@@ -5,6 +5,7 @@ import { LenderBoardroomApp } from './lender-boardroom.js';
 import { LockerRoomApp } from './locker-room.js';
 import { ManagerOfficeApp } from './manager-office.js';
 import { PlayersTunnelApp } from './players-tunnel.js';
+import { RightFlankPitchApp } from './right-flank-pitch.js';
 import { SponsorOfficeApp } from './sponsor-office.js';
 import { StadiumApp } from './stadium.js';
 
@@ -19,6 +20,7 @@ export const ENVIRONMENT_REGISTRY = {
   lockerRoom: LockerRoomApp,
   managerOffice: ManagerOfficeApp,
   playersTunnel: PlayersTunnelApp,
+  rightFlankPitch: RightFlankPitchApp,
   sponsorOffice: SponsorOfficeApp,
   stadium: StadiumApp,
 };

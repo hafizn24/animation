@@ -1,12 +1,13 @@
 import audioScript from '../../../episodes/episode-12/audio-script.js';
 
 export const FPS = audioScript.fps;
-// Line/beats/SFX frames stay episode-local. The composition prepends the
-// cold open in one Sequence, so nothing inside the episode needs re-timing.
+// Episode 12 uses ONE continuous timeline: frame 0 is the recap hook, frame 75
+// is Act 1, frame 472 is the smash cut into Act 2. No sequence offset.
 export const TOTAL_FRAMES = audioScript.totalFrames;
-export const COLD_OPEN_FRAMES = audioScript.coldOpenFrames;
+export const COLD_OPEN_FRAMES = audioScript.coldOpenFrames; // 0
 export const EPISODE_FRAMES = TOTAL_FRAMES + COLD_OPEN_FRAMES;
-export const DEFAULT_TAIL_BUFFER = 6; // 0.2s tail on every measured clip
+export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 7f = 233ms
+export const END_FADE_FRAMES = audioScript.playback.endFadeFrames; // 30f = 1.0s
 
 export const COLD_OPEN = audioScript.coldOpen;
 export const COLD_OPEN_SFX = COLD_OPEN.sfxCues;
@@ -15,13 +16,13 @@ export const BEATS = audioScript.beats;
 export const END_CARD = { fromFrame: BEATS.endCard, toFrame: BEATS.end };
 export const SFX_CUES = audioScript.sfxCues;
 export const AUDIO_BEDS = audioScript.audioBeds;
-export const HIGHLIGHT_WORDS = ['nano kapten', 'defender', 'kanan', 'arbana'];
+export const HIGHLIGHT_WORDS = ['armband', 'padang', 'kanan', 'ketua'];
 
-// Internal-pressure/flashback echoes — currently none for Ep 12, but kept for consistency
+// Internal-pressure/flashback echoes — Episode 12 has none.
 export const FLASHBACK_LINES = [];
 
 // Lengths are measured from the real MP3s (generate_tts.py), never
-// guessed. Every dialogue sequence = ceil(duration * fps) + 6 frames.
+// guessed. Every dialogue sequence = ceil(duration * fps) + 7 frames (233ms).
 export const ALL_LINES = audioScript.lines.map((line) => ({
   ...line,
   audioFrames: Math.max(line.audioFrames ?? 0, Math.ceil((audioScript.measuredDurations?.[line.id] ?? 0) * FPS)),
@@ -42,9 +43,9 @@ export const FLASHBACK_WINDOWS = [];
 
 /** Shared Episode5Subtitles line format (canonical dual-subtitle contract). */
 export const SUBTITLE_LINES = ALL_LINES.map((line) => ({
-  // No J-cut on flashbacks: the subtitle, audio, camera cut and grade now agree.
+  // Subtitle survives the audio tail so the last syllable never vanishes early.
   start: line.fromFrame,
-  end: line.toFrame,
+  end: line.toFrame + line.tailBufferFrames,
   text: line.text,
   translation: line.en,
   speaker: line.isNarration ? null : line.speakerLabel,
