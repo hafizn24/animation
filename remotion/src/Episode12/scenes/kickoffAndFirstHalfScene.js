@@ -63,7 +63,7 @@ const MIN_SEPARATION = 0.85;
 // (Karim left the club in Act 1).
 const BULUH = {
   bGK: [0, -46], b5: [-18, -30], b4: [-6, -28], b6: [10, -26],
-  azam: [18, -22], b11: [20, -8], b9: [1.2, -1.2], rizal: [-4, -6],
+  azam: [18, -22], b11: [20, -8], b9: [8, -5], rizal: [-4, -6],
 };
 const RIMBA = {
   rGK: [0, 46], r2: [-24, 12], r3: [-18, 28], r4: [-6, 26], r5: [14, 26],
@@ -103,7 +103,7 @@ const MOVES = [
     [BEAT.equalizer - 30, [0, 46]], [BEAT.equalizer + 2, [3, 46.8]], [BEAT.equalizer + 40, [4, 46.2]],
   ] },
   { name: 'b9', from: BEAT.equalizer - 40, to: BEAT.end, keys: [
-    [BEAT.equalizer - 40, [1.2, 30]], [BEAT.equalizer, [2, 36]], [BEAT.equalizer + 40, [3, 38]],
+    [BEAT.equalizer - 40, [8, 30]], [BEAT.equalizer, [2, 36]], [BEAT.equalizer + 40, [3, 38]],
   ] },
 ];
 
@@ -251,7 +251,7 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
       outfield('b4', 'b4', (app) => applyBuluhKit(app, 'BULUH', 4)),
       outfield('b6', 'b6', (app) => applyBuluhKit(app, 'BULUH', 6)),
       outfield('b11', 'b11', (app) => applyBuluhKit(app, 'BULUH', 11)),
-      outfield('b9', 'b9', (app) => applyBuluhKit(app, 'BULUH', 9)),
+      outfield('b9', 'b9', (app) => applyBuluhKit(app, 'ARIF', 9)),
       rival('rGK', 'rGK', (app) => applyKeeperKit(app, 'GK', 1, 0xf2c744, 0x1f2937, 0x1f2937)),
       rival('r2', 'r2', (app) => applyRimbaKit(app, 'RIMBA', 2)),
       rival('r3', 'r3', (app) => applyRimbaKit(app, 'RIMBA', 3)),

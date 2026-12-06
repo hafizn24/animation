@@ -25,6 +25,9 @@ import {
 
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const GOLD = '#d8b26a';
+/** ponytail: −1 dB ceiling on the whole mix. Measured master peaked at 0.0 dBTP;
+ *  a single gain trim here avoids per-clip gain staging. Upgrade: bus compressor/limiter. */
+const MASTER_GAIN = 0.89;
 
 const CUT_FLASHES = [
   { at: BEATS.firstCut, peak: 0.10 },
@@ -48,7 +51,7 @@ const CutFlash = () => {
 /** Dry clip with a 50ms fade at the sequence edge — no clipped final syllable. */
 const DialogueAudio = ({ src, endFrame }) => {
   const frame = useCurrentFrame();
-  return <Audio src={src} volume={interpolate(frame, [endFrame - 1.5, endFrame], [1, 0], clampOpts)} />;
+  return <Audio src={src} volume={interpolate(frame, [endFrame - 1.5, endFrame], [1, 0], clampOpts) * MASTER_GAIN} />;
 };
 
 const EndCard = () => {
@@ -83,23 +86,23 @@ export const Episode12Composition = () => {
 
   const roomVolume = (frame) => {
     if (frame < BEATS.lockerRoom || frame >= BEATS.smashCut) return 0;
-    return room.volume * duck(frame) * endFade(frame);
+    return room.volume * duck(frame) * endFade(frame) * MASTER_GAIN;
   };
   const tensionVolume = (frame) => {
     if (frame < BEATS.lockerRoom || frame >= BEATS.smashCut) return 0;
     const ramp = interpolate(frame, [tension.enterFrame, tension.enterFrame + 20], [0.055, tension.volume], clampOpts);
     const swell = interpolate(frame, [tension.swellFrame, tension.swellFrame + 24], [1, 1.3], clampOpts);
-    return ramp * swell * duck(frame) * endFade(frame);
+    return ramp * swell * duck(frame) * endFade(frame) * MASTER_GAIN;
   };
   const stadiumVolume = (frame) => {
-    if (frame < BEATS.smashCut || frame >= BEATS.endCard) return 0;
+    if (frame < BEATS.smashCut) return 0;
     const ramp = interpolate(frame, [stadium.enterFrame, stadium.enterFrame + 18], [0, stadium.volume], clampOpts);
-    return ramp * duck(frame) * endFade(frame);
+    return ramp * duck(frame) * endFade(frame) * MASTER_GAIN;
   };
   const triumphVolume = (frame) => {
-    if (frame < BEATS.secondGoal || frame >= BEATS.endCard) return 0;
+    if (frame < BEATS.secondGoal) return 0;
     const ramp = interpolate(frame, [triumph.enterFrame, triumph.enterFrame + 30], [0, triumph.volume], clampOpts);
-    return ramp * duck(frame) * endFade(frame);
+    return ramp * duck(frame) * endFade(frame) * MASTER_GAIN;
   };
 
   return (
@@ -147,7 +150,7 @@ export const Episode12Composition = () => {
 
       {SFX_CUES.map((cue, index) => (
         <Sequence key={`${cue.frame}-${cue.file}-${index}`} from={cue.frame} durationInFrames={45}>
-          <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume} />
+          <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume * MASTER_GAIN} />
         </Sequence>
       ))}
 

@@ -1,6 +1,8 @@
 # Episode 12 — *Siapa Ketua?* (v3) — Production Plan
 
 > Status: produced. The source of truth is [`script.md`](./script.md) + [`audio-script.json`](./audio-script.json). This file is a short index.
+>
+> **Note:** the 1,130-frame / 37.67s runtime in the table below is the abandoned v3 cut. The shipped build is **3,891 frames / 129.7s** (extended full-match cut); see [`IMPROVEMENT_PLAN.md`](./IMPROVEMENT_PLAN.md).
 
 | Field | Value |
 |---|---|

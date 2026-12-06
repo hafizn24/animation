@@ -349,14 +349,14 @@
     "roomTone": {
       "directory": "bgm",
       "file": "locker-room.wav",
-      "volume": 0.035,
+      "volume": 0.075,
       "fromFrame": 72,
       "toFrame": 730
     },
     "tension": {
       "directory": "bgm",
       "file": "tension-pulse.wav",
-      "volume": 0.11,
+      "volume": 0.22,
       "enterFrame": 72,
       "swellFrame": 544,
       "exitFrame": 730
@@ -364,14 +364,14 @@
     "stadium": {
       "directory": "bgm",
       "file": "match.wav",
-      "volume": 0.16,
+      "volume": 0.36,
       "enterFrame": 730,
       "exitFrame": 3791
     },
     "triumph": {
       "directory": "bgm",
       "file": "triumph.wav",
-      "volume": 0.09,
+      "volume": 0.18,
       "enterFrame": 2521,
       "exitFrame": 3791
     }

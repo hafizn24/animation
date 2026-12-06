@@ -62,7 +62,7 @@ const MIN_SEPARATION = 0.9;
 // Buluh squad: #1 GK, #4, #5, #6, #7 Azam, #9, #10 Rizal, #11. No #8.
 const BULUH = {
   bGK: [0, -46], b5: [2, 6], b4: [-6, -24], b6: [8, -18],
-  azam: [24, 16], b11: [-18, 10], b9: [6, 32], rizal: [15, 26],
+  azam: [24, 16], b11: [-18, 10], b9: [14, 30], rizal: [15, 26],
 };
 const RIMBA = {
   rGK: [0, 46], r3: [-16, 30], r4: [2, 28], r5: [18, 28],
@@ -87,7 +87,7 @@ const MOVES = [
     [BEAT.overlap - 30, [26, 22]], [BEAT.winner, [24, 32]], [BEAT.celebration, [22, 35]],
   ] },
   { name: 'b9', from: BEAT.overlap, to: BEAT.celebration, keys: [
-    [BEAT.overlap, [6, 32]], [BEAT.winner, [5, 38]], [BEAT.celebration, [6, 40]],
+    [BEAT.overlap, [14, 30]], [BEAT.winner, [12, 38]], [BEAT.celebration, [12, 40]],
   ] },
   { name: 'rGK', from: BEAT.winner - 20, to: BEAT.winner + 30, keys: [
     [BEAT.winner - 20, [0, 46]], [BEAT.winner + 2, [3, 46.8]], [BEAT.winner + 30, [4, 46.2]],
@@ -243,7 +243,7 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
           microGlance({ seed: 11, every: 3.4, angle: 0.13 }),
         ) },
       { name: 'azam', Class: AzamApp, outfit: 'matchJersey', scale: 0.96,
-        position: [BULUH.azam[0], 0, BULUH.azam[1]], rotationY: Math.PI,
+        position: [BULUH.azam[0], 0, BULUH.azam[1]], rotationY: 0,
         setup: (app) => { applyBuluhKit(app, 'AZAM', 7); if (app.hairGroup) app.hairGroup.position.y += 0.006; },
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 1.9 }),
@@ -270,7 +270,7 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       buluh('b4', 'b4', (app) => applyBuluhKit(app, 'BULUH', 4)),
       buluh('b6', 'b6', (app) => applyBuluhKit(app, 'BULUH', 6)),
       buluh('b11', 'b11', (app) => applyBuluhKit(app, 'BULUH', 11)),
-      buluh('b9', 'b9', (app) => applyBuluhKit(app, 'BULUH', 9)),
+      buluh('b9', 'b9', (app) => applyBuluhKit(app, 'ARIF', 9)),
       rival('rGK', 'rGK'),
       rival('r3', 'r3'), rival('r4', 'r4'), rival('r5', 'r5'), rival('r6', 'r6'),
       rival('r7', 'r7'), rival('r8', 'r8'), rival('r9', 'r9'), rival('r10', 'r10'), rival('r11', 'r11'),
@@ -365,15 +365,17 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       if (frame >= BEAT.celebration && frame < BEAT.finalStand) {
         const rizalActor = actors.find((a) => a.name === 'rizal');
         const azamActor = actors.find((a) => a.name === 'azam');
+        // Shot 5 sits behind the +Z net — turn the scorers toward camera so
+        // faces/chest numbers read during the GOL! beat.
         if (rizalActor) {
           rizalActor.rig.position.x = 3.5;
           rizalActor.rig.position.z = 42.2;
-          rizalActor.rig.rotation.y = 0.5;
+          rizalActor.rig.rotation.y = Math.PI + 0.5;
         }
         if (azamActor) {
           azamActor.rig.position.x = 5.0;
           azamActor.rig.position.z = 42.8;
-          azamActor.rig.rotation.y = 0.28;
+          azamActor.rig.rotation.y = Math.PI + 0.28;
         }
       }
 
@@ -394,8 +396,8 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       const azamActor = actors.find((a) => a.name === 'azam');
       const rizalActor = actors.find((a) => a.name === 'rizal');
       if (frame >= BEAT.fullTime) {
-        if (azamActor) azamActor.rig.rotation.y = frame >= BEAT.azamLine ? 2.72 : 0.42;
-        if (rizalActor) rizalActor.rig.rotation.y = frame >= BEAT.postMatch ? 0.75 : 0.45;
+        if (azamActor) azamActor.rig.rotation.y = frame >= BEAT.azamLine ? 2.72 : Math.PI + 0.42;
+        if (rizalActor) rizalActor.rig.rotation.y = frame >= BEAT.postMatch ? Math.PI + 0.75 : Math.PI + 0.45;
       }
 
       const [bx, bz, by] = samplePath(BALL, frame);

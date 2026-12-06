@@ -1,4 +1,6 @@
-# Episode 12 — Improvement Plan (v4 candidates)
+# Episode 12 — Improvement Plan (v4)
+
+> **Status: implemented + rendered.** `remotion/out/episode-12.mp4` rebuilt (3,891 frames / 129.7s / 95.4 MB / 5.89 Mbps). Master trim −1 dB (P1), camera re-direction (P2), louder beds (P3), audible end card (P4), instanced crowd (P5), #9 naming/blocking (P6) and doc headers (P7). Measurements after render: **True Peak −0.9 dBTP** (was +0.0), Integrated −16.5 LUFS, **one 1.87s gap** in the end-card fade (was eight 1.6–3.4s gaps). Final stills at 32.0s / 71.6s / 84.6s confirm front-facing subjects and a populated stand.
 
 > Basis: verification pass on `remotion/out/episode-12.mp4` (ffprobe + extracted frames + `loudnorm`/`silencedetect`). Supersedes the stale `QA_SUMMARY.md` numbers. Current build: **3,891 frames / 129.7s / 1080×1920 @ 30fps / 5.85 Mbps / 90.5 MB**.
 

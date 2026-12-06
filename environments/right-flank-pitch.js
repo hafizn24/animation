@@ -91,5 +91,44 @@ export class RightFlankPitchApp extends StadiumApp {
 
     this.scene.add(technical);
     this.technicalArea = technical;
+
+    // Sparse night crowd on the far terrace. The match bed and the "whole
+    // stadium heard you" line need spectators, not empty concrete steps.
+    // ponytail: instanced boxes/spheres with deterministic jitter — no per-fan rigs.
+    const SEATS = 4 * 44;
+    const crowd = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(0.34, 0.62, 0.3),
+      paint(0xffffff, { roughness: 0.9, emissive: 0x0f1420, emissiveIntensity: 0.5 }),
+      SEATS,
+    );
+    const heads = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.16, 6, 5),
+      paint(0xd9b79a, { roughness: 1 }),
+      SEATS,
+    );
+    const dummy = new THREE.Object3D();
+    const shirtColors = [0x1e3a5f, 0x7f1d1d, 0x14532d, 0x334155, 0x9a3412, 0x1f2937];
+    let index = 0;
+    for (let row = 0; row < 4; row++) {
+      for (let seat = 0; seat < 44; seat++) {
+        const jitter = Math.sin((row + 1) * 17.3 + seat * 2.7) * 0.18;
+        const x = -17 + seat * 0.79 + jitter;
+        const z = 54 + row * 0.8;
+        const y = 3.35 + row * 0.25;
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(0, Math.sin(seat * 1.7) * 0.2, 0);
+        dummy.updateMatrix();
+        crowd.setMatrixAt(index, dummy.matrix);
+        crowd.setColorAt(index, new THREE.Color(shirtColors[(seat * 3 + row * 5) % shirtColors.length]));
+        dummy.position.set(x, y + 0.52, z);
+        dummy.updateMatrix();
+        heads.setMatrixAt(index, dummy.matrix);
+        index++;
+      }
+    }
+    crowd.instanceMatrix.needsUpdate = true;
+    heads.instanceMatrix.needsUpdate = true;
+    this.scene.add(crowd, heads);
+    this.crowd = crowd;
   }
 }

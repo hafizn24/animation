@@ -1,5 +1,7 @@
 # Episode 12 — v3 QA Summary
 
+> **Note:** checkpoints below refer to the abandoned 1,130-frame cut. The shipped file is **3,891 frames / 129.7s**; the v4 verification fixes are tracked in [`IMPROVEMENT_PLAN.md`](./IMPROVEMENT_PLAN.md).
+
 **Output:** `remotion/out/episode-12.mp4` · 1080×1920 / 30fps · 1,130 frames / 37.67s
 
 ## Checks
