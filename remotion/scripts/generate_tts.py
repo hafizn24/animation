@@ -288,14 +288,16 @@ MANIFEST = [
     ("e11_14", "azam", 818, 875, "Bagi saya nombor tujuh tu, Coach."),
     ("e11_15", "azam", 879, 945, "Saya jaga bahagian kanan sampai habis."),
     ("e11_16", "rizal", 950, 1034, "Nombor tujuh memang kau punya. Jangan bocor je."),
-    # Episode 12 — SIAPA KETUA? (Two acts: locker room -> floodlit right flank).
-    # Casual Malaysian Malay, 3 distinct voices. The e12_05 spoken text uses
-    # full stops where the subtitle uses an em dash, so "padang" keeps its tail.
-    ("e12_01", "coach", 75, 187, "Lepas Karim blah, armband ni kosong. Siapa berani pegang?"),
-    ("e12_02", "rizal", 195, 346, "Team kita goyang lepas Karim takde, Coach. Kita kena ada ketua sekarang!"),
-    ("e12_03", "coach", 354, 472, "Aku tak pilih kat bilik persalinan. Tunjuk kat aku atas padang!"),
-    ("e12_04", "azam", 480, 592, "Rizal, tutup ruang tengah! Kanan biar aku kunci!"),
-    ("e12_05", "azam", 870, 1015, "Kanan kawasan aku, Coach. Tak payah armband pun. Aku buktikan atas padang!"),
+    # Episode 12 v3 — SIAPA KETUA? (two acts, 6-line setup-and-payoff arc).
+    # Authentic Padang banter. No "armband" in TTS: "kapten" / "lilitan ni"
+    # keep the pronunciation clean. e12_06 subtitle keeps the ellipsis while
+    # the spoken take uses a full stop so "selamat" keeps its final consonant.
+    ("e12_01", "coach", 75, 195, "Karim dah takde. Siapa berani jadi kapten malam ni?"),
+    ("e12_02", "rizal", 203, 340, "Bagi Azam lah, Coach. Match lepas dia paling hidup kat belakang!"),
+    ("e12_03", "azam", 348, 470, "Eh, tak payah lah weh. Aku jaga kanan je, bukan jenis bagi arahan."),
+    ("e12_04", "coach", 478, 610, "Okay, lilitan ni tinggal sini dulu. Aku tengok siapa paling vokal atas padang!"),
+    ("e12_05", "azam", 660, 770, "Rizal, jaga tengah! Tepi ni aku punya!"),
+    ("e12_06", "azam", 870, 970, "Kan aku dah cakap, Coach. Kanan ni selamat punya!"),
 ]
 
 

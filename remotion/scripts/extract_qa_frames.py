@@ -14,12 +14,13 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 FRAMES = {
     "01.0_recap": 30,
-    "04.0_coach": 120,
-    "09.0_rizal": 270,
-    "23.3_tackle": 700,
-    "30.7_hero": 922,
-    "35.2_coach_glance": 1056,
-    "39.9_end": 1197,
+    "12.9_azam_refusal": 388,
+    "23.7_l5_command": 712,
+    "25.7_tackle": 770,
+    "26.1_outlet": 784,
+    "30.1_l6_breather": 902,
+    "32.4_coach_nod": 972,
+    "36.9_end": 1108,
 }
 
 

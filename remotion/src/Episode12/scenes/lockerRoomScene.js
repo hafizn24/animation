@@ -16,6 +16,7 @@ import {
   idleFidget,
   leanIn,
   microGlance,
+  shoulderShrug,
   stitchKeys,
   talkingUrgent,
   weightShift,
@@ -32,13 +33,14 @@ const win = (id) => {
   if (!line) throw new Error(`Episode 12: unknown line ${id}`);
   return {
     start: sec(line.fromFrame - START),
-    duration: sec(line.toFrame - line.fromFrame + 7), // line + 7-frame tail buffer
+    duration: sec(line.toFrame - line.fromFrame + 10), // line + 10-frame (333ms) tail
   };
 };
 
-const L1 = win('e12_01'); // Coach — armband challenge
-const L2 = win('e12_02'); // Rizal — team is shaky
-const L3 = win('e12_03'); // Coach — prove it on the pitch
+const L1 = win('e12_01'); // Coach — raises the yellow band
+const L2 = win('e12_02'); // Rizal — nominates Azam
+const L3 = win('e12_03'); // Azam — waves it off
+const L4 = win('e12_04'); // Coach — band stays here, prove it on the pitch
 
 /*
  * Series convention: local +Z is forward (face + jersey print). Camera stays
@@ -71,21 +73,25 @@ const cubicPush = (from, to, positionFrom, positionTo, target, fovFrom = 42, fov
 };
 
 /**
- * Camera is bound to the line windows from audio-script.json. Every speaking
- * shot covers that line's audio AND its 7-frame tail, so no cut lands between
- * syllables. Rizal (120-271) is never replaced by a back-of-hoodie angle.
+ * Camera is bound to the four Act 1 line windows from audio-script.json, each
+ * with its 10-frame tail, so no cut lands between syllables. Every angle stays
+ * camera-side of the speaker (never a back-of-hoodie shot).
  */
 const LOCKER_CAM = stitchKeys(
-  // 0-112 | e12_01 Coach — front/3-quarter medium two-shot, armband readable.
-  shot(0, 112, [0, 1.6, 5.3], [0, 1.58, 5.0], [0, 1.28, 0], 45, 43),
-  // 112-120 | armband insert between lines (active beat, not dead air).
-  shot(112, 120, [0.35, 1.5, 3.4], [0.32, 1.49, 3.25], [-0.62, 1.2, 0], 38, 36),
-  // 120-271 | e12_02 Rizal — front/3-quarter clean single, locked on his face.
-  shot(120, 271, [2.6, 1.7, 4.4], [2.45, 1.64, 4.1], [1.6, 1.45, 0.15], 41, 38),
-  // 271-279 | Coach weighs it up — still facing camera.
-  shot(271, 279, [0.3, 1.7, 4.1], [0.29, 1.68, 4.0], [-0.65, 1.45, 0], 40, 39),
-  // 279-397 | e12_03 Coach — decisive front/3-quarter push-in.
-  cubicPush(279, 397, [0.35, 1.75, 4.35], [0.35, 1.68, 3.85], [-0.65, 1.45, 0], 42, 38),
+  // 0-101 | L1 Coach — medium 3/4, holds the yellow band up.
+  shot(0, 101, [0, 1.6, 5.3], [0, 1.58, 5.05], [0, 1.3, 0], 45, 43),
+  // 101-108 | active beat: band insert, no dead air.
+  shot(101, 108, [0.35, 1.5, 3.4], [0.32, 1.49, 3.25], [-0.62, 1.25, 0], 38, 36),
+  // 108-242 | L2 Rizal — MEDIUM TWO-SHOT with Azam #7 (Rizal gestures to him).
+  shot(108, 242, [1.6, 1.7, 4.8], [1.5, 1.66, 4.5], [0.95, 1.4, 0], 46, 44),
+  // 242-249 | Coach's eyes sharpen between lines.
+  shot(242, 249, [0.3, 1.72, 4.0], [0.28, 1.7, 3.9], [-0.65, 1.45, 0], 40, 38),
+  // 249-378 | L3 Azam — CLOSE-UP, shaking his head / waving it off.
+  shot(249, 378, [-0.1, 1.7, 3.9], [-0.2, 1.65, 3.6], [0.65, 1.45, 0], 40, 36),
+  // 378-385 | Coach weighs it up — still facing camera.
+  shot(378, 385, [0.3, 1.7, 4.0], [0.29, 1.68, 3.9], [-0.65, 1.45, 0], 40, 38),
+  // 385-536 | L4 Coach — tight front/3-quarter, lowers the yellow band.
+  cubicPush(385, 536, [0.35, 1.75, 4.35], [0.35, 1.66, 3.7], [-0.65, 1.45, 0], 40, 34),
 );
 
 const guardActorDistance = ({ camera, actors }) => {
@@ -187,11 +193,15 @@ export const createLockerRoomScene = (renderer, size) => createStage(renderer, {
       animate: combineActorPresets(
         athleticIdle({ phaseOffset: 0.7, breathHz: 0.45, lean: 0 }),
         weightShift({ period: 3.2, amount: 0.05, sway: 0.03, phase: 0.7 }),
+        // L1 — holds the yellow band UP for the question.
         talkingUrgent({ side: 'right', start: L1.start, duration: L1.duration, leanTorso: 0.09 }),
-        handGesture({ side: 'right', start: L1.start + 0.4, duration: L1.duration - 0.6, lift: 0.62, swing: 0.24 }),
-        headShake({ start: L3.start, duration: L3.duration, angle: 0.15, frequency: 2.5 }),
-        talkingUrgent({ side: 'right', start: L3.start, duration: L3.duration, leanTorso: 0.07 }),
-        headNod({ start: sec(271), duration: 0.27, repeats: 1, angle: 0.14 }),
+        handGesture({ side: 'left', start: L1.start, duration: L1.duration, lift: 0.95, swing: 0.12 }),
+        // Reacts to Rizal putting Azam forward.
+        headShake({ start: L2.start + 0.3, duration: 0.9, angle: 0.15, frequency: 2.5 }),
+        // L4 — eyes sharp, band lowered.
+        talkingUrgent({ side: 'right', start: L4.start, duration: L4.duration, leanTorso: 0.07 }),
+        handGesture({ side: 'left', start: L4.start, duration: L4.duration, lift: 0.18, swing: 0.06 }),
+        headNod({ start: sec(242), duration: 0.23, repeats: 1, angle: 0.16 }),
         microGlance({ seed: 11, every: 3.2, angle: 0.14 }),
       ),
     },
@@ -210,8 +220,12 @@ export const createLockerRoomScene = (renderer, size) => createStage(renderer, {
       animate: combineActorPresets(
         athleticIdle({ phaseOffset: 2.1, breathHz: 0.47, lean: 0 }),
         weightShift({ period: 3.8, amount: 0.045, sway: 0.035, phase: 2.1 }),
-        leanIn({ start: L2.start, duration: L2.duration, amount: 0.08, release: 0.3 }),
-        headNod({ start: L3.start + 0.4, duration: 0.7, repeats: 1, angle: 0.14 }),
+        // L3 — "tak payah lah weh": head shake + casual wave-off + shrug.
+        talkingUrgent({ side: 'right', start: L3.start, duration: L3.duration, leanTorso: -0.03 }),
+        headShake({ start: L3.start, duration: L3.duration, angle: 0.24, frequency: 2.8 }),
+        handGesture({ side: 'right', start: L3.start + 0.3, duration: L3.duration - 0.5, lift: 0.62, swing: 0.3 }),
+        shoulderShrug({ start: L3.start + 0.6, duration: 0.9, lift: 0.11, headTilt: 0.12 }),
+        headNod({ start: L4.start + 0.4, duration: 0.7, repeats: 1, angle: 0.14 }),
         microGlance({ seed: 7, every: 2.9, angle: 0.16 }),
       ),
     },
@@ -230,8 +244,9 @@ export const createLockerRoomScene = (renderer, size) => createStage(renderer, {
       animate: combineActorPresets(
         athleticIdle({ phaseOffset: 3.4, breathHz: 0.42, lean: 0 }),
         weightShift({ period: 4.1, amount: 0.05, sway: 0.03, phase: 3.4 }),
+        // L2 — nominates Azam: points across the two-shot.
         talkingUrgent({ side: 'right', start: L2.start, duration: L2.duration, leanTorso: 0.05 }),
-        handGesture({ side: 'left', start: L2.start + 0.3, duration: L2.duration - 0.5, lift: 0.45, swing: 0.16 }),
+        handGesture({ side: 'left', start: L2.start + 0.3, duration: L2.duration - 0.5, lift: 0.7, swing: 0.25 }),
         leanIn({ start: L2.start, duration: L2.duration, amount: 0.12, release: 0.3 }),
         headNod({ start: L2.start + 0.8, duration: 0.7, repeats: 1, angle: 0.12 }),
       ),

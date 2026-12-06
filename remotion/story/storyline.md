@@ -141,11 +141,11 @@ Episodes 1–5 are the established backstory and remain described in their origi
 - **Cliffhanger:** Azam's defensive trust is tested for real on Matchday 5.
 
 ### Episode 12 — *Siapa Ketua?* (Produced)
-- **Status:** Produced — `remotion/src/Episode12/`; 1,215 frames / 40.5s @ 30fps, 1080×1920. Two acts: locker room → floodlit right-flank pitch. Rendered to `remotion/out/episode-12.mp4`.
+- **Status:** Produced (v3 polish) — `remotion/src/Episode12/`; 1,130 frames / 37.67s @ 30fps, 1080×1920. Two acts: locker room → floodlit right-flank pitch. Rendered to `remotion/out/episode-12.mp4`.
 - **Context:** Matchday 5 of 11 vs **Rimba Raya FC**. Divisyen 5, next Matchday 6 vs **Bintang Timur FC**. The recap uses the last **recorded** result (Matchday 3, Buluh FC 2–2 Padang Lalang FC) and the locked after-Matchday-3 standings — no invented Matchday 4 scoreline.
-- **Key Events:** Coach holds the vacant gold armband and refuses to pick a leader in the locker room. Rizal says the team is shaky; Coach orders them to prove it on the pitch. On the floodlit right flank a Rimba Raya winger breaks down Buluh's side, Azam (#7) calls Rizal to cover the middle, makes a sliding block and drives the counter pass. Coach watches from the technical area, armband still in hand.
-- **Canon:** Debt unchanged at **RM326,500**; captaincy **still vacant** — nobody wears the armband; Karim never appears; no final scoreline recorded for Matchday 5. No CTA; clean `Buluh FC / EPISOD 12` end card.
-- **Cliffhanger / handoff to Episode 13:** *"Kanan kawasan aku, Coach. Tak payah armband pun—aku buktikan atas padang!"* — Azam has earned a defensive moment but not the armband; Matchday 6 against Bintang Timur and the debt reminder in Episode 13 will test whether that trust is enough.
+- **Key Events (six-line setup-and-payoff):** Coach holds up the vacant yellow band; Rizal nominates Azam; Azam waves it off saying he is not the vocal-leader type; Coach leaves the band with himself and orders them to show it on the pitch. On the floodlit right flank Rimba Raya #11 breaks away with the ball, Azam (#7) instinctively shouts for Rizal to cover the middle, wins an angled block and immediately drives the outlet pass upfield, then jogs back with a casual *"Kan aku dah cakap, Coach... kanan ni selamat punya!"* Coach glances down at the band and gives an approving nod — the title question is answered by **visual subtext**, not a declaration.
+- **Canon:** Debt unchanged at **RM326,500**; captaincy **still vacant** — nobody wears the band; Karim never appears; no final scoreline recorded for Matchday 5. No CTA; clean `Buluh FC / EPISOD 12` end card.
+- **Cliffhanger / handoff to Episode 13:** Azam has earned trust with actions, not the captaincy; Matchday 6 against Bintang Timur and the debt reminder in Episode 13 test whether that is enough.
 
 ### Episodes 10–22 — The Division 5 Season
 See the [Episode 6–22 Season Roadmap](./episode-6-to-22-roadmap.md) and the locked [Division 5 fixtures](./division-5-fixtures.md) for the episode-by-episode plan, league format, financial continuity rules and development order.

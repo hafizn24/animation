@@ -31,9 +31,9 @@ export class RightFlankPitchApp extends StadiumApp {
     // floor so faceless rigs never read as black cut-outs.
     this.scene.traverse((child) => {
       if (!child.isLight) return;
-      if (child.isAmbientLight) child.intensity = 0.5;
-      else if (child.isHemisphereLight) child.intensity = 0.28;
-      else child.intensity = 0.16;
+      if (child.isAmbientLight) child.intensity = 1.35;
+      else if (child.isHemisphereLight) child.intensity = 0.7;
+      else child.intensity = 0.55;
     });
 
     const rig = new THREE.Group();
@@ -44,10 +44,10 @@ export class RightFlankPitchApp extends StadiumApp {
       spot.target.position.set(29, 0, 5);
       rig.add(spot, spot.target);
     };
-    beam(48, -30, 0xeaf2ff, 4.4);   // near-right pylon
-    beam(48, 40, 0xeaf2ff, 4.0);    // far-right pylon
-    beam(-40, 20, 0xcfe0ff, 2.2);   // cold rim from the opposite stand
-    const rim = new THREE.DirectionalLight(0xa8c8ff, 0.85);
+    beam(48, -30, 0xeaf2ff, 7.5);   // near-right pylon
+    beam(48, 40, 0xeaf2ff, 7.0);    // far-right pylon
+    beam(-40, 20, 0xcfe0ff, 4.5);   // cold rim from the opposite stand
+    const rim = new THREE.DirectionalLight(0xa8c8ff, 1.6);
     rim.position.set(38, 11, -18);
     rig.add(rim);
     this.scene.add(rig);

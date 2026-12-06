@@ -19,69 +19,81 @@ import {
   leanIn,
   microGlance,
   stitchKeys,
+  surpriseFlinch,
   talkingUrgent,
   walkCycle,
 } from '../../presets/index.js';
 
 const FPS = 30;
-const START = 472; // Act 2 begins at global frame 472; all frames below are local.
+const START = 611; // smash cut; all frames below are Act-2 local.
 const sec = (frames) => frames / FPS;
 const T = (frames) => (frames - 0.01) / FPS;
 
 const win = (id) => {
   const line = ALL_LINES.find((entry) => entry.id === id);
   if (!line) throw new Error(`Episode 12: unknown line ${id}`);
+  const tail = 10;
   return {
     start: sec(line.fromFrame - START),
-    duration: sec(line.toFrame - line.fromFrame + 7),
+    duration: sec(line.toFrame - line.fromFrame + tail),
+    end: sec(line.toFrame - START + tail),
   };
 };
-const LINE4 = win('e12_04'); // Azam's on-pitch command
-const LINE5 = win('e12_05'); // Azam's hero close-up line
+const LINE5 = win('e12_05'); // vocal command (Shot B)
+const LINE6 = win('e12_06'); // post-clearance breather (Shot D)
 
-/** 480->592 command, 592->682 track, 682->772 tackle, 772->862 pass. */
+/** Four-shot visual cause-and-effect chain, in ACT-2 LOCAL frames. */
 const BEAT = {
   reveal: 0,
-  command: 8,
-  track: 120,
-  tackle: 210,
-  rise: 300,
-  pass: 340,
-  hero: LINE5.fromFrame * FPS,
-  hold: 543,
-  glance: 573,
-  end: 603,
+  threat: 8,          // Shot A — Rimba #11 carries the ball at speed
+  command: LINE5.start * FPS,        // 53 — Shot B, locked to Line 5
+  tackle: LINE5.end * FPS,           // Shot C impact = Line 5 + 10f tail
+  outlet: 173,        // tackle + 14f: foot planted, crisp low-driven pass
+  outletEnd: 233,
+  breather: LINE6.start * FPS,       // 240 — Shot D, locked to Line 6
+  nod: LINE6.end * FPS,              // Coach glance + approving nod (Line 6 + tail)
+  end: 379,
 };
 
 const P = (x, z, rot = 0) => ({ x, z, rot });
 const COACH_AT = [33.3, 0, -2];
-const RIZAL_AT = [22, 0, 3];
-const COVER_AT = [20, 0, 7];
+const MIN_SEPARATION = 0.85; // hard world-space guard at the tackle impact
+const BREATHER_SEPARATION = 1.5;
 
 const STAGE = () => ({
-  coach: P(33.3, -2, -Math.PI / 2),
-  azam: P(29.6, 15, 0.12),
-  rizal: P(22, 3, -0.2),
-  buluhCover: P(20, 7, 0.1),
-  rivalWinger: P(29.6, 13, Math.PI),
+  coach: P(33.3, -2, -Math.PI / 2),       // faces the pitch (-X), front 3/4 to camera
+  azam: P(29.8, 15, 0.35),                // Shot D: 3/4 toward camera/touchline
+  rizal: P(22, 12, -0.2),
+  buluhCover: P(18, 10, 0.1),
+  rivalWinger: P(30.9, 13, Math.PI),
 });
 
-/** Winger carries the ball +Z down the right flank; Azam tracks then slides. */
+/** World paths. Rival breaks down the wing; Azam closes from the inside-right. */
 const MOVES = [
   {
-    name: 'rivalWinger', from: 0, to: BEAT.tackle + 40,
+    name: 'rivalWinger', from: 0, to: BEAT.outletEnd + 60,
     keys: [
-      [0, [30.8, -11]], [BEAT.command, [30.8, -9]],
-      [BEAT.track, [30.7, -2]], [BEAT.tackle, [30.6, 8]],
-      [BEAT.tackle + 40, [29.6, 13]],
+      [0, [30.8, -11]], [BEAT.threat, [30.8, -10]],
+      [BEAT.command, [30.8, -8]], [120, [30.7, -1]],
+      [BEAT.tackle, [30.6, 8]], [BEAT.outlet, [30.9, 11.5]],
+      [BEAT.outletEnd, [30.9, 13]],
     ],
   },
   {
-    name: 'azam', from: 0, to: BEAT.rise,
+    name: 'azam', from: BEAT.threat, to: BEAT.breather,
     keys: [
-      [0, [28.6, -14]], [BEAT.command, [28.8, -11]],
-      [BEAT.track, [29.2, -4]], [BEAT.tackle, [30.0, 8]],
-      [BEAT.tackle + 40, [29.8, 12]], [BEAT.rise, [29.6, 15]],
+      [BEAT.threat, [28.6, -13]], [BEAT.command, [28.9, -8]],
+      [120, [29.2, -2]], [BEAT.tackle, [29.2, 7.4]],
+      [BEAT.outlet, [29.5, 9.4]], [BEAT.outletEnd, [29.8, 13]],
+      [BEAT.breather, [29.8, 15]],
+    ],
+  },
+  {
+    name: 'rizal', from: 0, to: BEAT.end,
+    keys: [
+      [0, [28, -4]], [BEAT.command, [28, -3]],
+      [120, [28, 0]], [BEAT.tackle, [28, 4]], [BEAT.outletEnd, [25, 10]],
+      [BEAT.end, [22, 12]],
     ],
   },
 ];
@@ -99,30 +111,33 @@ const sampleMove = (keys, frame) => {
   return { x: last[1][0], z: last[1][1], dx: 0, dz: 0 };
 };
 
-/** [frame, x, z, y] — ball stays with the winger, is cut out, then cleared. */
+/** [frame, x, z, y, easing] — ball leads the winger, is cut out, then cleared fast. */
 const BALL_PATH = [
-  [0, 30.8, -11.5, 0.14],
-  [BEAT.command, 30.8, -9.5, 0.14],
-  [BEAT.track, 30.7, -2, 0.14],
-  [BEAT.tackle, 30.6, 8, 0.14],
-  [BEAT.tackle + 40, 30.1, 13, 0.13],
-  [BEAT.rise, 29.6, 15.2, 0.14],
-  [BEAT.pass, 26.5, 20, 0.34],
-  [BEAT.end, 23, 25, 0.14],
+  [0, 30.8, -10.4, 0.14, 'smooth'],
+  [BEAT.threat, 30.8, -9.4, 0.14, 'smooth'],
+  [BEAT.command, 30.8, -7.4, 0.14, 'smooth'],
+  [120, 30.7, -0.4, 0.14, 'smooth'],
+  [BEAT.tackle, 30.2, 8.5, 0.14, 'smooth'],
+  [BEAT.outlet - 2, 29.7, 9.8, 0.12, 'smooth'],
+  [BEAT.outlet, 29.2, 11.2, 0.22, 'linear'],   // plant + crisp low-driven kick
+  [BEAT.outlet + 18, 26.6, 17.5, 0.3, 'linear'],
+  [BEAT.outletEnd, 23, 25, 0.14, 'smooth'],
+  [BEAT.end, 23, 25, 0.14, 'smooth'],
 ];
 
 const sampleBall = (frame) => {
   const path = BALL_PATH;
-  if (frame <= path[0][0]) return path[0].slice(1);
+  if (frame <= path[0][0]) return path[0].slice(1, 4);
   for (let i = 0; i < path.length - 1; i++) {
     const from = path[i];
     const to = path[i + 1];
     if (frame <= to[0]) {
-      const k = smooth((frame - from[0]) / Math.max(1, to[0] - from[0]));
+      const raw = (frame - from[0]) / Math.max(1, to[0] - from[0]);
+      const k = to[4] === 'linear' ? raw : smooth(raw);
       return [lerp(from[1], to[1], k), lerp(from[2], to[2], k), lerp(from[3], to[3], k)];
     }
   }
-  return path[path.length - 1].slice(1);
+  return path[path.length - 1].slice(1, 4);
 };
 
 const createMatchBall = (env) => {
@@ -147,7 +162,7 @@ const createMatchBall = (env) => {
   };
 };
 
-/** Pale turf flecks thrown up on the sliding block (deterministic, frame-driven). */
+/** Turf flecks on the block — deterministic, frame-driven. */
 const createTurfSpray = (env) => {
   const group = new THREE.Group();
   const material = env.createStdMaterial(0xbfe0a8, { roughness: 0.9, transparent: true, opacity: 0.85 });
@@ -158,7 +173,7 @@ const createTurfSpray = (env) => {
     group.add(mesh);
     return mesh;
   });
-  group.position.set(30, 0.08, 9);
+  group.position.set(30, 0.08, 8.5);
   return {
     group,
     update(frame) {
@@ -179,7 +194,6 @@ const createTurfSpray = (env) => {
   };
 };
 
-/** Run only while the world path actually moves. */
 const runDuring = (spans, opts) => {
   const run = walkCycle(opts);
   const park = walkCycle({ ...opts, start: 1e9 });
@@ -188,30 +202,43 @@ const runDuring = (spans, opts) => {
   );
 };
 
-/** One sliding block: low, outward, with a boot swing; returns exactly to rest. */
-const slidingBlock = ({ from = BEAT.tackle, hold = 40, recover = 30 } = {}) => ({ frame, rig, parts }) => {
-  const k = clamp((frame - from) / Math.max(1, hold), 0, 1);
+/** Lead-leg block across the ball's path; lateral offset is applied in onFrame. */
+const slidingBlock = ({ from = BEAT.tackle, hold = 14, recover = 20 } = {}) => ({ frame, rig, parts }) => {
+  const k = clamp((frame - from) / hold, 0, 1);
   const up = 1 - smooth(clamp((frame - from - hold) / recover, 0, 1));
   const e = smooth(k) * up;
   if (!rig) return;
-  // Lateral offset is applied in onFrame (after the world-path staging), so
-  // the slide is not overwritten by the per-frame x assignment.
-  rig.position.y -= 0.22 * e;
-  rig.rotation.z = -0.95 * e;
+  rig.position.y -= 0.2 * e;
+  rig.rotation.z = -0.9 * e;
   const leg = findBodyPart(parts, ['rightleg', 'legright', 'r_leg']);
   const rest = rig?.userData?.__buluhRestSnapshot?.get(leg);
-  if (leg) leg.rotation.x = (rest?.rotation?.x ?? leg.rotation.x) - 0.7 * e;
+  if (leg) leg.rotation.x = (rest?.rotation?.x ?? leg.rotation.x) - 0.85 * e;
 };
 
-/** Crisp forward pass off the recovery — one boot swing, then park. */
+/** Plant-and-drive outlet pass — one crisp boot swing starting 14f after the block. */
 const counterPass = ({ frame, rig, parts }) => {
-  if (frame < BEAT.rise || frame > BEAT.pass + 10) return;
+  if (frame < BEAT.outlet - 2 || frame > BEAT.outlet + 26) return;
   const leg = findBodyPart(parts, ['rightleg', 'legright', 'r_leg']);
   if (!leg) return;
   const rest = rig?.userData?.__buluhRestSnapshot?.get(leg);
   const base = rest?.rotation?.x ?? leg.rotation.x;
-  const p = clamp((frame - BEAT.rise) / Math.max(1, BEAT.pass - BEAT.rise), 0, 1);
-  leg.rotation.x = base - Math.sin(Math.PI * p) * 0.65;
+  const p = clamp((frame - (BEAT.outlet - 2)) / 12, 0, 1);
+  leg.rotation.x = base - Math.sin(Math.PI * p) * 0.78;
+};
+
+/** Coach: look down at the band, look up, then one unmistakable approving nod. */
+const coachArmbandGlance = ({ start = BEAT.nod, duration = 36 } = {}) => ({ frame, rig, parts }) => {
+  const head = findBodyPart(parts, ['head']);
+  if (!head) return;
+  const rest = rig?.userData?.__buluhRestSnapshot?.get(head);
+  const baseX = rest?.rotation?.x ?? head.rotation.x;
+  const e = frame - start;
+  if (e < 0 || e > duration) return;
+  let pitch;
+  if (e < 12) pitch = 0.38 * smooth(clamp(e / 12, 0, 1));                 // down at the band
+  else if (e < 24) pitch = 0.38 * (1 - smooth(clamp((e - 12) / 12, 0, 1))); // up to Azam
+  else pitch = 0.24 * Math.max(0, Math.sin(Math.PI * clamp((e - 24) / 12, 0, 1))); // nod
+  head.rotation.x = baseX + pitch;
 };
 
 const rivalKit = (app) => {
@@ -229,53 +256,53 @@ const rivalKit = (app) => {
   app.setPlayerPrint('RIMBA', 11);
 };
 
+/**
+ * CAMERA — four readable shots. Both players face +Z, so every camera sits
+ * downfield (z greater than the play) looking BACK at a front-3/4 angle. The
+ * vertical 9:16 frame is narrow, so targets stay tight to the action.
+ */
 const CAM = stitchKeys(
-  // Local 0-8 | smash-cut reveal: wide floodlit right flank.
+  // Reveal — wide floodlit right flank, unchanged V2 framing.
   cameraShot({ from: T(0), to: T(8),
     positionFrom: [21, 5.4, -22], positionTo: [21.6, 3.7, -17.5],
     targetFrom: [30, 0.9, -2], targetTo: [30.4, 1.0, 2], fovFrom: 58, fovTo: 52 }),
-  // 8-120 | e12_04 Azam command — tracking from IN FRONT of the +Z runners,
-  // so the #7 front and the winger's away kit read, never their backs.
-  cameraShot({ from: T(8), to: T(120),
-    positionFrom: [23.5, 3.2, 2], positionTo: [24.0, 2.7, 10],
-    targetFrom: [30.5, 1.1, -6], targetTo: [30.5, 1.1, 4], fovFrom: 52, fovTo: 45 }),
-  // 120-210 | Action A — medium follow, high-knee tracking sprint.
-  cameraShot({ from: T(120), to: T(210),
-    positionFrom: [24.5, 2.4, 12], positionTo: [25.0, 2.4, 18],
-    targetFrom: [30.5, 1.1, 0], targetTo: [30.4, 1.1, 8], fovFrom: 45, fovTo: 43 }),
-  // 210-300 | Action B — low, readable FRONT angle on the sliding block.
-  cameraShot({ from: T(210), to: T(300),
-    positionFrom: [27.2, 1.8, 17], positionTo: [27.4, 2.0, 19],
-    targetFrom: [30.2, 1.05, 10], targetTo: [30.1, 1.1, 13], fovFrom: 46, fovTo: 43 }),
-  // 300-398 | Action C — rising medium on Azam's counter pass + reactions.
-  cameraShot({ from: T(300), to: T(398),
-    positionFrom: [26.0, 2.2, 24], positionTo: [26.5, 2.5, 25],
-    targetFrom: [29.8, 1.1, 15], targetTo: [26.5, 1.2, 20], fovFrom: 43, fovTo: 40 }),
-  // 398-543 | e12_05 — FRONT/3-QUARTER MEDIUM CLOSE-UP on Azam #7, locked.
-  // Azam faces +Z, so the camera MUST sit at z > 15 (in front), never behind.
-  cameraShot({ from: T(398), to: T(543),
+  // Shot A — low 3/4 front-tracking, retreating AHEAD of Rimba #11.
+  cameraShot({ from: T(8), to: T(53),
+    positionFrom: [26.8, 1.5, -4], positionTo: [27.2, 1.5, 11],
+    targetFrom: [30.8, 1.05, -10], targetTo: [30.8, 1.05, -1], fovFrom: 50, fovTo: 46 }),
+  // Shot B — LOCKED to Azam's upper chest/head. Target keys follow his world
+  // path (z -8 -> -2 -> +7) so he never drifts out of the narrow 9:16 frame.
+  cameraShot({ from: T(53), to: T(120),
+    positionFrom: [25.5, 2.0, -4], positionTo: [25.8, 2.0, 3],
+    targetFrom: [29.0, 1.45, -8], targetTo: [29.2, 1.45, -2], fovFrom: 48, fovTo: 46 }),
+  cameraShot({ from: T(120), to: T(159),
+    positionFrom: [25.8, 2.0, 3], positionTo: [26.2, 2.0, 12],
+    targetFrom: [29.2, 1.45, -2], targetTo: [29.4, 1.45, 7.4], fovFrom: 46, fovTo: 44 }),
+  // Shot C — downfield/touchline-side LOW front-3/4 looking back at the block
+  // and the immediate outlet pass; both chests and shirt numbers read.
+  cameraShot({ from: T(159), to: T(233),
+    positionFrom: [27.0, 1.6, 15], positionTo: [27.4, 1.9, 20],
+    targetFrom: [29.7, 1.05, 8.2], targetTo: [27.5, 1.2, 17], fovFrom: 50, fovTo: 44 }),
+  // Shot D — LOCKED front-3/4 medium close-up on Azam for Line 6.
+  cameraShot({ from: T(240), to: T(353),
     positionFrom: [30.6, 1.78, 19.8], positionTo: [30.4, 1.7, 19.0],
-    targetFrom: [29.7, 1.45, 15.5], targetTo: [29.7, 1.45, 15.5], fovFrom: 38, fovTo: 34 }),
-  // 543-573 | 1.0s deliberate hero hold — no cut mid-line.
-  cameraShot({ from: T(543), to: T(573),
-    positionFrom: [30.4, 1.7, 19.0], positionTo: [30.35, 1.68, 18.5],
-    targetFrom: [29.7, 1.45, 15.5], targetTo: [29.7, 1.45, 15.5], fovFrom: 34, fovTo: 32 }),
-  // 573-603 | deliberate cut to Coach glancing at the armband in his hand.
-  cameraShot({ from: T(573), to: T(603),
-    positionFrom: [31.6, 1.75, -5.8], positionTo: [31.7, 1.7, -5.5],
-    targetFrom: [33.3, 1.42, -2], targetTo: [33.3, 1.25, -2], fovFrom: 40, fovTo: 36 }),
+    targetFrom: [29.8, 1.45, 15.5], targetTo: [29.8, 1.45, 15.5], fovFrom: 38, fovTo: 34 }),
+  // Reaction — tight FRONT-3/4 on Coach glancing at the band and nodding.
+  cameraShot({ from: T(353), to: T(379),
+    positionFrom: [31.0, 1.72, -5.6], positionTo: [31.1, 1.68, -5.3],
+    targetFrom: [33.3, 1.42, -2], targetTo: [33.3, 1.28, -2], fovFrom: 36, fovTo: 32 }),
 );
 
 export const createPitchScene = (renderer, size) => {
-  const shake = dampedShake({ startFrame: BEAT.tackle, durationFrames: 18, intensity: 0.055, frequency: 3.2, roll: 0.025 });
-  const punch = impactZoom({ startFrame: BEAT.tackle, durationFrames: 11, amount: 3.2 });
+  const blockShake = dampedShake({ startFrame: BEAT.tackle, durationFrames: 16, intensity: 0.05, frequency: 3.2, roll: 0.022 });
+  const kickShake = dampedShake({ startFrame: BEAT.outlet, durationFrames: 10, intensity: 0.04, frequency: 4, roll: 0.012 });
+  const kickPunch = impactZoom({ startFrame: BEAT.outlet, durationFrames: 10, amount: 3.5 });
 
   return createStage(renderer, {
     ...size,
     environment: RightFlankPitchApp,
     environmentOptions: { score: [0, 0] },
     grade: (scene, env) => {
-      // The stadium's canvas scoreboard text is unreadable in extreme close-up.
       if (env?.characterParts?.scoreboard) env.characterParts.scoreboard.visible = false;
     },
     actors: [
@@ -297,9 +324,9 @@ export const createPitchScene = (renderer, size) => {
         },
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 1.1, breathHz: 0.45, lean: 0 }),
-          coachTouchlineTalk({ start: LINE4.start, duration: LINE4.duration, phaseOffset: 1.1 }),
-          headNod({ start: sec(BEAT.rise), duration: 1.0, repeats: 1, angle: 0.16 }),
-          headNod({ start: sec(BEAT.glance), duration: 1.0, repeats: 1, angle: 0.22 }),
+          coachTouchlineTalk({ start: LINE5.start, duration: LINE5.duration, phaseOffset: 1.1 }),
+          headNod({ start: sec(BEAT.outlet + 6), duration: 0.8, repeats: 1, angle: 0.14 }),
+          coachArmbandGlance({ start: BEAT.nod, duration: 36 }),
           microGlance({ seed: 11, every: 3.4, angle: 0.13 }),
         ),
       },
@@ -315,13 +342,15 @@ export const createPitchScene = (renderer, size) => {
         },
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 1.9 }),
-          runDuring([[BEAT.command, BEAT.tackle + 40]], { speed: 3.4, stride: 0.38, bob: 0.02, start: 0.3 }),
-          talkingUrgent({ side: 'right', start: LINE4.start, duration: LINE4.duration, point: -1.2, leanTorso: 0.08 }),
+          runDuring([[BEAT.threat, BEAT.tackle]], { speed: 3.4, stride: 0.38, bob: 0.02, start: 0.3 }),
+          // Shot B — pointing centrally while sprinting diagonally.
+          talkingUrgent({ side: 'right', start: LINE5.start, duration: LINE5.duration, point: -1.3, leanTorso: 0.09 }),
           slidingBlock({ from: BEAT.tackle }),
           counterPass,
-          headNod({ start: sec(BEAT.rise + 16), duration: 0.8, repeats: 1, angle: 0.18 }),
-          talkingUrgent({ side: 'right', start: LINE5.start, duration: LINE5.duration, leanTorso: 0.04 }),
-          leanIn({ start: LINE5.start, duration: LINE5.duration, amount: 0.05, release: 0.3 }),
+          headNod({ start: sec(BEAT.outlet + 10), duration: 0.7, repeats: 1, angle: 0.16 }),
+          // Shot D — casual breather line, chest rising from the sprint.
+          talkingUrgent({ side: 'right', start: LINE6.start, duration: LINE6.duration, leanTorso: 0.03 }),
+          leanIn({ start: LINE6.start, duration: LINE6.duration, amount: 0.05, release: 0.3 }),
           microGlance({ seed: 7, every: 3.1, angle: 0.14 }),
         ),
       },
@@ -337,7 +366,8 @@ export const createPitchScene = (renderer, size) => {
         },
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 3.4, lean: 0 }),
-          headNod({ start: sec(BEAT.pass), duration: 1.2, repeats: 2, angle: 0.2 }),
+          runDuring([[BEAT.threat, BEAT.outletEnd]], { speed: 2.6, stride: 0.3, bob: 0.015, start: 1.0 }),
+          headNod({ start: sec(BEAT.outlet + 8), duration: 1.0, repeats: 2, angle: 0.18 }),
           microGlance({ seed: 21, every: 3.2, angle: 0.16 }),
         ),
       },
@@ -349,7 +379,8 @@ export const createPitchScene = (renderer, size) => {
         setup: (app) => rivalKit(app),
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 5.1 }),
-          runDuring([[0, BEAT.tackle + 40]], { speed: 3.7, stride: 0.4, bob: 0.023, start: 0.5 }),
+          runDuring([[0, BEAT.outlet]], { speed: 3.8, stride: 0.4, bob: 0.023, start: 0.5 }),
+          surpriseFlinch({ start: sec(BEAT.tackle), duration: 0.7, recoil: 0.22, stepBack: 0.12 }),
           microGlance({ seed: 12, every: 2.8, angle: 0.22 }),
         ),
       },
@@ -364,7 +395,7 @@ export const createPitchScene = (renderer, size) => {
         },
         animate: combineActorPresets(
           athleticIdle({ phaseOffset: 8.2, breathHz: 0.42 }),
-          headNod({ start: sec(BEAT.pass), duration: 1.0, repeats: 1, angle: 0.14 }),
+          headNod({ start: sec(BEAT.outlet + 8), duration: 1.0, repeats: 1, angle: 0.14 }),
           microGlance({ seed: 19, every: 4.1, angle: 0.2 }),
         ),
       },
@@ -381,6 +412,10 @@ export const createPitchScene = (renderer, size) => {
     },
     onFrame: ({ frame, actors, extra, env }) => {
       const stage = STAGE();
+      // Resolve the rival first so the no-clipping guard never depends on
+      // actor iteration order.
+      const rivalPath = MOVES.find((entry) => entry.name === 'rivalWinger');
+      const rivalNow = sampleMove(rivalPath.keys, frame);
       actors.forEach((actor) => {
         const slot = stage[actor.name];
         if (!slot) return;
@@ -392,12 +427,23 @@ export const createPitchScene = (renderer, size) => {
           z = p.z;
           if (Math.hypot(p.dx, p.dz) > 0.15) rot = Math.atan2(p.dx, p.dz);
         }
-        // Lateral slide offset survives the world-path staging (onFrame runs
-        // after animate), so the block reads beside the winger, not inside him.
-        if (actor.name === 'azam' && frame >= BEAT.tackle && frame <= BEAT.tackle + 70) {
-          const k = clamp((frame - BEAT.tackle) / 40, 0, 1);
-          const up = 1 - smooth(clamp((frame - BEAT.tackle - 40) / 30, 0, 1));
-          x += 1.8 * smooth(k) * up;
+        // Hard no-clipping guard: on the impact frame the two bodies must stay
+        // at least 0.85 world units apart (centre-to-centre on X/Z).
+        if (actor.name === 'azam' && frame >= BEAT.tackle && frame <= BEAT.tackle + 14) {
+          const dist = Math.hypot(x - rivalNow.x, z - rivalNow.z);
+          if (dist < MIN_SEPARATION) {
+            x = rivalNow.x - Math.sqrt(Math.max(0.01, MIN_SEPARATION ** 2 - (z - rivalNow.z) ** 2));
+          }
+          const k = clamp((frame - BEAT.tackle) / 14, 0, 1);
+          const up = 1 - smooth(clamp((frame - BEAT.tackle - 14) / 20, 0, 1));
+          x -= 0.25 * smooth(k) * up; // lunge from the inside-right channel
+        }
+        // Shot D: >=1.5 units clear of the nearest opponent.
+        if (actor.name === 'azam' && frame >= BEAT.breather) {
+          if (Math.hypot(x - rivalNow.x, z - rivalNow.z) < BREATHER_SEPARATION) {
+            z = rivalNow.z + BREATHER_SEPARATION + 0.2;
+          }
+          rot = 0.35; // 3/4 toward camera/touchline
         }
         actor.rig.position.x = x;
         actor.rig.position.z = z;
@@ -414,8 +460,9 @@ export const createPitchScene = (renderer, size) => {
     },
     camera: { fov: 46, ease: smooth, keys: CAM },
     postCamera: ({ camera, frame }) => {
-      shake({ camera, frame });
-      punch({ camera, frame });
+      blockShake({ camera, frame });
+      kickShake({ camera, frame });
+      kickPunch({ camera, frame });
     },
   });
 };

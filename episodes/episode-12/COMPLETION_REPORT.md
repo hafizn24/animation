@@ -1,25 +1,17 @@
-# Episode 12 — Completion Report
+# Episode 12 — Completion Report (v3 polish)
 
-**Title:** *Siapa Ketua?* · **Composition:** `Episode12` · **Runtime:** 1,215 frames / 40.5s · **Resolution:** 1080×1920 @ 30fps
+**Title:** *Siapa Ketua?* · **Composition:** `Episode12` · **Runtime:** 1,130 frames / 37.67s · **1080×1920 @ 30fps**
 
-## What changed from the failed prototype
+## What changed in v3
 
-1. **Two acts.** The old static locker-room bottle episode is now Act 1 (locker room, frames 75–472) + Act 2 (floodlit right-flank pitch, frames 472–1045), with a new `RightFlankPitchApp` environment that reuses the locked procedural stadium and adds night floodlighting plus a technical area.
-2. **UI.** The 4.8s tiny standings card became a 2.5s full-screen centered card filling ~75% of the safe area, with correct Divisyen 5 numbers, the last recorded MD3 scoreline and MD5/MD6 fixture labels. The alert pill is pure white bold on deep crimson `#991B1B`.
-3. **Camera.** Every shot is bound to its audio line window + 7-frame tail. Rizal's single stays on his face; Coach is framed front/3-quarter with the armband; Act 2 tracks from in front of the runners; Azam's closing line is a locked front/3-quarter hero push-in, with only one deliberate coach glance AFTER the line.
-4. **Audio.** Five new casual-Malay TTS clips with distinct voices, 0.30s synthesis tails + 233ms playback padding, Act 1 locker-room tension bed, Act 2 stadium/scrimmage bed with whistle, footsteps, slide, block and kick SFX, and a 1.0s end fade.
-5. **Language.** All machine-translation artefacts removed; see `LINGUISTIC_AUDIT.md`.
-
-## Source-of-truth files
-
-- `episodes/episode-12/script.md` — scene breakdown, HOOK, canon guardrails, camera/audio choreography.
-- `episodes/episode-12/audio-script.json` + `audio-script.js` — locked timings (JS is an ESM mirror of JSON).
-- `remotion/src/Episode12/timings.js` — derived values; the composition and both scene directors import it.
+1. **Six-line Padang-banter arc** replacing the stiff v2 monologues: Rizal nominates Azam, Azam waves it off ("not the vocal leader type"), then on the pitch he barks orders, wins the ball and drops a casual breather line. Coach's nod at the band answers the title through visual subtext. No `"armband"` in Malay TTS (`kapten` / `lilitan ni`).
+2. **TTS + tail padding:** six regenerated clips, three distinct voices, **10-frame (333ms) playback padding** over the generator's 0.30s synthesis tail — fixes the v2 clipped final consonant. Locked audio timeline in `audio-script.json` / `audio-script.js`.
+3. **Act 2 re-directed** as a four-shot cause-and-effect chain: low retreating threat tracking on `RIMBA 11` with the ball leading his feet; Shot B locked front-3/4 on Azam with Rizal shifting in the midground; Shot C a clean angled block with a hard ≥0.85-unit separation guard and a 14-frame crisp low-driven outlet pass; Shot D a clean Azam close-up plus a tight front-3/4 Coach band-glance and approving nod.
+4. **Kept intact:** V2 recap HUD, V2 end card, white-on-crimson alert pill, smooth easing, procedural run/walk interpolation, floodlit environment and the yellow band prop.
 
 ## Verification
 
-- `python scripts/check_episode12.py` — PASS (5 clips, 7-frame tail, no unscored gap, whole-word Malay checks).
-- `npx tsc --noEmit` (scoped to Episode 12 and its imports via `remotion/tsconfig.json`) — PASS.
-- Root `node test.mjs` — ALL CHECKS PASSED (existing rig/environment registration intact).
-- Stills rendered and visually inspected at the QA timestamps in `script.md`.
+- `python scripts/check_episode12.py` — PASS (6 clips, 10f tails, no unscored gap).
+- `npx tsc --noEmit` — PASS; root `node test.mjs` — ALL CHECKS PASSED.
+- Stills inspected at the v3 QA checkpoints (Act 1 L3, Act 2 L5, tackle impact + 0.5s, L6, Coach reaction, recap and end card).
 - `npm run render:ep12` → `remotion/out/episode-12.mp4`.

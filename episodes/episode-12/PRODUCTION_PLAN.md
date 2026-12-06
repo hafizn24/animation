@@ -1,33 +1,34 @@
-# Episode 12 — *Siapa Ketua?* — Production Plan
+# Episode 12 — *Siapa Ketua?* (v3) — Production Plan
 
-> **Status:** Produced. Source of truth is [`script.md`](./script.md) + [`audio-script.json`](./audio-script.json); this file is a short index, not a second script.
+> Status: produced. The source of truth is [`script.md`](./script.md) + [`audio-script.json`](./audio-script.json). This file is a short index.
 
 | Field | Value |
 |---|---|
 | Composition | `Episode12` (`remotion/src/Episode12/`) |
 | Resolution / FPS | 1080×1920 / 30 |
-| Runtime | 1,215 frames = 40.5s (Divisyen 5, Matchday 5 of 11 vs Rimba Raya FC) |
-| Voices | Coach `voice_2`, Rizal `voice_3`, Azam `voice_5` — three named voices, no narrator VO |
-| Subtitles | Dual Malay + English via `Episode5Subtitles` |
-| Ending | Hard cut to `Buluh FC / ─── / EPISOD 12`, no CTA, 1.0s audio fade |
+| Runtime | 1,130 frames = 37.67s |
+| Voices | Coach `voice_2`, Rizal `voice_3`, Azam `voice_5` |
+| Subtitles | Dual Malay + English (`Episode5Subtitles`) |
+| Ending | Unchanged V2 black `Buluh FC / ─── / EPISOD 12` card, no CTA, 1.0s fade |
 
-## Two-act layout
+## Structure
 
-| Act | Global frames | Set | Camera rule |
-|---|---|---|---|
-| Hook | 0–75 | Full-screen DIVISYEN 5 standings/scoreline card | 2.5s only; no silent wait |
-| Act 1 | 75–472 | Locker room (enhanced) — Coach holds gold armband, 2 seated teammates | Shots bound to each line window + 7-frame tail; Rizal front/3-quarter throughout his line |
-| Act 2 | 472–1045 | Floodlit right-flank pitch — Rimba Raya #11, ball, Azam #7 sliding block, Coach on touchline | Wide→medium tracking, low-angle front impact + shake, then hero push-in locked on Azam |
-| Outro | 1045–1215 | 1s Coach glance at armband, then black title card | Clean end frame, no CTA |
+| Segment | Global frames | Direction |
+|---|---|---|
+| Recap HUD (V2, untouched) | 0–75 | Full-screen centered DIVISYEN 5 card, high-contrast pill |
+| Act 1 — locker room | 75–611 | L1 Coach raises band → L2 Rizal nominates Azam (two-shot) → L3 Azam waves it off (close-up) → L4 Coach lowers band |
+| Smash cut | 611–619 | Flash + sharp whistle |
+| Act 2 — right flank | 619–990 | Shot A threat (low tracking on RIMBA 11 with ball leading) → Shot B L5 Azam shouts, locked front-3/4 with Rizal midground → Shot C interception + 14f outlet pass → Shot D L6 Azam breather → Coach band-glance + nod |
+| End card (V2, untouched) | 990–1130 | Clean title card |
 
-## Canon lock
+## Non-regression contract
 
-Divisyen 5 (never Division 8). Last **recorded** result = Matchday 3, Buluh FC 2–2 Padang Lalang FC; Matchday 4 has no recorded result, so the recap shows locked after-Matchday-3 standings verbatim. Next: Matchday 6 vs Bintang Timur FC. Debt RM326,500 unchanged; captaincy vacant; Karim never appears; no player wears the armband.
+Unchanged from V2: recap and end-card components, `#FFFFFF` on `#991B1B` alert pill, `interpolate()`/`spring()` easing, procedural run/walk interpolation, `RightFlankPitchApp` floodlit environment, `RIMBA 11` away-kit rig, and Coach's gold captain's-band prop. Only the derived beats, six dialogue lines, Act 1 acting beats and the Act 2 camera/choreography were re-directed.
 
-## Audio workflow
+## Audio
 
-`python scripts/generate_tts.py e12_` from `remotion/` → five clips with 0.30s synthesis tails. `python scripts/check_episode12.py` verifies lengths, 7-frame (233ms) playback tails, SFX/bed existence, no unscored gaps and whole-word casual-Malay checks. Beds: `locker-room.wav` + `tension-pulse.wav` (Act 1), `match.wav` + whistle/footsteps/slide/block/kick (Act 2), ducked under dialogue.
+`python scripts/generate_tts.py e12_` → six clips. `python scripts/check_episode12.py` verifies 6 clips, **10-frame (333ms) tails**, ≥0.1s real silence, bed/SFX existence, no unscored gap, and whole-word Malay checks. Beds: `locker-room.wav` + `tension-pulse.wav` (Act 1), `match.wav` + whistle/footsteps/slide/block/kick (Act 2), ducked under vocals.
 
 ## Render / QA
 
-`npm run render:ep12` → `remotion/out/episode-12.mp4`. Checks: `npx tsc --noEmit`, root `node test.mjs`, `python scripts/check_episode12.py`, and still-frame extraction at the QA timestamps listed in `script.md`.
+`npm run render:ep12` → `remotion/out/episode-12.mp4`; `npx tsc --noEmit`; root `node test.mjs`; stills via `scripts/extract_qa_frames.py` at the v3 checkpoints in `script.md`.

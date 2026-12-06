@@ -6,7 +6,7 @@ export const FPS = audioScript.fps;
 export const TOTAL_FRAMES = audioScript.totalFrames;
 export const COLD_OPEN_FRAMES = audioScript.coldOpenFrames; // 0
 export const EPISODE_FRAMES = TOTAL_FRAMES + COLD_OPEN_FRAMES;
-export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 7f = 233ms
+export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 10f = 333ms
 export const END_FADE_FRAMES = audioScript.playback.endFadeFrames; // 30f = 1.0s
 
 export const COLD_OPEN = audioScript.coldOpen;
@@ -16,13 +16,13 @@ export const BEATS = audioScript.beats;
 export const END_CARD = { fromFrame: BEATS.endCard, toFrame: BEATS.end };
 export const SFX_CUES = audioScript.sfxCues;
 export const AUDIO_BEDS = audioScript.audioBeds;
-export const HIGHLIGHT_WORDS = ['armband', 'padang', 'kanan', 'ketua'];
+export const HIGHLIGHT_WORDS = ['kapten', 'lilitan', 'padang', 'kanan'];
 
 // Internal-pressure/flashback echoes — Episode 12 has none.
 export const FLASHBACK_LINES = [];
 
 // Lengths are measured from the real MP3s (generate_tts.py), never
-// guessed. Every dialogue sequence = ceil(duration * fps) + 7 frames (233ms).
+// guessed. Every dialogue sequence = ceil(duration * fps) + 10 frames (333ms).
 export const ALL_LINES = audioScript.lines.map((line) => ({
   ...line,
   audioFrames: Math.max(line.audioFrames ?? 0, Math.ceil((audioScript.measuredDurations?.[line.id] ?? 0) * FPS)),

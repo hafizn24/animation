@@ -26,7 +26,7 @@ const GOLD = '#d8b26a';
 const CUT_FLASHES = [
   { at: BEATS.firstCut, peak: 0.10 },
   { at: BEATS.smashCut, peak: 0.18 },
-  { at: BEATS.hero, peak: 0.08 },
+  { at: BEATS.breather, peak: 0.08 },
 ];
 
 const CutFlash = () => {
@@ -111,7 +111,7 @@ export const Episode12Composition = () => {
       <SafeArea />
 
       {/* Live high-contrast captaincy/stadium warning, never red-on-salmon. */}
-      <StandingsHUD windows={[[BEATS.lockerRoom, BEATS.smashCut], [BEATS.hero, BEATS.coachGlance]]} />
+      <StandingsHUD windows={[[BEATS.lockerRoom, BEATS.smashCut], [BEATS.breather, BEATS.coachNod]]} />
 
       <Episode5Subtitles
         lines={SUBTITLE_LINES}
@@ -140,7 +140,7 @@ export const Episode12Composition = () => {
         </Sequence>
       ))}
 
-      {/* Measured clips + 7-frame tail, each decayed over its last 50ms. */}
+      {/* Measured clips + 10-frame (333ms) tail, decayed over the last 50ms. */}
       {ALL_LINES.map((line) => (
         <Sequence
           key={line.id}

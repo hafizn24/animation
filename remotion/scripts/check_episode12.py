@@ -2,9 +2,10 @@
 
 Composition lengths come from `measuredDurations` in
 episodes/episode-12/audio-script.json, derived from the real MP3s with ffmpeg.
-Every dialogue Sequence = ceil(duration * 30) + 7 frames (233ms tail, inside
-the 150-250ms budget). Long inter-line gaps are only legal when covered by
-scored action SFX (Episode 12's 9-second on-pitch tackle sequence).
+Every dialogue Sequence = ceil(duration * 30) + 10 frames (333ms post-speech
+tail, on top of the generator's 0.30s synthesis tail). Long inter-line gaps
+are only legal when covered by scored action SFX (Episode 12's on-pitch
+threat / interception / outlet-pass sequence).
 
 Usage:
     python scripts/check_episode12.py            # verify (non-destructive)
@@ -29,8 +30,8 @@ TTS = PROJECT / "public" / "audio" / "tts"
 BEDS = PROJECT / "public" / "audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 FPS = 30
-TAIL_BUFFER_FRAMES = 7
-EXPECTED_IDS = [f"e12_{i:02d}" for i in range(1, 6)]
+TAIL_BUFFER_FRAMES = 10
+EXPECTED_IDS = [f"e12_{i:02d}" for i in range(1, 7)]
 COLD_OPEN_FRAMES = 75
 
 
