@@ -23,7 +23,7 @@ import {
 } from '../../presets/index.js';
 
 const FPS = 30;
-const START = 75; // Act 1 begins at global frame 75; all frames below are local.
+const START = 72; // Part 1 begins at global frame 72; all frames below are local.
 const sec = (frames) => frames / FPS;
 const T = (frames) => (frames - 0.01) / FPS;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -77,21 +77,31 @@ const cubicPush = (from, to, positionFrom, positionTo, target, fovFrom = 42, fov
  * with its 10-frame tail, so no cut lands between syllables. Every angle stays
  * camera-side of the speaker (never a back-of-hoodie shot).
  */
+const L1_END = L1.start + L1.duration; // seconds
+const L2_END = L2.start + L2.duration;
+const L3_END = L3.start + L3.duration;
+const L4_END = L4.start + L4.duration;
+const beat = 0.23;
+
+/**
+ * Camera is bound to the four measured line windows (each with its 10-frame
+ * tail), so no cut lands between syllables and every angle stays camera-side.
+ */
 const LOCKER_CAM = stitchKeys(
-  // 0-101 | L1 Coach — medium 3/4, holds the yellow band up.
-  shot(0, 101, [0, 1.6, 5.3], [0, 1.58, 5.05], [0, 1.3, 0], 45, 43),
-  // 101-108 | active beat: band insert, no dead air.
-  shot(101, 108, [0.35, 1.5, 3.4], [0.32, 1.49, 3.25], [-0.62, 1.25, 0], 38, 36),
-  // 108-242 | L2 Rizal — MEDIUM TWO-SHOT with Azam #7 (Rizal gestures to him).
-  shot(108, 242, [1.6, 1.7, 4.8], [1.5, 1.66, 4.5], [0.95, 1.4, 0], 46, 44),
-  // 242-249 | Coach's eyes sharpen between lines.
-  shot(242, 249, [0.3, 1.72, 4.0], [0.28, 1.7, 3.9], [-0.65, 1.45, 0], 40, 38),
-  // 249-378 | L3 Azam — CLOSE-UP, shaking his head / waving it off.
-  shot(249, 378, [-0.1, 1.7, 3.9], [-0.2, 1.65, 3.6], [0.65, 1.45, 0], 40, 36),
-  // 378-385 | Coach weighs it up — still facing camera.
-  shot(378, 385, [0.3, 1.7, 4.0], [0.29, 1.68, 3.9], [-0.65, 1.45, 0], 40, 38),
-  // 385-536 | L4 Coach — tight front/3-quarter, lowers the yellow band.
-  cubicPush(385, 536, [0.35, 1.75, 4.35], [0.35, 1.66, 3.7], [-0.65, 1.45, 0], 40, 34),
+  // L1 Coach — medium 3/4, holds the yellow band up.
+  shot(0, L1_END * FPS, [0, 1.6, 5.3], [0, 1.58, 5.05], [0, 1.3, 0], 45, 43),
+  // active beat: band insert, no dead air.
+  shot(L1_END * FPS, (L2.start + beat) * FPS, [0.35, 1.5, 3.4], [0.32, 1.49, 3.25], [-0.62, 1.25, 0], 38, 36),
+  // L2 Rizal — MEDIUM TWO-SHOT with Azam #7 (Rizal gestures to him).
+  shot((L2.start + beat) * FPS, L2_END * FPS - 4, [1.6, 1.7, 4.8], [1.5, 1.66, 4.5], [0.95, 1.4, 0], 46, 44),
+  // Coach's eyes sharpen between lines.
+  shot(L2_END * FPS - 4, (L3.start + beat) * FPS, [0.3, 1.72, 4.0], [0.28, 1.7, 3.9], [-0.65, 1.45, 0], 40, 38),
+  // L3 Azam — CLOSE-UP, shaking his head / waving it off.
+  shot((L3.start + beat) * FPS, L3_END * FPS - 4, [-0.1, 1.7, 3.9], [-0.2, 1.65, 3.6], [0.65, 1.45, 0], 40, 36),
+  // Coach weighs it up — still facing camera.
+  shot(L3_END * FPS - 4, (L4.start + beat) * FPS, [0.3, 1.7, 4.0], [0.29, 1.68, 3.9], [-0.65, 1.45, 0], 40, 38),
+  // L4 Coach — tight front/3-quarter, lowers the yellow band.
+  cubicPush((L4.start + beat) * FPS, L4_END * FPS + 8, [0.35, 1.75, 4.35], [0.35, 1.66, 3.7], [-0.65, 1.45, 0], 40, 34),
 );
 
 const guardActorDistance = ({ camera, actors }) => {

@@ -1,4 +1,4 @@
-"""Extract exact frames from a rendered episode MP4 for visual QA.
+"""Extract exact frames from the rendered Episode 12 MP4 for visual QA.
 
 Uses the ffmpeg binary bundled with imageio_ffmpeg (no PATH dependency).
     python scripts/extract_qa_frames.py out/episode-12.mp4
@@ -13,14 +13,21 @@ import imageio_ffmpeg
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 FRAMES = {
-    "01.0_recap": 30,
-    "12.9_azam_refusal": 388,
-    "23.7_l5_command": 712,
-    "25.7_tackle": 770,
-    "26.1_outlet": 784,
-    "30.1_l6_breather": 902,
-    "32.4_coach_nod": 972,
-    "36.9_end": 1108,
+    "01.0_recap_ledger": 30,
+    "04.0_locker_coach": 220,
+    "09.0_locker_azam": 460,
+    "28.8_kickoff": 865,
+    "32.0_scorebug": 960,
+    "43.3_rimba_goal": 1300,
+    "48.0_azam_command": 1390,
+    "49.4_clean_block": 1470,
+    "55.6_rizal_equaliser": 1668,
+    "63.8_second_half": 1915,
+    "84.0_winner": 2522,
+    "89.9_full_time": 2698,
+    "97.3_rizal_breather": 2970,
+    "109.5_coach_band": 3290,
+    "126.4_end_card": 3820,
 }
 
 

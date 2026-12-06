@@ -4,18 +4,20 @@ import { Scene3D } from '../components/Scene3D.jsx';
 import { SafeArea } from '../components/SafeArea.jsx';
 import { Episode5Subtitles } from '../Episode5/components/Episode5Subtitles.jsx';
 import { cutFlashEnvelope } from '../presets/index.js';
-import { ColdOpenRecap } from './components/ColdOpenRecap.jsx';
-import { StandingsHUD } from './components/StandingsHUD.jsx';
+import { SeasonRecapHUD } from './components/SeasonRecapHUD.jsx';
+import { LiveMatchScorebug } from './components/LiveMatchScorebug.jsx';
+import { FullTimeStandingsHUD } from './components/FullTimeStandingsHUD.jsx';
 import { createLockerRoomScene } from './scenes/lockerRoomScene.js';
-import { createPitchScene } from './scenes/pitchScene.js';
+import { createKickoffAndFirstHalfScene } from './scenes/kickoffAndFirstHalfScene.js';
+import { createSecondHalfAndFullTimeScene } from './scenes/secondHalfAndFullTimeScene.js';
 import {
   ALL_LINES,
   AUDIO_BEDS,
   BEATS,
-  COLD_OPEN_SFX,
   END_FADE_FRAMES,
   EPISODE_FRAMES,
   HIGHLIGHT_WORDS,
+  HOOK_FRAMES,
   SFX_CUES,
   SUBTITLE_LINES,
 } from './timings.js';
@@ -26,7 +28,8 @@ const GOLD = '#d8b26a';
 const CUT_FLASHES = [
   { at: BEATS.firstCut, peak: 0.10 },
   { at: BEATS.smashCut, peak: 0.18 },
-  { at: BEATS.breather, peak: 0.08 },
+  { at: BEATS.secondHalf, peak: 0.14 },
+  { at: BEATS.fullTime, peak: 0.10 },
 ];
 
 const CutFlash = () => {
@@ -68,6 +71,7 @@ export const Episode12Composition = () => {
   const room = AUDIO_BEDS.roomTone;
   const tension = AUDIO_BEDS.tension;
   const stadium = AUDIO_BEDS.stadium;
+  const triumph = AUDIO_BEDS.triumph;
   const fadeFrom = BEATS.endCard + (EPISODE_FRAMES - BEATS.endCard - END_FADE_FRAMES);
 
   const endFade = (frame) => interpolate(frame, [fadeFrom, EPISODE_FRAMES], [1, 0], clampOpts);
@@ -76,9 +80,10 @@ export const Episode12Composition = () => {
   );
   const duck = (frame) => (activeLine(frame) ? 0.42 : 1);
 
-  const roomVolume = (frame) => (
-    frame < BEATS.smashCut ? room.volume * duck(frame) * endFade(frame) : 0
-  );
+  const roomVolume = (frame) => {
+    if (frame < BEATS.lockerRoom || frame >= BEATS.smashCut) return 0;
+    return room.volume * duck(frame) * endFade(frame);
+  };
   const tensionVolume = (frame) => {
     if (frame < BEATS.lockerRoom || frame >= BEATS.smashCut) return 0;
     const ramp = interpolate(frame, [tension.enterFrame, tension.enterFrame + 20], [0.055, tension.volume], clampOpts);
@@ -86,32 +91,45 @@ export const Episode12Composition = () => {
     return ramp * swell * duck(frame) * endFade(frame);
   };
   const stadiumVolume = (frame) => {
-    if (frame < BEATS.pitch || frame >= BEATS.endCard) return 0;
+    if (frame < BEATS.smashCut || frame >= BEATS.endCard) return 0;
     const ramp = interpolate(frame, [stadium.enterFrame, stadium.enterFrame + 18], [0, stadium.volume], clampOpts);
+    return ramp * duck(frame) * endFade(frame);
+  };
+  const triumphVolume = (frame) => {
+    if (frame < BEATS.secondGoal || frame >= BEATS.endCard) return 0;
+    const ramp = interpolate(frame, [triumph.enterFrame, triumph.enterFrame + 30], [0, triumph.volume], clampOpts);
     return ramp * duck(frame) * endFade(frame);
   };
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      {/* Beat 1 — 2.5s full-screen, large, centered standings/scoreline hook. */}
-      <Sequence from={0} durationInFrames={75}>
-        <ColdOpenRecap />
+      {/* Part 1a — frame-0 ledger hook (MD1–MD4 + P:4 table). */}
+      <Sequence from={0} durationInFrames={HOOK_FRAMES}>
+        <SeasonRecapHUD />
       </Sequence>
 
-      {/* Act 1 — locker room. Scene-local frames start at 75. */}
+      {/* Part 1b — locker room. */}
       <Sequence from={BEATS.lockerRoom} durationInFrames={BEATS.smashCut - BEATS.lockerRoom}>
         <Scene3D director={createLockerRoomScene} />
       </Sequence>
 
-      {/* Act 2 — floodlit right-flank pitch. Scene-local frames start at 472. */}
-      <Sequence from={BEATS.smashCut} durationInFrames={BEATS.endCard - BEATS.smashCut}>
-        <Scene3D director={createPitchScene} />
+      {/* Parts 2–3B — kickoff, 18' conceded, 39' equaliser. */}
+      <Sequence from={BEATS.smashCut} durationInFrames={BEATS.secondHalf - BEATS.smashCut}>
+        <Scene3D director={createKickoffAndFirstHalfScene} />
+      </Sequence>
+
+      {/* Parts 3C–5 — 2H, winner, 90+2', full time, captaincy conclusion. */}
+      <Sequence from={BEATS.secondHalf} durationInFrames={BEATS.endCard - BEATS.secondHalf}>
+        <Scene3D director={createSecondHalfAndFullTimeScene} />
       </Sequence>
 
       <SafeArea />
 
-      {/* Live high-contrast captaincy/stadium warning, never red-on-salmon. */}
-      <StandingsHUD windows={[[BEATS.lockerRoom, BEATS.smashCut], [BEATS.breather, BEATS.coachNod]]} />
+      <LiveMatchScorebug />
+
+      <Sequence from={BEATS.fullTime} durationInFrames={BEATS.endCard - BEATS.fullTime}>
+        <FullTimeStandingsHUD />
+      </Sequence>
 
       <Episode5Subtitles
         lines={SUBTITLE_LINES}
@@ -126,14 +144,6 @@ export const Episode12Composition = () => {
         <EndCard />
       </Sequence>
 
-      {/* Cold-open transients: frame-0 hit, two marker taps, whoosh into Act 1. */}
-      {COLD_OPEN_SFX.map((cue, index) => (
-        <Sequence key={`recap-${cue.frame}-${cue.file}-${index}`} from={cue.frame} durationInFrames={45}>
-          <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume} />
-        </Sequence>
-      ))}
-
-      {/* Whistle, footsteps, slide + block, kick and the final impact hit. */}
       {SFX_CUES.map((cue, index) => (
         <Sequence key={`${cue.frame}-${cue.file}-${index}`} from={cue.frame} durationInFrames={45}>
           <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume} />
@@ -154,11 +164,11 @@ export const Episode12Composition = () => {
         </Sequence>
       ))}
 
-      {/* Beds: locker-room tension in Act 1, stadium/scrimmage in Act 2,
-          ducked under dialogue and faded over the final 1.0s. */}
+      {/* Beds: locker room + tension, stadium across the match, triumph after the winner. */}
       <Audio src={staticFile(`audio/${room.directory}/${room.file}`)} volume={roomVolume} loop />
       <Audio src={staticFile(`audio/${tension.directory}/${tension.file}`)} volume={tensionVolume} loop />
       <Audio src={staticFile(`audio/${stadium.directory}/${stadium.file}`)} volume={stadiumVolume} loop />
+      <Audio src={staticFile(`audio/${triumph.directory}/${triumph.file}`)} volume={triumphVolume} loop />
     </AbsoluteFill>
   );
 };

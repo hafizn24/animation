@@ -4,23 +4,25 @@ export {
   FPS,
   TOTAL_FRAMES,
   COLD_OPEN_FRAMES,
+  HOOK_FRAMES,
   EPISODE_FRAMES,
   DEFAULT_TAIL_BUFFER,
   END_FADE_FRAMES,
-  COLD_OPEN,
-  COLD_OPEN_SFX,
-  HOOK,
   BEATS,
-  END_CARD,
+  SEASON_RECAP,
+  SCOREBUG,
+  FULL_TIME,
   SFX_CUES,
   AUDIO_BEDS,
+  ACTION_WINDOWS,
   HIGHLIGHT_WORDS,
-  FLASHBACK_LINES,
   ALL_LINES,
   isTalking,
   activeLineAt,
-  FLASHBACK_WINDOWS,
+  lineWindow,
   SUBTITLE_LINES,
+  scorebugAt,
 } from './timings.js';
 export { createLockerRoomScene } from './scenes/lockerRoomScene.js';
-export { createPitchScene } from './scenes/pitchScene.js';
+export { createKickoffAndFirstHalfScene } from './scenes/kickoffAndFirstHalfScene.js';
+export { createSecondHalfAndFullTimeScene } from './scenes/secondHalfAndFullTimeScene.js';

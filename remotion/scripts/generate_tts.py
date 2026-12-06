@@ -46,6 +46,7 @@ VOICES = {
     # (voice_5) is left untouched for Episodes 1-9.
     "narrator10": "voice_1",
     "narrator11": "voice_1",
+    "narrator12": "voice_1",
     "padangPlayer": "voice_4",
 }
 
@@ -120,12 +121,24 @@ E10_NATURAL_SPEEDS = {
     "padangPlayer": 1.12,
 }
 
-# Episode 12 — Siapa Ketua? (captaincy discussion)
+# Episode 12 — Siapa Ketua? (captaincy discussion, extended full match)
 E12_NATURAL_SPEEDS = {
     "narrator12": 1.0,
     "coach": 1.06,
     "azam": 1.08,
     "rizal": 1.05,
+}
+
+# Spoken variants for the TTS engine only. Subtitles keep the real text from
+# audio-script.json; the engine reads numbers and ellipses more cleanly this way.
+E12_TTS_TEXT = {
+    "e12_06": "Kan aku dah cakap, Coach. Kanan ni selamat punya!",
+    "e12_09": "Bila tiada ketua bagi arahan, pertahanan mula celaru!",
+    "e12_12": "Hantaran rendah Azam, Rizal tak silap! Dua-satu Buluh FC!",
+    "e12_13": "Wisel penuh masa! Buluh FC dua-satu Rimba Raya. Tiga mata masuk kantung!",
+    "e12_14": "Kata bukan jenis bagi arahan. Satu stadium dengar suara kau tadi weh!",
+    "e12_15": "Lilitan ni aku simpan dulu. Malam ni korang buktikan. Ketua sebenar hidup atas padang.",
+    "e12_16": "Tiga mata dalam tangan, tapi bil hutang tiga ratus dua puluh enam ribu lima ratus ringgit tak pernah tidur.",
 }
 
 MANIFEST = [
@@ -288,16 +301,25 @@ MANIFEST = [
     ("e11_14", "azam", 818, 875, "Bagi saya nombor tujuh tu, Coach."),
     ("e11_15", "azam", 879, 945, "Saya jaga bahagian kanan sampai habis."),
     ("e11_16", "rizal", 950, 1034, "Nombor tujuh memang kau punya. Jangan bocor je."),
-    # Episode 12 v3 — SIAPA KETUA? (two acts, 6-line setup-and-payoff arc).
+    # Episode 12 — extended full match (5 parts, 16-line setup-and-payoff arc).
     # Authentic Padang banter. No "armband" in TTS: "kapten" / "lilitan ni"
-    # keep the pronunciation clean. e12_06 subtitle keeps the ellipsis while
-    # the spoken take uses a full stop so "selamat" keeps its final consonant.
-    ("e12_01", "coach", 75, 195, "Karim dah takde. Siapa berani jadi kapten malam ni?"),
-    ("e12_02", "rizal", 203, 340, "Bagi Azam lah, Coach. Match lepas dia paling hidup kat belakang!"),
-    ("e12_03", "azam", 348, 470, "Eh, tak payah lah weh. Aku jaga kanan je, bukan jenis bagi arahan."),
-    ("e12_04", "coach", 478, 610, "Okay, lilitan ni tinggal sini dulu. Aku tengok siapa paling vokal atas padang!"),
-    ("e12_05", "azam", 660, 770, "Rizal, jaga tengah! Tepi ni aku punya!"),
-    ("e12_06", "azam", 870, 970, "Kan aku dah cakap, Coach. Kanan ni selamat punya!"),
+    # keep the pronunciation clean. Frame slots are re-locked from measured MP3s.
+    ("e12_07", "narrator12", 0, 140, "Empat match lepas, kapten masih kosong. Malam ni lawan Rimba Raya!"),
+    ("e12_01", "coach", 150, 250, "Karim dah takde. Siapa berani jadi kapten malam ni?"),
+    ("e12_02", "rizal", 260, 390, "Bagi Azam lah, Coach. Match lepas dia paling hidup kat belakang!"),
+    ("e12_03", "azam", 400, 520, "Eh, tak payah lah weh. Aku jaga kanan je, bukan jenis bagi arahan."),
+    ("e12_04", "coach", 530, 680, "Okay, lilitan ni tinggal sini dulu. Aku tengok siapa paling vokal atas padang!"),
+    ("e12_08", "rizal", 740, 820, "Jaga line kita geng. Jangan goyang!"),
+    ("e12_09", "narrator12", 850, 980, "Bila tiada ketua bagi arahan... pertahanan mula celaru!"),
+    ("e12_05", "azam", 1010, 1100, "Rizal, jaga tengah! Tepi ni aku punya!"),
+    ("e12_10", "narrator12", 1130, 1260, "Azam sekat, hantar terus... Rizal selesaikan! Satu-satu!"),
+    ("e12_11", "azam", 1580, 1670, "Naik line! Press terus, jangan undur!"),
+    ("e12_12", "narrator12", 1970, 2110, "Hantaran rendah Azam, Rizal tak silap! Dua-satu Buluh FC!"),
+    ("e12_13", "narrator12", 2300, 2430, "Wisel penuh masa! Buluh FC 2-1 Rimba Raya. Tiga mata masuk kantung!"),
+    ("e12_14", "rizal", 2620, 2760, "Kata bukan jenis bagi arahan... satu stadium dengar suara kau tadi weh!"),
+    ("e12_06", "azam", 2800, 2900, "Kan aku dah cakap, Coach... kanan ni selamat punya!"),
+    ("e12_15", "coach", 2920, 3070, "Lilitan ni aku simpan dulu. Malam ni korang buktikan... ketua sebenar hidup atas padang."),
+    ("e12_16", "narrator12", 3120, 3260, "Tiga mata dalam tangan, tapi bil hutang RM326,500 tak pernah tidur."),
 ]
 
 
@@ -492,10 +514,11 @@ def main():
             continue
 
         if name.startswith("e12_"):
-            # Episode 12 captaincy discussion: natural-speed with tail padding.
+            # Episode 12 extended match: natural-speed with tail padding.
             speeds = E12_NATURAL_SPEEDS
             speed = speeds.get(speaker, 1.0)
-            synthesize(key, text, VOICES[speaker], speed, raw)
+            spoken = E12_TTS_TEXT.get(name, text)
+            synthesize(key, spoken, VOICES[speaker], speed, raw)
             # Use E12_NATURAL_SPEEDS-style tail padding to preserve final consonants.
             tail_pad = 0.3  # Conservative padding for episode dialogue
             normalize_e8(raw, final, pitch, tail_pad=tail_pad)

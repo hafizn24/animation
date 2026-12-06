@@ -1,33 +1,33 @@
 import audioScript from '../../../episodes/episode-12/audio-script.js';
 
 export const FPS = audioScript.fps;
-// Episode 12 uses ONE continuous timeline: frame 0 is the recap hook, frame 75
-// is Act 1, frame 472 is the smash cut into Act 2. No sequence offset.
+// Episode 12 uses ONE continuous timeline. All frames are global.
 export const TOTAL_FRAMES = audioScript.totalFrames;
 export const COLD_OPEN_FRAMES = audioScript.coldOpenFrames; // 0
+export const HOOK_FRAMES = audioScript.hookFrames; // 72
 export const EPISODE_FRAMES = TOTAL_FRAMES + COLD_OPEN_FRAMES;
-export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 10f = 333ms
-export const END_FADE_FRAMES = audioScript.playback.endFadeFrames; // 30f = 1.0s
+export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 10f
+export const END_FADE_FRAMES = audioScript.playback.endFadeFrames; // 30f
 
-export const COLD_OPEN = audioScript.coldOpen;
-export const COLD_OPEN_SFX = COLD_OPEN.sfxCues;
-export const HOOK = audioScript.overlays.hook;
 export const BEATS = audioScript.beats;
-export const END_CARD = { fromFrame: BEATS.endCard, toFrame: BEATS.end };
-export const SFX_CUES = audioScript.sfxCues;
+export const SEASON_RECAP = audioScript.seasonRecap;
+export const SCOREBUG = audioScript.scorebug;
+export const FULL_TIME = audioScript.fullTime;
 export const AUDIO_BEDS = audioScript.audioBeds;
-export const HIGHLIGHT_WORDS = ['kapten', 'lilitan', 'padang', 'kanan'];
+export const SFX_CUES = audioScript.sfxCues;
+export const ACTION_WINDOWS = audioScript.actionWindows;
+export const HIGHLIGHT_WORDS = ['kapten', 'lilitan', 'padang', 'kanan', 'kaptensi'];
 
-// Internal-pressure/flashback echoes — Episode 12 has none.
-export const FLASHBACK_LINES = [];
-
-// Lengths are measured from the real MP3s (generate_tts.py), never
-// guessed. Every dialogue sequence = ceil(duration * fps) + 10 frames (333ms).
+// Lengths are measured from the real MP3s (generate_tts.py), never guessed.
+// Every dialogue sequence = ceil(duration * fps) + 10 frames (333ms).
 export const ALL_LINES = audioScript.lines.map((line) => ({
   ...line,
-  audioFrames: Math.max(line.audioFrames ?? 0, Math.ceil((audioScript.measuredDurations?.[line.id] ?? 0) * FPS)),
+  audioFrames: Math.max(
+    line.audioFrames ?? 0,
+    Math.ceil((audioScript.measuredDurations?.[line.id] ?? 0) * FPS),
+  ),
   speakerLabel: audioScript.cast[line.speaker]?.label ?? line.speaker.toUpperCase(),
-  isNarration: line.speaker === 'narrator' && !FLASHBACK_LINES.includes(line.id),
+  isNarration: audioScript.cast[line.speaker]?.narration === true,
   tailBufferFrames: DEFAULT_TAIL_BUFFER,
 }));
 
@@ -37,13 +37,14 @@ export const isTalking = (frame, speaker) =>
 export const activeLineAt = (frame) =>
   ALL_LINES.find((line) => frame >= line.fromFrame && frame <= line.toFrame) ?? null;
 
-// The cool flashback grade and its camera cut MUST start on the same frame as
-// the IMBAS KEMBALI subtitle/audio. Ep 12 has no flashbacks.
-export const FLASHBACK_WINDOWS = [];
+export const lineWindow = (id) => {
+  const line = ALL_LINES.find((entry) => entry.id === id);
+  if (!line) throw new Error(`Episode 12: unknown line ${id}`);
+  return line;
+};
 
 /** Shared Episode5Subtitles line format (canonical dual-subtitle contract). */
 export const SUBTITLE_LINES = ALL_LINES.map((line) => ({
-  // Subtitle survives the audio tail so the last syllable never vanishes early.
   start: line.fromFrame,
   end: line.toFrame + line.tailBufferFrames,
   text: line.text,
@@ -51,3 +52,7 @@ export const SUBTITLE_LINES = ALL_LINES.map((line) => ({
   speaker: line.isNarration ? null : line.speakerLabel,
   narration: line.isNarration,
 }));
+
+/** Active scorebug state at a frame (null during the half-time whip). */
+export const scorebugAt = (frame) =>
+  SCOREBUG.events.find((event) => frame >= event.fromFrame && frame < event.toFrame) ?? null;

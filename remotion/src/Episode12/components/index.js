@@ -1,3 +1,4 @@
 // Episode 12 components export
-export { ColdOpenRecap } from './components/ColdOpenRecap.jsx';
-export { StandingsHUD } from './components/StandingsHUD.jsx';
+export { SeasonRecapHUD } from './SeasonRecapHUD.jsx';
+export { LiveMatchScorebug } from './LiveMatchScorebug.jsx';
+export { FullTimeStandingsHUD } from './FullTimeStandingsHUD.jsx';
