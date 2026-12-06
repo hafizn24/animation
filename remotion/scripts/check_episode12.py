@@ -28,6 +28,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROJECT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "episodes" / "episode-12" / "audio-script.json"
 JS_SCRIPT = ROOT / "episodes" / "episode-12" / "audio-script.js"
+MD_SCRIPT = ROOT / "episodes" / "episode-12" / "script.md"
+SCENES = PROJECT / "src" / "Episode12" / "scenes"
+TIMINGS = PROJECT / "src" / "Episode12" / "timings.js"
 TTS = PROJECT / "public" / "audio" / "tts"
 BEDS = PROJECT / "public" / "audio"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -178,6 +181,40 @@ def check_scorebug(script):
     return errors
 
 
+def check_camera_and_hud(script):
+    """Guardrails for the re-render: no Indonesian 'kantung', no Buluh #8,
+    and the full-time card must unmount before Rizal's post-match line."""
+    errors = []
+    mirrors = [SCRIPT, JS_SCRIPT, MD_SCRIPT, PROJECT / "scripts" / "generate_tts.py"]
+    for path in mirrors:
+        if "kantung" in path.read_text(encoding="utf-8").lower():
+            errors.append(f"{path.name}: Indonesian word 'kantung' still present")
+
+    for path in sorted(SCENES.glob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"applyBuluhKit\s*\([^)]*?,\s*8\s*\)", text):
+            errors.append(f"{path.name}: Buluh FC jersey #8 assigned")
+        if re.search(r"\bb8\b", text):
+            errors.append(f"{path.name}: Buluh #8 actor still in the scene")
+
+    match = re.search(r"FULL_TIME_HUD_FRAMES\s*=\s*(\d+)", TIMINGS.read_text(encoding="utf-8"))
+    if not match:
+        errors.append("FULL_TIME_HUD_FRAMES missing from timings.js")
+    else:
+        unmount = script["beats"]["fullTime"] + int(match.group(1))
+        rizal = next((line for line in script["lines"] if line["id"] == "e12_14"), None)
+        if not rizal:
+            errors.append("e12_14 (Rizal post-match) missing")
+        elif unmount >= rizal["fromFrame"]:
+            errors.append(
+                f"FullTimeStandingsHUD unmounts at {unmount}, not before e12_14 at {rizal['fromFrame']}"
+            )
+
+    if script.get("compositionFrames", 0) > HARD_MAX_FRAMES:
+        errors.append("durationInFrames breaks the 5400-frame (180s) hard cap")
+    return errors
+
+
 def verify(script):
     errors = []
     lines = script["lines"]
@@ -250,7 +287,7 @@ def verify(script):
             f"runtime {script.get('compositionFrames')}f outside authorized 125-155s "
             f"({MIN_FRAMES}-{MAX_FRAMES}f)"
         )
-    if script.get("compositionFrames", 0) >= HARD_MAX_FRAMES:
+    if script.get("compositionFrames", 0) > HARD_MAX_FRAMES:
         errors.append("runtime breaks the 180s hard cap")
 
     cold = script.get("seasonRecap", {})
@@ -280,13 +317,14 @@ def verify(script):
 
     errors.extend(check_standings(script))
     errors.extend(check_scorebug(script))
+    errors.extend(check_camera_and_hud(script))
 
     # Whole-word linguistic checks (avoid false hits like "ia" inside "Siapa").
     formal = [r"\bia\b", r"\bbeliau\b", r"\bapakah\b", r"\bwalaubagaimanapun\b",
               r"\bmengambil\b", r"\bmenuju\b", r"\bsesungguhnya\b", r"\bpemain kapten\b"]
     indonesian = [r"\bbisa\b", r"\bnggak\b", r"\benggak\b", r"\bbanget\b", r"\bgimana\b",
                   r"\bkalian\b", r"\bteman-teman\b", r"\bay0\b", r"\bayu\b", r"\bpelatih\b",
-                  r"\bkiper\b", r"\bgawang\b", r"\barmband\b", r"\bbangku\b"]
+                  r"\bkiper\b", r"\bgawang\b", r"\barmband\b", r"\bbangku\b", r"\bkantung\b"]
     for line in lines:
         text = (line["text"] + " " + line.get("ttsText", "")).lower()
         for pattern in formal + indonesian:

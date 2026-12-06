@@ -46,7 +46,7 @@
 | 18 | **One-two + overlap + winner** `e12_12` | Azam/Rizal one-two, Azam overlaps down the right byline and whips a low cutback; Rizal/#9 smashes it in; keeper dives, net shakes | Narrator, kicks, net, crowd roar, `GOL!` |
 | 19 | **Scorebug flip** | `BUL 2 - 1 RIM · 78' · 2H` | Marker tap |
 | 20 | **90+2' final stand** | Rimba's last desperate attack; Azam organises the line and boots a towering clearance | Crowd, block, big kick |
-| 21 | **Full time** `e12_13` | Referee: three sharp whistle blasts; exhausted players hands-on-knees/celebrate; FullTimeStandingsHUD `BULUH FC 2–1 RIMBA RAYA` + `5 pts → 8 pts` + `NEXT MD6` | Triple whistle, crowd, narrator |
+| 21 | **Full time** `e12_13` | Referee: three sharp whistle blasts; exhausted players hands-on-knees/celebrate; FullTimeStandingsHUD `BULUH FC 2–1 RIMBA RAYA` + `5 pts → 8 pts` + `NEXT MD6` | Triple whistle, crowd, narrator (`Tiga mata masuk poket!`) |
 | 22 | **Post-match exchange** `e12_14` | Rizal grins at Azam, catching his breath near the touchline | Rizal |
 | 23 | **Azam breather** `e12_06` | Clean front 3/4 on Azam, >=1.5 units from any opponent | Azam |
 | 24 | **Coach + band** `e12_15` | Tight front 3/4: Coach looks down at the yellow band, approves with a nod, tucks it away | Coach, soft impact |

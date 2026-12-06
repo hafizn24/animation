@@ -13,21 +13,21 @@ import imageio_ffmpeg
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 FRAMES = {
-    "01.0_recap_ledger": 30,
-    "04.0_locker_coach": 220,
-    "09.0_locker_azam": 460,
-    "28.8_kickoff": 865,
-    "32.0_scorebug": 960,
-    "43.3_rimba_goal": 1300,
-    "48.0_azam_command": 1390,
-    "49.4_clean_block": 1470,
-    "55.6_rizal_equaliser": 1668,
-    "63.8_second_half": 1915,
-    "84.0_winner": 2522,
-    "89.9_full_time": 2698,
-    "97.3_rizal_breather": 2970,
-    "109.5_coach_band": 3290,
-    "126.4_end_card": 3820,
+    "01.5_recap_subtitle": 45,
+    "00.27_kickoff_wide": 820,
+    "00.43_rimba_goal": 1300,
+    "00.48_azam_callout": 1410,
+    "00.49_clean_block": 1470,
+    "00.51_pitch_bounds": 1530,
+    "00.55_rizal_equaliser": 1668,
+    "00.57_celebration": 1710,
+    "01.16_cutback": 2500,
+    "01.18_winner": 2530,
+    "01.31_ft_summary": 2750,
+    "01.39_rizal_banter": 2980,
+    "01.44_azam_banter": 3130,
+    "01.51_coach_band": 3330,
+    "01.57_closing": 3480,
 }
 
 

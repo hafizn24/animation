@@ -1,17 +1,22 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { FULL_TIME } from '../timings.js';
+import { FULL_TIME, FULL_TIME_HUD_FRAMES } from '../timings.js';
 
 const GOLD = '#d8b26a';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
+const EXIT_START = FULL_TIME_HUD_FRAMES - 12;
 
 /** Full-time result + the P:5 points jump and next fixture. */
 export const FullTimeStandingsHUD = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  if (frame >= FULL_TIME_HUD_FRAMES) return null;
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 190, mass: 0.75 } });
   const scale = interpolate(pop, [0, 1], [0.88, 1], clamp);
   const fade = interpolate(frame, [0, 8], [0, 1], clamp);
+  const exit = interpolate(frame, [EXIT_START, FULL_TIME_HUD_FRAMES], [0, 1], clamp);
+  const opacity = fade * (1 - exit);
+  const exitY = exit * 18;
   const points = Math.round(interpolate(frame, [0, 12], [FULL_TIME.before.pts, FULL_TIME.after.pts], clamp));
 
   return (
@@ -23,8 +28,8 @@ export const FullTimeStandingsHUD = () => {
     }}>
       <div style={{
         width: 940,
-        opacity: fade,
-        transform: `scale(${scale})`,
+        opacity,
+        transform: `translateY(${exitY}px) scale(${scale * (1 - exit * 0.04)})`,
         background: 'rgba(5,10,22,0.98)',
         border: `4px solid ${GOLD}`,
         borderRadius: 24,

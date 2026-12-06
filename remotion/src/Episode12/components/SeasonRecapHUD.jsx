@@ -42,10 +42,10 @@ export const SeasonRecapHUD = () => {
 
       <div style={{
         position: 'absolute',
-        top: 170,
-        left: 64,
-        right: 64,
-        bottom: 300,
+        top: 110,
+        left: 56,
+        right: 56,
+        bottom: 500,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',

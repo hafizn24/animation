@@ -16,6 +16,7 @@ import {
   BEATS,
   END_FADE_FRAMES,
   EPISODE_FRAMES,
+  FULL_TIME_HUD_FRAMES,
   HIGHLIGHT_WORDS,
   HOOK_FRAMES,
   SFX_CUES,
@@ -127,7 +128,7 @@ export const Episode12Composition = () => {
 
       <LiveMatchScorebug />
 
-      <Sequence from={BEATS.fullTime} durationInFrames={BEATS.endCard - BEATS.fullTime}>
+      <Sequence from={BEATS.fullTime} durationInFrames={FULL_TIME_HUD_FRAMES}>
         <FullTimeStandingsHUD />
       </Sequence>
 

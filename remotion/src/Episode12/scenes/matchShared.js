@@ -7,12 +7,92 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (t) => t * t * (3 - 2 * t);
 export const T = (frames) => (frames - 0.01) / FPS;
 
+/**
+ * Hard inner-fence perimeter (rail at x = +/-34.5 / z = +/-52.5, stand at
+ * z = 55.5). Keeping every camera inside this box means the brown terrace
+ * skirt / brick bases can never fill the lens (the 00:51 underground bug).
+ */
+export const STADIUM_CAMERA_BOUNDS = {
+  minX: -33.2,
+  maxX: 33.2,
+  minZ: -51.2,
+  maxZ: 51.2,
+  minY: 1.45,
+  maxY: 22,
+};
+
+export const clampCameraPosition = (position, bounds = STADIUM_CAMERA_BOUNDS) => [
+  clamp(position[0], bounds.minX, bounds.maxX),
+  clamp(position[1], bounds.minY, bounds.maxY),
+  clamp(position[2], bounds.minZ, bounds.maxZ),
+];
+
+/**
+ * Entity-locked framing. The camera is always derived from the live rig /
+ * ball position plus a relative offset, never from a blind world coordinate.
+ * The target is the focus point at chest height (+1.1) and the resulting
+ * position is clamped inside the stadium fence and above the turf.
+ */
+export const frameActorOrPlay = (camera, focusPos, offset = [0, 1.9, 4.5], clampBounds = true) => {
+  const focus = focusPos?.position ?? focusPos;
+  const x = focus?.x ?? 0;
+  const y = focus?.y ?? 0;
+  const z = focus?.z ?? 0;
+  const raw = [x + offset[0], y + offset[1], z + offset[2]];
+  const [cx, cy, cz] = clampBounds ? clampCameraPosition(raw) : raw;
+  camera.position.set(cx, cy, cz);
+  camera.lookAt(x, y + 1.1, z);
+  return [cx, cy, cz];
+};
+
+export const actorFocus = (actors, name) => {
+  const actor = actors?.find((entry) => entry.name === name);
+  const p = actor?.rig?.position;
+  return p ? { x: p.x, y: p.y ?? 0, z: p.z } : null;
+};
+
+export const ballFocus = (extra) => {
+  const p = extra?.ball?.group?.position;
+  return p ? { x: p.x, y: p.y ?? 0, z: p.z } : null;
+};
+
+export const midpointFocus = (...points) => {
+  const valid = points.filter(Boolean);
+  if (!valid.length) return { x: 0, y: 0, z: 0 };
+  return {
+    x: valid.reduce((sum, p) => sum + p.x, 0) / valid.length,
+    y: valid.reduce((sum, p) => sum + (p.y ?? 0), 0) / valid.length,
+    z: valid.reduce((sum, p) => sum + p.z, 0) / valid.length,
+  };
+};
+
+/** Apply one entity-locked shot definition at a frame (offset + fov ease). */
+export const frameShot = (camera, shot, frame, context) => {
+  const focus = shot.focus(context) ?? context.ball ?? { x: 0, y: 0, z: 0 };
+  const k = smooth(clamp((frame - shot.from) / Math.max(1, shot.to - shot.from), 0, 1));
+  const from = shot.offsetFrom ?? shot.offset ?? [0, 1.9, 4.5];
+  const to = shot.offsetTo ?? from;
+  const offset = from.map((value, index) => lerp(value, to[index], k));
+  frameActorOrPlay(camera, focus, offset, shot.clampBounds !== false);
+  const fov = lerp(shot.fovFrom ?? 46, shot.fovTo ?? shot.fovFrom ?? 46, k);
+  if (Math.abs(camera.fov - fov) > 0.01) {
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }
+};
+
 /** Sample [frame, x, z, y, easing] keys, easing before/after the window. */
 export const samplePath = (keys, frame) => {
-  if (frame <= keys[0][0]) return keys[0].slice(1);
+  // Scenes author keys as [frame, [x, z]]; BALL-style keys are flat
+  // [frame, x, z, y]. Normalising here keeps both shapes valid.
+  const keyAt = (key) => (Array.isArray(key[1])
+    ? [key[0], key[1][0], key[1][1], key[2] ?? 0.14]
+    : key);
+  const first = keyAt(keys[0]);
+  if (frame <= first[0]) return first.slice(1);
   for (let i = 0; i < keys.length - 1; i += 1) {
-    const from = keys[i];
-    const to = keys[i + 1];
+    const from = keyAt(keys[i]);
+    const to = keyAt(keys[i + 1]);
     if (frame <= to[0]) {
       const raw = (frame - from[0]) / Math.max(1, to[0] - from[0]);
       const k = to[4] === 'linear' ? raw : smooth(raw);
@@ -23,7 +103,7 @@ export const samplePath = (keys, frame) => {
       ];
     }
   }
-  return keys[keys.length - 1].slice(1);
+  return keyAt(keys[keys.length - 1]).slice(1);
 };
 
 export const createMatchBall = (env) => {

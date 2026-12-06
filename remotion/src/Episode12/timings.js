@@ -10,6 +10,8 @@ export const DEFAULT_TAIL_BUFFER = audioScript.playback.tailBufferFrames; // 10f
 export const END_FADE_FRAMES = audioScript.playback.endFadeFrames; // 30f
 
 export const BEATS = audioScript.beats;
+/** Full-time standings card: 5.5s in, 0.4s exit, unmounted before e12_14. */
+export const FULL_TIME_HUD_FRAMES = 165;
 export const SEASON_RECAP = audioScript.seasonRecap;
 export const SCOREBUG = audioScript.scorebug;
 export const FULL_TIME = audioScript.fullTime;
