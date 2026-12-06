@@ -305,6 +305,13 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       if (extra.ballShadow) { extra.ballShadow.geometry?.dispose(); extra.ballShadow.material?.dispose(); extra.ballShadow.parent?.remove(extra.ballShadow); }
     },
     onFrame: ({ frame, actors, extra }) => {
+      // Keep Coach pinned to the touchline every frame so corridor/personal-space
+      // solvers cannot accumulate a push and send the camera drifting (Act 5).
+      const coachActor2 = actors.find((a) => a.name === 'coach');
+      if (coachActor2?.rig?.position) {
+        coachActor2.rig.position.set(33.4, 0, -2);
+        coachActor2.rig.rotation.y = -Math.PI / 2;
+      }
       actors.forEach((actor) => {
         const moves = MOVES.filter((entry) => entry.name === actor.name && frame >= entry.from && frame <= entry.to);
         const move = moves[moves.length - 1];

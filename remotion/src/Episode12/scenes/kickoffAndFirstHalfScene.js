@@ -287,6 +287,11 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
       if (extra.ballShadow) { extra.ballShadow.geometry?.dispose(); extra.ballShadow.material?.dispose(); extra.ballShadow.parent?.remove(extra.ballShadow); }
     },
     onFrame: ({ frame, actors, extra }) => {
+      const coachActor1 = actors.find((a) => a.name === 'coach');
+      if (coachActor1?.rig?.position) {
+        coachActor1.rig.position.set(33.2, 0, -2);
+        coachActor1.rig.rotation.y = -Math.PI / 2;
+      }
       actors.forEach((actor) => {
         const move = MOVES.find((entry) => entry.name === actor.name && frame >= entry.from && frame <= entry.to);
         if (!move) return;

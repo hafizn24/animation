@@ -29,6 +29,10 @@ export const enforceCameraCorridorClearance = (cameraPos, lookTarget, allActors,
     if (!rig || !rig.position) return;
     const px = rig.position.x;
     const pz = rig.position.z;
+    // Never displace the subject of the current shot (or any actor standing
+    // on the look-target): pushing the focus actor makes the camera follow it
+    // and creates a runaway drift (Act 5 tree/fog bug).
+    if (Math.hypot(px - tx, pz - tz) < minRadius) return;
     const t = ((px - cx0) * dx + (pz - cz0) * dz) / len2;
     if (t < -0.05 || t > 1.08) return;
     const projX = cx0 + t * dx;
