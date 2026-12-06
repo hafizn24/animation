@@ -134,11 +134,11 @@ const SHOTS = [
     offsetFrom: [-9, 17, -66], offsetTo: [-7, 14, -55], fovFrom: 60, fovTo: 56 },
   // 1. frames 1913-2015 (local 55-157): low front-3/4 hero tracking on Azam.
   { from: BEAT.press, to: BEAT.press + 102, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [2.6, 1.45, 4.2], offsetTo: [2.4, 1.4, 3.9], fovFrom: 44, fovTo: 40 },
+    offsetFrom: [2.6, 1.45, -4.2], offsetTo: [2.4, 1.4, -3.9], fovFrom: 44, fovTo: 40 },
   // 2. frames 2015-2195 (local 157-337): side-3/4 tracking Azam vs Rimba midfielder.
   { from: BEAT.press + 102, to: BEAT.challenge + 45, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), ballFocus(ctx.extra)),
-    offsetFrom: [4.8, 1.9, 2.4], offsetTo: [4.6, 1.9, 1.6], fovFrom: 46, fovTo: 46 },
+    offsetFrom: [4.8, 1.9, -2.4], offsetTo: [4.6, 1.9, -1.6], fovFrom: 46, fovTo: 46 },
   // 3. frames 2195-2395 (local 337-537): elevated 3/4 tactical Azam + Rizal one-two.
   { from: BEAT.challenge + 45, to: BEAT.overlap - 5, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'rizal')),
@@ -148,7 +148,7 @@ const SHOTS = [
     offsetFrom: [3.6, 1.7, -4.6], offsetTo: [3.4, 1.7, -4.2], fovFrom: 46, fovTo: 44 },
   // 5. frames 2515-2635 (local 657-777): penalty-box angle Rizal strike + celebration.
   { from: BEAT.cutback + 18, to: BEAT.finalStand, focus: (ctx) => actorFocus(ctx.actors, 'rizal'),
-    offsetFrom: [8.4, 2.3, -7.8], offsetTo: [8.2, 2.25, -7.4], fovFrom: 54, fovTo: 52 },
+    offsetFrom: [8.4, 2.3, 7.8], offsetTo: [8.2, 2.25, 7.4], fovFrom: 54, fovTo: 52 },
   // 90+2 — Azam steps in front of the Rimba attacker and clears.
   { from: BEAT.finalStand, to: BEAT.fullTime, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'r11')),
@@ -156,14 +156,14 @@ const SHOTS = [
   // Full time — exhausted two-shot, HUD exits before the banter begins.
   { from: BEAT.fullTime, to: BEAT.postMatch, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'rizal')),
-    offsetFrom: [3.6, 2.4, 7.0], offsetTo: [3.2, 2.2, 6.4], fovFrom: 48, fovTo: 46 },
+    offsetFrom: [3.6, 2.4, -7.0], offsetTo: [3.2, 2.2, -6.4], fovFrom: 48, fovTo: 46 },
   // Rizal's post-match line — medium front 3/4 two-shot.
   { from: BEAT.postMatch, to: BEAT.azamLine, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'rizal')),
-    offsetFrom: [3.0, 1.75, 4.8], offsetTo: [2.9, 1.72, 4.6], fovFrom: 44, fovTo: 42 },
+    offsetFrom: [3.0, 1.75, -4.8], offsetTo: [2.9, 1.72, -4.6], fovFrom: 44, fovTo: 42 },
   // Azam's breather — clean close-up, looking across to Coach.
   { from: BEAT.azamLine, to: BEAT.conclusion - 17, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [2.0, 2.0, -4.8], offsetTo: [1.9, 1.95, -4.6], fovFrom: 42, fovTo: 38 },
+    offsetFrom: [2.0, 2.0, 4.8], offsetTo: [1.9, 1.95, 4.6], fovFrom: 42, fovTo: 38 },
   // Coach + yellow band conclusion — front 3/4, unobstructed.
   { from: BEAT.conclusion - 17, to: BEAT.end, focus: (ctx) => actorFocus(ctx.actors, 'coach'),
     offsetFrom: [-4.4, 1.85, 3.4], offsetTo: [-3.6, 1.7, 2.6], fovFrom: 38, fovTo: 33 },

@@ -350,14 +350,14 @@ const script = {
     "roomTone": {
       "directory": "bgm",
       "file": "locker-room.wav",
-      "volume": 0.075,
+      "volume": 0.2,
       "fromFrame": 72,
       "toFrame": 730
     },
     "tension": {
       "directory": "bgm",
       "file": "tension-pulse.wav",
-      "volume": 0.22,
+      "volume": 0.6,
       "enterFrame": 72,
       "swellFrame": 544,
       "exitFrame": 730
@@ -365,14 +365,14 @@ const script = {
     "stadium": {
       "directory": "bgm",
       "file": "match.wav",
-      "volume": 0.36,
+      "volume": 0.9,
       "enterFrame": 730,
       "exitFrame": 3791
     },
     "triumph": {
       "directory": "bgm",
       "file": "triumph.wav",
-      "volume": 0.18,
+      "volume": 0.5,
       "enterFrame": 2521,
       "exitFrame": 3791
     }
@@ -694,6 +694,16 @@ const script = {
       "frame": 3791,
       "file": "whoosh",
       "volume": 0.5
+    },
+    {
+      "frame": 3791,
+      "file": "crowd-small",
+      "volume": 0.4
+    },
+    {
+      "frame": 3820,
+      "file": "crowd-small",
+      "volume": 0.25
     }
   ],
   "lines": [

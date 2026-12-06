@@ -132,40 +132,40 @@ const SHOTS = [
     offsetFrom: [-4, 17, -44], offsetTo: [-2, 10.5, -28], fovFrom: 60, fovTo: 56 },
   // Rizal pre-kickoff — front 3/4, centre circle behind him.
   { from: BEAT.formation, to: 280, focus: (ctx) => actorFocus(ctx.actors, 'rizal'),
-    offsetFrom: [4.6, 2.5, 7.0], offsetTo: [4.2, 2.3, 6.4], fovFrom: 44, fovTo: 42 },
+    offsetFrom: [4.6, 2.5, -7.0], offsetTo: [4.2, 2.3, -6.4], fovFrom: 44, fovTo: 42 },
   // Kickoff tap — low, locked to the ball.
   { from: 280, to: BEAT.rimbaThreat, focus: ballFocus,
     offsetFrom: [4.5, 1.9, 5.0], offsetTo: [3.8, 1.7, 4.2], fovFrom: 50, fovTo: 46 },
   // Rimba #11 breaks toward the Buluh goal — camera trails the ball-carrier.
   { from: BEAT.rimbaThreat, to: 470, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
-    offsetFrom: [4.5, 2.6, 9.0], offsetTo: [2.2, 2.4, 7.5], fovFrom: 52, fovTo: 48 },
+    offsetFrom: [4.5, 2.6, -9.0], offsetTo: [2.2, 2.4, -7.5], fovFrom: 52, fovTo: 48 },
   // The 18' finish — attacker, ball, diving GK and the 3D net in frame.
   { from: 470, to: 600, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'r11'), ballFocus(ctx.extra)),
-    offsetFrom: [9.5, 2.8, 12.5], offsetTo: [10, 2.6, 12], fovFrom: 54, fovTo: 52 },
+    offsetFrom: [9.5, 2.8, -12.5], offsetTo: [10, 2.6, -12], fovFrom: 54, fovTo: 52 },
   // Restart reaction — locked on Azam while the players reset behind the cut.
   { from: 600, to: BEAT.command, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [3.2, 1.4, 3.2], offsetTo: [3.0, 1.35, 3.0], fovFrom: 40, fovTo: 38 },
+    offsetFrom: [3.2, 1.4, -3.2], offsetTo: [3.0, 1.35, -3.0], fovFrom: 40, fovTo: 38 },
   // Shot A — 4.5 units ahead of RIMBA 11, looking back at the ball-carrier.
   { from: BEAT.command, to: 660, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
     offsetFrom: [-1.2, 1.4, -4.5], offsetTo: [-1.0, 1.4, -4.5], fovFrom: 48, fovTo: 46 },
   // Shot B — locked front 3/4 on Azam at ~3.4 units while he calls the block.
   { from: 660, to: BEAT.tackle, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [1.8, 1.75, 4.2], offsetTo: [1.6, 1.7, 3.8], fovFrom: 40, fovTo: 36 },
+    offsetFrom: [1.8, 1.75, -4.2], offsetTo: [1.6, 1.7, -3.8], fovFrom: 40, fovTo: 36 },
   // Shot C — block + outlet, midpoint of Azam and the ball, >=0.85 separation.
   { from: BEAT.tackle, to: BEAT.outlet + 40, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), ballFocus(ctx.extra)),
-    offsetFrom: [5.2, 1.8, 5.8], offsetTo: [5.0, 1.7, 5.2], fovFrom: 48, fovTo: 46 },
+    offsetFrom: [5.2, 1.8, -5.8], offsetTo: [5.0, 1.7, -5.2], fovFrom: 48, fovTo: 46 },
   // Equaliser build — camera trails the ball through midfield.
   { from: BEAT.outlet + 40, to: BEAT.equalizer - 60, focus: ballFocus,
     offsetFrom: [6.5, 2.2, -7.5], offsetTo: [7.5, 2.3, -7.0], fovFrom: 50, fovTo: 50 },
   // Shot D — Rizal strikes; Rizal, diving GK and the +Z net are visible.
   { from: BEAT.equalizer - 60, to: BEAT.celebration, focus: (ctx) => actorFocus(ctx.actors, 'rizal'),
-    offsetFrom: [10.5, 3.0, -9.5], offsetTo: [10, 2.9, -9.0], fovFrom: 57, fovTo: 55 },
+    offsetFrom: [10.5, 3.0, 9.5], offsetTo: [10, 2.9, 9.0], fovFrom: 57, fovTo: 55 },
   // 2.5s two-shot celebration (replaces the old frozen GK stare).
   { from: BEAT.celebration, to: BEAT.resetWide, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'rizal'), actorFocus(ctx.actors, 'azam')),
-    offsetFrom: [6.2, 2.0, 7.2], offsetTo: [6.0, 1.95, 7.0], fovFrom: 46, fovTo: 44 },
+    offsetFrom: [6.2, 2.0, -7.2], offsetTo: [6.0, 1.95, -7.0], fovFrom: 46, fovTo: 44 },
   // Reset wide — both scorers and the goal remain in frame.
   { from: BEAT.resetWide, to: BEAT.end, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'rizal'), actorFocus(ctx.actors, 'azam')),

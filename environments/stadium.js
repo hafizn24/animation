@@ -1358,12 +1358,12 @@ export class StadiumApp extends BaseEnvironmentApp {
       for (let row = 0; row < 2; row++) {
         for (let i = 0; i < 6; i++) {
           const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.6, 0.22), mat.lampGlass);
-          lamp.position.set(-2.65 + i * 1.06, row === 0 ? 0.45 : -0.45, 0.16);
+          lamp.position.set(-2.65 + i * 1.06, row === 0 ? 0.45 : -0.45, 0.32);
           head.add(lamp);
 
           // Lamp hood
           const hood = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.72, 0.3), mat.metal);
-          hood.position.set(-2.65 + i * 1.06, row === 0 ? 0.5 : -0.4, 0.26);
+          hood.position.set(-2.65 + i * 1.06, row === 0 ? 0.5 : -0.4, 0.16);
           head.add(hood);
         }
       }
