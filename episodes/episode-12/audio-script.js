@@ -327,7 +327,7 @@ const script = {
   },
   "fullTime": {
     "fromFrame": 2696,
-    "toFrame": 3791,
+    "toFrame": 2886,
     "scoreline": "BULUH FC 2 – 1 RIMBA RAYA FC",
     "label": "KEPUTUSAN PENUH",
     "before": {
@@ -584,6 +584,16 @@ const script = {
       "frame": 2260,
       "file": "kick",
       "volume": 0.7
+    },
+    {
+      "frame": 2310,
+      "file": "footsteps",
+      "volume": 0.45
+    },
+    {
+      "frame": 2350,
+      "file": "footsteps",
+      "volume": 0.45
     },
     {
       "frame": 2400,

@@ -3,6 +3,84 @@ import { createClubKitTexture, createStripedTexture } from '../../../../characte
 
 export const FPS = 30;
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+export const smoothstep = (edge0, edge1, x) => {
+  const t = clamp((x - edge0) / Math.max(1e-6, edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Camera-ray sightline corridor solver. Displaces non-focus actors that fall
+ * inside the [cameraPos -> lookTarget] corridor out to minRadius units.
+ */
+export const enforceCameraCorridorClearance = (cameraPos, lookTarget, allActors, focusActors = [], minRadius = 2.25) => {
+  const focusSet = new Set(focusActors);
+  const cx0 = Array.isArray(cameraPos) ? cameraPos[0] : cameraPos.x;
+  const cz0 = Array.isArray(cameraPos) ? cameraPos[2] : cameraPos.z;
+  const tx = Array.isArray(lookTarget) ? lookTarget[0] : lookTarget.x;
+  const tz = Array.isArray(lookTarget) ? lookTarget[2] : lookTarget.z;
+  const dx = tx - cx0;
+  const dz = tz - cz0;
+  const len2 = dx * dx + dz * dz;
+  if (len2 < 1e-6) return;
+  (allActors || []).forEach((actor) => {
+    const name = typeof actor === 'string' ? actor : actor?.name;
+    if (focusSet.has(name)) return;
+    const rig = (actor && actor.rig) ? actor.rig : actor;
+    if (!rig || !rig.position) return;
+    const px = rig.position.x;
+    const pz = rig.position.z;
+    const t = ((px - cx0) * dx + (pz - cz0) * dz) / len2;
+    if (t < -0.05 || t > 1.08) return;
+    const projX = cx0 + t * dx;
+    const projZ = cz0 + t * dz;
+    const perpX = px - projX;
+    const perpZ = pz - projZ;
+    const d = Math.hypot(perpX, perpZ);
+    if (d >= minRadius) return;
+    let nx = perpX;
+    let nz = perpZ;
+    if (d < 1e-6) { nx = -dz; nz = dx; }
+    const nd = Math.hypot(nx, nz) || 1;
+    const w = smoothstep(0, minRadius, minRadius - d);
+    const push = (minRadius - d) * (0.6 + 0.4 * w);
+    rig.position.x += (nx / nd) * push;
+    rig.position.z += (nz / nd) * push;
+  });
+};
+
+/**
+ * Pairwise personal-space solver: pushes apart any two rigs closer than minDist.
+ */
+export const enforcePersonalSpace = (actors, minDist = 1.0) => {
+  if (!actors || actors.length < 2) return;
+  const rigs = actors.map((a) => (a && a.rig) ? a.rig : a).filter((r) => r && r.position);
+  for (let iter = 0; iter < 3; iter++) {
+    for (let i = 0; i < rigs.length; i++) {
+      for (let j = i + 1; j < rigs.length; j++) {
+        const a = rigs[i].position;
+        const b = rigs[j].position;
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+        const d = Math.hypot(dx, dz);
+        if (d >= minDist || d < 1e-6) {
+          if (d < 1e-6) {
+            // nudge deterministically
+            rigs[j].position.x += 0.01 * (j + 1);
+            rigs[j].position.z += 0.01 * (i + 1);
+          }
+          continue;
+        }
+        const overlap = (minDist - d) * 0.5;
+        const nx = dx / d;
+        const nz = dz / d;
+        rigs[i].position.x -= nx * overlap;
+        rigs[i].position.z -= nz * overlap;
+        rigs[j].position.x += nx * overlap;
+        rigs[j].position.z += nz * overlap;
+      }
+    }
+  }
+};
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (t) => t * t * (3 - 2 * t);
 export const T = (frames) => (frames - 0.01) / FPS;

@@ -181,6 +181,25 @@ def check_scorebug(script):
     return errors
 
 
+def check_fulltime_toframe(script):
+    """fullTime.toFrame must be 2886 (< postMatch 2919) in JSON and JS mirror."""
+    errors = []
+    expected = 2886
+    if script.get("fullTime", {}).get("toFrame") != expected:
+        errors.append(f"audio-script.json: fullTime.toFrame {script.get('fullTime', {}).get('toFrame')} != {expected}")
+    import re
+    for path in (SCRIPT, JS_SCRIPT):
+        text = path.read_text(encoding="utf-8")
+        m = re.search(r'"fullTime"\s*:\s*\{\s*"fromFrame"\s*:\s*2696,\s*"toFrame"\s*:\s*(\d+)', text)
+        if not m or int(m.group(1)) != expected:
+            errors.append(f"{path.name}: fullTime.toFrame != {expected}")
+    # also ensure < postMatch
+    post_match = script.get("beats", {}).get("postMatch", 2919)
+    if expected >= post_match:
+        errors.append(f"fullTime.toFrame {expected} not < postMatch {post_match}")
+    return errors
+
+
 def check_camera_and_hud(script):
     """Guardrails for the re-render: no Indonesian 'kantung', no Buluh #8,
     and the full-time card must unmount before Rizal's post-match line."""
@@ -318,6 +337,7 @@ def verify(script):
     errors.extend(check_standings(script))
     errors.extend(check_scorebug(script))
     errors.extend(check_camera_and_hud(script))
+    errors.extend(check_fulltime_toframe(script))
 
     # Whole-word linguistic checks (avoid false hits like "ia" inside "Siapa").
     formal = [r"\bia\b", r"\bbeliau\b", r"\bapakah\b", r"\bwalaubagaimanapun\b",

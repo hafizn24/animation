@@ -1,4 +1,5 @@
-import { createStage, clamp, smooth } from '../../scene/stageKit.js';
+import * as THREE from 'three';
+import { createStage, clamp, lerp, smooth } from '../../scene/stageKit.js';
 import { RightFlankPitchApp } from '../../../../environments/right-flank-pitch.js';
 import { createArmbandProp } from '../../../../environments/armband.js';
 import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js';
@@ -21,8 +22,8 @@ import {
 } from '../../presets/index.js';
 import {
   FPS, actorFocus, applyBuluhKit, applyRimbaKit, applyKeeperKit, ballFocus,
-  createMatchBall, createNetShake, createTurfSpray, frameShot, midpointFocus,
-  samplePath,
+  createMatchBall, createNetShake, createTurfSpray, enforceCameraCorridorClearance,
+  enforcePersonalSpace, frameShot, midpointFocus, samplePath,
 } from './matchShared.js';
 
 const START = BEATS.secondHalf;
@@ -131,27 +132,23 @@ const SHOTS = [
   { from: 0, to: BEAT.press, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'rizal')),
     offsetFrom: [-9, 17, -66], offsetTo: [-7, 14, -55], fovFrom: 60, fovTo: 56 },
-  // Shot A — front 3/4 on Azam barking the line up.
-  { from: BEAT.press, to: BEAT.challenge, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [3.0, 1.45, 4.4], offsetTo: [2.6, 1.35, 4.0], fovFrom: 44, fovTo: 40 },
-  // Shot B — camera runs alongside Azam and the ball.
-  { from: BEAT.challenge, to: BEAT.oneTwo + 30, focus: (ctx) => midpointFocus(
+  // 1. frames 1913-2015 (local 55-157): low front-3/4 hero tracking on Azam.
+  { from: BEAT.press, to: BEAT.press + 102, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
+    offsetFrom: [2.6, 1.45, 4.2], offsetTo: [2.4, 1.4, 3.9], fovFrom: 44, fovTo: 40 },
+  // 2. frames 2015-2195 (local 157-337): side-3/4 tracking Azam vs Rimba midfielder.
+  { from: BEAT.press + 102, to: BEAT.challenge + 45, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), ballFocus(ctx.extra)),
     offsetFrom: [4.8, 1.9, 2.4], offsetTo: [4.6, 1.9, 1.6], fovFrom: 46, fovTo: 46 },
-  // Overlap down the right — no empty-grass panning.
-  { from: BEAT.oneTwo + 30, to: BEAT.overlap, focus: (ctx) => midpointFocus(
-    actorFocus(ctx.actors, 'azam'), ballFocus(ctx.extra)),
-    offsetFrom: [4.6, 2.0, -2.0], offsetTo: [4.4, 2.0, -1.4], fovFrom: 48, fovTo: 46 },
-  // Byline cutback — camera trails Azam toward the goal.
-  { from: BEAT.overlap, to: BEAT.cutback, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
+  // 3. frames 2195-2395 (local 337-537): elevated 3/4 tactical Azam + Rizal one-two.
+  { from: BEAT.challenge + 45, to: BEAT.overlap - 5, focus: (ctx) => midpointFocus(
+    actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'rizal')),
+    offsetFrom: [5.0, 9.0, -10.0], offsetTo: [4.6, 8.4, -9.2], fovFrom: 50, fovTo: 48 },
+  // 4. frames 2395-2515 (local 537-657): low corner-flag cutback angle.
+  { from: BEAT.overlap - 5, to: BEAT.cutback + 18, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
     offsetFrom: [3.6, 1.7, -4.6], offsetTo: [3.4, 1.7, -4.2], fovFrom: 46, fovTo: 44 },
-  // Winning strike — Rizal, diving keeper and the 3D net in frame.
-  { from: BEAT.cutback, to: BEAT.celebration, focus: (ctx) => actorFocus(ctx.actors, 'rizal'),
-    offsetFrom: [8.6, 2.3, -8.2], offsetTo: [8.4, 2.3, -7.8], fovFrom: 54, fovTo: 52 },
-  // 2s two-shot celebration.
-  { from: BEAT.celebration, to: BEAT.finalStand, focus: (ctx) => midpointFocus(
-    actorFocus(ctx.actors, 'rizal'), actorFocus(ctx.actors, 'azam')),
-    offsetFrom: [6.0, 2.0, 7.2], offsetTo: [5.8, 1.95, 6.8], fovFrom: 46, fovTo: 44 },
+  // 5. frames 2515-2635 (local 657-777): penalty-box angle Rizal strike + celebration.
+  { from: BEAT.cutback + 18, to: BEAT.finalStand, focus: (ctx) => actorFocus(ctx.actors, 'rizal'),
+    offsetFrom: [8.4, 2.3, -7.8], offsetTo: [8.2, 2.25, -7.4], fovFrom: 54, fovTo: 52 },
   // 90+2 — Azam steps in front of the Rimba attacker and clears.
   { from: BEAT.finalStand, to: BEAT.fullTime, focus: (ctx) => midpointFocus(
     actorFocus(ctx.actors, 'azam'), actorFocus(ctx.actors, 'r11')),
@@ -191,7 +188,9 @@ const coachArmbandGlance = ({ start, duration = 42 }) => ({ frame, rig, parts })
 export const createSecondHalfAndFullTimeScene = (renderer, size) => {
   const goalShake = dampedShake({ startFrame: BEAT.winner, durationFrames: 16, intensity: 0.055, frequency: 3.1, roll: 0.022 });
   const blockShake = dampedShake({ startFrame: BEAT.challenge, durationFrames: 12, intensity: 0.04, frequency: 3.6, roll: 0.016 });
+  const microImpact = dampedShake({ startFrame: BEAT.challenge, durationFrames: 2, intensity: 0.018, frequency: 6, roll: 0.008 });
   const shotPunch = impactZoom({ startFrame: BEAT.winner, durationFrames: 10, amount: 4 });
+  const goalPunch = impactZoom({ startFrame: BEAT.winner, durationFrames: 10, amount: 4 });
 
   const buluh = (name, key, setup) => ({
     name, Class: SoccerOutfitApp, outfit: 'soccerRedWhite', scale: 0.96,
@@ -293,12 +292,17 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
     extra: (scene, { env }) => {
       const ball = createMatchBall(env);
       const spray = createTurfSpray(env, [22, 0.08, 26], 12);
-      scene.add(ball.group, spray.group);
-      return { ball, spray, netShake: createNetShake(env), env };
+      const shadowGeo = new THREE.CircleGeometry(0.18, 16);
+      const shadowMat = env.createStdMaterial(0x000000, { roughness: 1, transparent: true, opacity: 0.35 });
+      const ballShadow = new THREE.Mesh(shadowGeo, shadowMat);
+      ballShadow.rotation.x = -Math.PI / 2;
+      scene.add(ball.group, spray.group, ballShadow);
+      return { ball, spray, ballShadow, netShake: createNetShake(env), env };
     },
     dispose: ({ extra }) => {
       extra.ball?.dispose();
       extra.spray?.dispose();
+      if (extra.ballShadow) { extra.ballShadow.geometry?.dispose(); extra.ballShadow.material?.dispose(); extra.ballShadow.parent?.remove(extra.ballShadow); }
     },
     onFrame: ({ frame, actors, extra }) => {
       actors.forEach((actor) => {
@@ -321,6 +325,34 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
           actor.rig.rotation.y = Math.atan2(x - prev[0], z - prev[1]);
         }
       });
+
+      // Pairwise personal space.
+      const globalFrame2 = frame + START;
+      const personalMin2 = (globalFrame2 >= 738 && globalFrame2 <= 962) ? 1.20 : 0.88;
+      enforcePersonalSpace(actors, personalMin2);
+
+      // Off-ball actors orient toward the ball.
+      const [bxP, bzP] = samplePath(BALL, frame);
+      actors.forEach((actor) => {
+        if (actor.name === 'azam' || actor.name === 'rizal') return;
+        const hasMove = MOVES.some((m) => m.name === actor.name && frame >= m.from && frame <= m.to);
+        if (hasMove) return;
+        const dx = bxP - actor.rig.position.x;
+        const dz = bzP - actor.rig.position.z;
+        const target = Math.atan2(dx, dz);
+        actor.rig.rotation.y += (target - actor.rig.rotation.y) * 0.12;
+      });
+
+      // Camera corridor solver.
+      const shot2 = SHOTS.find((entry) => frame >= entry.from && frame < entry.to) ?? SHOTS[SHOTS.length - 1];
+      const focus2 = (shot2.focus && typeof shot2.focus === 'function') ? shot2.focus({ actors, extra }) : (shot2.focus ?? { x: 0, y: 0, z: 0 });
+      const fk2 = smooth(clamp((frame - shot2.from) / Math.max(1, shot2.to - shot2.from), 0, 1));
+      const fromOff2 = shot2.offsetFrom ?? shot2.offset ?? [0, 1.9, 4.5];
+      const toOff2 = shot2.offsetTo ?? fromOff2;
+      const off2 = fromOff2.map((v, i) => lerp(v, toOff2[i], fk2));
+      const cameraPos2 = { x: (focus2?.x ?? 0) + off2[0], y: (focus2?.y ?? 0) + off2[1], z: (focus2?.z ?? 0) + off2[2] };
+      const lookTarget2 = { x: focus2?.x ?? 0, y: (focus2?.y ?? 0) + 1.1, z: focus2?.z ?? 0 };
+      enforceCameraCorridorClearance(cameraPos2, lookTarget2, actors, ['azam', 'rizal'], 2.25);
 
       // Celebration is a staged two-shot at the +Z net.
       if (frame >= BEAT.celebration && frame < BEAT.finalStand) {
@@ -361,15 +393,28 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
 
       const [bx, bz, by] = samplePath(BALL, frame);
       if (extra.ball?.group) {
+        const prev = extra.ballPrev ?? [bx, bz, by];
+        const movedX = bx - prev[0];
+        const movedZ = bz - prev[2];
+        const r = 0.13;
+        extra.ball.group.rotation.x += movedZ / r;
+        extra.ball.group.rotation.z -= movedX / r;
         extra.ball.group.position.set(bx, by, bz);
-        extra.ball.group.rotation.z = frame * 0.12;
+        extra.ballPrev = [bx, bz, by];
+      }
+      if (extra.ballShadow) {
+        extra.ballShadow.position.set(bx, 0.015, bz);
+        const h = Math.max(0, by);
+        const s = 1 / (1 + h * 2);
+        extra.ballShadow.scale.setScalar(0.6 + 0.4 * s);
+        extra.ballShadow.material.opacity = 0.35 / (1 + h * 1.5);
       }
       if (extra.spray?.group) {
         const [ix, , iz] = samplePath(BALL, BEAT.challenge);
         extra.spray.group.position.set(ix, 0.08, iz);
       }
       extra.spray?.update(frame, BEAT.challenge);
-      extra.netShake?.update(frame, [[BEAT.winner, 0.05]]);
+      extra.netShake?.update(frame, [[BEAT.winner, 0.05], [BEAT.winner + 3, 0.05]]);
       extra.env?.characterParts?.scoreboard?.userData?.setScore?.(2, 1);
     },
     // Placeholder only: postCamera re-derives the position from the rigs every frame.
@@ -379,7 +424,9 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       frameShot(camera, shot, frame, { actors, extra });
       goalShake({ camera, frame });
       blockShake({ camera, frame });
+      microImpact({ camera, frame });
       shotPunch({ camera, frame });
+      goalPunch({ camera, frame });
       camera.position.y = Math.max(1.35, camera.position.y);
     },
   });

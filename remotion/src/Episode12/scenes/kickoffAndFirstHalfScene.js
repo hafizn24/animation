@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { createStage, clamp, lerp, smooth } from '../../scene/stageKit.js';
 import { RightFlankPitchApp } from '../../../../environments/right-flank-pitch.js';
 import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js';
@@ -20,8 +21,8 @@ import {
 } from '../../presets/index.js';
 import {
   FPS, actorFocus, applyBuluhKit, applyRefereeKit, applyRimbaKit, applyKeeperKit,
-  ballFocus, createMatchBall, createNetShake, createTurfSpray, frameShot, midpointFocus,
-  samplePath,
+  ballFocus, createMatchBall, createNetShake, createTurfSpray, enforceCameraCorridorClearance,
+  enforcePersonalSpace, frameShot, midpointFocus, samplePath,
 } from './matchShared.js';
 
 const START = BEATS.smashCut;
@@ -177,7 +178,11 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
   const blockShake = dampedShake({ startFrame: BEAT.tackle, durationFrames: 16, intensity: 0.05, frequency: 3.2, roll: 0.022 });
   const kickShake = dampedShake({ startFrame: BEAT.outlet, durationFrames: 10, intensity: 0.04, frequency: 4, roll: 0.012 });
   const goalShake = dampedShake({ startFrame: BEAT.firstGoal, durationFrames: 14, intensity: 0.05, frequency: 3, roll: 0.02 });
+  const goalShake2 = dampedShake({ startFrame: BEAT.equalizer, durationFrames: 14, intensity: 0.055, frequency: 3, roll: 0.022 });
+  const microImpact = dampedShake({ startFrame: BEAT.tackle, durationFrames: 2, intensity: 0.018, frequency: 6, roll: 0.008 });
   const kickPunch = impactZoom({ startFrame: BEAT.outlet, durationFrames: 10, amount: 3.5 });
+  const goalPunch = impactZoom({ startFrame: BEAT.firstGoal, durationFrames: 10, amount: 4 });
+  const goalPunch2 = impactZoom({ startFrame: BEAT.equalizer, durationFrames: 10, amount: 4 });
 
   const outfield = (name, key, setup) => ({
     name, Class: SoccerOutfitApp, outfit: 'soccerRedWhite', scale: 0.96,
@@ -269,12 +274,17 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
     extra: (scene, { env }) => {
       const ball = createMatchBall(env);
       const spray = createTurfSpray(env, [20, 0.08, 7], 14);
-      scene.add(ball.group, spray.group);
-      return { ball, spray, netShake: createNetShake(env) };
+      const shadowGeo = new THREE.CircleGeometry(0.18, 16);
+      const shadowMat = env.createStdMaterial(0x000000, { roughness: 1, transparent: true, opacity: 0.35 });
+      const ballShadow = new THREE.Mesh(shadowGeo, shadowMat);
+      ballShadow.rotation.x = -Math.PI / 2;
+      scene.add(ball.group, spray.group, ballShadow);
+      return { ball, spray, ballShadow, netShake: createNetShake(env) };
     },
     dispose: ({ extra }) => {
       extra.ball?.dispose();
       extra.spray?.dispose();
+      if (extra.ballShadow) { extra.ballShadow.geometry?.dispose(); extra.ballShadow.material?.dispose(); extra.ballShadow.parent?.remove(extra.ballShadow); }
     },
     onFrame: ({ frame, actors, extra }) => {
       actors.forEach((actor) => {
@@ -316,17 +326,59 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
         const keeper = actors.find((a) => a.name === 'bGK');
         if (keeper) keeper.rig.rotation.z = clamp((frame - BEAT.firstGoal + 30) / 24, 0, 1) * -0.9;
       }
+
+      // Pairwise personal space.
+      const globalFrame = frame + START;
+      const personalMin = (globalFrame >= 738 && globalFrame <= 962) ? 1.20 : 0.88;
+      enforcePersonalSpace(actors, personalMin);
+
+      // Off-ball actors orient toward the ball.
+      const [bx0, bz0] = samplePath(BALL, frame);
+      actors.forEach((actor) => {
+        if (actor.name === 'azam' || actor.name === 'rizal') return;
+        const hasMove = MOVES.some((m) => m.name === actor.name && frame >= m.from && frame <= m.to);
+        if (hasMove) return;
+        const dx = bx0 - actor.rig.position.x;
+        const dz = bz0 - actor.rig.position.z;
+        const target = Math.atan2(dx, dz);
+        actor.rig.rotation.y += (target - actor.rig.rotation.y) * 0.12;
+      });
+
+      // Camera corridor solver.
+      const shot = SHOTS.find((entry) => frame >= entry.from && frame < entry.to) ?? SHOTS[SHOTS.length - 1];
+      const focus = (shot.focus && typeof shot.focus === 'function') ? shot.focus({ actors, extra }) : (shot.focus ?? { x: 0, y: 0, z: 0 });
+      const fk = smooth(clamp((frame - shot.from) / Math.max(1, shot.to - shot.from), 0, 1));
+      const fromOff = shot.offsetFrom ?? shot.offset ?? [0, 1.9, 4.5];
+      const toOff = shot.offsetTo ?? fromOff;
+      const off = fromOff.map((v, i) => lerp(v, toOff[i], fk));
+      const cameraPos = { x: (focus?.x ?? 0) + off[0], y: (focus?.y ?? 0) + off[1], z: (focus?.z ?? 0) + off[2] };
+      const lookTarget = { x: focus?.x ?? 0, y: (focus?.y ?? 0) + 1.1, z: focus?.z ?? 0 };
+      enforceCameraCorridorClearance(cameraPos, lookTarget, actors, ['azam', 'rizal'], 2.25);
+
       const [bx, bz, by] = samplePath(BALL, frame);
       if (extra.ball?.group) {
+        const prev = extra.ballPrev ?? [bx, bz, by];
+        const movedX = bx - prev[0];
+        const movedZ = bz - prev[2];
+        const r = 0.13;
+        extra.ball.group.rotation.x += movedZ / r;
+        extra.ball.group.rotation.z -= movedX / r;
         extra.ball.group.position.set(bx, by, bz);
-        extra.ball.group.rotation.z = frame * 0.1;
+        extra.ballPrev = [bx, bz, by];
+      }
+      if (extra.ballShadow) {
+        extra.ballShadow.position.set(bx, 0.015, bz);
+        const h = Math.max(0, by);
+        const s = 1 / (1 + h * 2);
+        extra.ballShadow.scale.setScalar(0.6 + 0.4 * s);
+        extra.ballShadow.material.opacity = 0.35 / (1 + h * 1.5);
       }
       if (extra.spray?.group) {
         const [ix, , iz] = samplePath(BALL, BEAT.tackle);
         extra.spray.group.position.set(ix, 0.08, iz);
       }
       extra.spray?.update(frame, BEAT.tackle);
-      extra.netShake?.update(frame, [[BEAT.firstGoal, 0.04], [BEAT.equalizer, 0.05]]);
+      extra.netShake?.update(frame, [[BEAT.firstGoal, 0.04], [BEAT.equalizer, 0.05], [BEAT.firstGoal + 3, 0.05], [BEAT.equalizer + 3, 0.05]]);
     },
     // Placeholder only: postCamera re-derives the position from the rigs every frame.
     camera: { fov: 46, ease: smooth, keys: [[0, [0, 3, -20], [0, 1.1, 0], 46]] },
@@ -336,7 +388,11 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
       blockShake({ camera, frame });
       kickShake({ camera, frame });
       goalShake({ camera, frame });
+      goalShake2({ camera, frame });
+      microImpact({ camera, frame });
       kickPunch({ camera, frame });
+      goalPunch({ camera, frame });
+      goalPunch2({ camera, frame });
       camera.position.y = Math.max(1.35, camera.position.y);
     },
   });

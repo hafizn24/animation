@@ -22,6 +22,13 @@ export const SeasonRecapHUD = () => {
   const out = interpolate(frame, [64, 72], [1, 0], clamp);
   const opacity = Math.min(fadeIn, out);
 
+  // Frame-48 marker-tap SFX: crisp spring highlight pulse + 1.04x focus zoom
+  // onto the highlighted 5. Buluh FC row and the MD5 fixture bar.
+  const pulseA = spring({ frame: Math.max(0, frame - 48), fps, config: { damping: 12, stiffness: 260, mass: 0.6 } });
+  const pulseB = spring({ frame: Math.max(0, frame - 60), fps, config: { damping: 12, stiffness: 260, mass: 0.6 } });
+  const highlightPulse = Math.max(0, pulseA - pulseB);
+  const highlightScale = 1 + 0.04 * highlightPulse;
+
   const rows = SEASON_RECAP.standings.slice(0, 6);
 
   return (
@@ -165,6 +172,8 @@ export const SeasonRecapHUD = () => {
               background: row.highlight ? 'rgba(222,19,38,0.4)' : 'rgba(255,255,255,0.04)',
               border: row.highlight ? '2px solid #ef4444' : '2px solid transparent',
               opacity: interpolate(frame, [18 + index * 3, 26 + index * 3], [0, 1], clamp),
+              transform: row.highlight ? `scale(${highlightScale})` : undefined,
+              transformOrigin: 'center',
             }}>
               <span style={{ color: row.highlight ? GOLD : 'rgba(247,244,234,0.6)' }}>{row.pos}</span>
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.club}</span>
@@ -179,6 +188,8 @@ export const SeasonRecapHUD = () => {
         <div style={{
           textAlign: 'center',
           opacity: interpolate(frame, [26, 36], [0, 1], clamp),
+          transform: `scale(${1 + 0.03 * highlightPulse})`,
+          transformOrigin: 'center',
         }}>
           <div style={{ color: '#fff', fontSize: 26, fontWeight: 800, marginBottom: 6 }}>
             MD5: {SEASON_RECAP.fixture}
