@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buluh FC — Animation Studio</title>
+<style>
+  :root {
+    --bg:#14171c; --panel:#1d2128; --panel2:#252a33; --line:#343b46;
+    --ink:#e9e7df; --muted:#9aa2ad; --gold:#d9a441; --blue:#6b87b5;
+    --green:#7fbf8a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  #app { display:flex; height:100vh; }
+  #panel { width:306px; flex:none; display:flex; flex-direction:column; background:var(--panel); border-right:1px solid var(--line); }
+  #panel-scroll { flex:1; overflow:auto; padding:16px 16px 8px; }
+  h1 { font-size:15px; margin:0; letter-spacing:.02em; color:var(--gold); }
+  .sub { color:var(--muted); font-size:11px; margin:3px 0 15px; }
+  .tabs { display:flex; gap:6px; margin-bottom:13px; }
+  button, select, input[type=number] { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:6px; }
+  button { padding:6px 10px; cursor:pointer; }
+  button:hover { border-color:#525d6c; }
+  button.active { background:var(--gold); color:#1a1c20; border-color:var(--gold); font-weight:700; }
+  select { width:100%; padding:6px; min-width:0; }
+  input[type=range] { accent-color:var(--gold); }
+  .tabs button { flex:1; }
+  .list { display:grid; gap:5px; margin-bottom:14px; }
+  .list button { text-align:left; }
+  .list button.active { background:#354258; color:#fff; border-color:var(--blue); font-weight:600; }
+  label { display:block; color:var(--muted); font-size:11px; margin:12px 0 4px; }
+  .between { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .between button { padding:3px 8px; font-size:11px; }
+  #cast { display:grid; gap:6px; }
+  .actor { display:grid; grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 24px; gap:5px; align-items:center; padding:5px; border:1px solid var(--line); border-radius:7px; background:#1a1e25; }
+  .actor.selected { border-color:var(--blue); background:#202938; }
+  .actor select { padding:4px; font-size:11px; }
+  .actor button { padding:2px 4px; font-size:12px; line-height:1.3; }
+  .actor .pin.on { background:var(--gold); color:#111; border-color:var(--gold); }
+  .actor .del { color:#c98b8b; }
+  #actor-tools { margin-top:9px; padding:8px; border:1px solid var(--line); border-radius:7px; background:#191d24; }
+  #actor-tools .row { display:flex; align-items:center; gap:8px; }
+  #actor-tools .row span { color:var(--muted); font-size:11px; white-space:nowrap; }
+  .hint { color:var(--muted); font-size:10.5px; line-height:1.5; margin:10px 0 0; }
+  #notes { color:var(--muted); font-size:11px; margin-top:10px; padding:8px; background:#181c22; border-radius:6px; }
+  .transport { flex:none; padding:10px 16px 14px; border-top:1px solid var(--line); background:#191d23; }
+  .transport .row { display:flex; gap:7px; align-items:center; }
+  .transport .row button { padding:5px 9px; }
+  #time { flex:1; min-width:0; }
+  #clock { color:var(--muted); font:11px ui-monospace,monospace; min-width:84px; text-align:right; }
+  .loop { display:flex; align-items:center; gap:7px; margin-top:8px; color:var(--muted); font-size:10.5px; }
+  .loop input { width:56px; padding:3px 5px; }
+  .actions { display:flex; gap:6px; margin-top:9px; }
+  .actions button { flex:1; padding:5px 6px; font-size:11px; }
+  #stage { flex:1; position:relative; min-width:0; background:#14171c; }
+  #stage canvas { display:block; width:100%; height:100%; }
+  #hud { position:absolute; left:12px; bottom:12px; padding:6px 10px; background:#0009; border-radius:6px; font-size:11px; color:#cfd4dc; pointer-events:none; max-width:520px; }
+  #rec-dot { display:none; position:absolute; top:14px; right:16px; padding:5px 10px; background:#5a1515; color:#ffd7d7; font-size:10px; font-weight:700; letter-spacing:.14em; border-radius:999px; }
+  #rec-dot.on { display:block; }
+  #err { position:absolute; inset:0; display:none; place-items:center; padding:40px; text-align:center; color:#ffb4a8; background:#16181d; white-space:pre-wrap; }
+  @media (max-width:760px) {
+    #app { flex-direction:column-reverse; }
+    #panel { width:100%; height:46vh; border-right:0; border-top:1px solid var(--line); }
+    #stage { height:54vh; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <div id="panel-scroll">
+      <h1>BULUH FC · ANIMATION STUDIO</h1>
+      <div class="sub">Characters, scenes, clip playback and recording</div>
+      <div class="tabs">
+        <button id="tab-scenes">Scenes</button>
+        <button id="tab-chars">Characters</button>
+      </div>
+
+      <div id="scene-tools">
+        <div id="scene-list" class="list"></div>
+        <label>Camera shot</label>
+        <select id="shot"></select>
+        <div class="between" style="margin-top:14px">
+          <label style="margin:0">Cast</label>
+          <button id="add-actor" title="Add a character (max 6)">+ Add</button>
+        </div>
+        <div id="cast"></div>
+        <div id="actor-tools" hidden>
+          <div class="row">
+            <span id="actor-name">Actor</span>
+            <input id="actor-rot" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+            <span id="actor-pos">0.0, 0.0</span>
+          </div>
+        </div>
+        <p class="hint">Drag to orbit · wheel to zoom. Press ⌖ on a cast member, then click the stage to move them. Each actor loops their own clip; offsets keep duplicates out of sync.</p>
+      </div>
+
+      <div id="char-tools" hidden>
+        <div id="char-list" class="list"></div>
+        <label>Animation clip</label>
+        <select id="clip"></select>
+        <label>Held pose</label>
+        <select id="pose"></select>
+        <div id="notes"></div>
+      </div>
+    </div>
+
+    <div class="transport">
+      <div class="row">
+        <button id="play">Pause</button>
+        <button id="restart" title="Restart timeline">↺</button>
+        <input id="time" type="range" min="0" max="8" step="0.01" value="0">
+        <span id="clock">0.00 / 8.00s</span>
+      </div>
+      <div class="loop" id="loop-field">
+        <span>Scene loop</span>
+        <input id="loop" type="number" min="2" max="30" step="1" value="8"> seconds
+      </div>
+      <div class="actions">
+        <button id="snap" title="Download a PNG of the current frame">PNG</button>
+        <button id="record" title="Record the timeline to WebM">Record</button>
+        <button id="copy" title="Copy the current camera, cast and clips as JSON">Copy setup</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="hud">Drag to orbit · wheel to zoom</div>
+    <div id="rec-dot">● REC</div>
+    <div id="err"></div>
+  </main>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { YoungOwnerApp } from './characters/young-owner.js';
+import { CoachApp } from './characters/coach.js';
+import { BuluhPlayerApp } from './characters/buluh-player.js';
+import { LocalSmallStadiumApp } from './scenes/local-small-stadium.js';
+import { YoungOwnerOfficeApp } from './scenes/young-owner-office.js';
+import { DressingRoomApp } from './scenes/dressing-room.js';
+import * as MOVE from './animations/basic-movement.js';
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const FADE = 0.28;
+const PLAYER_NUMBERS = [7, 10, 11, 6, 4, 8];
+
+const SCENES = {
+  stadium:  { label: 'Local small stadium', make: () => new LocalSmallStadiumApp() },
+  office:   { label: 'Young owner office', make: () => new YoungOwnerOfficeApp() },
+  dressing: { label: 'Dressing room', make: () => new DressingRoomApp() },
+};
+
+const CHARS = {
+  owner: {
+    label: 'Owner', poses: ['idle', 'walk', 'document', 'think', 'point', 'handshake', 'dejected'],
+    make: () => new YoungOwnerApp(),
+    note: 'The protagonist. Reads documents, points at the ledger, shakes hands — or slumps when the debt lands.',
+  },
+  coach: {
+    label: 'Coach', poses: ['idle', 'walk', 'whistle', 'point', 'armsUp', 'handsClasped'],
+    make: () => new CoachApp(),
+    note: 'The mentor. Use whistle at the touchline, armsUp for a goal, handsClasped for a quiet word.',
+  },
+  player: {
+    label: 'Player', poses: ['idle', 'walk', 'run', 'pass', 'tackle', 'celebrate'],
+    make: (number) => new BuluhPlayerApp(null, number || 7),
+    note: 'The squad, numbered geometrically. Idle variants desync automatically when several are in a scene.',
+  },
+};
+
+const SHORT_CLIP = {};
+for (const [key, info] of Object.entries(MOVE.CLIPS)) SHORT_CLIP[key] = info.label.split(' — ')[0];
+const CLIP_OPTIONS = Object.entries(SHORT_CLIP).map(([key, label]) => [key, label]);
+
+const state = {
+  mode: 'scenes', sceneKey: 'stadium', charKey: 'owner',
+  cast: [], selected: null, placing: null,
+  t: 0, playing: true, loopSeconds: 8,
+  charClip: 'idle', charPose: null, solo: null,
+};
+let uid = 0;
+let sceneApp = null;
+
+// ------------------------------------------------------------------ renderer
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+const dom = renderer.domElement;
+
+const scene = new THREE.Scene();
+const world = new THREE.Group();
+scene.add(world);
+
+// Studio set for character inspection; hidden while a location is loaded.
+const studio = new THREE.Group();
+const studioFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(4.2, 64),
+  new THREE.MeshStandardMaterial({ color: 0x242830, roughness: 0.95 }),
+);
+studioFloor.rotation.x = -Math.PI / 2;
+studioFloor.position.y = -0.002;
+studioFloor.receiveShadow = true;
+studio.add(studioFloor);
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(2.0, 2.03, 64),
+  new THREE.MeshBasicMaterial({ color: 0x3d4450, side: THREE.DoubleSide }),
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.001;
+studio.add(ring);
+studio.add(new THREE.AmbientLight(0xffffff, 1.1));
+const studioKey = new THREE.DirectionalLight(0xfff0d8, 2.4);
+studioKey.position.set(4, 7, 5);
+studioKey.castShadow = true;
+studioKey.shadow.mapSize.set(2048, 2048);
+studioKey.shadow.camera.left = -6;
+studioKey.shadow.camera.right = 6;
+studioKey.shadow.camera.top = 6;
+studioKey.shadow.camera.bottom = -6;
+studioKey.shadow.camera.near = 1;
+studioKey.shadow.camera.far = 22;
+studioKey.shadow.bias = -0.0004;
+studio.add(studioKey);
+const studioFill = new THREE.DirectionalLight(0x9db7d0, 0.8);
+studioFill.position.set(-5, 3, 2);
+studio.add(studioFill);
+const studioRim = new THREE.DirectionalLight(0xffd9a0, 1.1);
+studioRim.position.set(-2, 4, -5);
+studio.add(studioRim);
+scene.add(studio);
+
+// ------------------------------------------------------------------- camera
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
+const orbit = { yaw: 0.35, pitch: 0.16, radius: 5, target: new THREE.Vector3(0, 1.0, 0), fov: 45 };
+
+function applyCam() {
+  const sph = new THREE.Spherical(orbit.radius, Math.PI / 2 - orbit.pitch, orbit.yaw);
+  camera.position.setFromSpherical(sph).add(orbit.target);
+  camera.fov = orbit.fov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(orbit.target);
+}
+function applyShot(def) {
+  const target = new THREE.Vector3(...def.target);
+  const offset = new THREE.Vector3(...def.position).sub(target);
+  const sph = new THREE.Spherical().setFromVector3(offset);
+  orbit.radius = sph.radius;
+  orbit.yaw = sph.theta;
+  orbit.pitch = clamp(Math.PI / 2 - sph.phi, -0.3, 1.45);
+  orbit.target.copy(target);
+  orbit.fov = def.fov || 45;
+  applyCam();
+}
+function setShot(index) {
+  if (!sceneApp) return;
+  const def = sceneApp.shots[index];
+  if (!def) return;
+  applyShot(def);
+  $('shot').value = String(index);
+}
+applyShot({ position: [3.4, 1.9, 4.2], target: [0, 1.05, 0], fov: 36 });
+
+let dragging = false, moved = false, lastX = 0, lastY = 0;
+dom.addEventListener('pointerdown', (e) => {
+  dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+  dom.setPointerCapture(e.pointerId);
+});
+dom.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+  orbit.yaw -= dx * 0.006;
+  orbit.pitch = clamp(orbit.pitch + dy * 0.004, -0.3, 1.45);
+  lastX = e.clientX; lastY = e.clientY;
+  if (state.mode === 'scenes') $('shot').value = 'free';
+  applyCam();
+});
+dom.addEventListener('pointerup', (e) => {
+  dragging = false;
+  if (moved || state.placing === null) return;
+  const point = groundPoint(e);
+  if (!point) return;
+  const actor = state.cast.find((a) => a.id === state.placing);
+  if (actor) moveActor(actor, point.x, point.z);
+  state.placing = null;
+  renderCast();
+  setHud();
+});
+dom.addEventListener('wheel', (e) => {
+  orbit.radius = clamp(orbit.radius * (1 + Math.sign(e.deltaY) * 0.12), 1.0, 90);
+  applyCam();
+}, { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { state.placing = null; renderCast(); setHud(); }
+  if (e.code === 'Space' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
+    e.preventDefault(); togglePlay();
+  }
+});
+
+const raycaster = new THREE.Raycaster();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function groundPoint(e) {
+  const rect = dom.getBoundingClientRect();
+  const ndc = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1,
+  );
+  raycaster.setFromCamera(ndc, camera);
+  const point = new THREE.Vector3();
+  return raycaster.ray.intersectPlane(groundPlane, point) ? point : null;
+}
+
+new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}).observe(stage);
+
+// -------------------------------------------------------------------- casts
+function playerNumber(exclude = []) {
+  return PLAYER_NUMBERS.find((n) => !exclude.includes(n)) || 7 + exclude.length;
+}
+
+function makeActor(charKey, index, opts = {}) {
+  const def = CHARS[charKey];
+  const number = charKey === 'player'
+    ? (opts.number || playerNumber(state.cast.filter((a) => a.charKey === 'player').map((a) => a.number)))
+    : null;
+  const mark = sceneApp?.marks[index % (sceneApp?.marks.length || 1)] || { position: [0, 0], rotationY: 0 };
+  const app = def.make(number);
+  world.add(app.group);
+  const actor = {
+    id: ++uid, charKey, number, clip: 'idle', offset: index * 0.73,
+    x: opts.x ?? mark.position[0], z: opts.z ?? mark.position[1], rotY: opts.rotY ?? mark.rotationY,
+    app, fade: null,
+  };
+  placeApp(actor);
+  return actor;
+}
+
+function placeApp(actor) {
+  if (!actor.app) return;
+  actor.app.group.position.set(actor.x, 0, actor.z);
+  actor.app.group.rotation.y = actor.rotY;
+}
+
+function rebuildActorApp(actor) {
+  if (actor.app) actor.app.dispose();
+  actor.app = CHARS[actor.charKey].make(actor.number);
+  world.add(actor.app.group);
+  placeApp(actor);
+}
+
+function moveActor(actor, x, z) {
+  actor.x = x; actor.z = z;
+  placeApp(actor);
+  if (state.selected === actor.id) renderActorTools();
+}
+
+function disposeCast() {
+  for (const actor of state.cast) if (actor.app) actor.app.dispose();
+  state.cast = [];
+  state.selected = null;
+  state.placing = null;
+}
+
+function disposeSolo() {
+  if (state.solo?.app) state.solo.app.dispose();
+  state.solo = null;
+}
+
+function disposeScene() {
+  if (sceneApp) { sceneApp.dispose(); sceneApp = null; }
+}
+
+// ------------------------------------------------------------------- clips
+// Preview clips as clean loops. `sample` clamps one-shots so exports hold the
+// last frame; the workbench instead repeats kicks, nods and handshakes.
+function previewSample(clip, time) {
+  const def = MOVE.CLIPS[clip] || MOVE.CLIPS.idle;
+  return MOVE.sample(clip, ((time % def.duration) + def.duration) % def.duration);
+}
+
+function applyClip(actor, t) {
+  if (!actor.app) return;
+  let pose = previewSample(actor.clip, t + actor.offset);
+  if (actor.fade) {
+    const elapsed = t - actor.fade.at;
+    if (elapsed >= 0 && elapsed < FADE) {
+      const before = previewSample(actor.fade.clip, actor.fade.local + elapsed);
+      pose = MOVE.blend(before, pose, elapsed / FADE);
+    } else {
+      actor.fade = null;
+    }
+  }
+  MOVE.apply(actor.app.parts, pose);
+}
+
+// ------------------------------------------------------------------- scenes
+function loadScene(key) {
+  state.mode = 'scenes';
+  state.sceneKey = key;
+  state.charPose = null;
+  state.t = 0;
+  state.playing = true;
+  disposeSolo();
+  disposeScene();
+  sceneApp = SCENES[key].make();
+  world.add(sceneApp.group);
+  studio.visible = false;
+  applyAmbience(sceneApp.ambience);
+
+  if (!state.cast.length) {
+    state.cast.push(makeActor('owner', 0));
+    state.cast.push(makeActor('coach', 1));
+  } else {
+    // Keep the cast when changing sets, but move everyone onto the new marks.
+    state.cast.forEach((actor, i) => {
+      const mark = sceneApp.marks[i % sceneApp.marks.length];
+      actor.x = mark.position[0];
+      actor.z = mark.position[1];
+      actor.rotY = mark.rotationY;
+      placeApp(actor);
+    });
+  }
+  state.selected = state.cast[0]?.id ?? null;
+  buildShotOptions();
+  setShot(0);
+  refreshUI();
+  renderCast();
+  renderActorTools();
+  applyCam();
+}
+
+function loadChar(key) {
+  state.mode = 'chars';
+  state.charKey = key;
+  state.charClip = 'idle';
+  state.charPose = null;
+  state.t = 0;
+  state.playing = true;
+  disposeScene();
+  disposeCast();
+  disposeSolo();
+  studio.visible = true;
+  applyAmbience({ background: 0x191d24, fog: null });
+  const number = key === 'player' ? 7 : null;
+  const app = CHARS[key].make(number);
+  world.add(app.group);
+  state.solo = { id: 0, charKey: key, number, app, clip: 'idle', offset: 0, fade: null };
+  applyShot({ position: [3.4, 1.9, 4.2], target: [0, 1.05, 0], fov: 36 });
+  buildClipOptions();
+  buildPoseOptions();
+  refreshUI();
+}
+
+function applyAmbience(a) {
+  scene.background = new THREE.Color(a.background);
+  scene.fog = a.fog ? new THREE.Fog(a.fog[0], a.fog[1], a.fog[2]) : null;
+}
+
+function buildShotOptions() {
+  $('shot').innerHTML = sceneApp.shots
+    .map((shot, i) => `<option value="${i}">${shot.name}</option>`)
+    .join('') + '<option value="free">Free camera</option>';
+}
+
+// ---------------------------------------------------------------- UI build
+function optionList(entries, selected) {
+  return entries.map(([value, label]) =>
+    `<option value="${value}"${value === selected ? ' selected' : ''}>${label}</option>`).join('');
+}
+
+function renderSceneList() {
+  const list = $('scene-list');
+  list.innerHTML = '';
+  for (const [key, def] of Object.entries(SCENES)) {
+    const b = document.createElement('button');
+    b.textContent = def.label;
+    b.classList.toggle('active', key === state.sceneKey);
+    b.onclick = () => { if (key !== state.sceneKey || !sceneApp) loadScene(key); };
+    list.appendChild(b);
+  }
+}
+
+function renderCharList() {
+  const list = $('char-list');
+  list.innerHTML = '';
+  for (const [key, def] of Object.entries(CHARS)) {
+    const b = document.createElement('button');
+    b.textContent = def.label === 'Player' ? 'Buluh FC player' : def.label === 'Owner' ? 'Young owner' : 'Coach';
+    b.classList.toggle('active', key === state.charKey);
+    b.onclick = () => { if (key !== state.charKey || !state.solo) loadChar(key); };
+    list.appendChild(b);
+  }
+}
+
+function renderCast() {
+  const box = $('cast');
+  box.innerHTML = '';
+  state.cast.forEach((actor) => {
+    const row = document.createElement('div');
+    row.className = 'actor' + (actor.id === state.selected ? ' selected' : '');
+    const charOptions = Object.entries(CHARS)
+      .map(([key, def]) => `<option value="${key}"${key === actor.charKey ? ' selected' : ''}>${
+        key === 'player' && actor.number ? `Player #${actor.number}` : def.label}</option>`).join('');
+    row.innerHTML = `
+      <button class="pin${actor.id === state.placing ? ' on' : ''}" title="Place ${CHARS[actor.charKey].label}">⌖</button>
+      <select class="char" title="Character">${charOptions}</select>
+      <select class="clip" title="Animation clip">${optionList(CLIP_OPTIONS, actor.clip)}</select>
+      <button class="del" title="Remove">×</button>`;
+    const pin = row.querySelector('.pin');
+    const char = row.querySelector('.char');
+    const clip = row.querySelector('.clip');
+    const del = row.querySelector('.del');
+    pin.onclick = (e) => {
+      e.stopPropagation();
+      state.selected = actor.id;
+      state.placing = state.placing === actor.id ? null : actor.id;
+      renderCast();
+      renderActorTools();
+      setHud();
+    };
+    char.onclick = (e) => e.stopPropagation();
+    char.onchange = (e) => {
+      const key = e.target.value;
+      actor.charKey = key;
+      if (key === 'player' && !actor.number) {
+        actor.number = playerNumber(state.cast.filter((a) => a !== actor && a.charKey === 'player').map((a) => a.number));
+      }
+      actor.fade = null;
+      rebuildActorApp(actor);
+      renderCast();
+      renderActorTools();
+    };
+    clip.onclick = (e) => e.stopPropagation();
+    clip.onchange = (e) => {
+      actor.fade = { clip: actor.clip, at: state.t, local: state.t + actor.offset };
+      actor.clip = e.target.value;
+    };
+    del.onclick = (e) => {
+      e.stopPropagation();
+      actor.app?.dispose();
+      state.cast = state.cast.filter((a) => a.id !== actor.id);
+      if (state.selected === actor.id) state.selected = state.cast[0]?.id ?? null;
+      if (state.placing === actor.id) state.placing = null;
+      renderCast();
+      renderActorTools();
+      setHud();
+    };
+    row.onclick = () => {
+      state.selected = actor.id;
+      renderCast();
+      renderActorTools();
+    };
+    box.appendChild(row);
+  });
+}
+
+function renderActorTools() {
+  const actor = state.cast.find((a) => a.id === state.selected);
+  const tools = $('actor-tools');
+  if (!actor) { tools.hidden = true; return; }
+  tools.hidden = false;
+  $('actor-name').textContent = `Actor ${state.cast.indexOf(actor) + 1}${actor.number ? ` · #${actor.number}` : ''}`;
+  $('actor-rot').value = String(actor.rotY);
+  $('actor-pos').textContent = `${actor.x.toFixed(1)}, ${actor.z.toFixed(1)}`;
+}
+
+function buildClipOptions() {
+  $('clip').innerHTML = optionList(CLIP_OPTIONS, state.charClip);
+}
+
+function buildPoseOptions() {
+  const def = CHARS[state.charKey];
+  $('pose').innerHTML = '<option value="">Play animation clip</option>' + def.poses
+    .map((p) => `<option value="${p}"${p === state.charPose ? ' selected' : ''}>${p}</option>`).join('');
+}
+
+function refreshUI() {
+  const scenes = state.mode === 'scenes';
+  $('scene-tools').hidden = !scenes;
+  $('char-tools').hidden = scenes;
+  $('loop-field').style.display = scenes ? 'flex' : 'none';
+  $('tab-scenes').classList.toggle('active', scenes);
+  $('tab-chars').classList.toggle('active', !scenes);
+  $('play').textContent = state.playing ? 'Pause' : 'Play';
+  renderSceneList();
+  renderCharList();
+  if (!scenes) {
+    buildClipOptions();
+    buildPoseOptions();
+    $('notes').textContent = CHARS[state.charKey].note;
+  }
+  syncTimeUI();
+  setHud();
+}
+
+function setHud(text) {
+  if (text) { $('hud').textContent = text; return; }
+  if (state.placing !== null) {
+    const actor = state.cast.find((a) => a.id === state.placing);
+    const index = actor ? state.cast.indexOf(actor) + 1 : 1;
+    $('hud').textContent = `Click the stage to place Actor ${index}. Esc cancels.`;
+    return;
+  }
+  $('hud').textContent = state.mode === 'scenes'
+    ? 'Drag to orbit · wheel to zoom · ⌖ a cast member then click the stage to move them.'
+    : 'Drag to orbit · wheel to zoom · Space to play/pause.';
+}
+
+function duration() {
+  if (state.mode === 'chars') {
+    if (state.charPose) return 5;
+    return (MOVE.CLIPS[state.charClip] || MOVE.CLIPS.idle).duration;
+  }
+  return state.loopSeconds;
+}
+
+function syncTimeUI() {
+  const d = duration();
+  if (state.t > d) state.t = ((state.t % d) + d) % d;
+  $('time').max = String(d);
+  $('time').value = String(state.t);
+  $('clock').textContent = `${state.t.toFixed(2)} / ${d.toFixed(2)}s`;
+}
+
+// ----------------------------------------------------------------- controls
+$('tab-scenes').onclick = () => { if (state.mode !== 'scenes' || !sceneApp) loadScene(state.sceneKey); };
+$('tab-chars').onclick = () => { if (state.mode !== 'chars' || !state.solo) loadChar(state.charKey); };
+$('shot').onchange = (e) => { if (e.target.value !== 'free') setShot(Number(e.target.value)); };
+$('add-actor').onclick = () => {
+  if (state.cast.length >= 6) return;
+  const keys = ['player', 'player', 'owner', 'coach'];
+  const actor = makeActor(keys[state.cast.length % keys.length], state.cast.length);
+  state.cast.push(actor);
+  state.selected = actor.id;
+  state.placing = actor.id;
+  renderCast();
+  renderActorTools();
+  setHud();
+};
+$('actor-rot').oninput = (e) => {
+  const actor = state.cast.find((a) => a.id === state.selected);
+  if (!actor) return;
+  actor.rotY = Number(e.target.value);
+  placeApp(actor);
+};
+$('play').onclick = togglePlay;
+$('restart').onclick = () => {
+  state.t = 0;
+  for (const actor of state.cast) actor.fade = null;
+  if (state.solo) state.solo.fade = null;
+  syncTimeUI();
+};
+$('time').oninput = (e) => { state.t = Number(e.target.value); syncTimeUI(); };
+$('loop').onchange = (e) => {
+  state.loopSeconds = clamp(Number(e.target.value) || 8, 2, 30);
+  $('loop').value = String(state.loopSeconds);
+  state.t = 0;
+  for (const actor of state.cast) actor.fade = null;
+  syncTimeUI();
+};
+$('clip').onchange = (e) => {
+  if (!state.solo) return;
+  state.charClip = e.target.value;
+  state.charPose = null;
+  state.solo.clip = state.charClip;
+  state.solo.fade = null;
+  state.t = 0;
+  $('pose').value = '';
+  syncTimeUI();
+};
+$('pose').onchange = (e) => {
+  if (!state.solo) return;
+  state.charPose = e.target.value || null;
+  state.t = 0;
+  if (state.charPose) state.solo.app.setPose(state.charPose);
+  syncTimeUI();
+};
+
+function togglePlay() {
+  state.playing = !state.playing;
+  $('play').textContent = state.playing ? 'Pause' : 'Play';
+}
+
+// -------------------------------------------------------------- record/save
+let media = null, chunks = [], recordStopAt = 0, recordStream = null;
+function startRecording() {
+  if (!window.MediaRecorder || !dom.captureStream) {
+    alert('Canvas recording is not available in this browser.');
+    return;
+  }
+  const stream = dom.captureStream(30);
+  const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  const mimeType = types.find((t) => MediaRecorder.isTypeSupported?.(t));
+  const options = { videoBitsPerSecond: 14_000_000 };
+  if (mimeType) options.mimeType = mimeType;
+  try {
+    media = new MediaRecorder(stream, options);
+  } catch (err) {
+    stream.getTracks().forEach((track) => track.stop());
+    alert(`Recording could not start: ${err.message}`);
+    return;
+  }
+  recordStream = stream;
+  chunks = [];
+  media.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  media.onstop = () => {
+    const type = media?.mimeType || mimeType || 'video/webm';
+    const blob = new Blob(chunks, { type });
+    const ext = type.includes('mp4') ? 'mp4' : 'webm';
+    download(`buluh-${state.mode === 'scenes' ? state.sceneKey : state.charKey}.${ext}`, blob);
+    media = null;
+    recordStream?.getTracks().forEach((track) => track.stop());
+    recordStream = null;
+    $('record').textContent = 'Record';
+    $('rec-dot').classList.remove('on');
+    if (state.playing) togglePlay();
+  };
+  state.t = 0;
+  state.playing = true;
+  $('play').textContent = 'Pause';
+  $('record').textContent = 'Stop';
+  $('rec-dot').classList.add('on');
+  recordStopAt = performance.now() + duration() * 1000 + 120;
+  media.start();
+}
+function stopRecording() {
+  if (media && media.state !== 'inactive') media.stop();
+}
+$('record').onclick = () => { if (media) stopRecording(); else startRecording(); };
+
+function download(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+$('snap').onclick = () => {
+  renderer.render(scene, camera);
+  dom.toBlob((blob) => {
+    if (blob) download(`buluh-${state.mode === 'scenes' ? state.sceneKey : state.charKey}-${Date.now()}.png`, blob);
+  }, 'image/png');
+};
+
+$('copy').onclick = async () => {
+  const setup = {
+    mode: state.mode,
+    scene: state.mode === 'scenes' ? state.sceneKey : null,
+    character: state.mode === 'chars' ? state.charKey : null,
+    pose: state.mode === 'chars' ? state.charPose : null,
+    camera: { position: camera.position.toArray().map((v) => +v.toFixed(3)), target: orbit.target.toArray(), fov: +camera.fov.toFixed(2) },
+    duration: duration(),
+    time: +state.t.toFixed(3),
+    actors: state.mode === 'scenes'
+      ? state.cast.map((a) => ({ character: a.charKey, number: a.number, clip: a.clip, offset: +a.offset.toFixed(2), x: +a.x.toFixed(2), z: +a.z.toFixed(2), rotationY: +a.rotY.toFixed(3) }))
+      : [{ character: state.charKey, clip: state.charPose ? null : state.charClip }],
+  };
+  const text = JSON.stringify(setup, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copy').textContent = 'Copied';
+    setTimeout(() => { $('copy').textContent = 'Copy setup'; }, 1200);
+  } catch {
+    window.prompt('Copy the setup JSON:', text);
+  }
+};
+
+// ------------------------------------------------------------------- frame
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000 || 0);
+  last = now;
+  if (state.playing) {
+    state.t += dt;
+    const d = duration();
+    if (state.t >= d) state.t = state.t % d;
+    syncTimeUI();
+  }
+  if (state.mode === 'scenes') {
+    for (const actor of state.cast) applyClip(actor, state.t);
+  } else if (state.solo) {
+    if (state.charPose) state.solo.app.update(state.t);
+    else applyClip(state.solo, state.t);
+  }
+  if (media && performance.now() >= recordStopAt) stopRecording();
+  renderer.render(scene, camera);
+}
+
+$('loop').value = String(state.loopSeconds);
+renderCharList();
+renderSceneList();
+loadScene('stadium');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
