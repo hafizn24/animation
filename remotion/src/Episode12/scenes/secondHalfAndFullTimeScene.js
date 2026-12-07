@@ -5,7 +5,7 @@ import { createArmbandProp } from '../../../../environments/armband.js';
 import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js';
 import { SoccerOutfitApp } from '../../../../characters/character-soccer.js';
 import { AzamApp } from '../../../../characters/character-azam.js';
-import { ALL_LINES, BEATS } from '../timings.js';
+import { ALL_LINES, BEATS, isTalking } from '../timings.js';
 import {
   athleticIdle,
   celebrationJump,
@@ -266,10 +266,10 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
           microGlance({ seed: 21, every: 3.2, angle: 0.16 }),
         ) },
       buluh('bGK', 'bGK', (app) => applyKeeperKit(app, 'GK', 1, 0x22c55e, 0x111827, 0x111827)),
-      buluh('b5', 'b5', (app) => applyBuluhKit(app, 'BULUH', 5)),
-      buluh('b4', 'b4', (app) => applyBuluhKit(app, 'BULUH', 4)),
-      buluh('b6', 'b6', (app) => applyBuluhKit(app, 'BULUH', 6)),
-      buluh('b11', 'b11', (app) => applyBuluhKit(app, 'BULUH', 11)),
+      buluh('b5', 'b5', (app) => applyBuluhKit(app, '', 5)),
+      buluh('b4', 'b4', (app) => applyBuluhKit(app, '', 4)),
+      buluh('b6', 'b6', (app) => applyBuluhKit(app, '', 6)),
+      buluh('b11', 'b11', (app) => applyBuluhKit(app, '', 11)),
       buluh('b9', 'b9', (app) => applyBuluhKit(app, 'ARIF', 9)),
       rival('rGK', 'rGK'),
       rival('r3', 'r3'), rival('r4', 'r4'), rival('r5', 'r5'), rival('r6', 'r6'),
@@ -361,6 +361,17 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
       const lookTarget2 = { x: focus2?.x ?? 0, y: (focus2?.y ?? 0) + 1.1, z: focus2?.z ?? 0 };
       enforceCameraCorridorClearance(cameraPos2, lookTarget2, actors, ['azam', 'rizal'], 2.25);
 
+      // Pin speaking actors to the camera for the duration of their line.
+      const gf2 = frame + START;
+      const azamActor2 = actors.find((a) => a.name === 'azam');
+      const rizalActor2 = actors.find((a) => a.name === 'rizal');
+      if (azamActor2 && isTalking(gf2, 'azam')) {
+        azamActor2.rig.rotation.y = Math.atan2(cameraPos2.x - azamActor2.rig.position.x, cameraPos2.z - azamActor2.rig.position.z);
+      }
+      if (rizalActor2 && isTalking(gf2, 'rizal')) {
+        rizalActor2.rig.rotation.y = Math.atan2(cameraPos2.x - rizalActor2.rig.position.x, cameraPos2.z - rizalActor2.rig.position.z);
+      }
+
       // Celebration is a staged two-shot at the +Z net.
       if (frame >= BEAT.celebration && frame < BEAT.finalStand) {
         const rizalActor = actors.find((a) => a.name === 'rizal');
@@ -391,13 +402,13 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
         actors.forEach((actor) => { actor.rig.rotation.x = 0; });
       }
 
-      // Post-match staging: both speakers face the camera; Azam turns to Coach
-      // for his own line (e12_06).
+      // Post-match staging: both speakers face the camera for the duration of
+      // their lines (e12_14 / e12_06) instead of being rotated by the ball.
       const azamActor = actors.find((a) => a.name === 'azam');
       const rizalActor = actors.find((a) => a.name === 'rizal');
       if (frame >= BEAT.fullTime) {
-        if (azamActor) azamActor.rig.rotation.y = frame >= BEAT.azamLine ? 2.72 : Math.PI + 0.42;
-        if (rizalActor) rizalActor.rig.rotation.y = frame >= BEAT.postMatch ? Math.PI + 0.75 : Math.PI + 0.45;
+        if (azamActor) azamActor.rig.rotation.y = Math.atan2(cameraPos2.x - azamActor.rig.position.x, cameraPos2.z - azamActor.rig.position.z);
+        if (rizalActor) rizalActor.rig.rotation.y = Math.atan2(cameraPos2.x - rizalActor.rig.position.x, cameraPos2.z - rizalActor.rig.position.z);
       }
 
       const [bx, bz, by] = samplePath(BALL, frame);
@@ -417,6 +428,7 @@ export const createSecondHalfAndFullTimeScene = (renderer, size) => {
         const s = 1 / (1 + h * 2);
         extra.ballShadow.scale.setScalar(0.6 + 0.4 * s);
         extra.ballShadow.material.opacity = 0.35 / (1 + h * 1.5);
+        extra.ballShadow.visible = h <= 0.32;
       }
       if (extra.spray?.group) {
         const [ix, , iz] = samplePath(BALL, BEAT.challenge);

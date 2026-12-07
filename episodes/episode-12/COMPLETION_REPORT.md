@@ -2,7 +2,7 @@
 
 > **Note:** this report describes the abandoned 1,130-frame / 37.67s v3 cut. The shipped file is the **3,891-frame / 129.7s extended cut** — see `audio-script.json` (source of truth) and `IMPROVEMENT_PLAN.md` for the v4 fixes.
 
-**Title:** *Siapa Ketua?* · **Composition:** `Episode12` · **Runtime:** 1,130 frames / 37.67s · **1080×1920 @ 30fps**
+**Title:** *Siapa Ketua?* · **Composition:** `Episode12` · **Runtime:** 3,891 frames / 129.71s (extended cut) · **1080×1920 @ 30fps**
 
 ## What changed in v3
 

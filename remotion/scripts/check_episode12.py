@@ -157,9 +157,9 @@ def check_scorebug(script):
     bug = script.get("scorebug", {})
     events = bug.get("events", [])
     goals = bug.get("goals", [])
-    if [e.get("score") for e in events] != ["0 - 0", "0 - 1", "1 - 1", "1 - 1", "2 - 1", "2 - 1", "2 - 1"]:
+    if [e.get("score") for e in events] != ["0 - 0", "0 - 1", "1 - 1", "1 - 1", "1 - 1", "2 - 1", "2 - 1", "2 - 1"]:
         errors.append("scorebug score sequence is wrong")
-    if [e.get("clock") for e in events] != ["00:00", "18'", "39'", "46'", "78'", "90+2'", "FT"]:
+    if [e.get("clock") for e in events] != ["00:00", "18'", "39'", "46'", "78'", "78'", "90+2'", "FT"]:
         errors.append("scorebug clock sequence is wrong")
     if [g.get("score") for g in goals] != ["0 - 1", "1 - 1", "2 - 1"]:
         errors.append("goal banner sequence is wrong")

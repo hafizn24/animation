@@ -171,7 +171,7 @@ export const SeasonRecapHUD = () => {
               fontWeight: row.highlight ? 900 : 700,
               background: row.highlight ? 'rgba(222,19,38,0.4)' : 'rgba(255,255,255,0.04)',
               border: row.highlight ? '2px solid #ef4444' : '2px solid transparent',
-              opacity: interpolate(frame, [18 + index * 3, 26 + index * 3], [0, 1], clamp),
+              opacity: interpolate(frame, [10 + index * 2, 16 + index * 2], [0, 1], clamp),
               transform: row.highlight ? `scale(${highlightScale})` : undefined,
               transformOrigin: 'center',
             }}>

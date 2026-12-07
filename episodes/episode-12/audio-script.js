@@ -277,9 +277,16 @@ const script = {
       },
       {
         "fromFrame": 1858,
-        "toFrame": 2521,
+        "toFrame": 2200,
         "score": "1 - 1",
         "clock": "46'",
+        "half": "2H"
+      },
+      {
+        "fromFrame": 2200,
+        "toFrame": 2521,
+        "score": "1 - 1",
+        "clock": "78'",
         "half": "2H"
       },
       {

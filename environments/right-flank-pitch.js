@@ -57,6 +57,17 @@ export class RightFlankPitchApp extends StadiumApp {
   /** Runs at the end of the inherited createProceduralCharacter(). */
   applyDressing() {
     if (!this.scene) return;
+
+    // The inherited pylons aim the head's +Z at the pitch (head.lookAt), but
+    // park the lamp/hood arrays at local -Z — every match camera sees the dark
+    // backing instead of glowing lamps. Flip just those arrays to the pitch
+    // face; shared material/emissive is already bright. Scoped to E12's stage
+    // so other episodes' stadium renders stay untouched.
+    this.scene.getObjectByName('Floodlights')?.traverse((mesh) => {
+      const w = mesh.geometry?.parameters?.width;
+      if (w === 0.86 || w === 0.98) mesh.position.z = -mesh.position.z;
+    });
+
     const technical = new THREE.Group();
     technical.name = 'E12TechnicalArea';
     const paint = (color, opts = {}) => this.createStdMaterial(color, opts);

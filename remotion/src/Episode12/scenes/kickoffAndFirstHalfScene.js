@@ -4,7 +4,7 @@ import { RightFlankPitchApp } from '../../../../environments/right-flank-pitch.j
 import { SoccerCoachOutfitApp } from '../../../../characters/character-coach.js';
 import { SoccerOutfitApp } from '../../../../characters/character-soccer.js';
 import { AzamApp } from '../../../../characters/character-azam.js';
-import { ALL_LINES, BEATS } from '../timings.js';
+import { ALL_LINES, BEATS, isTalking } from '../timings.js';
 import {
   athleticIdle,
   celebrationJump,
@@ -139,13 +139,14 @@ const SHOTS = [
   // Rimba #11 breaks toward the Buluh goal — camera trails the ball-carrier.
   { from: BEAT.rimbaThreat, to: 470, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
     offsetFrom: [4.5, 2.6, -9.0], offsetTo: [2.2, 2.4, -7.5], fovFrom: 52, fovTo: 48 },
-  // The 18' finish — attacker, ball, diving GK and the 3D net in frame.
-  { from: 470, to: 600, focus: (ctx) => midpointFocus(
-    actorFocus(ctx.actors, 'r11'), ballFocus(ctx.extra)),
-    offsetFrom: [9.5, 2.8, -12.5], offsetTo: [10, 2.6, -12], fovFrom: 54, fovTo: 52 },
-  // Restart reaction — locked on Azam while the players reset behind the cut.
-  { from: 600, to: BEAT.command, focus: (ctx) => actorFocus(ctx.actors, 'azam'),
-    offsetFrom: [3.2, 1.4, -3.2], offsetTo: [3.0, 1.35, -3.0], fovFrom: 40, fovTo: 38 },
+  // The 18' finish — touchline 3/4 on the scorer, facing the goal. Static
+  // offset (rotate:false) so the GOL! window never lands on a back-of-player
+  // rear plaque when the ball-follow yaw turns the subject away.
+  { from: 470, to: 600, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
+    offsetFrom: [10.5, 3.0, 1.5], offsetTo: [9.5, 2.8, 1.0], fovFrom: 54, fovTo: 52, rotate: false },
+  // Restart reaction — hold the same scorer-side angle through the GOL! fade.
+  { from: 600, to: BEAT.command, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
+    offsetFrom: [9.5, 2.8, 1.0], offsetTo: [9.0, 2.7, 0.8], fovFrom: 52, fovTo: 50, rotate: false },
   // Shot A — 4.5 units ahead of RIMBA 11, looking back at the ball-carrier.
   { from: BEAT.command, to: 660, focus: (ctx) => actorFocus(ctx.actors, 'r11'),
     offsetFrom: [-1.2, 1.4, -4.5], offsetTo: [-1.0, 1.4, -4.5], fovFrom: 48, fovTo: 46 },
@@ -247,10 +248,10 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
           microGlance({ seed: 21, every: 3.2, angle: 0.16 }),
         ) },
       outfield('bGK', 'bGK', (app) => applyKeeperKit(app, 'GK', 1, 0x22c55e, 0x111827, 0x111827)),
-      outfield('b5', 'b5', (app) => applyBuluhKit(app, 'BULUH', 5)),
-      outfield('b4', 'b4', (app) => applyBuluhKit(app, 'BULUH', 4)),
-      outfield('b6', 'b6', (app) => applyBuluhKit(app, 'BULUH', 6)),
-      outfield('b11', 'b11', (app) => applyBuluhKit(app, 'BULUH', 11)),
+      outfield('b5', 'b5', (app) => applyBuluhKit(app, '', 5)),
+      outfield('b4', 'b4', (app) => applyBuluhKit(app, '', 4)),
+      outfield('b6', 'b6', (app) => applyBuluhKit(app, '', 6)),
+      outfield('b11', 'b11', (app) => applyBuluhKit(app, '', 11)),
       outfield('b9', 'b9', (app) => applyBuluhKit(app, 'ARIF', 9)),
       rival('rGK', 'rGK', (app) => applyKeeperKit(app, 'GK', 1, 0xf2c744, 0x1f2937, 0x1f2937)),
       rival('r2', 'r2', (app) => applyRimbaKit(app, 'RIMBA', 2)),
@@ -360,6 +361,17 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
       const lookTarget = { x: focus?.x ?? 0, y: (focus?.y ?? 0) + 1.1, z: focus?.z ?? 0 };
       enforceCameraCorridorClearance(cameraPos, lookTarget, actors, ['azam', 'rizal'], 2.25);
 
+      // Pin speaking actors to the camera for the duration of their line.
+      const globalFrameK = frame + START;
+      const rizalActorK = actors.find((a) => a.name === 'rizal');
+      const azamActorK = actors.find((a) => a.name === 'azam');
+      if (rizalActorK && isTalking(globalFrameK, 'rizal')) {
+        rizalActorK.rig.rotation.y = Math.atan2(cameraPos.x - rizalActorK.rig.position.x, cameraPos.z - rizalActorK.rig.position.z);
+      }
+      if (azamActorK && isTalking(globalFrameK, 'azam')) {
+        azamActorK.rig.rotation.y = Math.atan2(cameraPos.x - azamActorK.rig.position.x, cameraPos.z - azamActorK.rig.position.z);
+      }
+
       const [bx, bz, by] = samplePath(BALL, frame);
       if (extra.ball?.group) {
         const prev = extra.ballPrev ?? [bx, bz, by];
@@ -377,6 +389,7 @@ export const createKickoffAndFirstHalfScene = (renderer, size) => {
         const s = 1 / (1 + h * 2);
         extra.ballShadow.scale.setScalar(0.6 + 0.4 * s);
         extra.ballShadow.material.opacity = 0.35 / (1 + h * 1.5);
+        extra.ballShadow.visible = h <= 0.32;
       }
       if (extra.spray?.group) {
         const [ix, , iz] = samplePath(BALL, BEAT.tackle);

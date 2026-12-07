@@ -8,7 +8,7 @@
 |---|---|
 | Composition | `Episode12` (`remotion/src/Episode12/`) |
 | Resolution / FPS | 1080×1920 / 30 |
-| Runtime | 1,130 frames = 37.67s |
+| Runtime | 3,891 frames = 129.71s (extended cut) |
 | Voices | Coach `voice_2`, Rizal `voice_3`, Azam `voice_5` |
 | Subtitles | Dual Malay + English (`Episode5Subtitles`) |
 | Ending | Unchanged V2 black `Buluh FC / ─── / EPISOD 12` card, no CTA, 1.0s fade |

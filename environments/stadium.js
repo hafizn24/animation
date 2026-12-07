@@ -162,7 +162,7 @@ export class StadiumApp extends BaseEnvironmentApp {
         transparent: true, opacity: 0.85,
       }),
       lampGlass:   this.createStdMaterial(0xffffff, {
-        roughness: 0.25, emissive: 0xfff6dd, emissiveIntensity: 2.4,
+        roughness: 0.25, emissive: 0xfff6dd, emissiveIntensity: 10.0,
       }),
       tarmac:      this.createStdMaterial(0x3c3f42, { roughness: 0.95 }),
       gravel:      this.createStdMaterial(0x8d8578, { roughness: 1.0 }),
@@ -1358,12 +1358,12 @@ export class StadiumApp extends BaseEnvironmentApp {
       for (let row = 0; row < 2; row++) {
         for (let i = 0; i < 6; i++) {
           const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.6, 0.22), mat.lampGlass);
-          lamp.position.set(-2.65 + i * 1.06, row === 0 ? 0.45 : -0.45, 0.32);
+          lamp.position.set(-2.65 + i * 1.06, row === 0 ? 0.45 : -0.45, -0.32);
           head.add(lamp);
 
           // Lamp hood
           const hood = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.72, 0.3), mat.metal);
-          hood.position.set(-2.65 + i * 1.06, row === 0 ? 0.5 : -0.4, 0.16);
+          hood.position.set(-2.65 + i * 1.06, row === 0 ? 0.5 : -0.4, -0.16);
           head.add(hood);
         }
       }

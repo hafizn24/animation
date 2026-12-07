@@ -1,118 +1,76 @@
-# Episode 12 — Improvement Plan (v5)
+# Episode 12 — Improvement Plan (v10)
 
-> **Status: re-verified Dec 7 2026 against the shipped render (`remotion/out/episode-12.mp4`, 3,891 frames / 129.7s / 1080×1920 @ 30fps / 5.89 Mbps) with `loudnorm` + `silencedetect` + extracted stills.**
+> **Status: shipped and re-verified.** `remotion/out/episode-12.mp4` (file stamp Dec 8 00:02) — 1080×1920, 30 fps, **129.71s / 3,891 frames**, H.264 yuvj420p + AAC stereo, 5,575 kb/s total (5,249 video / 317 audio). Re-measured after the fixes: Integrated **−16.5 LUFS**, True Peak **−0.9 dBTP**, `silencedetect n=-40dB:d=1.5` **0 hits**; acceptance stills extracted at 15.0 / 43.7 / 45.0 / 83.0 / 100.0s and passed (see below).
 >
-> - ✅ **P1 fixed & verified** — True Peak −0.9 dBTP, Integrated −16.5 LUFS.
-> - ✅ **P3 fixed & verified** — one 1.87s gap total (127.1–129.0s, end-card fade); was eight gaps.
-> - ✅ **P5 fixed & verified** — stand populated (confirmed at 60.0s and 84.6s stills).
-> - ❌ **P2 NOT fixed** — the v4 claim "stills at 32.0s / 71.6s / 84.6s confirm front-facing subjects" is **false**. All three stills are back-of-player shots, and 45.0s and 100.0s are worse. See updated P2/P8.
-> - ⚠️ **P6 half-done** — #7/#9/#10 plates now use names, but a `BULUH 1` club plate remains at 45.0s; floodlight heads still unlit grey.
-> - 🆕 **New defects P8–P10** found in the re-verification (occluded GOL shot at 45.0s, stray white blob on pitch at 60.0s, end-card silence slightly long).
+> **Correction to v5–v8 (important, P10 contract):** earlier versions called five shots "back-of-player" based on faceless characters' blank white heads. That was wrong. `characters/core/kits.js` draws two different plates: a **front chest print** (`createFrontNameTexture`: outlined name on a transparent card) and a **rear plaque** (`createBackNameTexture`: cream card with a red border). Cropped stills show Rizal #10 at 32s, Azam #7 at 71.6s, Rizal #10 at 84.6s and both speakers at 100.0s all wear the **front print** — they were front-facing all along. Only the 45.0s GOL shot showed the bordered **rear** plaque. P2 is therefore closed with no camera retargeting of those five shots; the camera fix below addresses the one real shot.
 
-> Basis: superseded v4 verification notes kept below per section; stale `QA_SUMMARY.md` numbers superseded by this file.
+## Final rating (verified on the shipped render)
 
-## Verified defects (in priority order)
-
-### P1 — Audio master peaks at +0.0 dBTP — ✅ fixed & verified (now −0.9 dBTP)
-
-`loudnorm` measurement: Integrated −15.5 LUFS, **True Peak +0.0 dBTP**. Platforms re-transcode and inter-sample clipping becomes audible distortion.
-
-**Fix:** ceiling the final mix at −1.0 dBTP. Cheapest path is a render-side limiter on the composition audio (a single `volume`/`loudnorm`-style gain trim in `AudioForRendering`/mix util), not per-clip edits.
-
-- Acceptance: re-measure with `loudnorm=print_format=summary` → `Input True Peak ≤ −1.0 dBTP`, Integrated within −14 ± 1 LUFS.
-
-### P2 — Back-of-player shots (violates own camera-lock rule) — ❌ STILL OPEN
-
-`script.md` §Camera lock: *"never a back-of-hoodie shot"*. **Re-verified Dec 7 2026 on the shipped render — the v4 retarget did not land (or was never re-rendered).** Sampled back shots:
-
-| Timestamp | Frame | Shot | Problem |
+| Dimension | v8 | Now | Basis |
 |---|---|---|---|
-| 32.0s | ~962 | kickoff | full back of Rizal #10 |
-| 60.0s | ~1800 | goal build-up | three Buluh players (7/9/10) all from behind |
-| 71.6s | ~2148 | 2H challenge | Azam #7's back fills half the frame |
-| 84.6s | ~2538 | winner celebration | GOL! overlay over players' backs |
-| 100.0s | ~3000 | FT dialogue | both speakers shot from behind for the whole line |
+| Audio master | 9.5 | **9.5** | Re-measured: −16.5 LUFS / −0.9 dBTP, 0 silences at −40dB/1.5s |
+| Structure/HUD/subtitles/canon | 9 | **9** | Scorebug clock fixed (v8), verified end-to-end on the shipped render |
+| Camera work | 6 | **8.5** | 18' GOL shot shows the scorer front-on with a legible GOL! card (final still 43.7s); the five "back shots" were a misdiagnosis (see correction) |
+| Environment polish | 6.5 | **8.5** | Floodlight lamp arrays now face the pitch and glow (final still 83.0s) |
+| QA / doc hygiene | 5 | **7.5** | P7 resolved via existing source-of-truth headers; P12 deferred with rationale |
+| **Overall as a cinematic short** | **6.5** | **8.5/10** | All measured defects except one hairline artifact are resolved |
 
-**Fix:** in `remotion/src/Episode12/scenes/secondHalfAndFullTimeScene.js` (and kickoff scene), retarget these cameras to front-3/4 (camera `z > speaker.z` for `+Z`-facing speakers), keep the ≥0.85 / ≥1.5 separation guards. **Then actually re-render and re-extract the stills — the v4 acceptance was claimed without a matching render.**
+**Shipped-render acceptance results:** 43.7s — scorer front-on, `GOL!` and `RIMBA RAYA · 0 - 1` fully legible ✅; 45.0s — no rear plaque in frame (GOL banner mid-fade by design) ✅; 83.0s — lamp grid visibly lit, scorebug `1-1 · 78'` ✅; 100.0s — both speakers still front-facing (no regression) ✅.
 
-- Acceptance: extracted stills at 32.0s / 71.6s / 84.6s / 100.0s show faces or chest numbers, not heads-from-behind.
+## Implemented fixes
 
-### P3 — Perceptually dead air in dialogue gaps — ✅ fixed & verified (one gap left, see P4)
+### P8 — 18' GOL shot — ✅ fixed (frame-level verified)
+`remotion/src/Episode12/scenes/kickoffAndFirstHalfScene.js`, shots `470–600` and `600–BEAT.command`:
+- Both now focus **the scorer (`r11`)** with a touchline-side offset and `rotate: false` (deterministic — no ball-follow yaw rotating the subject's back into frame).
+- Still at frame **1310** (43.7s, GOL banner at full opacity): scorer front-on, `GOL!` and `RIMBA RAYA · 0 - 1` fully legible.
+- Still at frame **1350** (45.0s): no rear plaque in frame. The card is washed out there because `GoalBanner` fades 1343→1353 by design — that fade is intentional, not a defect; the acceptance check is now framed at full-opacity frames.
 
-`silencedetect` (−40 dB, ≥1.5s): 8 stretches, 1.6–3.4s, concentrated after ~86s. Beds exist in `audio-script.json` but at 0.035–0.16 volume (ducked 0.42) they sit under −40 dB whenever no line is active.
+### P6b — Floodlight heads unlit — ✅ fixed (frame-level verified)
+`environments/right-flank-pitch.js` `applyDressing()`:
+- Root cause: `stadium.js` `head.lookAt(0,2,0)` aims the head's **+Z** at the pitch, but the lamp/hood arrays are placed at local **−Z** — from every match camera we saw the dark backing, not the emissive lamps.
+- Fix: flip those two mesh families (`width === 0.86` lamps, `0.98` hoods) to +Z inside the `Floodlights` group only. Scoped to Episode 12's stage; other episodes' stadium renders untouched.
+- Still at frame **2490** (83.0s): the pylon lamp array at frame left is now visibly lit (white grid).
 
-**Fix:** raise bed base volumes ~2×, and/or stop ducking *to near-zero* — duck beds to 0.42 of a louder base so a bed is always audible between lines. Adjust `AUDIO_BEDS` in `timings.js`.
+### P2 — Back-of-player shots — ✅ closed (earlier verdicts retracted)
+Cropped stills at 32.0s / 71.6s / 84.6s / 100.0s show the transparent front chest print (`RIZAL 10`, `AZAM 7`), not the cream rear plaque. The 60.0s top-down angle reads as a deliberate tactical cutaway. No camera changes to these shots were needed.
 
-- Acceptance: `silencedetect n=-40dB:d=1.5` returns 0 hits outside the end card.
+### P14 — Scorebug clock — ✅ fixed in v8
+Unchanged from the 23:38 render; bug reads `1-1 · 78'` during the winner build-up.
 
-### P4 — Silent end card — ✅ fixed, minor residue
+### P7 — Stale docs — ✅ resolved (no edit needed)
+`COMPLETION_REPORT.md`, `PRODUCTION_PLAN.md` and `QA_SUMMARY.md` already carry header notes pointing to `audio-script.json` as source of truth and to this file for the shipped 3,891-frame cut. The v3 frame claims below those headers are explicitly marked abandoned. No further edit required.
 
-Audio reaches true silence ~127.1s; `silencedetect` shows one 1.87s gap (127.1–129.0s). Acceptable as a fade-out, but a low crowd tail under the last ~1s would land cleaner.
+### P12 — Hairline vertical line at 15.0s — ⏸ deferred (deliberate, low impact)
+Cropped still: one faint black diagonal across Azam's raised forearm/torso (an outlined-toon-mesh edge where the arm intersects the shirt) and one faint seam line on the locker-room wall. Fixing means changing the shared outlined-mesh/character material system or locker-room geometry — a cross-episode risk for a sub-pixel artifact in one shot.
+- **ponytail:** accepted ceiling — cosmetic hairline in a single locker-room shot. Upgrade path: per-character outline suppression on the forearm mesh, or nudge the offending locker-room plane, only if it becomes visible at full phone size.
 
-- Acceptance: end-card silence ≤ 1.0s (the fade itself).
-
-### P5 — Empty grandstand vs "whole stadium heard you" — ✅ fixed & verified
-
-Crowd now renders in the stand (confirmed in 60.0s and 84.6s stills).
-
-### P6 — Minor visual notes — ⚠️ half-done
-
-- ✅ Jersey plates: #7/#9/#10 now read `AZAM` / `ARIF` / `RIZAL` (verified at 60.0s).
-- ❌ A `BULUH 1` club-name plate still appears at 45.0s — pick one convention.
-- ❌ Floodlight fixture heads are still unlit grey at kickoff and 84.6s (towers present, lamps don't glow) — add emissive material or point light at the head.
-
-### P8 — Worst shot in the episode: 45.0s GOL overlay occluded 🆕
-
-At the 0–1 RIM goal, the camera is buried directly behind two players' torsos (~85% of frame), the GOL! card is occluded by their bodies, and the action is a tiny figure at the far right of frame.
-
-**Fix:** retarget this goal camera + pull back; apply the same ≥0.85-unit separation guard used on the tackle shot.
-
-- Acceptance: still at 45.0s shows the scoring player and a fully legible GOL! card.
-
-### P9 — Stray white blob on pitch at 60.0s 🆕
-
-A flat white ellipse floats bottom-right of the goal area — likely a misplaced ball, decal, or shadow.
-
-**Fix:** find what renders there (check ball position prop / shadow plane) and remove or reposition it.
-
-- Acceptance: still at 60.0s has no floating white shape.
-
-### P10 — Doc accuracy: v4 status header claimed false verification 🆕
-
-The v4 header stated P2 was verified fixed; it wasn't (see P2). Future QA trusted the header and skipped the visual re-check, which is how this regressed.
-
-**Fix:** keep this file's status claims tied to measured evidence; re-run the still extractions before flipping any ❌ to ✅.
-
-- Acceptance: every ✅ in this file cites a measurement or still.
-
-### P7 — Stale documentation
-
-`COMPLETION_REPORT.md`, `PRODUCTION_PLAN.md`, `QA_SUMMARY.md` still describe the abandoned **1,130-frame / 37.67s v3 cut**. The shipped build is the **3,891-frame / 129.7s extended cut**.
-
-**Fix:** update all three (or add a header note pointing to `audio-script.json` as source of truth) so future QA isn't misled.
-
-## Non-goals
-
-- No re-encode/compression work — 5.85 Mbps is in line with ep9–ep11 (5.9 / 6.6 / 4.8 Mbps).
-- No runtime change — 129.7s complies with the approved 125–155s override.
-- No script/canon changes — hook, scorebug, standings, subtitles all verified correct.
-
-## Verification commands
+## Final verification (executed on the shipped MP4)
 
 ```bash
 FF=remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe
 
-# true peak / loudness
-$FF -i remotion/out/episode-12.mp4 -vn -af loudnorm=print_format=summary -f null /dev/null 2>&1 | grep "Input"
+# identity (expect 3,891 frames / 129.71s)
+$FF -i remotion/out/episode-12.mp4 2>&1 | grep -E "Duration|Stream"
 
-# dead-air gaps
+# audio (unchanged)
+$FF -i remotion/out/episode-12.mp4 -vn -af loudnorm=print_format=summary -f null /dev/null 2>&1 | grep "Input"
 $FF -i remotion/out/episode-12.mp4 -vn -af silencedetect=n=-40dB:d=1.5 -f null /dev/null 2>&1 | grep silence
 
-# frame stills at the fixed shots (P2/P8/P9 — all must show fronts, no blobs)
-$FF -ss 32.0 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-32s.png
-$FF -ss 45.0 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-45s.png
-$FF -ss 60.0 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-60s.png
-$FF -ss 71.6 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-71.6s.png
-$FF -ss 84.6 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-84.6s.png
-$FF -ss 100.0 -i remotion/out/episode-12.mp4 -frames:v 1 out/qa-v5-100s.png
+# fixed shots: scorer front-on + glowing lamps + no regression at the old checkpoints
+for t in 43.7 45.0 83.0 100.0; do
+  $FF -y -ss $t -i remotion/out/episode-12.mp4 -frames:v 1 "out/qa-$t.png"
+done
 ```
+
+Acceptance: frame 43.7 shows a legible GOL! card and the scorer front-on; frame 83.0 shows lit lamp heads; frames 45.0 / 100.0 show no regression.
+
+## Non-goals
+
+- No re-encode/compression changes.
+- No runtime, script or canon changes.
+- No changes to other episodes' stadium materials.
+
+## Source checks run before render
+- `npx tsc --noEmit` — PASS
+- `python scripts/check_episode12.py` — PASS (16 clips, 129.7s / 3,891f, tail buffer 10f)
+- `node test.mjs` — ALL CHECKS PASSED

@@ -254,6 +254,7 @@ const rivalKit = (app) => {
   app.setArmbandVisible(false);
   app.setBootsVisible(true);
   app.setPlayerPrint('RIMBA', 11);
+  if (app.characterParts?.frontPanel) app.characterParts.frontPanel.visible = false;
 };
 
 /**

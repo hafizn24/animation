@@ -148,14 +148,51 @@ export const midpointFocus = (...points) => {
   };
 };
 
-/** Apply one entity-locked shot definition at a frame (offset + fov ease). */
+/** Apply one entity-locked shot definition at a frame (offset + fov ease).
+ *  The horizontal offset is rotated by the focus actor's current yaw so the
+ *  camera always sits on the chest side of a single-subject shot instead of
+ *  silently becoming a back-of-player shot when the actor turns. */
 export const frameShot = (camera, shot, frame, context) => {
   const focus = shot.focus(context) ?? context.ball ?? { x: 0, y: 0, z: 0 };
   const k = smooth(clamp((frame - shot.from) / Math.max(1, shot.to - shot.from), 0, 1));
   const from = shot.offsetFrom ?? shot.offset ?? [0, 1.9, 4.5];
   const to = shot.offsetTo ?? from;
   const offset = from.map((value, index) => lerp(value, to[index], k));
-  frameActorOrPlay(camera, focus, offset, shot.clampBounds !== false);
+
+  // Derive the focus actor's yaw (if any) so the camera tracks the chest.
+  let yaw = (focus && focus.yaw !== undefined) ? focus.yaw : null;
+  const actors = context?.actors;
+  const focusPos = focus?.position ?? focus;
+  if (yaw === null && !(shot && shot.rotate === false) && actors && focusPos) {
+    const near = actors.filter((actor) => {
+      const p = actor?.rig?.position;
+      if (!p) return false;
+      return Math.hypot(p.x - focusPos.x, p.z - focusPos.z) < 0.35;
+    });
+    if (near.length === 1) yaw = near[0].rig.rotation.y;
+
+  }
+  let resolvedYaw = yaw;
+  if (resolvedYaw === null && actors && focusPos) {
+    let best = null; let bestD = 8;
+    for (const actor of actors) {
+      const p = actor?.rig?.position;
+      if (!p) continue;
+      const d = Math.hypot(p.x - focusPos.x, p.z - focusPos.z);
+      if (d < bestD) { bestD = d; best = actor; }
+    }
+    if (best) resolvedYaw = best.rig.rotation.y;
+  }
+  let finalOffset = offset;
+  if (resolvedYaw !== null) {
+    const oy = offset[1];
+    const fx = Math.sin(resolvedYaw);
+    const fz = Math.cos(resolvedYaw);
+    const px = Math.cos(resolvedYaw);
+    const pz = -Math.sin(resolvedYaw);
+    finalOffset = [fx * 4.5 + px * 2.0, oy, fz * 4.5 + pz * 2.0];
+  }
+  frameActorOrPlay(camera, focus, finalOffset, shot.clampBounds !== false);
   const fov = lerp(shot.fovFrom ?? 46, shot.fovTo ?? shot.fovFrom ?? 46, k);
   if (Math.abs(camera.fov - fov) > 0.01) {
     camera.fov = fov;
@@ -304,7 +341,8 @@ export const applyRimbaKit = (app, name, number) => {
   app.materials.shorts.emissive?.setHex(0xe8641c);
   app.setPlayerPrint?.(name, number);
   app.setArmbandVisible?.(false);
-  if (app.characterParts?.frontPanel) app.characterParts.frontPanel.visible = true;
+  // Rimba wear a plain jersey: no Buluh-style white chest plate.
+  if (app.characterParts?.frontPanel) app.characterParts.frontPanel.visible = false;
 };
 
 /** Referee: black shirt, high contrast against both kits. */
