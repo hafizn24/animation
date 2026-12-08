@@ -111,6 +111,8 @@ export class CoachApp {
     this.group = new THREE.Group();
     this.group.name = 'Coach';
     this.group.userData.kind = 'coach';
+    // Same metre-scale correction as the other rigs: ~1.7 m, a little broader.
+    this.group.scale.set(1.05, 0.92, 1.05);
     this.parts = {};
     this.pose = 'idle';
     this._m = {
@@ -133,67 +135,68 @@ export class CoachApp {
     this.parts.root = root;
 
     const hips = joint(root, 0, HIP_Y, 0);
-    outlined(new THREE.CylinderGeometry(0.175, 0.160, 0.17, 14), m.tracksuit, hips, o, 0, 0.01, 0);
+    outlined(new THREE.BoxGeometry(0.34, 0.17, 0.23), m.tracksuit, hips, o, 0, 0.01, 0);
     this.parts.hips = hips;
 
     const torso = joint(hips, 0, 0.07, 0);
     this.parts.torso = torso;
-    outlined(new THREE.CylinderGeometry(0.210, 0.188, 0.44, 16), m.tracksuit, torso, o, 0, 0.22, 0);
-    put(new THREE.CylinderGeometry(0.195, 0.195, 0.06, 16), m.rib, torso, 0, 0.02, 0);
-    put(new THREE.CylinderGeometry(0.090, 0.090, 0.055, 14), m.polo, torso, 0, 0.445, 0);
-    put(new THREE.BoxGeometry(0.014, 0.36, 0.012), m.rib, torso, 0, 0.22, 0.195);
-    put(new THREE.BoxGeometry(0.18, 0.10, 0.02), m.polo, torso, 0, 0.36, 0.192);
+    const TW = 0.42, TH = 0.44, TD = 0.24;
+    outlined(new THREE.BoxGeometry(TW, TH, TD), m.tracksuit, torso, o, 0, 0.22, 0);
+    put(new THREE.BoxGeometry(TW + 0.012, 0.06, TD + 0.012), m.rib, torso, 0, 0.02, 0);
+    put(new THREE.BoxGeometry(0.18, 0.055, 0.16), m.polo, torso, 0, 0.445, 0);
+    put(new THREE.BoxGeometry(0.014, 0.36, 0.012), m.rib, torso, 0, 0.22, TD / 2 + 0.006);
+    put(new THREE.BoxGeometry(0.18, 0.10, 0.02), m.polo, torso, 0, 0.36, TD / 2 + 0.004);
 
     // Whistle lanyard: the coach's signature prop.
     put(new THREE.TorusGeometry(0.095, 0.009, 6, 22), m.whistle, torso, 0, 0.44, 0.03).rotation.x = Math.PI / 2;
-    put(new THREE.BoxGeometry(0.012, 0.15, 0.008), m.whistle, torso, 0.048, 0.365, 0.185).rotation.z = -0.08;
-    put(new THREE.BoxGeometry(0.012, 0.15, 0.008), m.whistle, torso, -0.048, 0.365, 0.185).rotation.z = 0.08;
-    put(new THREE.BoxGeometry(0.075, 0.055, 0.05), m.whistle, torso, 0.052, 0.285, 0.192);
-    put(new THREE.CylinderGeometry(0.017, 0.017, 0.055, 8), m.whistle, torso, 0.052, 0.335, 0.192);
+    put(new THREE.BoxGeometry(0.012, 0.15, 0.008), m.whistle, torso, 0.048, 0.365, TD / 2 + 0.010).rotation.z = -0.08;
+    put(new THREE.BoxGeometry(0.012, 0.15, 0.008), m.whistle, torso, -0.048, 0.365, TD / 2 + 0.010).rotation.z = 0.08;
+    put(new THREE.BoxGeometry(0.075, 0.055, 0.05), m.whistle, torso, 0.052, 0.285, TD / 2 + 0.016);
+    put(new THREE.CylinderGeometry(0.017, 0.017, 0.055, 8), m.whistle, torso, 0.052, 0.335, TD / 2 + 0.016);
 
     const head = joint(torso, 0, 0.46, 0);
     this.parts.head = head;
     outlined(new THREE.CylinderGeometry(0.070, 0.080, 0.12, 12), m.skin, head, o, 0, 0.01, 0);
-    outlined(new THREE.SphereGeometry(0.210, 24, 18), m.skin, head, o, 0, 0.17, 0);
-    const hair = put(new THREE.SphereGeometry(0.216, 20, 12, 0, TAU, 0, Math.PI * 0.44), m.hair, head, 0, 0.18, 0);
+    outlined(new THREE.SphereGeometry(0.210, 32, 24), m.skin, head, o, 0, 0.17, 0);
+    const hair = put(new THREE.SphereGeometry(0.216, 32, 16, 0, TAU, 0, Math.PI * 0.44), m.hair, head, 0, 0.18, 0);
     hair.scale.set(1.01, 0.98, 1.01);
-    put(new THREE.SphereGeometry(0.216, 16, 12, Math.PI, Math.PI, 0, Math.PI * 0.60), m.hair, head, 0, 0.18, 0);
+    put(new THREE.SphereGeometry(0.216, 24, 16, Math.PI, Math.PI, 0, Math.PI * 0.60), m.hair, head, 0, 0.18, 0);
     for (const side of [-1, 1]) {
-      const temple = put(new THREE.SphereGeometry(0.040, 8, 6), m.grey, head, side * 0.195, 0.175, -0.01);
+      const temple = put(new THREE.SphereGeometry(0.040, 10, 8), m.grey, head, side * 0.195, 0.175, -0.01);
       temple.scale.set(0.55, 1.2, 0.9);
     }
 
     for (const side of [-1, 1]) {
-      const arm = joint(torso, side * 0.215, 0.40, 0);
+      const arm = joint(torso, side * 0.235, 0.40, 0);
       this.parts[side < 0 ? 'leftArm' : 'rightArm'] = arm;
-      outlined(new THREE.CylinderGeometry(0.064, 0.054, 0.28, 12), m.tracksuit, arm, o, 0, -0.14, 0);
-      put(new THREE.BoxGeometry(0.014, 0.25, 0.045), m.stripe, arm, side * 0.058, -0.14, 0);
-      put(new THREE.CylinderGeometry(0.064, 0.064, 0.05, 12), m.rib, arm, 0, -0.275, 0);
+      outlined(new THREE.BoxGeometry(0.14, 0.28, 0.14), m.tracksuit, arm, o, 0, -0.14, 0);
+      put(new THREE.BoxGeometry(0.014, 0.25, 0.05), m.stripe, arm, side * 0.073, -0.14, 0);
+      put(new THREE.BoxGeometry(0.15, 0.05, 0.15), m.rib, arm, 0, -0.275, 0);
 
       const forearm = joint(arm, 0, -0.28, 0);
       this.parts[side < 0 ? 'leftForearm' : 'rightForearm'] = forearm;
-      outlined(new THREE.CylinderGeometry(0.054, 0.047, 0.26, 12), m.tracksuit, forearm, o, 0, -0.13, 0);
-      put(new THREE.BoxGeometry(0.012, 0.23, 0.04), m.stripe, forearm, side * 0.050, -0.13, 0);
-      put(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 12), m.rib, forearm, 0, -0.255, 0);
-      put(new THREE.SphereGeometry(0.054, 12, 10), m.skin, forearm, 0, -0.285, 0.005);
+      outlined(new THREE.BoxGeometry(0.125, 0.26, 0.125), m.tracksuit, forearm, o, 0, -0.13, 0);
+      put(new THREE.BoxGeometry(0.012, 0.23, 0.045), m.stripe, forearm, side * 0.068, -0.13, 0);
+      put(new THREE.BoxGeometry(0.135, 0.04, 0.135), m.rib, forearm, 0, -0.255, 0);
+      put(new THREE.BoxGeometry(0.115, 0.10, 0.115), m.skin, forearm, 0, -0.31, 0);
     }
 
     for (const side of [-1, 1]) {
-      const leg = joint(hips, side * 0.086, 0, 0);
+      const leg = joint(hips, side * 0.09, 0, 0);
       this.parts[side < 0 ? 'leftLeg' : 'rightLeg'] = leg;
-      outlined(new THREE.CylinderGeometry(0.080, 0.068, 0.40, 12), m.tracksuit, leg, o, 0, -0.20, 0);
-      put(new THREE.BoxGeometry(0.014, 0.37, 0.05), m.stripe, leg, side * 0.072, -0.20, 0);
-      put(new THREE.CylinderGeometry(0.070, 0.070, 0.045, 12), m.rib, leg, 0, -0.385, 0);
+      outlined(new THREE.BoxGeometry(0.16, 0.40, 0.16), m.tracksuit, leg, o, 0, -0.20, 0);
+      put(new THREE.BoxGeometry(0.014, 0.37, 0.05), m.stripe, leg, side * 0.083, -0.20, 0);
+      put(new THREE.BoxGeometry(0.17, 0.045, 0.17), m.rib, leg, 0, -0.385, 0);
 
       const shin = joint(leg, 0, -THIGH, 0);
       this.parts[side < 0 ? 'leftShin' : 'rightShin'] = shin;
-      outlined(new THREE.CylinderGeometry(0.068, 0.057, 0.40, 12), m.tracksuit, shin, o, 0, -0.20, 0);
-      put(new THREE.BoxGeometry(0.012, 0.37, 0.045), m.stripe, shin, side * 0.062, -0.20, 0);
-      put(new THREE.CylinderGeometry(0.060, 0.060, 0.04, 12), m.rib, shin, 0, -0.385, 0);
+      outlined(new THREE.BoxGeometry(0.15, 0.40, 0.15), m.tracksuit, shin, o, 0, -0.20, 0);
+      put(new THREE.BoxGeometry(0.012, 0.37, 0.045), m.stripe, shin, side * 0.078, -0.20, 0);
+      put(new THREE.BoxGeometry(0.16, 0.04, 0.16), m.rib, shin, 0, -0.385, 0);
 
       const foot = joint(shin, 0, -SHIN, 0);
       this.parts[side < 0 ? 'leftFoot' : 'rightFoot'] = foot;
-      put(new THREE.BoxGeometry(0.16, 0.075, 0.27), m.shoes, foot, 0, -0.047, 0.055);
+      put(new THREE.BoxGeometry(0.16, 0.09, 0.27), m.shoes, foot, 0, -0.045, 0.055);
       put(new THREE.BoxGeometry(0.17, 0.03, 0.29), m.sole, foot, 0, -0.105, 0.055);
     }
   }

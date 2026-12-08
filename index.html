@@ -241,7 +241,7 @@ scene.add(studio);
 
 // ------------------------------------------------------------------- camera
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
-const orbit = { yaw: 0.35, pitch: 0.16, radius: 5, target: new THREE.Vector3(0, 1.0, 0), fov: 45 };
+const orbit = { yaw: 0.35, pitch: 0.16, radius: 5, target: new THREE.Vector3(0, 0.95, 0), fov: 45 };
 
 function applyCam() {
   const sph = new THREE.Spherical(orbit.radius, Math.PI / 2 - orbit.pitch, orbit.yaw);
@@ -268,7 +268,7 @@ function setShot(index) {
   applyShot(def);
   $('shot').value = String(index);
 }
-applyShot({ position: [3.4, 1.9, 4.2], target: [0, 1.05, 0], fov: 36 });
+applyShot({ position: [3.2, 1.8, 4.0], target: [0, 0.95, 0], fov: 36 });
 
 let dragging = false, moved = false, lastX = 0, lastY = 0;
 dom.addEventListener('pointerdown', (e) => {
@@ -459,7 +459,7 @@ function loadChar(key) {
   const app = CHARS[key].make(number);
   world.add(app.group);
   state.solo = { id: 0, charKey: key, number, app, clip: 'idle', offset: 0, fade: null };
-  applyShot({ position: [3.4, 1.9, 4.2], target: [0, 1.05, 0], fov: 36 });
+  applyShot({ position: [3.2, 1.8, 4.0], target: [0, 0.95, 0], fov: 36 });
   buildClipOptions();
   buildPoseOptions();
   refreshUI();

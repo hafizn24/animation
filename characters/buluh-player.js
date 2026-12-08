@@ -24,7 +24,7 @@ function put(geometry, material, parent, x = 0, y = 0, z = 0) {
 function outlined(geometry, material, parent, outline, x = 0, y = 0, z = 0) {
   const m = put(geometry, material, parent, x, y, z);
   const shell = new THREE.Mesh(geometry, outline);
-  shell.scale.setScalar(1.055);
+  shell.scale.setScalar(1.02);
   m.add(shell);
   return m;
 }
@@ -152,6 +152,8 @@ export class BuluhPlayerApp {
     this.group.name = 'BuluhPlayer';
     this.group.userData.kind = 'player';
     this.group.userData.number = number;
+    // Metre-scale correction shared by all three rigs: ~1.7 m and stockier.
+    this.group.scale.set(1.05, 0.92, 1.05);
     this.number = number;
     this.parts = {};
     this.pose = 'idle';
@@ -175,32 +177,28 @@ export class BuluhPlayerApp {
     this.parts.root = root;
 
     const hips = joint(root, 0, HIP_Y, 0);
-    outlined(new THREE.CylinderGeometry(0.170, 0.155, 0.17, 14), m.shorts, hips, o, 0, 0.01, 0);
+    outlined(new THREE.BoxGeometry(0.34, 0.17, 0.22), m.shorts, hips, o, 0, 0.01, 0);
     this.parts.hips = hips;
 
     const torso = joint(hips, 0, 0.07, 0);
     this.parts.torso = torso;
 
-    // Twelve jersey sectors give true vertical stripes rather than flat decals.
-    const R_TOP = 0.196, R_BOT = 0.174, H = 0.44, STRIPES = 12;
-    for (let i = 0; i < STRIPES; i++) {
-      const sector = new THREE.CylinderGeometry(
-        R_TOP, R_BOT, H, 2, 1, false, (i / STRIPES) * TAU, TAU / STRIPES,
-      );
-      put(sector, i % 2 === 0 ? m.jersey : m.stripe, torso, 0, 0.22, 0);
+    // Boxy Roblox-style torso with geometric vertical stripes.
+    const TW = 0.40, TH = 0.44, TD = 0.22, STRIPES = 12;
+    outlined(new THREE.BoxGeometry(TW, TH, TD), m.jersey, torso, o, 0, 0.22, 0);
+    for (let i = 1; i < STRIPES; i += 2) {
+      const x = -TW / 2 + (i + 0.5) * (TW / STRIPES);
+      put(new THREE.BoxGeometry(TW / STRIPES, TH - 0.012, TD + 0.012), m.stripe, torso, x, 0.22, 0);
     }
-    const hull = new THREE.Mesh(new THREE.CylinderGeometry(R_TOP * 1.03, R_BOT * 1.03, H, 18), o);
-    hull.position.set(0, 0.22, 0);
-    torso.add(hull);
-    put(new THREE.CylinderGeometry(0.180, 0.180, 0.055, 16), m.jersey, torso, 0, 0.02, 0);
+    put(new THREE.BoxGeometry(TW + 0.01, 0.055, TD + 0.01), m.jersey, torso, 0, 0.02, 0);
     put(new THREE.TorusGeometry(0.085, 0.024, 8, 18), m.stripe, torso, 0, 0.455, 0).rotation.x = Math.PI / 2;
 
     // Club crest and squad number, built geometrically.
-    put(new THREE.BoxGeometry(0.08, 0.095, 0.012), m.crest, torso, -0.10, 0.33, 0.188);
-    put(new THREE.BoxGeometry(0.06, 0.014, 0.014), m.stripe, torso, -0.10, 0.355, 0.190);
+    put(new THREE.BoxGeometry(0.08, 0.095, 0.012), m.crest, torso, -0.10, 0.33, TD / 2 + 0.008);
+    put(new THREE.BoxGeometry(0.06, 0.014, 0.014), m.stripe, torso, -0.10, 0.355, TD / 2 + 0.009);
     // Turn the back number to face -Z and read correctly from behind.
     const digits = new THREE.Group();
-    digits.position.set(0, 0.26, -0.208);
+    digits.position.set(0, 0.26, -TD / 2 - 0.010);
     digits.rotation.y = Math.PI;
     torso.add(digits);
     drawNumber(digits, number, m.ink, 0, 0, 0, 0.24);
@@ -209,46 +207,48 @@ export class BuluhPlayerApp {
     const head = joint(torso, 0, 0.46, 0);
     this.parts.head = head;
     outlined(new THREE.CylinderGeometry(0.070, 0.080, 0.12, 12), m.skin, head, o, 0, 0.01, 0);
-    outlined(new THREE.SphereGeometry(0.207, 24, 18), m.skin, head, o, 0, 0.17, 0);
-    const hair = put(new THREE.SphereGeometry(0.214, 20, 12, 0, TAU, 0, Math.PI * 0.44), m.hair, head, 0, 0.18, 0);
+    outlined(new THREE.SphereGeometry(0.207, 32, 24), m.skin, head, o, 0, 0.17, 0);
+    const hair = put(new THREE.SphereGeometry(0.214, 32, 16, 0, TAU, 0, Math.PI * 0.44), m.hair, head, 0, 0.18, 0);
     hair.scale.set(1.01, 0.98, 1.01);
-    put(new THREE.SphereGeometry(0.214, 16, 12, Math.PI, Math.PI, 0, Math.PI * 0.60), m.hair, head, 0, 0.18, 0);
-    const tuft = put(new THREE.SphereGeometry(0.085, 10, 8), m.hair, head, -0.02, 0.335, 0.07);
-    tuft.scale.set(1.25, 0.55, 0.9);
+    put(new THREE.SphereGeometry(0.214, 24, 16, Math.PI, Math.PI, 0, Math.PI * 0.60), m.hair, head, 0, 0.18, 0);
+    const tuft = put(new THREE.SphereGeometry(0.085, 12, 10), m.hair, head, -0.02, 0.33, 0.075);
+    tuft.scale.set(1.25, 0.52, 0.9);
+    tuft.rotation.x = 0.16;
 
     for (const side of [-1, 1]) {
-      const arm = joint(torso, side * 0.205, 0.40, 0);
+      const arm = joint(torso, side * 0.225, 0.40, 0);
       this.parts[side < 0 ? 'leftArm' : 'rightArm'] = arm;
-      outlined(new THREE.CylinderGeometry(0.062, 0.052, 0.18, 12), m.jersey, arm, o, 0, -0.09, 0);
-      put(new THREE.CylinderGeometry(0.064, 0.064, 0.045, 12), m.stripe, arm, 0, -0.175, 0);
-      outlined(new THREE.CylinderGeometry(0.050, 0.043, 0.10, 12), m.skin, arm, o, 0, -0.23, 0);
+      // Short striped sleeve, then a blocky skin arm.
+      outlined(new THREE.BoxGeometry(0.13, 0.17, 0.13), m.jersey, arm, o, 0, -0.075, 0);
+      put(new THREE.BoxGeometry(0.14, 0.035, 0.14), m.stripe, arm, 0, -0.165, 0);
+      outlined(new THREE.BoxGeometry(0.11, 0.12, 0.11), m.skin, arm, o, 0, -0.23, 0);
 
       const forearm = joint(arm, 0, -0.28, 0);
       this.parts[side < 0 ? 'leftForearm' : 'rightForearm'] = forearm;
-      outlined(new THREE.CylinderGeometry(0.047, 0.038, 0.26, 12), m.skin, forearm, o, 0, -0.13, 0);
-      put(new THREE.SphereGeometry(0.049, 12, 10), m.skin, forearm, 0, -0.285, 0.005);
+      outlined(new THREE.BoxGeometry(0.10, 0.28, 0.10), m.skin, forearm, o, 0, -0.12, 0);
+      put(new THREE.BoxGeometry(0.115, 0.10, 0.115), m.skin, forearm, 0, -0.31, 0);
     }
 
     for (const side of [-1, 1]) {
-      const leg = joint(hips, side * 0.086, 0, 0);
+      const leg = joint(hips, side * 0.09, 0, 0);
       this.parts[side < 0 ? 'leftLeg' : 'rightLeg'] = leg;
-      outlined(new THREE.CylinderGeometry(0.073, 0.058, 0.40, 12), m.skin, leg, o, 0, -0.20, 0);
-      put(new THREE.CylinderGeometry(0.088, 0.076, 0.235, 12), m.shorts, leg, 0, -0.12, 0);
-      put(new THREE.CylinderGeometry(0.090, 0.090, 0.03, 12), m.stripe, leg, 0, -0.235, 0);
+      outlined(new THREE.BoxGeometry(0.15, 0.40, 0.15), m.skin, leg, o, 0, -0.20, 0);
+      put(new THREE.BoxGeometry(0.175, 0.24, 0.175), m.shorts, leg, 0, -0.11, 0);
+      put(new THREE.BoxGeometry(0.185, 0.03, 0.185), m.stripe, leg, 0, -0.235, 0);
 
       const shin = joint(leg, 0, -THIGH, 0);
       this.parts[side < 0 ? 'leftShin' : 'rightShin'] = shin;
-      outlined(new THREE.CylinderGeometry(0.062, 0.050, 0.40, 12), m.socks, shin, o, 0, -0.20, 0);
+      outlined(new THREE.BoxGeometry(0.14, 0.40, 0.14), m.socks, shin, o, 0, -0.20, 0);
       for (const y of [-0.14, -0.29]) {
-        put(new THREE.TorusGeometry(0.058, 0.014, 6, 16), m.hoops, shin, 0, y, 0).rotation.x = Math.PI / 2;
+        put(new THREE.BoxGeometry(0.15, 0.045, 0.15), m.hoops, shin, 0, y, 0);
       }
 
       const foot = joint(shin, 0, -SHIN, 0);
       this.parts[side < 0 ? 'leftFoot' : 'rightFoot'] = foot;
-      put(new THREE.BoxGeometry(0.15, 0.07, 0.27), m.cleats, foot, 0, -0.048, 0.06);
-      put(new THREE.BoxGeometry(0.16, 0.03, 0.28), m.sole, foot, 0, -0.105, 0.06);
+      put(new THREE.BoxGeometry(0.16, 0.09, 0.28), m.cleats, foot, 0, -0.045, 0.06);
+      put(new THREE.BoxGeometry(0.17, 0.03, 0.29), m.sole, foot, 0, -0.105, 0.06);
       for (const z of [-0.02, 0.14]) {
-        for (const sx of [-0.045, 0.045]) {
+        for (const sx of [-0.05, 0.05]) {
           put(new THREE.CylinderGeometry(0.011, 0.008, 0.02, 6), m.sole, foot, sx, -0.118, z);
         }
       }
