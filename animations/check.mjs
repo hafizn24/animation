@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import * as MOVE from './basic-movement.js';
 
-const HIP_Y = 0.92, THIGH = 0.40, SHIN = 0.40, ANKLE = 0.12;
+const { HIP_Y, THIGH, SHIN, ANKLE } = MOVE.RIG;
 const rootOffset = (pose, side) => {
   const hip = pose[side + 'Leg'][0];
   const knee = pose[side + 'Shin'][0];

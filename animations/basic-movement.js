@@ -1,7 +1,7 @@
-// Clock-free procedural clips for the Buluh FC rigs.
+// Clock-free procedural clips for the Buluh FC Roblox-style block rigs.
 //
 // A clip is a pure function of time: sample('walk', 1.4) always returns the
-// same pose table, whether it runs in the browser RAF loop or at a fixed
+// same pose table, whether it runs in the browser RAF loop or a fixed
 // Remotion frame. The returned table covers every joint, so applying it never
 // leaks channels from the previous clip.
 //
@@ -18,12 +18,11 @@ export const JOINTS = [
 
 const TAU = Math.PI * 2;
 
-// Skeleton dimensions shared by characters/*.js. Used for ground contact:
-// the lowest shoe is planted on y = 0 instead of letting the rig float.
-const HIP_Y = 0.92;
-const THIGH = 0.40;
-const SHIN = 0.40;
-const ANKLE = 0.12;
+// Roblox-scale skeleton shared by characters/*.js. Stocky by design: short
+// legs, a long torso and a big head. Used for ground contact so the lowest
+// blocky shoe is planted on y = 0 instead of letting the rig float.
+export const RIG = { HIP_Y: 0.62, THIGH: 0.27, SHIN: 0.27, ANKLE: 0.08 };
+const { HIP_Y, THIGH, SHIN, ANKLE } = RIG;
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const clamp01 = (v) => clamp(v, 0, 1);
@@ -40,17 +39,17 @@ export function restPose() {
   return pose;
 }
 
-/** Natural standing stance: arms a little away from the body, elbows soft. */
+/** Classic blocky stance: straight arms hanging just outside the torso. */
 function stance() {
   const pose = restPose();
-  pose.leftArm = [0.02, 0, -0.10];
-  pose.rightArm = [0.02, 0, 0.10];
-  pose.leftForearm = [-0.10, 0, -0.02];
-  pose.rightForearm = [-0.10, 0, 0.02];
-  pose.leftShin = [0.035, 0, 0];
-  pose.rightShin = [0.035, 0, 0];
-  pose.leftFoot = [-0.035, 0, 0];
-  pose.rightFoot = [-0.035, 0, 0];
+  pose.leftArm = [0.02, 0, -0.04];
+  pose.rightArm = [0.02, 0, 0.04];
+  pose.leftForearm = [-0.04, 0, -0.01];
+  pose.rightForearm = [-0.04, 0, 0.01];
+  pose.leftShin = [0.02, 0, 0];
+  pose.rightShin = [0.02, 0, 0];
+  pose.leftFoot = [-0.02, 0, 0];
+  pose.rightFoot = [-0.02, 0, 0];
   return pose;
 }
 
@@ -87,10 +86,10 @@ function poseIdle(t) {
   p.head = [0.015 + 0.012 * breath, 0.12 * osc(t, 1 / 9, 0.6), 0.012 * sway];
   p.torso = [-0.012 + 0.018 * breath, 0.018 * sway, 0.008 * sway];
   p.hips = [0, 0.012 * sway, 0];
-  p.leftArm = [0.02 + 0.012 * breath, 0, -0.10 - 0.01 * breath];
-  p.rightArm = [0.02 + 0.012 * breath, 0, 0.10 + 0.01 * breath];
-  p.leftForearm = [-0.10 - 0.012 * breath, 0, -0.02];
-  p.rightForearm = [-0.10 - 0.012 * breath, 0, 0.02];
+  p.leftArm = [0.02 + 0.012 * breath, 0, -0.04 - 0.008 * breath];
+  p.rightArm = [0.02 + 0.012 * breath, 0, 0.04 + 0.008 * breath];
+  p.leftForearm = [-0.04 - 0.012 * breath, 0, -0.01];
+  p.rightForearm = [-0.04 - 0.012 * breath, 0, 0.01];
   p.root[0] = 0.012 * sway;
   return plant(p);
 }
@@ -98,53 +97,54 @@ function poseIdle(t) {
 function poseWalk(t) {
   const p = stance();
   const phase = t * TAU;                  // one full stride per clip length
-  const swing = Math.sin(phase) * 0.52;   // + = left leg behind
-  const kneeL = Math.max(0, -Math.sin(phase - 0.35)) * 0.72;
-  const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.35)) * 0.72;
+  const swing = Math.sin(phase) * 0.60;   // + = left leg behind
+  const kneeL = Math.max(0, -Math.sin(phase - 0.40)) * 0.38;
+  const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.40)) * 0.38;
 
-  p.leftLeg = [swing, 0, -0.015];
-  p.rightLeg = [-swing, 0, 0.015];
+  p.leftLeg = [swing, 0, -0.012];
+  p.rightLeg = [-swing, 0, 0.012];
   p.leftShin = [kneeL, 0, 0];
   p.rightShin = [kneeR, 0, 0];
-  flatFoot(p, 'left', Math.max(0, swing) * 0.55);
-  flatFoot(p, 'right', Math.max(0, -swing) * 0.55);
+  flatFoot(p, 'left', Math.max(0, swing) * 0.35);
+  flatFoot(p, 'right', Math.max(0, -swing) * 0.35);
 
-  p.leftArm = [-swing * 0.8, 0, -0.10];
-  p.rightArm = [swing * 0.8, 0, 0.10];
-  p.leftForearm = [-0.20 - Math.max(0, swing) * 0.30, 0, -0.02];
-  p.rightForearm = [-0.20 - Math.max(0, -swing) * 0.30, 0, 0.02];
-  p.hips = [0, swing * 0.14, 0];
-  p.torso = [0.035, -swing * 0.10, 0];
+  // Blocky pendulum arms, nearly straight elbows.
+  p.leftArm = [-swing * 0.95, 0, -0.045];
+  p.rightArm = [swing * 0.95, 0, 0.045];
+  p.leftForearm = [-0.04 - Math.max(0, swing) * 0.18, 0, -0.01];
+  p.rightForearm = [-0.04 - Math.max(0, -swing) * 0.18, 0, 0.01];
+  p.hips = [0, swing * 0.12, 0];
+  p.torso = [0.025, -swing * 0.09, 0];
   p.head = [0.005, -swing * 0.05, 0.01 * Math.sin(phase)];
-  p.root[0] = Math.sin(phase) * 0.014;
+  p.root[0] = Math.sin(phase) * 0.012;
   return plant(p);
 }
 
 function poseRun(t) {
   const p = stance();
   const phase = t * TAU * 2;              // two strides per clip length
-  const swing = Math.sin(phase) * 0.82;
-  const kneeL = Math.max(0, -Math.sin(phase - 0.2)) * 1.25 + 0.15;
-  const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.2)) * 1.25 + 0.15;
+  const swing = Math.sin(phase) * 0.90;
+  const kneeL = Math.max(0, -Math.sin(phase - 0.15)) * 1.10 + 0.12;
+  const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.15)) * 1.10 + 0.12;
 
   p.leftLeg = [swing, 0, -0.02];
   p.rightLeg = [-swing, 0, 0.02];
   p.leftShin = [kneeL, 0, 0];
   p.rightShin = [kneeR, 0, 0];
-  flatFoot(p, 'left', 0.2 + Math.max(0, swing) * 0.5);
-  flatFoot(p, 'right', 0.2 + Math.max(0, -swing) * 0.5);
+  flatFoot(p, 'left', 0.15 + Math.max(0, swing) * 0.4);
+  flatFoot(p, 'right', 0.15 + Math.max(0, -swing) * 0.4);
 
-  p.leftArm = [-swing * 1.05, 0, -0.14];
-  p.rightArm = [swing * 1.05, 0, 0.14];
-  p.leftForearm = [-1.15 - Math.max(0, swing) * 0.25, 0, -0.05];
-  p.rightForearm = [-1.15 - Math.max(0, -swing) * 0.25, 0, 0.05];
-  p.torso = [0.20, -swing * 0.16, 0];
-  p.hips = [0, swing * 0.22, 0];
-  p.head = [-0.10, -swing * 0.08, 0];
-  p.root[0] = Math.sin(phase) * 0.02;
+  p.leftArm = [-swing * 1.05, 0, -0.06];
+  p.rightArm = [swing * 1.05, 0, 0.06];
+  p.leftForearm = [-1.25 - Math.max(0, swing) * 0.2, 0, -0.03];
+  p.rightForearm = [-1.25 - Math.max(0, -swing) * 0.2, 0, 0.03];
+  p.torso = [0.16, -swing * 0.14, 0];
+  p.hips = [0, swing * 0.20, 0];
+  p.head = [-0.07, -swing * 0.07, 0];
+  p.root[0] = Math.sin(phase) * 0.018;
   plant(p);
   // Flight: both feet leave the ground at the top of each stride.
-  p.root[1] += Math.max(0, Math.sin(phase * 2)) * 0.045;
+  p.root[1] += Math.max(0, Math.sin(phase * 2)) * 0.04;
   return p;
 }
 
@@ -154,10 +154,10 @@ function poseTalk(t) {
   const gesture = Math.sin(beat * 2);
   const turn = Math.sin(beat);
 
-  p.rightArm = [-0.55 + gesture * 0.16, 0, 0.12 + turn * 0.04];
-  p.rightForearm = [-1.15 + Math.sin(beat * 2 + 0.7) * 0.38, 0, 0.10];
-  p.leftArm = [0.04, 0, -0.12];
-  p.leftForearm = [-0.18, 0, -0.04];
+  p.rightArm = [-0.55 + gesture * 0.16, 0, 0.06 + turn * 0.03];
+  p.rightForearm = [-1.15 + Math.sin(beat * 2 + 0.7) * 0.38, 0, 0.08];
+  p.leftArm = [0.04, 0, -0.05];
+  p.leftForearm = [-0.10, 0, -0.02];
   p.torso = [0.01, 0.06 * turn, 0.01 * turn];
   p.head = [0.02 + 0.03 * gesture, 0.10 * turn + 0.03, -0.015 * turn];
   p.hips = [0, 0.02 * turn, 0];
@@ -168,10 +168,10 @@ function poseTalk(t) {
 function poseListen(t) {
   const p = stance();
   const beat = t * TAU / 4.5;
-  p.leftArm = [-0.28, 0, 0.28];
-  p.rightArm = [-0.28, 0, -0.28];
-  p.leftForearm = [-1.20, 0, 0.48];
-  p.rightForearm = [-1.20, 0, -0.48];
+  p.leftArm = [-0.28, 0, 0.22];
+  p.rightArm = [-0.28, 0, -0.22];
+  p.leftForearm = [-1.20, 0, 0.42];
+  p.rightForearm = [-1.20, 0, -0.42];
   p.torso = [0.015, 0, 0];
   p.head = [0.05 + 0.07 * Math.max(0, Math.sin(beat * 3)), 0.05 * Math.sin(beat), 0.01];
   return plant(p);
@@ -180,10 +180,10 @@ function poseListen(t) {
 function poseThink(t) {
   const p = stance();
   const beat = t * TAU / 5;
-  p.rightArm = [-0.42, 0.05, 0.16];
-  p.rightForearm = [-1.95 + 0.05 * Math.sin(beat), 0, 0.16];
-  p.leftArm = [-0.12, 0, -0.06];
-  p.leftForearm = [-0.45, 0, -0.12];
+  p.rightArm = [-0.42, 0.05, 0.12];
+  p.rightForearm = [-1.95 + 0.05 * Math.sin(beat), 0, 0.12];
+  p.leftArm = [-0.12, 0, -0.04];
+  p.leftForearm = [-0.45, 0, -0.08];
   p.head = [0.10 + 0.03 * Math.sin(beat), 0.14, -0.07];
   p.torso = [0.02, 0.03, -0.02];
   return plant(p);
@@ -210,11 +210,11 @@ function poseShake(t, opts) {
 function poseWave(t) {
   const p = stance();
   const swing = Math.sin(t * TAU / 1.8 * 2);
-  p.rightArm = [-2.45, 0, 0.38];
+  p.rightArm = [-2.45, 0, 0.30];
   p.rightForearm = [-0.30, 0, -0.18 + swing * 0.38];
   p.head = [0.01, -0.06, 0.08];
   p.torso = [0, -0.04, 0.02];
-  p.leftArm = [0.04, 0, -0.12];
+  p.leftArm = [0.04, 0, -0.05];
   return plant(p);
 }
 
@@ -223,8 +223,8 @@ function posePoint(t) {
   const pulse = Math.sin(t * TAU / 2.4);
   p.rightArm = [-1.55 + pulse * 0.04, 0.10, -0.05];
   p.rightForearm = [-0.05, 0, 0];
-  p.leftArm = [-0.06, 0, -0.10];
-  p.leftForearm = [-0.18, 0, -0.04];
+  p.leftArm = [-0.06, 0, -0.05];
+  p.leftForearm = [-0.10, 0, -0.02];
   p.torso = [0.01, 0.14 + pulse * 0.02, 0];
   p.head = [0.01, 0.16, 0.01];
   p.hips = [0, 0.05, 0];
@@ -236,8 +236,8 @@ function poseShrug(t, opts) {
   const p = stance();
   const e = envelope(t / duration);
   const up = smooth(clamp01(e));
-  p.leftArm = [-0.18, 0, -0.10 - 0.45 * up];
-  p.rightArm = [-0.18, 0, 0.10 + 0.45 * up];
+  p.leftArm = [-0.18, 0, -0.04 - 0.45 * up];
+  p.rightArm = [-0.18, 0, 0.04 + 0.45 * up];
   p.leftForearm = [-0.12 - 1.35 * up, 0, -0.20 * up];
   p.rightForearm = [-0.12 - 1.35 * up, 0, 0.20 * up];
   p.head = [0.02 * up, 0, 0.10 * up];
@@ -290,7 +290,7 @@ function poseHandshake(t, opts) {
   const pump = Math.sin((t / duration) * TAU * 2) * e;
   p.rightArm = [-0.90, 0.02, 0.06];
   p.rightForearm = [-0.62 + pump * 0.10, 0, 0.05];
-  p.leftArm = [0.02, 0, -0.10];
+  p.leftArm = [0.02, 0, -0.04];
   p.head = [0.05 + pump * 0.03, -0.02, 0];
   p.torso = [0.04 + pump * 0.01, -0.03, 0];
   return plant(p);
@@ -313,8 +313,8 @@ function poseKick(t, opts) {
   p.rightLeg = [hip, 0, 0.02];
   p.rightShin = [Math.max(0, knee), 0, 0];
   p.rightFoot = [-(hip + Math.max(0, knee)) + 0.25 * strike, 0, 0];
-  p.leftArm = [-0.35 - 0.45 * strike, 0, -0.30];
-  p.rightArm = [0.25 + 0.45 * strike, 0, 0.30];
+  p.leftArm = [-0.35 - 0.45 * strike, 0, -0.24];
+  p.rightArm = [0.25 + 0.45 * strike, 0, 0.24];
   p.torso = [0.10 * back - 0.10 * strike + 0.08 * settle, -0.18 * strike, 0];
   p.hips = [0, 0.10 * strike, 0];
   p.head = [0.03, 0.10 * strike, 0];
@@ -339,8 +339,8 @@ function posePass(t, opts) {
   p.rightShin = [Math.max(0, knee), 0, 0];
   flatFoot(p, 'right', 0.15 * strike);
   p.rightFoot[1] = 0.35 * strike;
-  p.leftArm = [-0.25, 0, -0.22];
-  p.rightArm = [0.15 + 0.30 * strike, 0, 0.25];
+  p.leftArm = [-0.25, 0, -0.16];
+  p.rightArm = [0.15 + 0.30 * strike, 0, 0.18];
   p.torso = [0.04, -0.30 * strike, 0];
   p.head = [0.02, 0.12 + 0.12 * strike, 0];
   plant(p, 'left');
@@ -363,8 +363,8 @@ function poseTackle(t, opts) {
   flatFoot(p, 'left', 0.12 * lunge);
   p.torso = [0.42 * lunge, 0.10 * lunge, 0];
   p.head = [-0.15 * lunge, 0.10 * lunge, 0];
-  p.leftArm = [0.40 * lunge, 0, -0.25];
-  p.rightArm = [-0.55 * lunge, 0, 0.25];
+  p.leftArm = [0.40 * lunge, 0, -0.18];
+  p.rightArm = [-0.55 * lunge, 0, 0.18];
   p.leftForearm = [-0.50 * lunge, 0, -0.05];
   p.rightForearm = [-0.35 * lunge, 0, 0.05];
   plant(p);
@@ -374,11 +374,11 @@ function poseTackle(t, opts) {
 function poseWhistle(t) {
   const p = stance();
   const pump = Math.sin(t * TAU / 2.5 * 2);
-  p.rightArm = [-1.10 + pump * 0.06, 0, 0.18];
-  p.rightForearm = [-1.50 + pump * 0.05, 0, -0.10];
+  p.rightArm = [-1.10 + pump * 0.06, 0, 0.14];
+  p.rightForearm = [-1.50 + pump * 0.05, 0, -0.08];
   p.head = [-0.04 + pump * 0.02, 0.03, -0.03];
   p.torso = [0.02, 0.02, 0];
-  p.leftArm = [0.02, 0, -0.12];
+  p.leftArm = [0.02, 0, -0.05];
   return plant(p);
 }
 

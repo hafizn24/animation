@@ -1,18 +1,16 @@
 import * as THREE from 'three';
 
-// Buluh FC's young owner — the protagonist. Human-scale toon rig with a
-// hinged upper body (waist → chest → head/arms) and real elbow/knee/ankle
-// joints so the shared clips in ../animations/basic-movement.js can act on it.
-// Faceless by design: silhouette, hair and the messenger bag carry identity.
+// Buluh FC's young owner — the protagonist. A Roblox-style block rig with a
+// soft-edged block head with no face, chunky cuboid body and a hinged upper
+// torso. The messenger bag, document and brown quiff carry his identity.
 
 const C = {
   skin: 0xf1e5d4, hair: 0x5b3a25, sweater: 0x2b3550, rib: 0x212a41,
   jeans: 0x4a6a8a, jeansDark: 0x3b5670, shoes: 0xf2f2ee, sole: 0xd8d8d2,
   leather: 0x7a4423, leatherDark: 0x4d2a13, paper: 0xf6f1e4, ink: 0x23252c,
-  outline: 0x17181c,
 };
 
-const toon = (hex) => new THREE.MeshToonMaterial({ color: hex });
+const plastic = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.72, metalness: 0 });
 const TAU = Math.PI * 2;
 
 function put(geometry, material, parent, x = 0, y = 0, z = 0) {
@@ -23,19 +21,57 @@ function put(geometry, material, parent, x = 0, y = 0, z = 0) {
   return m;
 }
 
-function outlined(geometry, material, parent, outline, x = 0, y = 0, z = 0) {
-  const m = put(geometry, material, parent, x, y, z);
-  const shell = new THREE.Mesh(geometry, outline);
-  shell.scale.setScalar(1.055);
-  m.add(shell);
-  return m;
-}
-
 function joint(parent, x, y, z) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
   parent.add(g);
   return g;
+}
+
+// Welds coincident vertices so a rounded box shades as one smooth solid.
+function weld(geometry) {
+  const src = geometry.attributes.position;
+  const order = geometry.index;
+  const count = order ? order.count : src.count;
+  const lookup = new Map();
+  const positions = [];
+  const index = [];
+  for (let i = 0; i < count; i++) {
+    const at = order ? order.getX(i) : i;
+    const x = src.getX(at), y = src.getY(at), z = src.getZ(at);
+    const key = `${Math.round(x * 1e5)},${Math.round(y * 1e5)},${Math.round(z * 1e5)}`;
+    let welded = lookup.get(key);
+    if (welded === undefined) {
+      welded = positions.length / 3;
+      lookup.set(key, welded);
+      positions.push(x, y, z);
+    }
+    index.push(welded);
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  out.setIndex(index);
+  out.computeVertexNormals();
+  geometry.dispose();
+  return out;
+}
+
+function roundedBox(w, h, d, radius = 0.03, segments = 4) {
+  const geometry = new THREE.BoxGeometry(w, h, d, segments, segments, segments);
+  const pos = geometry.attributes.position;
+  const ix = w / 2 - radius, iy = h / 2 - radius, iz = d / 2 - radius;
+  const p = new THREE.Vector3(), q = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    p.fromBufferAttribute(pos, i);
+    q.set(
+      THREE.MathUtils.clamp(p.x, -ix, ix),
+      THREE.MathUtils.clamp(p.y, -iy, iy),
+      THREE.MathUtils.clamp(p.z, -iz, iz),
+    );
+    p.sub(q).normalize().multiplyScalar(radius).add(q);
+    pos.setXYZ(i, p.x, p.y, p.z);
+  }
+  return weld(geometry);
 }
 
 const JOINTS = [
@@ -44,39 +80,39 @@ const JOINTS = [
 ];
 const ZERO = [0, 0, 0];
 
-// Skeleton dimensions shared with animations/basic-movement.js.
-const HIP_Y = 0.92, THIGH = 0.40, SHIN = 0.40, ANKLE = 0.12;
+// Roblox-scale skeleton shared with animations/basic-movement.js.
+const HIP_Y = 0.62, THIGH = 0.27, SHIN = 0.27, ANKLE = 0.08;
 
 const STANCE = {
   head: [0, 0, 0], torso: [0, 0, 0], hips: [0, 0, 0],
-  leftArm: [0.02, 0, -0.10], rightArm: [0.02, 0, 0.10],
-  leftForearm: [-0.10, 0, -0.02], rightForearm: [-0.10, 0, 0.02],
+  leftArm: [0.02, 0, -0.04], rightArm: [0.02, 0, 0.04],
+  leftForearm: [-0.04, 0, -0.01], rightForearm: [-0.04, 0, 0.01],
   leftLeg: [0, 0, 0], rightLeg: [0, 0, 0],
-  leftShin: [0.035, 0, 0], rightShin: [0.035, 0, 0],
-  leftFoot: [-0.035, 0, 0], rightFoot: [-0.035, 0, 0],
+  leftShin: [0.02, 0, 0], rightShin: [0.02, 0, 0],
+  leftFoot: [-0.02, 0, 0], rightFoot: [-0.02, 0, 0],
 };
 
 const POSES = {
   idle: STANCE,
   walk: {
     ...STANCE,
-    leftLeg: [0.45, 0, 0], rightLeg: [-0.40, 0, 0],
-    leftShin: [0.10, 0, 0], rightShin: [0.50, 0, 0],
-    leftFoot: [-0.55, 0, 0], rightFoot: [-0.10, 0, 0],
-    leftArm: [-0.35, 0, -0.10], rightArm: [0.32, 0, 0.10],
-    leftForearm: [-0.25, 0, -0.02], rightForearm: [-0.25, 0, 0.02],
-    torso: [0.04, -0.04, 0],
+    leftLeg: [0.52, 0, 0], rightLeg: [-0.48, 0, 0],
+    leftShin: [0.12, 0, 0], rightShin: [0.40, 0, 0],
+    leftFoot: [-0.56, 0, 0], rightFoot: [-0.08, 0, 0],
+    leftArm: [-0.44, 0, -0.04], rightArm: [0.42, 0, 0.04],
+    leftForearm: [-0.14, 0, -0.01], rightForearm: [-0.14, 0, 0.01],
+    torso: [0.03, -0.05, 0],
   },
   document: {
     ...STANCE,
     head: [0.18, 0.04, 0], torso: [0.02, 0.02, 0],
-    rightArm: [-0.55, 0, 0.30], rightForearm: [-0.95, 0, 0.15],
+    rightArm: [-0.55, 0, 0.18], rightForearm: [-0.95, 0, 0.10],
   },
   think: {
     ...STANCE,
     head: [0.12, 0.14, -0.08], torso: [0.02, 0.03, -0.02],
-    rightArm: [-0.42, 0.05, 0.16], rightForearm: [-1.95, 0, 0.16],
-    leftArm: [-0.12, 0, -0.06], leftForearm: [-0.45, 0, -0.12],
+    rightArm: [-0.42, 0.05, 0.12], rightForearm: [-1.95, 0, 0.12],
+    leftArm: [-0.12, 0, -0.04], leftForearm: [-0.45, 0, -0.08],
   },
   point: {
     ...STANCE,
@@ -86,12 +122,12 @@ const POSES = {
   handshake: {
     ...STANCE,
     head: [0.05, -0.02, 0], torso: [0.04, -0.03, 0],
-    rightArm: [-0.90, 0.02, 0.06], rightForearm: [-0.62, 0, 0.05],
+    rightArm: [-0.90, 0.02, 0.05], rightForearm: [-0.62, 0, 0.04],
   },
   dejected: {
     ...STANCE,
     head: [0.34, 0.04, 0.02], torso: [0.17, 0, 0],
-    leftArm: [-0.16, 0, -0.05], rightArm: [-0.16, 0, 0.05],
+    leftArm: [-0.16, 0, -0.03], rightArm: [-0.16, 0, 0.03],
     leftForearm: [-0.30, 0, -0.02], rightForearm: [-0.30, 0, 0.02],
     leftShin: [0.10, 0, 0], rightShin: [0.10, 0, 0],
     leftFoot: [-0.10, 0, 0], rightFoot: [-0.10, 0, 0],
@@ -119,18 +155,13 @@ export class YoungOwnerApp {
     this.group = new THREE.Group();
     this.group.name = 'YoungOwner';
     this.group.userData.kind = 'owner';
-    // Slightly shorter and broader than the raw rig: the scenes are built in
-    // metres, so this lands him at a believable ~1.7 m without touching the
-    // shared HIP_Y/THIGH/SHIN contract the animation library relies on.
-    this.group.scale.set(1.05, 0.92, 1.05);
     this.parts = {};
     this.pose = 'idle';
     this._m = {
-      skin: toon(C.skin), hair: toon(C.hair), sweater: toon(C.sweater), rib: toon(C.rib),
-      jeans: toon(C.jeans), jeansDark: toon(C.jeansDark), shoes: toon(C.shoes),
-      sole: toon(C.sole), leather: toon(C.leather), leatherDark: toon(C.leatherDark),
-      paper: toon(C.paper), ink: toon(C.ink),
-      outline: new THREE.MeshBasicMaterial({ color: C.outline, side: THREE.BackSide }),
+      skin: plastic(C.skin), hair: plastic(C.hair), sweater: plastic(C.sweater), rib: plastic(C.rib),
+      jeans: plastic(C.jeans), jeansDark: plastic(C.jeansDark), shoes: plastic(C.shoes),
+      sole: plastic(C.sole), leather: plastic(C.leather), leatherDark: plastic(C.leatherDark),
+      paper: plastic(C.paper), ink: plastic(C.ink),
     };
     this._build();
     this.setPose('idle');
@@ -138,7 +169,7 @@ export class YoungOwnerApp {
   }
 
   _build() {
-    const m = this._m, g = this.group, o = m.outline;
+    const m = this._m, g = this.group;
 
     const root = new THREE.Group();
     root.name = 'root';
@@ -146,71 +177,73 @@ export class YoungOwnerApp {
     this.parts.root = root;
 
     const hips = joint(root, 0, HIP_Y, 0);
-    outlined(new THREE.BoxGeometry(0.32, 0.17, 0.22), m.jeans, hips, o, 0, 0.01, 0);
-    put(new THREE.BoxGeometry(0.33, 0.045, 0.23), m.leatherDark, hips, 0, 0.065, 0);
-    put(new THREE.BoxGeometry(0.052, 0.036, 0.018), m.leather, hips, 0, 0.065, 0.121);
     this.parts.hips = hips;
+    put(new THREE.BoxGeometry(0.50, 0.17, 0.25), m.jeans, hips, 0, 0.01, 0);
+    put(new THREE.BoxGeometry(0.51, 0.045, 0.26), m.leatherDark, hips, 0, 0.06, 0);
+    put(new THREE.BoxGeometry(0.06, 0.036, 0.018), m.leather, hips, 0, 0.06, 0.131);
 
-    // Waist pivot: everything above the hips follows torso lean and twist.
-    const torso = joint(hips, 0, 0.07, 0);
+    const torso = joint(hips, 0, 0.08, 0);
     this.parts.torso = torso;
-    const TW = 0.38, TH = 0.44, TD = 0.22;
-    outlined(new THREE.BoxGeometry(TW, TH, TD), m.sweater, torso, o, 0, 0.22, 0);
+    const TW = 0.54, TH = 0.56, TD = 0.27;
+    put(new THREE.BoxGeometry(TW, TH, TD), m.sweater, torso, 0, TH / 2, 0);
     put(new THREE.BoxGeometry(TW + 0.012, 0.06, TD + 0.012), m.rib, torso, 0, 0.02, 0);
-    put(new THREE.TorusGeometry(0.082, 0.024, 8, 18), m.rib, torso, 0, 0.455, 0).rotation.x = Math.PI / 2;
+    put(new THREE.BoxGeometry(0.32, 0.04, TD - 0.05), m.rib, torso, 0, TH - 0.015, 0);
 
-    // Head on a short neck; no face on purpose.
-    const head = joint(torso, 0, 0.46, 0);
+    // Soft-edged block head with a simple Roblox face.
+    const head = joint(torso, 0, TH, 0);
     this.parts.head = head;
-    outlined(new THREE.CylinderGeometry(0.066, 0.075, 0.12, 12), m.skin, head, o, 0, 0.01, 0);
-    outlined(new THREE.SphereGeometry(0.205, 32, 24), m.skin, head, o, 0, 0.17, 0);
-    // Cap on top, hair down the back only, so the blank face reads as the front.
-    const hair = put(new THREE.SphereGeometry(0.212, 32, 16, 0, TAU, 0, Math.PI * 0.44), m.hair, head, 0, 0.175, 0);
-    hair.scale.set(1.02, 0.98, 1.02);
-    put(new THREE.SphereGeometry(0.212, 24, 16, Math.PI, Math.PI, 0, Math.PI * 0.60), m.hair, head, 0, 0.175, 0);
-    const quiff = put(new THREE.SphereGeometry(0.115, 16, 10), m.hair, head, 0.045, 0.33, 0.11);
-    quiff.scale.set(1.45, 0.55, 1.05);
-    quiff.rotation.set(0.18, 0, -0.22);
-    put(new THREE.SphereGeometry(0.035, 10, 8), m.hair, head, -0.185, 0.13, 0.02);
+    put(new THREE.BoxGeometry(0.16, 0.08, 0.16), m.skin, head, 0, 0, 0);
+    const HW = 0.33, HH = 0.35, HD = 0.31;
+    put(roundedBox(HW, HH, HD, 0.04), m.skin, head, 0, HH / 2, 0);
 
+    // Brown hair: blocky cap, back panel, forehead fringe and a swept quiff.
+    put(new THREE.BoxGeometry(HW + 0.02, 0.06, HD + 0.01), m.hair, head, 0, HH - 0.005, -0.005);
+    put(new THREE.BoxGeometry(HW + 0.02, 0.26, 0.04), m.hair, head, 0, HH * 0.6, -HD / 2 - 0.02);
+    put(new THREE.BoxGeometry(HW + 0.004, 0.07, 0.04), m.hair, head, 0, HH - 0.055, HD / 2 - 0.005);
+    const quiff = put(new THREE.BoxGeometry(0.22, 0.10, 0.11), m.hair, head, 0.05, HH - 0.01, 0.09);
+    quiff.rotation.z = -0.20;
+
+    // Cross-body messenger bag: the document is his signature, never put down.
+    put(new THREE.BoxGeometry(0.26, 0.18, 0.10), m.leather, torso, 0.16, 0.06, TD / 2 + 0.05);
+    put(new THREE.BoxGeometry(0.27, 0.05, 0.11), m.leatherDark, torso, 0.16, 0.13, TD / 2 + 0.05);
+    const strap = put(new THREE.BoxGeometry(0.035, 0.60, 0.014), m.leatherDark, torso, 0, 0.28, TD / 2 + 0.006);
+    strap.rotation.z = 0.60;
+
+    const AW = 0.22;
     for (const side of [-1, 1]) {
-      const arm = joint(torso, side * 0.215, 0.40, 0);
+      const arm = joint(torso, side * (TW / 2 + AW / 2 - 0.015), 0.48, 0);
       this.parts[side < 0 ? 'leftArm' : 'rightArm'] = arm;
-      outlined(new THREE.BoxGeometry(0.13, 0.28, 0.13), m.sweater, arm, o, 0, -0.14, 0);
-      put(new THREE.BoxGeometry(0.14, 0.045, 0.14), m.rib, arm, 0, -0.275, 0);
+      put(new THREE.BoxGeometry(AW, 0.28, AW), m.sweater, arm, 0, -0.14, 0);
+      put(new THREE.BoxGeometry(AW + 0.015, 0.045, AW + 0.015), m.rib, arm, 0, -0.275, 0);
 
       const forearm = joint(arm, 0, -0.28, 0);
       this.parts[side < 0 ? 'leftForearm' : 'rightForearm'] = forearm;
-      outlined(new THREE.BoxGeometry(0.115, 0.26, 0.115), m.sweater, forearm, o, 0, -0.13, 0);
-      put(new THREE.BoxGeometry(0.125, 0.04, 0.125), m.rib, forearm, 0, -0.255, 0);
-      put(new THREE.BoxGeometry(0.11, 0.10, 0.11), m.skin, forearm, 0, -0.31, 0);
+      put(new THREE.BoxGeometry(0.21, 0.26, 0.21), m.sweater, forearm, 0, -0.13, 0);
+      put(new THREE.BoxGeometry(0.22, 0.04, 0.22), m.rib, forearm, 0, -0.255, 0);
+      put(new THREE.BoxGeometry(0.23, 0.10, 0.23), m.skin, forearm, 0, -0.31, 0);
     }
 
-    // Cross-body messenger bag: the document is his signature, never put down.
-    put(new THREE.BoxGeometry(0.22, 0.16, 0.09), m.leather, torso, 0.13, 0.03, 0.145);
-    put(new THREE.BoxGeometry(0.23, 0.045, 0.10), m.leatherDark, torso, 0.13, 0.105, 0.145);
-    const strap = put(new THREE.BoxGeometry(0.032, 0.50, 0.012), m.leatherDark, torso, 0.0, 0.21, 0.118);
-    strap.rotation.z = 0.62;
-    const document = put(new THREE.BoxGeometry(0.20, 0.012, 0.15), m.paper, this.parts.rightForearm, 0, -0.36, 0.065);
+    const document = put(new THREE.BoxGeometry(0.22, 0.012, 0.16), m.paper, this.parts.rightForearm, 0, -0.39, 0.075);
     document.rotation.x = -0.45;
-    put(new THREE.BoxGeometry(0.13, 0.004, 0.02), m.ink, document, 0, 0.008, -0.02);
+    put(new THREE.BoxGeometry(0.14, 0.004, 0.02), m.ink, document, 0, 0.008, -0.02);
+    put(new THREE.BoxGeometry(0.10, 0.004, 0.02), m.ink, document, -0.01, 0.008, 0.025);
 
+    const LW = 0.22;
     for (const side of [-1, 1]) {
-      const leg = joint(hips, side * 0.085, 0, 0);
+      const leg = joint(hips, side * 0.125, 0, 0);
       this.parts[side < 0 ? 'leftLeg' : 'rightLeg'] = leg;
-      outlined(new THREE.BoxGeometry(0.15, 0.40, 0.15), m.jeans, leg, o, 0, -0.20, 0);
-      put(new THREE.BoxGeometry(0.16, 0.045, 0.16), m.jeansDark, leg, 0, -0.385, 0);
+      put(new THREE.BoxGeometry(LW, THIGH, LW), m.jeans, leg, 0, -THIGH / 2, 0);
+      put(new THREE.BoxGeometry(LW + 0.01, 0.045, LW + 0.01), m.jeansDark, leg, 0, -THIGH + 0.02, 0);
 
       const shin = joint(leg, 0, -THIGH, 0);
       this.parts[side < 0 ? 'leftShin' : 'rightShin'] = shin;
-      outlined(new THREE.BoxGeometry(0.14, 0.40, 0.14), m.jeans, shin, o, 0, -0.20, 0);
-      put(new THREE.BoxGeometry(0.15, 0.04, 0.15), m.jeansDark, shin, 0, -0.385, 0);
+      put(new THREE.BoxGeometry(LW - 0.01, SHIN, LW - 0.01), m.jeans, shin, 0, -SHIN / 2, 0);
+      put(new THREE.BoxGeometry(LW, 0.04, LW), m.jeansDark, shin, 0, -SHIN + 0.02, 0);
 
       const foot = joint(shin, 0, -SHIN, 0);
       this.parts[side < 0 ? 'leftFoot' : 'rightFoot'] = foot;
-      put(new THREE.BoxGeometry(0.15, 0.09, 0.26), m.shoes, foot, 0, -0.045, 0.055);
-      put(new THREE.BoxGeometry(0.16, 0.03, 0.28), m.sole, foot, 0, -0.105, 0.055);
-      put(new THREE.BoxGeometry(0.13, 0.018, 0.05), m.sole, foot, 0, 0.005, 0.14);
+      put(new THREE.BoxGeometry(LW + 0.01, 0.06, 0.27), m.shoes, foot, 0, -0.04, 0.03);
+      put(new THREE.BoxGeometry(LW + 0.02, 0.02, 0.28), m.sole, foot, 0, -0.07, 0.03);
     }
   }
 
