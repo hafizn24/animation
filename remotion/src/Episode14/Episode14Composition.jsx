@@ -22,7 +22,8 @@ import {
 
 const TABLE_CLAUSE = ALL_LINES.find((l) => l.id === 'e14_02');
 const TABLE_OUT = ALL_LINES.find((l) => l.id === 'e14_03');
-const TABLE_FROM = ALL_LINES.find((l) => l.id === 'e14_01').fromFrame;
+// Start the paper insert after the hook: both sit at the top of the frame.
+const TABLE_FROM = Math.max(ALL_LINES.find((l) => l.id === 'e14_01').fromFrame, HOOK_FRAMES);
 const TABLE_FRAMES = TABLE_OUT.fromFrame - TABLE_FROM;
 
 export const EPISODE_14_FRAMES = EPISODE_FRAMES;

@@ -481,7 +481,8 @@ const scriptKeys = {
   [`check:ep${episode}`]: `node scripts/check-episode.mjs episodes/episode-${episode}`,
   [`still:ep${episode}`]: `remotion still src/index.js Episode${episode} out/episode-${episode}-still.png --frame=0 --gl=angle`,
   [`render:ep${episode}`]: `node scripts/check-episode.mjs episodes/episode-${episode} `
-    + `&& remotion render src/index.js Episode${episode} out/episode-${episode}.mp4 --codec=h264 --gl=angle`,
+    + `&& remotion render src/index.js Episode${episode} out/episode-${episode}.mp4 --codec=h264 --gl=angle `
+    + `&& python scripts/normalize_audio.py out/episode-${episode}.mp4`,
 };
 for (const key of Object.keys(scriptKeys)) {
   if (remotionPkg.scripts[key]) fail(`remotion/package.json already has script ${key}`);

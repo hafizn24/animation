@@ -21,7 +21,7 @@ FPS = 30
 TAIL = 10
 GAP_WITHIN = 4
 GAP_BETWEEN_SCENES = 10
-SCENE_PAD = 8
+SCENE_PAD = GAP_BETWEEN_SCENES  # scene tail must reach the next scene's first line
 ENDCARD_FRAMES = 72
 
 

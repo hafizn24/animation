@@ -16,7 +16,7 @@
     "retime:ep14": "python scripts/retime.py ../episodes/episode-14",
     "check:ep14": "node scripts/check-episode.mjs episodes/episode-14",
     "still:ep14": "remotion still src/index.js Episode14 out/episode-14-still.png --frame=0 --gl=angle",
-    "render:ep14": "node scripts/check-episode.mjs episodes/episode-14 && remotion render src/index.js Episode14 out/episode-14.mp4 --codec=h264 --gl=angle"
+    "render:ep14": "node scripts/check-episode.mjs episodes/episode-14 && remotion render src/index.js Episode14 out/episode-14.mp4 --codec=h264 --gl=angle && python scripts/normalize_audio.py out/episode-14.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

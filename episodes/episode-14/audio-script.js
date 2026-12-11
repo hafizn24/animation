@@ -194,18 +194,44 @@ export default {
       "openingFrames": 40,
       "push": 0.08,
       "lineCameras": {
+        "e14_03": {
+          "position": [
+            0.2,
+            1.55,
+            1.6
+          ],
+          "target": [
+            -1.6,
+            1.3,
+            -2.2
+          ],
+          "fov": 42
+        },
         "e14_04": {
           "position": [
-            3.0,
+            -1.2,
             1.7,
-            0.6
+            0.4
           ],
           "target": [
             1.2,
-            1.3,
-            -2.0
+            1.25,
+            -1.9
           ],
-          "fov": 44
+          "fov": 48
+        },
+        "e14_05": {
+          "position": [
+            2.6,
+            1.8,
+            4.0
+          ],
+          "target": [
+            0,
+            1.15,
+            -3.6
+          ],
+          "fov": 40
         }
       },
       "cast": [
@@ -245,7 +271,7 @@ export default {
         "fov": 44
       },
       "fromFrame": 0,
-      "toFrame": 598
+      "toFrame": 600
     },
     {
       "n": 2,
@@ -329,7 +355,7 @@ export default {
         "debt": true
       },
       "fromFrame": 600,
-      "toFrame": 869
+      "toFrame": 871
     },
     {
       "n": 3,
@@ -438,7 +464,7 @@ export default {
         "scorebug": true
       },
       "fromFrame": 871,
-      "toFrame": 1063
+      "toFrame": 1065
     },
     {
       "n": 4,
@@ -520,7 +546,7 @@ export default {
       ],
       "goal": {
         "scorer": 0,
-        "atLocalFrame": 36,
+        "atLocalFrame": 12,
         "ballFrom": [
           23.5,
           0.11,
@@ -549,7 +575,7 @@ export default {
         "scorebug": true
       },
       "fromFrame": 1065,
-      "toFrame": 1181
+      "toFrame": 1183
     },
     {
       "n": 5,
@@ -563,15 +589,15 @@ export default {
       "camera": {
         "position": [
           15.5,
-          1.4,
-          -6.8
+          1.6,
+          -7.5
         ],
         "target": [
-          24,
+          29,
           1.0,
-          -1.0
+          0.1
         ],
-        "fov": 44
+        "fov": 50
       },
       "cast": [
         {
@@ -645,22 +671,22 @@ export default {
       },
       "goalSecondCamera": {
         "position": [
-          27.5,
-          1.6,
-          -5.5
+          29.5,
+          2.2,
+          -7.2
         ],
         "target": [
           23,
-          1.1,
+          1.15,
           -1.2
         ],
-        "fov": 46
+        "fov": 50
       },
       "hud": {
         "scorebug": true
       },
       "fromFrame": 1183,
-      "toFrame": 1362
+      "toFrame": 1364
     },
     {
       "n": 6,
@@ -750,7 +776,7 @@ export default {
         "scorebug": true
       },
       "fromFrame": 1364,
-      "toFrame": 1553
+      "toFrame": 1555
     },
     {
       "n": 7,
@@ -811,7 +837,7 @@ export default {
         "debt": true
       },
       "fromFrame": 1555,
-      "toFrame": 1878
+      "toFrame": 1880
     }
   ],
   "scoreEvents": [
@@ -846,6 +872,6 @@ export default {
       "crest": 16118504
     }
   },
-  "endCardFrame": 1886,
-  "totalFrames": 1958
+  "endCardFrame": 1888,
+  "totalFrames": 1960
 };

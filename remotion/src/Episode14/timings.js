@@ -121,7 +121,7 @@ const lastStadium = stadiumScenes.at(-1);
 export const SFX_CUES = [
   { frame: 0, file: 'paper', volume: 0.6 },
   ...goalScenes.flatMap((s) => [
-    { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },
+    { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.6 },
     { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },
   ]),
   ...(lastGoal ? [{ frame: lastGoal.fromFrame + lastGoal.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'crowd-big', volume: 0.7 }] : []),
@@ -142,9 +142,13 @@ const runs = SCENES.reduce((acc, scene) => {
 const BED_FILE = { office: 'office', dressing: 'locker-room', stadium: 'match' };
 export const BEDS = Object.fromEntries(runs.map((run, i) => [
   `${run.set}${i}`,
-  { from: run.from, to: run.to, file: BED_FILE[run.set], volume: run.set === 'stadium' ? 0.42 : 0.3 },
+  // Let the final scene's bed run under the end card so the outro isn't dead air.
+  { from: run.from, to: i === runs.length - 1 ? EPISODE_FRAMES : run.to,
+    file: BED_FILE[run.set], volume: run.set === 'stadium' ? 0.42 : 0.3 },
 ]));
 const lastStadiumRun = [...runs].reverse().find((run) => run.set === 'stadium');
 if (lastGoal && lastStadiumRun) {
   BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.4 };
 }
+// Swell under the last beat and the end card — the dressing-room bed alone reads as silence.
+BEDS.outro = { from: ALL_LINES.at(-1).toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.3 };

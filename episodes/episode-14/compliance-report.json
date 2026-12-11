@@ -2,7 +2,7 @@
   "episode": 14,
   "title": "Separuh Musim, Separuh Harapan",
   "phase": "matchday",
-  "checkedAt": "2026-12-11T20:11:49.060Z",
+  "checkedAt": "2026-12-11T23:06:45.918Z",
   "ok": true,
   "checks": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "65.27s"
+      "detail": "65.33s"
     },
     {
       "name": "narration/dialogue split",
@@ -218,7 +218,7 @@
     {
       "name": "S4 goal beat in line",
       "ok": true,
-      "detail": "+36f"
+      "detail": "+12f"
     },
     {
       "name": "S5 ball crosses line",
@@ -383,7 +383,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@1886/1958"
+      "detail": "@1888/1960"
     },
     {
       "name": "story record present",
