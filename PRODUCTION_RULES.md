@@ -2,7 +2,7 @@
 
 These rules are mandatory for every episode. They exist so the series keeps the same storytelling structure, pacing, subtitle design and cinematic quality as Episode 1. `PRODUCTION_RULES.md` is the single source of truth; the main project guide (`README.md`) and the story docs (`remotion/story/`) link back to it.
 
-> **Format update (Episodes 13–22, from Ep13 pilot):** owner-perspective narration-led format supersedes §2/§4 for new episodes — pure single-voice Malay V.O. (third person about the young owner, no character dialogue), Malay-only narration subtitles, held tableaux with slow push-ins (goals only may animate briefly), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`.
+> **Format update (Episodes 13–22, Ep13 v2):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`.
 
 ---
 

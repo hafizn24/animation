@@ -4,16 +4,30 @@
   "matchday": 6,
   "opponent": "Bintang Timur FC",
   "result": "3-0",
-  "status": "authored",
+  "status": "authored-v3-opponents",
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "language": "ms",
   "subtitles": "ms",
-  "format": "owner-pov pure V.O., held tableaux + short goal montage, 60-75s",
-  "narrator": {
-    "voice": "voice_1",
-    "speed": 1.2
+  "format": "owner-perspective 80% narration / 20% dialogue (Owner+Coach only), held tableaux, TV angle cut per line (~5s), goal montage",
+  "cast": {
+    "narrator": {
+      "voice": "voice_1",
+      "speed": 1.15,
+      "label": null,
+      "narration": true
+    },
+    "owner": {
+      "voice": "voice_4",
+      "speed": 1.0,
+      "label": "PEMILIK"
+    },
+    "coach": {
+      "voice": "voice_2",
+      "speed": 1.08,
+      "label": "JURULATIH"
+    }
   },
   "hook": {
     "text": "DUIT TAK TUNGGU",
@@ -33,68 +47,93 @@
     {
       "id": "e13_01",
       "scene": 1,
+      "speaker": "narrator",
       "text": "Tiga hari lepas, Buluh FC menang lagi. Hari ini, surat peguam pula sampai ke pejabat kelab."
     },
     {
       "id": "e13_02",
       "scene": 1,
-      "text": "Dia baca perlahan-lahan. Angka yang sama juga — RM326,500. Menang berapa kali pun, angka itu tak berubah.",
-      "ttsText": "Dia baca perlahan-lahan. Angka yang sama juga, tiga ratus dua puluh enam ribu lima ratus ringgit. Menang berapa kali pun, angka itu tak berubah."
+      "speaker": "narrator",
+      "text": "Dia baca perlahan-lahan. Angkanya sama — RM326,500. Menang berapa kali pun, tak berubah.",
+      "ttsText": "Dia baca perlahan-lahan. Angkanya sama, tiga ratus dua puluh enam ribu lima ratus ringgit. Menang berapa kali pun, tak berubah."
     },
     {
       "id": "e13_03",
       "scene": 1,
-      "text": "Dalam surat itu ada satu baris yang dia baca dua kali. Stadium dilindungi sampai musim tamat — lepas itu, jaminan itu habis."
+      "speaker": "narrator",
+      "text": "Surat itu tulis jelas — stadium dilindungi sampai musim tamat saja."
     },
     {
       "id": "e13_04",
       "scene": 1,
-      "text": "Dia hampir angkat telefon dan janji akan bayar. Tapi dia tengok semula angka itu, lepas tu dia letak telefon balik."
+      "speaker": "owner",
+      "text": "Saya bayar hari ini juga."
     },
     {
       "id": "e13_05",
-      "scene": 2,
-      "text": "Dalam bilik persalinan, dia buat satu keputusan. Musim ini, dia takkan jual sesiapa lagi."
+      "scene": 1,
+      "speaker": "coach",
+      "text": "Menang tak bayar bil elektrik, anak muda."
     },
     {
       "id": "e13_06",
-      "scene": 2,
-      "text": "Lilitan kapten kuning itu masih di tangan Coach. Belum tiba masa sesiapa pegang benda itu."
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Dia letak telefon balik. Keputusan dia berubah hari itu juga."
     },
     {
       "id": "e13_07",
-      "scene": 3,
-      "text": "Petang itu, Bintang Timur pula datang. Dia berdiri di tepi padang dan tengok perlawanan seperti biasa."
+      "scene": 2,
+      "speaker": "owner",
+      "text": "Mulai hari ini, tak ada sesiapa kita jual. Kita pertahankan skuad ni sampai tamat musim."
     },
     {
       "id": "e13_08",
-      "scene": 4,
-      "text": "Baru separuh masa pertama, Rizal rembat dari tepi kotak. Gol pertama Buluh masuk bersih."
+      "scene": 2,
+      "speaker": "coach",
+      "text": "Lilitan ni aku pegang dulu. Belum tiba masa sesiapa pegang benda ni."
     },
     {
       "id": "e13_09",
-      "scene": 5,
-      "text": "Gol kedua datang tak lama lepas itu. Stadium yang tadi senyap, terus jadi bising."
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Petang itu, Bintang Timur pula datang. Dia berdiri di tepi padang dan tengok perlawanan seperti biasa."
     },
     {
       "id": "e13_10",
-      "scene": 6,
-      "text": "Gol ketiga pula masuk sebelum wisel akhir. Tiga kosong — kemenangan paling lengkap Buluh musim ini."
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Baru separuh masa pertama, Rizal rembat dari tepi kotak. Gol pertama Buluh masuk bersih."
     },
     {
       "id": "e13_11",
-      "scene": 7,
-      "text": "Tiga mata lagi masuk dalam liga. Buluh naik ke tempat ketiga dengan 11 mata. Hutang? Masih RM326,500.",
-      "ttsText": "Tiga mata lagi masuk dalam liga. Buluh naik ke tempat ketiga dengan sebelas mata. Hutang? Masih tiga ratus dua puluh enam ribu lima ratus ringgit."
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Gol kedua datang tak lama lepas itu. Stadium yang tadi senyap, terus jadi bising."
     },
     {
       "id": "e13_12",
-      "scene": 8,
-      "text": "Malam itu, surat peguam tadi masih atas meja dia. Kemenangan besar hari ini tak padam satu sen pun hutang itu."
+      "scene": 6,
+      "speaker": "narrator",
+      "text": "Gol ketiga pula masuk sebelum wisel akhir. Tiga kosong — kemenangan paling lengkap Buluh musim ini."
     },
     {
       "id": "e13_13",
+      "scene": 7,
+      "speaker": "narrator",
+      "text": "Tiga mata lagi masuk liga. Buluh naik tempat ketiga, 11 mata. Hutang? Masih RM326,500.",
+      "ttsText": "Tiga mata lagi masuk liga. Buluh naik tempat ketiga, sebelas mata. Hutang? Masih tiga ratus dua puluh enam ribu lima ratus ringgit."
+    },
+    {
+      "id": "e13_14",
       "scene": 8,
+      "speaker": "narrator",
+      "text": "Malam itu, surat peguam masih atas meja dia. Kemenangan hari ini tak padam hutang itu."
+    },
+    {
+      "id": "e13_15",
+      "scene": 8,
+      "speaker": "narrator",
       "text": "Musim masih ada baki lima perlawanan. Dan bila musim tamat nanti — perlindungan pun tamat."
     }
   ],
@@ -104,6 +143,14 @@
       "heading": "PEJABAT KELAB, PAGI",
       "set": "office",
       "shot": 0,
+      "shotList": [
+        0,
+        1,
+        0,
+        4,
+        1,
+        0
+      ],
       "push": 0.1,
       "cast": [
         {
@@ -114,7 +161,7 @@
         {
           "kind": "coach",
           "position": [
-            2.0,
+            1.2,
             -1.9
           ],
           "rotationY": 2.6,
@@ -131,6 +178,10 @@
       "heading": "BILIK PERSALINAN, SEBELUM LATIHAN",
       "set": "dressing",
       "shot": 0,
+      "shotList": [
+        0,
+        5
+      ],
       "push": 0.08,
       "cast": [
         {
@@ -162,8 +213,8 @@
         {
           "kind": "coach",
           "position": [
-            -2.55,
-            -2.0
+            -2.1,
+            -2.2
           ],
           "rotationY": 1.2,
           "clip": "idle"
@@ -178,7 +229,23 @@
       "heading": "STADIUM TEMPATAN, PETANG",
       "set": "stadium",
       "shot": 3,
+      "shotList": [
+        3
+      ],
       "push": 0.06,
+      "camera": {
+        "position": [
+          11,
+          2.1,
+          19.5
+        ],
+        "target": [
+          6.2,
+          1.1,
+          24.8
+        ],
+        "fov": 55
+      },
       "cast": [
         {
           "kind": "owner",
@@ -206,26 +273,16 @@
           "mark": 2,
           "clip": "idle"
         }
-      ],
-      "camera": {
-        "position": [
-          11,
-          2.1,
-          19.5
-        ],
-        "target": [
-          6.2,
-          1.1,
-          24.8
-        ],
-        "fov": 55
-      }
+      ]
     },
     {
       "n": 4,
       "heading": "STADIUM, GOL PERTAMA",
       "set": "stadium",
       "shot": 0,
+      "shotList": [
+        0
+      ],
       "push": 0.05,
       "camera": {
         "position": [
@@ -270,6 +327,30 @@
           ],
           "rotationY": 1.5708,
           "clip": "celebrate"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 1,
+          "role": "gk",
+          "position": [
+            33.2,
+            1.8
+          ],
+          "rotationY": -1.5708,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 5,
+          "role": "def",
+          "position": [
+            26.5,
+            -1.0
+          ],
+          "rotationY": -1.2,
+          "clip": "idle"
         }
       ],
       "goal": {
@@ -285,6 +366,19 @@
           1.0,
           0.4
         ]
+      },
+      "goalSecondCamera": {
+        "position": [
+          37,
+          3,
+          7
+        ],
+        "target": [
+          31,
+          1,
+          0
+        ],
+        "fov": 55
       }
     },
     {
@@ -292,6 +386,9 @@
       "heading": "STADIUM, GOL KEDUA",
       "set": "stadium",
       "shot": 0,
+      "shotList": [
+        0
+      ],
       "push": 0.05,
       "camera": {
         "position": [
@@ -336,6 +433,30 @@
           ],
           "rotationY": 1.5708,
           "clip": "celebrate"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 1,
+          "role": "gk",
+          "position": [
+            33.2,
+            -2.0
+          ],
+          "rotationY": -1.5708,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 5,
+          "role": "def",
+          "position": [
+            26.5,
+            0.2
+          ],
+          "rotationY": -1.2,
+          "clip": "idle"
         }
       ],
       "goal": {
@@ -351,6 +472,19 @@
           0.8,
           -0.8
         ]
+      },
+      "goalSecondCamera": {
+        "position": [
+          37,
+          3,
+          -7
+        ],
+        "target": [
+          31,
+          1,
+          0
+        ],
+        "fov": 55
       }
     },
     {
@@ -358,6 +492,9 @@
       "heading": "STADIUM, GOL KETIGA",
       "set": "stadium",
       "shot": 0,
+      "shotList": [
+        0
+      ],
       "push": 0.05,
       "camera": {
         "position": [
@@ -402,6 +539,30 @@
           ],
           "rotationY": 1.5708,
           "clip": "celebrate"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 1,
+          "role": "gk",
+          "position": [
+            33.2,
+            1.9
+          ],
+          "rotationY": -1.5708,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 5,
+          "role": "def",
+          "position": [
+            25.8,
+            -0.6
+          ],
+          "rotationY": -1.2,
+          "clip": "idle"
         }
       ],
       "goal": {
@@ -417,6 +578,19 @@
           1.2,
           0.2
         ]
+      },
+      "goalSecondCamera": {
+        "position": [
+          37,
+          3,
+          7
+        ],
+        "target": [
+          31,
+          1,
+          0
+        ],
+        "fov": 55
       }
     },
     {
@@ -424,6 +598,9 @@
       "heading": "STADIUM, WISSEL AKHIR",
       "set": "stadium",
       "shot": 2,
+      "shotList": [
+        2
+      ],
       "push": 0.05,
       "cast": [
         {
@@ -448,6 +625,30 @@
           "kind": "owner",
           "mark": 5,
           "clip": "celebrate"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 9,
+          "role": "fwd",
+          "position": [
+            -2.5,
+            2.0
+          ],
+          "rotationY": 0.4,
+          "clip": "dejected"
+        },
+        {
+          "kind": "player",
+          "club": "Bintang Timur FC",
+          "number": 5,
+          "role": "def",
+          "position": [
+            2.8,
+            -1.0
+          ],
+          "rotationY": -0.3,
+          "clip": "dejected"
         }
       ],
       "hud": {
@@ -459,6 +660,10 @@
       "heading": "BILIK PERSALINAN, MALAM",
       "set": "dressing",
       "shot": 0,
+      "shotList": [
+        0,
+        5
+      ],
       "push": 0.1,
       "cast": [
         {
@@ -484,24 +689,34 @@
   ],
   "scoreEvents": [
     {
-      "afterLine": "e13_07",
+      "afterLine": "e13_09",
       "home": 0,
       "away": 0
     },
     {
-      "afterLine": "e13_08",
+      "afterLine": "e13_10",
       "home": 1,
       "away": 0
     },
     {
-      "afterLine": "e13_09",
+      "afterLine": "e13_11",
       "home": 2,
       "away": 0
     },
     {
-      "afterLine": "e13_10",
+      "afterLine": "e13_12",
       "home": 3,
       "away": 0
     }
-  ]
+  ],
+  "clubKits": {
+    "Bintang Timur FC": {
+      "jersey": 15909424,
+      "stripe": 1914199,
+      "shorts": 1316895,
+      "socks": 1914199,
+      "hoops": 15909424,
+      "crest": 1914199
+    }
+  }
 }

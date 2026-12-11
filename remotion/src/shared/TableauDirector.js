@@ -21,7 +21,7 @@ const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
 function makeActor(spec) {
   if (spec.kind === 'owner') return new YoungOwnerApp();
   if (spec.kind === 'coach') return new CoachApp();
-  return new BuluhPlayerApp(null, spec.number ?? 7);
+  return new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null);
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,

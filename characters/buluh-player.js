@@ -191,7 +191,7 @@ function applyPose(parts, table) {
 }
 
 export class BuluhPlayerApp {
-  constructor(scene = null, number = 7) {
+  constructor(scene = null, number = 7, kit = null) {
     this.group = new THREE.Group();
     this.group.name = 'BuluhPlayer';
     this.group.userData.kind = 'player';
@@ -199,11 +199,14 @@ export class BuluhPlayerApp {
     this.number = number;
     this.parts = {};
     this.pose = 'idle';
+    // Optional kit palette override (opponent teams): any of C's colour keys.
+    // Defaults keep the Buluh red/white kit exactly as before.
+    const P = { ...C, ...(kit || {}) };
     this._m = {
-      skin: plastic(C.skin), hair: plastic(C.hair), jersey: plastic(C.jersey),
-      stripe: plastic(C.stripe), shorts: plastic(C.shorts), socks: plastic(C.socks),
-      hoops: plastic(C.hoops), cleats: plastic(C.cleats), sole: plastic(C.sole),
-      crest: plastic(C.crest), ink: plastic(C.ink),
+      skin: plastic(P.skin), hair: plastic(P.hair), jersey: plastic(P.jersey),
+      stripe: plastic(P.stripe), shorts: plastic(P.shorts), socks: plastic(P.socks),
+      hoops: plastic(P.hoops), cleats: plastic(P.cleats), sole: plastic(P.sole),
+      crest: plastic(P.crest), ink: plastic(P.ink),
     };
     this._build(number);
     this.setPose('idle');

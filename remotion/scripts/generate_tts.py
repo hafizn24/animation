@@ -63,7 +63,7 @@ def main():
     force = "--force" in sys.argv
     ep_dir = Path(args[0]).resolve() if args else ROOT / "episodes/episode-13"
     script = json.loads((ep_dir / "audio-script.json").read_text(encoding="utf-8"))
-    narrator = script["narrator"]
+    cast = script.get("cast") or {"narrator": script["narrator"]}
     out_dir = SCRIPT_DIR.parent / "public/audio/tts"
     out_dir.mkdir(parents=True, exist_ok=True)
     env = load_env()
@@ -74,7 +74,8 @@ def main():
             continue
         text = line.get("ttsText") or line["text"]
         print(f"tts  {line['id']}: {text[:60]}...")
-        synthesize(env, text, narrator["voice"], narrator["speed"], dest)
+        voice = cast[line.get("speaker", "narrator")]
+        synthesize(env, text, voice["voice"], voice["speed"], dest)
     print(f"done -> {out_dir}")
 
 

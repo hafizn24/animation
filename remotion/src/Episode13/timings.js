@@ -22,7 +22,43 @@ export const SUBTITLE_LINES = ALL_LINES.map((line) => ({
   start: line.fromFrame,
   end: line.toFrame + TAIL,
   text: line.text,
+  narration: !line.speaker || line.speaker === 'narrator',
+  speakerLabel: script.cast?.[line.speaker]?.label ?? null,
 }));
+
+/** TV-style segments: one angle per line (≈5s), cut on line boundaries.
+ *  Shots cycle the scene's curated shotList; cast world positions never move.
+ *  Goal lines split mid-flight into a second angle behind the goal. */
+export const SEGMENTS = [];
+for (const scene of SCENES) {
+  const lines = ALL_LINES.filter((l) => l.scene === scene.n);
+  lines.forEach((line, idx) => {
+    const cast = scene.cast.map((a) => {
+      let clip = a.clip;
+      if (line.speaker && line.speaker !== 'narrator') {
+        if (a.kind === line.speaker) clip = 'talk';
+        else if (a.kind === 'owner' || a.kind === 'coach') clip = 'listen';
+      }
+      return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
+    });
+    const common = { sceneN: scene.n, set: scene.set, push: scene.push, cast };
+    if (scene.goal) {
+      const split = scene.goal.atLocalFrame + 20;
+      const castB = cast.map((a) => (a.role === 'gk' || a.role === 'def' ? { ...a, clip: 'dejected' } : a));
+      SEGMENTS.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
+        toFrame: line.fromFrame + split, shot: scene.shotList?.[0] ?? scene.shot,
+        camera: scene.camera || null, goal: scene.goal });
+      SEGMENTS.push({ ...common, cast: castB, key: `${line.id}b`, fromFrame: line.fromFrame + split,
+        toFrame: scene.toFrame, shot: scene.shot, camera: scene.goalSecondCamera || scene.camera || null,
+        goal: { ...scene.goal, atLocalFrame: scene.goal.atLocalFrame - split } });
+    } else {
+      SEGMENTS.push({ ...common, key: line.id, fromFrame: line.fromFrame,
+        toFrame: idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame,
+        shot: scene.shotList?.[idx % scene.shotList.length] ?? scene.shot,
+        camera: scene.camera || null });
+    }
+  });
+}
 
 export const activeLineAt = (frame) =>
   ALL_LINES.find((line) => frame >= line.fromFrame && frame < line.toFrame + TAIL) ?? null;

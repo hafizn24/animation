@@ -13,7 +13,7 @@ import { Bed, MASTER_GAIN, VoiceLine } from '../shared/audioKit.jsx';
 import { LetterCard } from './components/LetterCard.jsx';
 import {
   ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES,
-  HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENES, SFX_CUES, STANDINGS_DUR,
+  HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENES, SEGMENTS, SFX_CUES, STANDINGS_DUR,
   STANDINGS_FROM, STANDINGS_MD6, SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,
 } from './timings.js';
 
@@ -27,9 +27,9 @@ export const Episode13Composition = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      {SCENES.map((scene) => (
-        <Sequence key={scene.n} from={scene.fromFrame} durationInFrames={scene.toFrame - scene.fromFrame}>
-          <TableauScene spec={scene} durationFrames={scene.toFrame - scene.fromFrame} />
+      {SEGMENTS.map((seg) => (
+        <Sequence key={seg.key} from={seg.fromFrame} durationInFrames={seg.toFrame - seg.fromFrame}>
+          <TableauScene spec={seg} durationFrames={seg.toFrame - seg.fromFrame} />
         </Sequence>
       ))}
 
