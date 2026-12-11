@@ -11,7 +11,12 @@
     "tts:ep13": "python scripts/generate_tts.py ../episodes/episode-13",
     "retime:ep13": "python scripts/retime.py ../episodes/episode-13",
     "still:ep13": "remotion still src/index.js Episode13 out/episode-13-still.png --frame=90 --gl=angle",
-    "render:ep13": "remotion render src/index.js Episode13 out/episode-13.mp4 --codec=h264 --gl=angle"
+    "render:ep13": "remotion render src/index.js Episode13 out/episode-13.mp4 --codec=h264 --gl=angle",
+    "tts:ep14": "python scripts/generate_tts.py ../episodes/episode-14",
+    "retime:ep14": "python scripts/retime.py ../episodes/episode-14",
+    "check:ep14": "node scripts/check-episode.mjs episodes/episode-14",
+    "still:ep14": "remotion still src/index.js Episode14 out/episode-14-still.png --frame=0 --gl=angle",
+    "render:ep14": "node scripts/check-episode.mjs episodes/episode-14 && remotion render src/index.js Episode14 out/episode-14.mp4 --codec=h264 --gl=angle"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

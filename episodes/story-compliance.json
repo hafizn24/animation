@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "format": {
     "aspect": [1080, 1920],
     "fps": 30,
@@ -66,6 +66,31 @@
         "Captaincy is vacant; the coach holds the armband until the right moment.",
         "The owner has pledged not to sell any player until the season ends.",
         "Stadium protection ends when the season ends."
+      ]
+    },
+    {
+      "episode": 14,
+      "title": "Separuh Musim, Separuh Harapan",
+      "matchday": 7,
+      "opponent": "Putra Pelabuhan FC",
+      "result": { "home": 2, "away": 1 },
+      "tableAfter": { "pos": 3, "p": 7, "pts": 14 },
+      "leagueMatchesLeft": 4,
+      "audioScript": "episodes/episode-14/audio-script.json",
+      "story": [
+        "The halfway table after Matchday 6 shows Buluh third on 11 points with two clubs still ahead.",
+        "The owner drops his big talk about winning the league and tells the squad honestly that Buluh are not top yet, one point behind.",
+        "The captain's armband stays unused on the dressing-room bench; the captaincy stays vacant.",
+        "Buluh concede first to Putra Pelabuhan, then Rizal scores twice to win 2-1 on Matchday 7.",
+        "Buluh stay third after Matchday 7 on 14 points; the win does not reduce the RM326,500 debt."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 7.",
+        "Four league matches remain: Matchdays 8-11.",
+        "Captaincy is vacant; the coach holds the armband until the right moment.",
+        "The owner has pledged not to sell any player until the season ends.",
+        "Stadium protection ends when the season ends.",
+        "Metro Selatan are next; Rizal's Episode 7 foreign-striker rumour about them is still unresolved."
       ]
     }
   ]
