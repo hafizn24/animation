@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Episode format + story-compliance checker.
+// Episode format + story/art compliance checker.
 //
 // Usage: node remotion/scripts/check-episode.mjs episodes/episode-13
 //
 // Reads the generated audio-script.js, the cross-episode ledger at
-// episodes/story-compliance.json, and the generated standings, then writes
-// <episode>/compliance-report.json. Exit code 1 if any check fails, so the
-// render pipeline stops before a non-compliant episode ships.
+// episodes/story-compliance.json, the generated standings, and the fixture
+// list, then writes <episode>/compliance-report.json. Exit code 1 if any check
+// fails, so the render pipeline stops before a non-compliant episode ships.
+//
+// Match episodes are checked against data/fixtures.csv (the fixture result is
+// truth, not the ledger). Post-season episodes (matchday: null) skip the
+// match/table/goal checks but still enforce canon, format and art rules.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,10 +21,20 @@ const epDir = path.resolve(ROOT, epArg);
 const scriptPath = path.join(epDir, 'audio-script.js');
 const ledgerPath = path.join(ROOT, 'episodes/story-compliance.json');
 const standingsPath = path.join(ROOT, 'remotion/src/data/standings.json');
+const fixturesPath = path.join(ROOT, 'data/fixtures.csv');
 
-const [ledger, standings] = await Promise.all([
+const parseCsv = (text) => {
+  const [head, ...rows] = text.trim().split(/\r?\n/);
+  const keys = head.split(',').map((k) => k.trim());
+  return rows.filter(Boolean).map((row) => Object.fromEntries(
+    row.split(',').map((v, i) => [keys[i], v.trim()]),
+  ));
+};
+
+const [ledger, standings, fixtures] = await Promise.all([
   readFile(ledgerPath, 'utf8').then(JSON.parse),
   readFile(standingsPath, 'utf8').then(JSON.parse),
+  readFile(fixturesPath, 'utf8').then(parseCsv),
 ]);
 const { default: script } = await import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`);
 
@@ -37,8 +51,11 @@ if (!record) {
 
 const secs = (frames) => frames / script.fps;
 const sceneByN = (n) => script.scenes.find((s) => s.n === n);
+const isMatchEpisode = record.matchday !== null && record.matchday !== undefined;
+const result = record.result ?? null;
 
 // ---------------------------------------------------------------- format
+check('audio script locked', script.status === 'locked-measured', `${script.status}`);
 check('fps', script.fps === fmt.fps, `${script.fps}`);
 check('aspect', script.width === fmt.aspect[0] && script.height === fmt.aspect[1],
   `${script.width}x${script.height}`);
@@ -57,18 +74,28 @@ check('narration/dialogue split', share >= fmt.narrationShare[0] && share <= fmt
 const speakers = [...new Set(script.lines.map((l) => l.speaker ?? 'narrator'))];
 check('speakers allowed', speakers.every((s) => fmt.speakers.includes(s)), speakers.join(', '));
 check('narrator present', speakers.includes('narrator'));
+check('dialogue speakers allowed', script.lines.every((l) =>
+  !l.speaker || l.speaker === 'narrator' || ['owner', 'coach'].includes(l.speaker)),
+  speakers.filter((s) => s !== 'narrator').join(', '));
+check('subtitle language', script.subtitles === fmt.subtitleLanguage, `${script.subtitles}`);
 
+check('title present', typeof record.title === 'string' && record.title.trim().length > 0,
+  record.title ?? 'missing');
+check('scenes present', script.scenes.length > 0, `${script.scenes.length}`);
+check('lines present', script.lines.length > 0, `${script.lines.length}`);
 check('hook <= 2s', script.hook && secs(script.hook.frames) <= fmt.hookMaxSeconds,
   script.hook ? `${secs(script.hook.frames).toFixed(1)}s "${script.hook.text}"` : 'missing hook');
+const hookWords = script.hook?.text?.trim().split(/\s+/).length ?? 0;
+check('hook 3-5 words', hookWords >= 3 && hookWords <= 5, `${hookWords} words`);
 const first = script.scenes[0];
 check('opening cut <= 2s', first?.openingShot !== undefined
   && secs(first.openingFrames ?? Infinity) <= fmt.firstCutMaxSeconds,
   first?.openingShot !== undefined ? `${secs(first.openingFrames).toFixed(1)}s` : 'no openingShot');
 
-const longest = script.lines.reduce((a, l) =>
-  (l.toFrame - l.fromFrame > a.toFrame - a.fromFrame ? l : a));
-check('cut per line <= 7s', secs(longest.toFrame - longest.fromFrame) <= fmt.maxLineSeconds,
-  `${longest.id} ${secs(longest.toFrame - longest.fromFrame).toFixed(2)}s`);
+const longest = script.lines.length ? script.lines.reduce((a, l) =>
+  (l.toFrame - l.fromFrame > a.toFrame - a.fromFrame ? l : a)) : null;
+check('cut per line <= 7s', longest && secs(longest.toFrame - longest.fromFrame) <= fmt.maxLineSeconds,
+  longest ? `${longest.id} ${secs(longest.toFrame - longest.fromFrame).toFixed(2)}s` : 'no lines');
 
 const sets = ['office', 'dressing', 'stadium'];
 check('known sets', script.scenes.every((s) => sets.includes(s.set)),
@@ -78,11 +105,40 @@ check('scene frames ordered', script.scenes.every((s, i, arr) =>
 check('every scene has lines', script.scenes.every((s) =>
   script.lines.some((l) => l.scene === s.n)));
 
+// ---------------------------------------------------------------- art
+check('scene headings present', script.scenes.every((s) =>
+  typeof s.heading === 'string' && s.heading.trim().length > 0),
+  script.scenes.filter((s) => !s.heading).map((s) => `S${s.n}`).join(', '));
+check('scene cast present', script.scenes.every((s) =>
+  Array.isArray(s.cast) && s.cast.length > 0),
+  script.scenes.filter((s) => !s.cast?.length).map((s) => `S${s.n}`).join(', '));
+
+const allCast = script.scenes.flatMap((s) => s.cast ?? []);
+const castKinds = ['owner', 'coach', 'player'];
+const badKinds = allCast.filter((a) => !castKinds.includes(a.kind));
+check('cast kinds valid', badKinds.length === 0,
+  [...new Set(badKinds.map((a) => a.kind))].join(', '));
+const badNumbers = allCast.filter((a) => a.kind === 'player' && !Number.isInteger(a.number));
+check('player numbers valid', badNumbers.length === 0,
+  badNumbers.map((a) => `#${a.number}`).join(', '));
+const clubsUsed = [...new Set(allCast.filter((a) => a.club).map((a) => a.club))];
+const missingKits = clubsUsed.filter((c) => c !== canon.club && !script.clubKits?.[c]);
+check('opponent kits defined', missingKits.length === 0, missingKits.join(', '));
+
+const multiLineScenes = script.scenes.filter((s) => !s.goal
+  && script.lines.filter((l) => l.scene === s.n).length > 1);
+const badCoverage = multiLineScenes.filter((s) => {
+  const lineCount = script.lines.filter((l) => l.scene === s.n).length;
+  return (s.shotList?.length ?? 0) < 2
+    && Object.keys(s.lineCameras ?? {}).length < lineCount;
+});
+check('multi-line scenes cut angles', badCoverage.length === 0,
+  badCoverage.map((s) => `S${s.n}`).join(', '));
+
 // ---------------------------------------------------------------- goals
 const ballR = fmt.ballRadius;
 const goalScenes = script.scenes.filter((s) => s.goal);
-check('goal count matches result', goalScenes.length === record.result.home,
-  `${goalScenes.length} goal scenes / ${record.result.home} goals`);
+const scorerClub = (scene) => scene.cast?.[scene.goal.scorer]?.club ?? null;
 goalScenes.forEach((scene) => {
   const { goal } = scene;
   const [x, y, z] = goal.ballTo;
@@ -94,44 +150,105 @@ goalScenes.forEach((scene) => {
   check(`S${scene.n} ball inside posts`, Math.abs(z) + ballR < fmt.goalWidth / 2, `z=${z}`);
   check(`S${scene.n} scorer index`, Number.isInteger(goal.scorer)
     && goal.scorer >= 0 && goal.scorer < scene.cast.length, `#${goal.scorer}`);
+  check(`S${scene.n} scorer in cast`, Boolean(scene.cast?.[goal.scorer]),
+    `#${goal.scorer}`);
+  check(`S${scene.n} second camera`, Boolean(scene.goalSecondCamera),
+    scene.goalSecondCamera ? 'present' : 'missing');
+  check(`S${scene.n} ball path`, Array.isArray(goal.ballFrom) && goal.ballFrom.length === 3
+    && Array.isArray(goal.ballTo) && goal.ballTo.length === 3,
+    `${goal.ballFrom?.length ?? 0} -> ${goal.ballTo?.length ?? 0}`);
   check(`S${scene.n} goal beat in line`, goal.atLocalFrame >= 0
     && goal.atLocalFrame + 48 < scene.toFrame - scene.fromFrame, `+${goal.atLocalFrame}f`);
 });
 
-const finalScore = script.scoreEvents.at(-1);
-check('final score matches story', finalScore?.home === record.result.home
-  && finalScore?.away === record.result.away,
-  `${finalScore?.home}-${finalScore?.away}`);
-const homeSeries = script.scoreEvents.map((e) => e.home);
-const awaySeries = script.scoreEvents.map((e) => e.away);
-const monotonic = (xs) => xs.every((v, i) => i === 0 || v >= xs[i - 1]);
-check('score never goes backwards', monotonic(homeSeries) && monotonic(awaySeries),
-  `${homeSeries.join('/')} - ${awaySeries.join('/')}`);
+if (isMatchEpisode) {
+  const homeGoals = goalScenes.filter((s) => !scorerClub(s)).length;
+  const awayGoals = goalScenes.filter((s) => scorerClub(s)).length;
+  check('goal scenes = result goals', goalScenes.length === result.home + result.away,
+    `${goalScenes.length} scenes / ${result.home}-${result.away}`);
+  check('Buluh goal scenes = home', homeGoals === result.home, `${homeGoals} / ${result.home}`);
+  check('opponent goal scenes = away', awayGoals === result.away, `${awayGoals} / ${result.away}`);
+
+  const events = script.scoreEvents ?? [];
+  check('score starts 0-0', events[0]?.home === 0 && events[0]?.away === 0,
+    events[0] ? `${events[0].home}-${events[0].away}` : 'missing');
+  const increments = events.slice(1).map((e, i) => ({
+    home: e.home - events[i].home,
+    away: e.away - events[i].away,
+  }));
+  check('score increments one goal', increments.every((d) =>
+    d.home + d.away === 1 && d.home >= 0 && d.away >= 0),
+    increments.map((d) => `${d.home}-${d.away}`).join(' '));
+  check('one score event per goal scene', increments.length === goalScenes.length,
+    `${increments.length} events / ${goalScenes.length} scenes`);
+  const lineIds = new Set(script.lines.map((l) => l.id));
+  const badEvents = events.slice(1).filter((e) => !lineIds.has(e.afterLine));
+  check('score events reference lines', badEvents.length === 0,
+    badEvents.map((e) => e.afterLine).join(', '));
+  const goalLineIds = new Set(goalScenes.flatMap((s) =>
+    script.lines.filter((l) => l.scene === s.n).map((l) => l.id)));
+  const offGoalEvents = events.slice(1).filter((e) => !goalLineIds.has(e.afterLine));
+  check('score events follow goal lines', offGoalEvents.length === 0,
+    offGoalEvents.map((e) => e.afterLine).join(', '));
+
+  const finalScore = events.at(-1);
+  check('final score matches story', finalScore?.home === result.home
+    && finalScore?.away === result.away,
+    `${finalScore?.home}-${finalScore?.away}`);
+  const homeSeries = events.map((e) => e.home);
+  const awaySeries = events.map((e) => e.away);
+  const monotonic = (xs) => xs.every((v, i) => i === 0 || v >= xs[i - 1]);
+  check('score never goes backwards', monotonic(homeSeries) && monotonic(awaySeries),
+    `${homeSeries.join('/')} - ${awaySeries.join('/')}`);
+
+  const scriptResult = typeof script.result === 'string'
+    ? script.result.split('-').map(Number) : null;
+  check('script result matches ledger', scriptResult?.[0] === result.home
+    && scriptResult?.[1] === result.away,
+    `${script.result} / ${result.home}-${result.away}`);
+
+  const fixture = fixtures.find((f) => Number(f.matchday) === record.matchday
+    && (f.team_a === canon.club || f.team_b === canon.club));
+  const buluhIsHome = fixture?.team_a === canon.club;
+  const fixtureHome = fixture ? Number(buluhIsHome ? fixture.score_a : fixture.score_b) : null;
+  const fixtureAway = fixture ? Number(buluhIsHome ? fixture.score_b : fixture.score_a) : null;
+  const fixtureOpponent = fixture ? (buluhIsHome ? fixture.team_b : fixture.team_a) : null;
+  check('fixture present', Boolean(fixture),
+    fixture ? `MD${record.matchday}` : `no Buluh fixture at MD${record.matchday}`);
+  check('fixture opponent matches ledger', fixtureOpponent === record.opponent,
+    `${fixtureOpponent} / ${record.opponent}`);
+  check('fixture result matches ledger', fixtureHome === result.home && fixtureAway === result.away,
+    `${fixtureHome}-${fixtureAway} / ${result.home}-${result.away}`);
+}
 
 // ---------------------------------------------------------------- story canon
-check('matchday matches ledger', script.matchday === record.matchday, `${script.matchday}`);
-check('opponent matches ledger', script.opponent === record.opponent, script.opponent);
+if (isMatchEpisode) {
+  check('matchday matches ledger', script.matchday === record.matchday, `${script.matchday}`);
+  check('opponent matches ledger', script.opponent === record.opponent, script.opponent);
+
+  const afterKey = Object.keys(script.canon).find((k) => /^BuluhAfter/.test(k));
+  const after = afterKey ? script.canon[afterKey] : null;
+  check('table after matches ledger', after && after.pos === record.tableAfter.pos
+    && after.p === record.tableAfter.p && after.pts === record.tableAfter.pts,
+    after ? `${after.pos}. ${after.pts}pts (${after.p}P)` : 'missing BuluhAfter*');
+
+  const table = standings[String(record.matchday)];
+  const buluh = table?.find((r) => r.club === canon.club);
+  check('generated standings match ledger', buluh && buluh.pos === record.tableAfter.pos
+    && buluh.p === record.tableAfter.p && buluh.pts === record.tableAfter.pts,
+    buluh ? `${buluh.pos}. ${buluh.pts}pts` : 'Buluh row missing');
+  check('matches left from canon', record.leagueMatchesLeft
+    === canon.league.matches - record.tableAfter.p,
+    `${record.leagueMatchesLeft} left after ${record.tableAfter.p} played`);
+}
+
 check('debt matches ledger', script.canon.debtRm === canon.debtRm, `RM${script.canon.debtRm}`);
-
-const afterKey = Object.keys(script.canon).find((k) => /^BuluhAfter/.test(k));
-const after = afterKey ? script.canon[afterKey] : null;
-check('table after matches ledger', after && after.pos === record.tableAfter.pos
-  && after.p === record.tableAfter.p && after.pts === record.tableAfter.pts,
-  after ? `${after.pos}. ${after.pts}pts (${after.p}P)` : 'missing BuluhAfter*');
-
-const table = standings[String(record.matchday)];
-const buluh = table?.find((r) => r.club === canon.club);
-check('generated standings match ledger', buluh && buluh.pos === record.tableAfter.pos
-  && buluh.p === record.tableAfter.p && buluh.pts === record.tableAfter.pts,
-  buluh ? `${buluh.pos}. ${buluh.pts}pts` : 'Buluh row missing');
-check('matches left from canon', record.leagueMatchesLeft
-  === canon.league.matches - record.tableAfter.p,
-  `${record.leagueMatchesLeft} left after ${record.tableAfter.p} played`);
-
-const allCast = script.scenes.flatMap((s) => s.cast ?? []);
-check('Karim never appears', canon.karim.appears !== false
-  || (!allCast.some((a) => /karim/i.test(a.kind ?? ''))
-    && !script.lines.some((l) => /karim/i.test(l.text))));
+const expectedVacant = script.episode < canon.captaincy.awardedEpisode;
+check('captaincy state', script.canon.captaincyVacant === expectedVacant,
+  `vacant=${script.canon.captaincyVacant}, expected=${expectedVacant}`);
+check('Karim never appears', script.canon.karimAppears === false
+  && !allCast.some((a) => /karim/i.test(a.kind ?? ''))
+  && !script.lines.some((l) => /karim/i.test(l.text)));
 check('no CTA language', !script.lines.some((l) =>
   /subscribe|follow|like|share|langgan|kongsi|klik pautan|link di/i.test(l.text)));
 
@@ -148,6 +265,7 @@ const failed = checks.filter((c) => !c.ok);
 const report = {
   episode: script.episode,
   title: record.title,
+  phase: isMatchEpisode ? 'matchday' : 'post-season',
   checkedAt: new Date().toISOString(),
   ok: failed.length === 0,
   checks,

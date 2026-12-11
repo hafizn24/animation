@@ -1,9 +1,15 @@
 {
   "episode": 13,
   "title": "Duit Tak Tunggu",
-  "checkedAt": "2026-12-11T14:15:44.013Z",
+  "phase": "matchday",
+  "checkedAt": "2026-12-11T15:52:50.795Z",
   "ok": true,
   "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
     {
       "name": "fps",
       "ok": true,
@@ -35,9 +41,39 @@
       "detail": ""
     },
     {
+      "name": "dialogue speakers allowed",
+      "ok": true,
+      "detail": "owner, coach"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Duit Tak Tunggu"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "15"
+    },
+    {
       "name": "hook <= 2s",
       "ok": true,
       "detail": "1.5s \"DUIT TAK TUNGGU\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "3 words"
     },
     {
       "name": "opening cut <= 2s",
@@ -65,9 +101,34 @@
       "detail": ""
     },
     {
-      "name": "goal count matches result",
+      "name": "scene headings present",
       "ok": true,
-      "detail": "3 goal scenes / 3 goals"
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "S4 ball crosses line",
@@ -93,6 +154,21 @@
       "name": "S4 scorer index",
       "ok": true,
       "detail": "#0"
+    },
+    {
+      "name": "S4 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S4 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S4 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
     },
     {
       "name": "S4 goal beat in line",
@@ -125,6 +201,21 @@
       "detail": "#0"
     },
     {
+      "name": "S5 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S5 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
       "name": "S5 goal beat in line",
       "ok": true,
       "detail": "+36f"
@@ -155,9 +246,64 @@
       "detail": "#0"
     },
     {
+      "name": "S6 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S6 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
       "name": "S6 goal beat in line",
       "ok": true,
       "detail": "+36f"
+    },
+    {
+      "name": "goal scenes = result goals",
+      "ok": true,
+      "detail": "3 scenes / 3-0"
+    },
+    {
+      "name": "Buluh goal scenes = home",
+      "ok": true,
+      "detail": "3 / 3"
+    },
+    {
+      "name": "opponent goal scenes = away",
+      "ok": true,
+      "detail": "0 / 0"
+    },
+    {
+      "name": "score starts 0-0",
+      "ok": true,
+      "detail": "0-0"
+    },
+    {
+      "name": "score increments one goal",
+      "ok": true,
+      "detail": "1-0 1-0 1-0"
+    },
+    {
+      "name": "one score event per goal scene",
+      "ok": true,
+      "detail": "3 events / 3 scenes"
+    },
+    {
+      "name": "score events reference lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "score events follow goal lines",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "final score matches story",
@@ -170,6 +316,26 @@
       "detail": "0/1/2/3 - 0/0/0/0"
     },
     {
+      "name": "script result matches ledger",
+      "ok": true,
+      "detail": "3-0 / 3-0"
+    },
+    {
+      "name": "fixture present",
+      "ok": true,
+      "detail": "MD6"
+    },
+    {
+      "name": "fixture opponent matches ledger",
+      "ok": true,
+      "detail": "Bintang Timur FC / Bintang Timur FC"
+    },
+    {
+      "name": "fixture result matches ledger",
+      "ok": true,
+      "detail": "3-0 / 3-0"
+    },
+    {
       "name": "matchday matches ledger",
       "ok": true,
       "detail": "6"
@@ -178,11 +344,6 @@
       "name": "opponent matches ledger",
       "ok": true,
       "detail": "Bintang Timur FC"
-    },
-    {
-      "name": "debt matches ledger",
-      "ok": true,
-      "detail": "RM326500"
     },
     {
       "name": "table after matches ledger",
@@ -198,6 +359,16 @@
       "name": "matches left from canon",
       "ok": true,
       "detail": "5 left after 6 played"
+    },
+    {
+      "name": "debt matches ledger",
+      "ok": true,
+      "detail": "RM326500"
+    },
+    {
+      "name": "captaincy state",
+      "ok": true,
+      "detail": "vacant=true, expected=true"
     },
     {
       "name": "Karim never appears",

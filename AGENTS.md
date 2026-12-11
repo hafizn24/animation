@@ -8,7 +8,7 @@ workbench, no build) and `remotion/` (Remotion episodes 13–22). Root `characte
 - `files/JOURNEY.md` = Episodes 1–12; `files/CONTINUATION.md` = Episodes 13–22.
   Young owner (`characters/young-owner.js`) is the Ep13+ protagonist.
   Fixed: debt RM326,500, Azam #7, Rizal #10, Karim departed/never appears, no CTAs,
-  captaincy vacant until Ep21 → Azam. Ep13 done (v3); Ep14–18 = MD7–11, Ep19–22
+  captaincy vacant until Ep21 → Azam. Ep13 done (v4); Ep14–18 = MD7–11, Ep19–22
   post-season — 'five matches left' counts league fixtures, not episodes (9 remain
   after Ep13). `PRODUCTION_RULES.md` holds production rules
   (its Ep13+ format banner supersedes the old multi-voice/dual-sub sections).
@@ -46,31 +46,91 @@ workbench, no build) and `remotion/` (Remotion episodes 13–22). Root `characte
   Keep its clip list derived from `MOVE.CLIPS`.
 
 ## Remotion Episodes 13–22 (`remotion/`, `episodes/episode-X/`)
-- Format (Ep13 v3): ~80% narration / ~20% dialogue by runtime seconds — Malay V.O.
+- Format (Ep13 v4): ~80% narration / ~20% dialogue by runtime seconds — Malay V.O.
   third person about the owner, dialogue only Owner (`voice_4`) + Coach (`voice_2`)
   at deep-story beats, narrator `voice_1`; held tableaux with TV angle cuts at line
   boundaries (~5s, cycling `shots[]`, same blocking), only goal beats animate
   (kick → ball → celebrate, cut to second angle mid-flight); Malay-only dual-style
   subs (narration gold-italic, dialogue white + speaker label); 1080×1920@30; 60–75s.
-- Per-episode pipeline, in order:
-  1. Author `episodes/episode-X/manuscript.md` + `audio-script.json` (lines with
-     `speaker`, `cast` voice map, scenes with curated `shotList`, HUD/SFX cues).
-     Manuscript is the creative source.
-  2. `python remotion/scripts/generate_tts.py ../episodes/episode-X`
-     (per-speaker ilmu.ai voices via root `.env`; needs `imageio_ffmpeg` — no ffmpeg on PATH).
-  3. `python remotion/scripts/retime.py ../episodes/episode-X` → writes generated
-     `audio-script.js`. NEVER hand-edit generated files (`audio-script.js`,
-     `remotion/src/data/standings.json`).
-  4. Add the episode record to `episodes/story-compliance.json` (canon
-     result/table, story facts, `continuityOpen` for the next episode), then run
-     `node remotion/scripts/check-episode.mjs episodes/episode-X` — it writes
-     `compliance-report.json` and fails on format/canon/goal-geometry breaks.
-  5. Add `remotion/src/EpisodeX/` (composition + `timings.js` adapter + scene specs).
-  6. Stills first: `npx remotion still src/index.js EpisodeX out/s.png --frame=N --gl=angle`
-     (--gl=angle required on this Windows box). `shots[]` were framed for landscape —
-     fix vertical framing in episode specs, not in `scenes/`.
-  7. Render: `npm --prefix remotion run render:ep13` pattern (per-episode scripts in
-     `remotion/package.json`). Output `remotion/out/` is gitignored.
+- **When asked to create a new episode, do not ask for story/canon/art rules.**
+  Read `files/CONTINUATION.md` §Episode N, the previous record's
+  `continuityOpen` in `episodes/story-compliance.json`, and
+  `data/fixtures.csv` + generated `remotion/src/data/standings.json`. Fixtures
+  are truth for results; never invent a score, opponent or table position.
+
+### Create episode N — default runbook
+
+1. Scaffold: `npm run new:episode -- N --title "..."` (or
+   `node remotion/scripts/new-episode.mjs N --title "..."`). It derives the next
+   Buluh fixture from the previous ledger record; writes
+   `episodes/episode-N/{manuscript.md,audio-script.json,audio-script.js}` and
+   `remotion/src/EpisodeN/` from the Ep13 baseline; registers `EpisodeN` in
+   `Root.jsx`; adds `tts/retime/check/still/render` scripts; appends a ledger
+   record with factual result/table and empty `story`/`continuityOpen`.
+   `--dry-run` previews; matchday/fixture are derived from the ledger, and
+   `--matchday N` may be passed to assert the expected matchday.
+2. Author `manuscript.md` + `audio-script.json`: lines with `speaker`, `cast`
+   voice map, scenes with curated `shotList` (≥2 for multi-line scenes), `hud`
+   flags (`debt`, `scorebug`, `standings`), goal specs (`scorer`,
+   `atLocalFrame`, `ballFrom`, `ballTo`, `goalSecondCamera`), `scoreEvents`
+   (0–0 first, one per goal), `clubKits` for the opponent. Manuscript is the
+   creative source.
+3. TTS: `python remotion/scripts/generate_tts.py ../episodes/episode-N`
+   (per-speaker ilmu.ai voices via root `.env`; needs `imageio_ffmpeg` — no
+   ffmpeg on PATH).
+4. Retime: `python remotion/scripts/retime.py ../episodes/episode-N` → writes
+   generated `audio-script.js`. NEVER hand-edit generated files
+   (`audio-script.js`, `remotion/src/data/standings.json`).
+5. Fill the ledger record's `story` + `continuityOpen` (canon facts for the next
+   episode), then run
+   `node remotion/scripts/check-episode.mjs episodes/episode-N`. It validates
+   format/art, fixture truth, conceded goals, score events, table, debt,
+   captaincy, Karim, no CTA, hook, and writes `compliance-report.json`.
+   A scaffold/draft (`status: "scaffold"`) fails until retime locks it.
+6. Adapt `remotion/src/EpisodeN/` (the copied composition/timings are the Ep13
+   baseline): episode-specific inserts, scorebug/standings windows, SFX/BEDS,
+   camera framing. `render:epN` chains the checker, so a non-compliant episode
+   cannot render.
+7. Stills first: `npx remotion still src/index.js EpisodeN out/s.png --frame=N --gl=angle`
+   (`--gl=angle` required on this Windows box). Check frame 0 hook, opening cut,
+   every net, standings, final line, end card. `shots[]` were framed for
+   landscape — fix vertical framing in episode specs, not in `scenes/`.
+8. Render: `npm --prefix remotion run render:epN`; output `remotion/out/` is
+   gitignored.
+
+Ledger record shape: `episode, title, matchday, opponent, result{home,away},
+tableAfter{pos,p,pts}, leagueMatchesLeft, audioScript, story[], continuityOpen[]`.
+Post-season: matchday/opponent/result/tableAfter `null`, `leagueMatchesLeft: 0`;
+the checker skips match/table/goal checks but still enforces canon/format/art.
+
+### Series style lock (Ep13 v4 is the default)
+
+- **8-scene shape**: office problem → dressing-room decision → stadium match
+  beats (one scene per goal, including conceded goals) → post-match aftermath →
+  dressing-room cliffhanger. Adapt only when the story needs it.
+- **Only 3 sets/3 rigs**. Do not fork rigs/sets for an episode. New sets need
+  explicit approval and the `group/mount/dispose` contract.
+- **Held tableaux**: one TV angle per line (~5s), cuts on line boundaries, slow
+  push; only goal beats animate (kick → ball → net → celebrate). Opponents are
+  static idle/dejected in distinct `clubKits`.
+- **Overlay system**: hook (3–5 words, frames 0–45), episode-specific insert
+  (letter/table/newspaper), scorebug, debt ticker, top-5 standings, dual-style
+  Malay subs, cut flash, clean `Buluh FC / EPISOD N` end card. No CTA.
+- **Palette**: gold `#d8b26a` / near-black / warm white. Faceless Roblox blocks;
+  body language carries emotion.
+- **Vertical framing** is fixed in the episode's camera specs, never in
+  `scenes/`. If a still shows HUDs over black, check the director receives
+  Scene3D's `{width, height}` (aspect NaN gotcha).
+
+### Definition of done
+
+- [ ] `node remotion/scripts/check-episode.mjs episodes/episode-N` = 100%
+      (the MP4 itself is still QA'd by stills + audio peak + runtime).
+- [ ] `node animations/check.mjs` still ok if rigs/animations changed.
+- [ ] Stills at frame 0, opening cut, every net, standings, last line, end card.
+- [ ] No Ep13-specific insert (lawyer letter) left in a new episode by accident.
+- [ ] Ledger `story` + `continuityOpen` written for the next episode.
+- [ ] Commit generated artifacts; never `out/`, `node_modules/`, `.env`, `__pycache__/`.
 - `src/shared/TableauDirector.js` is the only scene engine: pure `f(frame/30)`,
   set + shot/custom camera + cast (marks or explicit positions) in held clips,
   slow push toward target, optional goal beat. Episodes render as line-segments

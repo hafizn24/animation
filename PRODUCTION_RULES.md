@@ -2,7 +2,7 @@
 
 These rules are mandatory for every episode. They exist so the series keeps the same storytelling structure, pacing, subtitle design and cinematic quality as Episode 1. `PRODUCTION_RULES.md` is the single source of truth; the main project guide (`README.md`) and the story docs (`remotion/story/`) link back to it.
 
-> **Format update (Episodes 13–22, Ep13 v2):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`.
+> **Format update (Episodes 13–22, Ep13 v4):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`. Machine-readable format + canon live in `episodes/story-compliance.json`; `remotion/scripts/check-episode.mjs` is the gate. The new-episode runbook is in `AGENTS.md`.
 
 ---
 
@@ -25,7 +25,7 @@ No scene may be built before its script exists.
 
 For every episode, create both of these before touching any Three.js / Remotion code:
 
-- `episodes/episode-X/script.md` — human-readable scene breakdown, timings, visuals, SFX/BGM notes and subtitle text.
+- `episodes/episode-X/manuscript.md` — human-readable scene breakdown, timings, visuals, SFX/BGM notes and subtitle text. (`script.md` is the pre-Ep13 name; the Ep13+ pipeline uses `manuscript.md`.)
 - `episodes/episode-X/audio-script.json` — machine-readable source of truth for TTS generation and timed subtitles (lines, speakers, start/end frames).
 
 The `SCENES` array in `remotion/src/EpisodeX/EpisodeXComposition.jsx` and the TTS manifest in `remotion/scripts/generate_tts.py` must mirror `audio-script.json`. When in doubt, the JSON wins.
@@ -113,15 +113,19 @@ Before an episode is called finished:
 
 ---
 
-## 9. Series Canon (entering Episode 13)
+## 9. Series Canon (single source of truth)
 
-Single source of truth for current numbers and roster continuity. Episode entries describe the state at the time of that episode; this section is the current state.
+Current state lives in `episodes/story-compliance.json`: `canon` holds global
+constants, `episodes[]` holds each episode's matchday, result, table snapshot,
+story facts and `continuityOpen`. `data/fixtures.csv` is truth for results and
+generated `remotion/src/data/standings.json` is truth for tables. This section
+keeps only the rules that do not change per episode:
 
-- **Debt:** RM331,500 after Episode 5, less the confirmed **RM5,000 Kek Maju contribution** = **RM326,500**. Unchanged through Episode 12 and locked for Episodes 13–22 — wins/promotion do not reduce it. The contribution is applied once. Do not deduct it again.
-- **Karim transfer:** RM50,000 from a Kelab Divisyen 4 club; fully applied to debt before the RM331,500 post-Episode-5 balance. Do not count it twice.
-- **Wages:** Wage costs reduced by 35% after Karim's transfer.
-- **Roster:** Karim (#8), former captain / centre midfielder, departed in Episode 5; his armband stays on Boss's desk and captaincy is vacant. Azam (#7), Defender, fan character @akudingin-d1f, salary RM5, joined in Episode 5.
-- **League:** 12 Division 5 clubs in a single round-robin: 11 matchdays per club, 66 total matches. Win = 3 points, draw = 1, loss = 0. The champion (1st place) earns promotion to Division 4. No second leg or extra promotion places unless later approved. After Episode 12 (MD5): Buluh P5 W2 D2 L1, 8 pts. See `data/fixtures.csv` (locked MD1–5 results) and `remotion/src/data/standings.json` (generated per-MD snapshots); Buluh seal the title at MD10 (Ep17) and finish champions on 26 pts (Ep18). Captaincy stays vacant until Ep21, then Azam (#7).
-- **Legal extension:** Stadium seizure is frozen until the end of the Division 5 season under a conditional written agreement. Episode 6 must establish the exact conditions. This replaces the original immediate 30-day countdown as the active season pressure.
-- **Financial bookkeeping:** No match result, promotion or verbal sponsor offer changes debt. Record only confirmed payments, prizes, sponsorship receipts and expenses with their exact amounts.
-- **Roadmap:** [`remotion/story/episode-6-to-22-roadmap.md`](./remotion/story/episode-6-to-22-roadmap.md) defines the planned next-season arc. Update it when story decisions change.
+- **Debt:** RM326,500 after the RM5,000 Kek Maju contribution. Wins, promotion and verbal promises do not reduce it. Only a confirmed payment, prize or sponsorship receipt may change it — record the exact amount.
+- **Karim:** RM50,000 transfer already applied before the RM331,500 post-Episode-5 balance. He departed in Episode 5 (#8) and never appears again.
+- **Wages:** reduced 35% after Karim's transfer.
+- **Roster:** Azam #7, Rizal #10. Captaincy stays vacant until Episode 21, then Azam; no Buluh player wears the armband before then, and the coach holds it.
+- **League:** 12 Division 5 clubs, single round-robin, 11 matchdays, 66 matches. Champion is promoted. Buluh's MD1–5 results are locked canon; MD6–11 follows the projection in `data/fixtures.csv`. Never hand-copy a table; use the generated standings.
+- **Legal:** stadium seizure is frozen until the season ends under the Episode 13 written agreement; protection ends with the season.
+- **No CTAs.**
+- **Docs:** `files/CONTINUATION.md` and the ledger are current; `remotion/story/episode-6-to-22-roadmap.md` is historical archive.
