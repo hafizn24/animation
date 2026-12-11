@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 
-// Buluh FC's redesigned dressing room (14 x 9 m, 1 unit = 1 metre).
-// Aesthetic: Modern-heritage boutique football sanctuary — smoked-oak parquet,
-// dark fluted teak, deep bamboo green, crimson leather, and brushed brass.
-// Preserves all camera shots, character marks, and canon props: Azam's open #7,
-// Rizal's #10 brass plaque, and the unused gold captain's armband on the bench.
+// Buluh FC's 5th-Division Dressing Room (14 x 9 m, 1 unit = 1 metre).
+// Grounded grassroots aesthetic: scuffed grey concrete screed floor with black
+// rubber duckboard mats, half-green gloss-painted cinderblock walls, exposed PVC
+// conduits & caged fluorescent tubes, 8 sheet-metal/plywood lockers, slatted
+// timber bench, dry-erase whiteboard + cork noticeboard, orange Igloo water jug,
+// basic vinyl physio plinth, and PVC-curtain communal shower entrance.
+// Canon props preserved: Azam's open #7, Rizal's #10 brass plaque, and the unused
+// gold captain's armband on a folded towel at the centre of the bench.
 
-const mat = (hex, roughness = 0.82, metalness = 0, extra = {}) =>
+const mat = (hex, roughness = 0.88, metalness = 0, extra = {}) =>
   new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, ...extra });
 
 function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = null) {
@@ -19,7 +22,7 @@ function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = nu
   return m;
 }
 
-function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 14, cast = false, rot = null) {
+function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 12, cast = false, rot = null) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
   m.position.set(x, y, z);
   if (rot) m.rotation.set(...rot);
@@ -29,7 +32,7 @@ function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 14, cast = 
   return m;
 }
 
-// Single-sided inward-facing wall/ceiling plane so outside cameras see straight in.
+// Single-sided inward-facing plane so outside cameras film straight into the room.
 function panel(parent, w, h, material, x, y, z, rx = 0, ry = 0) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
   m.position.set(x, y, z);
@@ -39,8 +42,7 @@ function panel(parent, w, h, material, x, y, z, rx = 0, ry = 0) {
   return m;
 }
 
-// Browser-safe procedural CanvasTexture with SSR DataTexture fallback.
-function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x1e2824) {
+function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x5c605e) {
   if (typeof document === 'undefined') {
     const c = new THREE.Color(fallbackHex);
     const data = new Uint8Array([
@@ -61,7 +63,7 @@ function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x1e2824) {
   return tex;
 }
 
-// 3D seven-segment relief numbers (#7, #10) so plaques catch real specular light.
+// 3D seven-segment numbers for Azam's #7 jersey and Rizal's #10 brass plaque.
 const SEG = {
   a: [0, 0.5], b: [0.5, 0.25], c: [0.5, -0.25],
   d: [0, -0.5], e: [-0.5, -0.25], f: [-0.5, 0.25], g: [0, 0],
@@ -96,7 +98,7 @@ export class DressingRoomApp {
   constructor(scene = null) {
     this.group = new THREE.Group();
     this.group.name = 'DressingRoom';
-    this.ambience = { background: 0x0b0e10, fog: null };
+    this.ambience = { background: 0x0d1011, fog: null };
 
     this.shots = [
       { name: 'Wide — from the front', position: [0, 2.9, 8.6], target: [0, 1.2, -1], fov: 55 },
@@ -122,620 +124,506 @@ export class DressingRoomApp {
   }
 
   _createMaterials() {
-    // Parquet herringbone floor texture
-    const parquetTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
-      ctx.fillStyle = '#58412e';
+    // Scuffed grey painted concrete screed floor with expansion joints
+    const concreteTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#6d706c';
       ctx.fillRect(0, 0, w, h);
-      const tones = ['#634a35', '#553e2c', '#6c513a', '#4e3827'];
-      const pw = 64, ph = 32;
-      for (let y = 0; y < h; y += ph) {
-        for (let x = 0; x < w; x += pw) {
-          ctx.fillStyle = tones[((x / pw) + (y / ph)) % tones.length];
-          ctx.fillRect(x + 1, y + 1, pw - 2, ph - 2);
-          ctx.strokeStyle = 'rgba(25,16,10,0.35)';
-          ctx.strokeRect(x + 0.5, y + 0.5, pw - 1, ph - 1);
+      for (let i = 0; i < 140; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.03)' : 'rgba(20,22,20,0.05)';
+        ctx.fillRect((i * 73) % w, (i * 137) % h, 28, 18);
+      }
+      ctx.strokeStyle = 'rgba(35,38,36,0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, w - 4, h - 4);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 0);
+      ctx.lineTo(w / 2, h);
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+    }, 0x6d706c);
+    concreteTex.wrapS = concreteTex.wrapT = THREE.RepeatWrapping;
+    concreteTex.repeat.set(3, 2);
+
+    // Painted cinderblock upper wall texture
+    const blockWallTex = makeCanvasTexture(512, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#dcd7c9';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(95, 90, 80, 0.22)';
+      ctx.lineWidth = 2;
+      const bh = 32, bw = 64;
+      for (let r = 0; r < h / bh; r++) {
+        const y = r * bh;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+        const offset = (r % 2) * (bw / 2);
+        for (let x = offset; x < w; x += bw) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x, y + bh);
+          ctx.stroke();
         }
       }
-    }, 0x58412e);
-    parquetTex.wrapS = parquetTex.wrapT = THREE.RepeatWrapping;
-    parquetTex.repeat.set(5, 3.5);
+    }, 0xdcd7c9);
+    blockWallTex.wrapS = blockWallTex.wrapT = THREE.RepeatWrapping;
+    blockWallTex.repeat.set(4, 2);
 
-    // Woven Buluh FC centerpiece rug texture
-    const rugTex = makeCanvasTexture(1024, 512, (ctx, w, h) => {
-      ctx.fillStyle = '#142922';
+    // Hand-painted plywood club sign above lockers (not backlit!)
+    const clubBoardTex = makeCanvasTexture(1024, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#8e1d26';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#c89b3c';
-      ctx.lineWidth = 14;
-      ctx.strokeRect(26, 26, w - 52, h - 52);
-      ctx.strokeStyle = '#8f1d28';
+      ctx.strokeStyle = '#e8dfc8';
       ctx.lineWidth = 8;
-      ctx.strokeRect(48, 48, w - 96, h - 96);
-
-      // Subtle pitch markings woven into central rug
-      ctx.strokeStyle = 'rgba(217, 198, 160, 0.22)';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(w / 2, 56);
-      ctx.lineTo(w / 2, h - 56);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, 95, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(200, 155, 60, 0.28)';
-      ctx.font = 'bold 42px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('BULUH FC  •  EST. 1988', w / 2, h - 78);
-    }, 0x142922);
-
-    // Backlit club crest header sign
-    const crestSignTex = makeCanvasTexture(1024, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#12241e';
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#d9a441';
-      ctx.lineWidth = 10;
       ctx.strokeRect(14, 14, w - 28, h - 28);
-
-      // Crimson accent bars
-      ctx.fillStyle = '#9c1d29';
-      ctx.fillRect(28, 28, 18, h - 56);
-      ctx.fillRect(w - 46, 28, 18, h - 56);
-
-      ctx.fillStyle = '#f6f1e6';
-      ctx.font = 'bold 88px sans-serif';
+      ctx.fillStyle = '#f4efe2';
+      ctx.font = 'bold 82px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('BULUH FC', w / 2, 128);
+      ctx.fillText('BULUH FC', w / 2, 126);
+      ctx.fillStyle = '#ebd086';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('KELAB KOMUNITI  •  EST. 1988', w / 2, 190);
+    }, 0x8e1d26);
 
-      ctx.fillStyle = '#d9a441';
-      ctx.font = 'bold 30px sans-serif';
-      ctx.fillText('AKAR KUKUH  •  SATU PASUKAN', w / 2, 192);
-    }, 0x12241e);
-
-    // Magnetic tactics board with formation & chalk play lines
-    const tacticsTex = makeCanvasTexture(1024, 640, (ctx, w, h) => {
-      ctx.fillStyle = '#1b4932';
+    // Slightly smudged dry-erase magnetic whiteboard with hand-drawn pitch & arrows
+    const whiteboardTex = makeCanvasTexture(1024, 640, (ctx, w, h) => {
+      ctx.fillStyle = '#f1f2ee';
       ctx.fillRect(0, 0, w, h);
-      // Mow stripes
-      ctx.fillStyle = 'rgba(255,255,255,0.035)';
-      for (let i = 0; i < 10; i += 2) ctx.fillRect((i * w) / 10, 0, w / 10, h);
+      // Faint old erased marker smudges
+      ctx.fillStyle = 'rgba(90, 110, 120, 0.06)';
+      ctx.beginPath();
+      ctx.ellipse(540, 300, 240, 130, 0.2, 0, Math.PI * 2);
+      ctx.fill();
 
-      ctx.strokeStyle = '#f2efe6';
-      ctx.lineWidth = 6;
+      // Green taped/printed pitch lines on whiteboard
       const pad = 48;
+      ctx.strokeStyle = '#2d6640';
+      ctx.lineWidth = 5;
       ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
       ctx.beginPath();
       ctx.moveTo(w / 2, pad);
       ctx.lineTo(w / 2, h - pad);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, 78, 0, Math.PI * 2);
+      ctx.arc(w / 2, h / 2, 76, 0, Math.PI * 2);
       ctx.stroke();
-
-      // Penalty boxes
       for (const side of [0, 1]) {
-        const x = side === 0 ? pad : w - pad - 150;
-        ctx.strokeRect(x, h / 2 - 145, 150, 290);
-        const sx = side === 0 ? pad : w - pad - 58;
-        ctx.strokeRect(sx, h / 2 - 72, 58, 144);
+        const x = side === 0 ? pad : w - pad - 145;
+        ctx.strokeRect(x, h / 2 - 140, 145, 280);
       }
 
-      // Dashed tactical pressing/passing arrows in gold & coral
-      ctx.setLineDash([14, 10]);
-      ctx.strokeStyle = '#ffd66b';
-      ctx.lineWidth = 5;
+      // Hand-drawn dry-erase marker arrows & notes
+      ctx.strokeStyle = '#c4242d';
+      ctx.lineWidth = 6;
+      ctx.setLineDash([16, 10]);
       ctx.beginPath();
-      ctx.moveTo(390, 210);
-      ctx.quadraticCurveTo(560, 130, 760, 215);
-      ctx.moveTo(420, 430);
-      ctx.quadraticCurveTo(600, 490, 770, 395);
+      ctx.moveTo(380, 210);
+      ctx.quadraticCurveTo(560, 140, 750, 220);
+      ctx.moveTo(410, 430);
+      ctx.quadraticCurveTo(580, 480, 760, 395);
       ctx.stroke();
       ctx.setLineDash([]);
-    }, 0x1b4932);
 
-    // Match analysis screen texture
-    const analysisTex = makeCanvasTexture(512, 320, (ctx, w, h) => {
-      ctx.fillStyle = '#0f171e';
+      ctx.fillStyle = '#1e242b';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('JAGA JARAK! COMPACT!', 72, 92);
+    }, 0xf1f2ee);
+
+    // Cork noticeboard with pinned team sheet & training schedule (replaces analytics TV!)
+    const corkTex = makeCanvasTexture(512, 320, (ctx, w, h) => {
+      ctx.fillStyle = '#9c7448';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#9c1d29';
-      ctx.fillRect(20, 20, w - 40, 42);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('ANALISIS TAKTIKAL  •  4-3-3', 36, 48);
-
-      // Heatmap / pitch mini-view
-      ctx.fillStyle = '#1f4d36';
-      ctx.fillRect(24, 80, 280, 210);
-      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(34, 90, 260, 190);
-      ctx.fillStyle = 'rgba(235, 75, 60, 0.55)';
-      ctx.beginPath();
-      ctx.arc(215, 155, 42, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Metrics bars
-      ctx.fillStyle = '#b9c6d2';
-      ctx.font = '18px monospace';
-      ctx.fillText('PRESSING', 324, 108);
-      ctx.fillText('TRANSISI', 324, 178);
-      ctx.fillText('SET PIECE', 324, 248);
-      const bars = [[0.84, '#d9a441', 120], [0.76, '#48c78e', 190], [0.91, '#e04f5f', 260]];
-      for (const [val, col, by] of bars) {
-        ctx.fillStyle = '#22303d';
-        ctx.fillRect(324, by, 160, 18);
+      const sheets = [
+        [28, 26, 195, 260, '#f7f4ec', 'KESEBELASAN UTAMA'],
+        [252, 30, 225, 130, '#fff7cf', 'JADUAL LATIHAN'],
+        [260, 178, 205, 112, '#eaf2f6', 'YURAN PADANG'],
+      ];
+      for (const [x, y, sw, sh, col, title] of sheets) {
         ctx.fillStyle = col;
-        ctx.fillRect(324, by, 160 * val, 18);
+        ctx.fillRect(x, y, sw, sh);
+        ctx.fillStyle = '#c4222b';
+        ctx.beginPath();
+        ctx.arc(x + sw / 2, y + 10, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#222';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(title, x + 14, y + 32);
+        for (let ly = y + 48; ly < y + sh - 14; ly += 16) {
+          ctx.fillRect(x + 14, ly, sw - 32, 3);
+        }
       }
-    }, 0x101820);
+    }, 0x9c7448);
 
-    // Wall motto plaque texture
-    const mottoTex = makeCanvasTexture(512, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#162b24';
+    // Painted wooden motto stencil board
+    const mottoTex = makeCanvasTexture(512, 220, (ctx, w, h) => {
+      ctx.fillStyle = '#1f4234';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#c89b3c';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(14, 14, w - 28, h - 28);
-      ctx.fillStyle = '#f4efe4';
+      ctx.strokeStyle = '#e5dcc8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+      ctx.fillStyle = '#f4efe2';
       ctx.font = 'bold 54px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('ONE TEAM', w / 2, 118);
-      ctx.fillStyle = '#d9a441';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('DEMI LENCANA DI DADA', w / 2, 178);
-    }, 0x162b24);
+      ctx.fillText('ONE TEAM', w / 2, 112);
+      ctx.fillStyle = '#e8c468';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('SATU HATI  •  BULUH FC', w / 2, 166);
+    }, 0x1f4234);
 
-    // Doorway "HOME" header badge
     const homeSignTex = makeCanvasTexture(256, 96, (ctx, w, h) => {
-      ctx.fillStyle = '#9c1d29';
+      ctx.fillStyle = '#8e1d26';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#d9a441';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#f0ebe0';
+      ctx.lineWidth = 5;
       ctx.strokeRect(6, 6, w - 12, h - 12);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 42px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('HOME XI', w / 2, 62);
-    }, 0x9c1d29);
+      ctx.fillText('HOME', w / 2, 62);
+    }, 0x8e1d26);
 
     return {
-      slateApron: mat(0x232728, 0.9),
-      parquet: new THREE.MeshStandardMaterial({ map: parquetTex, roughness: 0.62, metalness: 0.04 }),
-      wallUpper: mat(0xded7c8, 0.9),
-      wallGreen: mat(0x162c25, 0.85),
-      wallGreenDark: mat(0x0e1d18, 0.9),
-      ceiling: mat(0x161a1b, 0.92),
-      cofferWood: mat(0x3a281c, 0.78),
-      walnut: mat(0x4a3121, 0.68, 0.04),
-      walnutDark: mat(0x2c1d13, 0.75, 0.05),
-      teakSlat: mat(0x69462d, 0.72, 0.04),
-      lockerLacquer: mat(0x1b382f, 0.52, 0.08),
-      lockerCavity: mat(0x121917, 0.9),
-      leatherRed: mat(0x8e1b26, 0.58, 0.05),
-      leatherDark: mat(0x1f2224, 0.62, 0.05),
-      rug: new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.95 }),
-      crestSign: new THREE.MeshStandardMaterial({ map: crestSignTex, roughness: 0.45 }),
-      tacticsPitch: new THREE.MeshStandardMaterial({ map: tacticsTex, roughness: 0.5 }),
-      analysisScreen: new THREE.MeshBasicMaterial({ map: analysisTex }),
-      mottoSign: new THREE.MeshStandardMaterial({ map: mottoTex, roughness: 0.5 }),
-      homeSign: new THREE.MeshStandardMaterial({ map: homeSignTex, roughness: 0.45 }),
-      brass: mat(0xd4a243, 0.32, 0.72),
-      gold: mat(0xe3b341, 0.28, 0.65),
-      steel: mat(0x9ca3aa, 0.35, 0.68),
-      anthracite: mat(0x1d2124, 0.48, 0.45),
-      jerseyRed: mat(0xa81c28, 0.82),
-      jerseyWhite: mat(0xf4f1e8, 0.82),
-      towelCream: mat(0xeae4d7, 0.92),
-      towelCrimson: mat(0x9c1d29, 0.9),
-      towelGreen: mat(0x1f4237, 0.9),
-      bottleBlue: mat(0x2d749e, 0.35, 0.05),
-      bottleGold: mat(0xd99b26, 0.35, 0.05),
-      medicalGreen: mat(0x2a7b4c, 0.5),
-      warmGlow: new THREE.MeshBasicMaterial({ color: 0xfff0d2 }),
-      amberGlow: new THREE.MeshBasicMaterial({ color: 0xffd38a }),
-      coolGlow: new THREE.MeshBasicMaterial({ color: 0xd8f0ff }),
-      frostedGlass: new THREE.MeshStandardMaterial({
-        color: 0xcfe0e6, roughness: 0.22, metalness: 0.08, transparent: true, opacity: 0.46,
+      concreteFloor: new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.92 }),
+      rubberMat: mat(0x232628, 0.96),
+      wallBlock: new THREE.MeshStandardMaterial({ map: blockWallTex, roughness: 0.92 }),
+      dadoGreen: mat(0x234739, 0.72), // Classic semi-gloss institutional green oil paint
+      dadoStripe: mat(0xd9a441, 0.75),
+      ceiling: mat(0x3a3e40, 0.94),
+      conduit: mat(0x8c9296, 0.55, 0.4),
+      plywood: mat(0x6e4e33, 0.85),
+      woodDark: mat(0x463120, 0.88),
+      benchWood: mat(0x7c5636, 0.82),
+      steelLocker: mat(0x2d4f43, 0.62, 0.32),
+      steelLockerAlt: mat(0x28473c, 0.65, 0.32),
+      lockerInside: mat(0x1b2622, 0.88),
+      steelFrame: mat(0x2c3136, 0.6, 0.45),
+      aluFrame: mat(0xa2a8ae, 0.45, 0.6),
+      brass: mat(0xcfa044, 0.34, 0.68), // Reserved for Rizal's #10 memorial plaque!
+      goldBand: new THREE.MeshStandardMaterial({
+        color: 0xe6b43c, roughness: 0.32, metalness: 0.55, side: THREE.DoubleSide,
       }),
-      magnetRed: mat(0xc4202e, 0.4, 0.2),
-      magnetGreen: mat(0x235c46, 0.4, 0.2),
-      magnetGold: mat(0xe0ad3e, 0.3, 0.5),
+      clubBoard: new THREE.MeshStandardMaterial({ map: clubBoardTex, roughness: 0.72 }),
+      whiteboard: new THREE.MeshStandardMaterial({ map: whiteboardTex, roughness: 0.35 }),
+      corkboard: new THREE.MeshStandardMaterial({ map: corkTex, roughness: 0.92 }),
+      mottoBoard: new THREE.MeshStandardMaterial({ map: mottoTex, roughness: 0.75 }),
+      homeSign: new THREE.MeshStandardMaterial({ map: homeSignTex, roughness: 0.7 }),
+      jerseyRed: mat(0xb01e28, 0.85),
+      jerseyWhite: mat(0xf2efe6, 0.86),
+      towelWhite: mat(0xe8e3d6, 0.92),
+      towelRed: mat(0x9c1f28, 0.92),
+      vinylPlinth: mat(0x1f364d, 0.68),
+      coolerOrange: mat(0xd95824, 0.65),
+      crateBlue: mat(0x23588f, 0.75),
+      bottleClear: mat(0x5694b8, 0.45),
+      showerCurtain: mat(0xc8d4d8, 0.65, 0, { transparent: true, opacity: 0.78 }),
+      tileWhite: mat(0xdadcd6, 0.65),
+      medicalGreen: mat(0x267347, 0.6),
+      fluoroTube: new THREE.MeshBasicMaterial({ color: 0xf6f3e6 }),
+      warmLamp: new THREE.MeshBasicMaterial({ color: 0xffda9e }),
+      magnetRed: mat(0xc9222c, 0.5),
+      magnetBlue: mat(0x224c8c, 0.5),
+      magnetYellow: mat(0xe3b434, 0.5),
     };
   }
 
   _build() {
     const m = this._m, g = this.group;
 
-    // --------------------------------------------------- 1. Floor & Shell
-    // Dark slate perimeter border + inset warm herringbone parquet court
-    box(g, [14, 0.10, 9], m.slateApron, 0, -0.05, 0);
-    box(g, [12.4, 0.014, 7.6], m.parquet, 0, 0.007, 0.1);
-    // Thin brushed-brass inlay dividing slate border from parquet
-    for (const z of [-3.72, 3.92]) box(g, [12.44, 0.016, 0.03], m.brass, 0, 0.008, z);
-    for (const x of [-6.22, 6.22]) box(g, [0.03, 0.016, 7.66], m.brass, x, 0.008, 0.1);
+    // ----------------------------- 1. Concrete Screed Floor & Block Walls
+    box(g, [14, 0.10, 9], m.rubberMat, 0, -0.05, 0);
+    box(g, [13.9, 0.012, 8.9], m.concreteFloor, 0, 0.006, 0);
 
-    // Single-sided inward walls & ceiling (preserves all exterior camera angles!)
-    panel(g, 14, 3.95, m.wallUpper, 0, 1.975, -4.38);
-    panel(g, 9, 3.95, m.wallUpper, -6.88, 1.975, 0, 0, Math.PI / 2);
-    panel(g, 9, 3.95, m.wallUpper, 6.88, 1.975, 0, 0, -Math.PI / 2);
+    // Cutaway single-sided walls & exposed grey concrete ceiling
+    panel(g, 14, 3.95, m.wallBlock, 0, 1.975, -4.38);
+    panel(g, 9, 3.95, m.wallBlock, -6.88, 1.975, 0, 0, Math.PI / 2);
+    panel(g, 9, 3.95, m.wallBlock, 6.88, 1.975, 0, 0, -Math.PI / 2);
     panel(g, 14, 9, m.ceiling, 0, 3.88, 0, Math.PI / 2, 0);
 
-    // Deep bamboo-green architectural wainscoting with walnut dado & brass trim
-    panel(g, 9, 1.32, m.wallGreen, -6.85, 0.66, 0, 0, Math.PI / 2);
-    panel(g, 9, 1.32, m.wallGreen, 6.85, 0.66, 0, 0, -Math.PI / 2);
-    for (const x of [-6.83, 6.83]) {
-      box(g, [0.08, 0.06, 9], m.walnutDark, x, 1.34, 0);
-      box(g, [0.085, 0.018, 9], m.brass, x, 1.38, 0);
-      box(g, [0.07, 0.10, 9], m.walnutDark, x, 0.05, 0);
-      for (let z = -3.8; z <= 3.8; z += 0.95) {
-        box(g, [0.04, 1.24, 0.06], m.wallGreenDark, x, 0.66, z);
+    // Classic institutional half-height green gloss paint + yellow tape stripe
+    panel(g, 14, 1.30, m.dadoGreen, 0, 0.65, -4.355);
+    panel(g, 9, 1.30, m.dadoGreen, -6.855, 0.65, 0, 0, Math.PI / 2);
+    panel(g, 9, 1.30, m.dadoGreen, 6.855, 0.65, 0, 0, -Math.PI / 2);
+    box(g, [14, 0.035, 0.01], m.dadoStripe, 0, 1.31, -4.35);
+    for (const x of [-6.85, 6.85]) box(g, [0.01, 0.035, 9], m.dadoStripe, x, 1.31, 0);
+
+    // Exposed concrete ceiling beams, metal ventilation duct & PVC electrical conduit pipes
+    for (const z of [-1.8, 1.8]) box(g, [13.9, 0.18, 0.22], m.ceiling, 0, 3.79, z);
+    cyl(g, 0.018, 0.018, 13.6, m.conduit, 0, 3.62, -4.28, 8, false, [0, 0, Math.PI / 2]);
+    // Wall-mounted oscillating fan in back-left corner
+    cyl(g, 0.18, 0.18, 0.07, m.aluFrame, -6.58, 2.95, -3.5, 14, false, [0.3, 0, Math.PI / 2]);
+
+    // Caged twin-tube industrial fluorescent batten lights (replaces fancy halo chandelier!)
+    for (const [fx, fz] of [[-3.1, -1.5], [3.1, -1.5], [-3.1, 2.0], [3.1, 2.0]]) {
+      box(g, [1.52, 0.06, 0.22], m.aluFrame, fx, 3.82, fz);
+      for (const oz of [-0.055, 0.055]) {
+        box(g, [1.46, 0.025, 0.03], m.fluoroTube, fx, 3.78, fz + oz);
       }
     }
 
-    // ----------------------------------- 2. Coffered Ceiling & Halo Chandelier
-    // Perimeter architectural soffit + warm LED cove wash
-    box(g, [14, 0.14, 0.36], m.walnutDark, 0, 3.80, -4.22);
-    for (const x of [-6.70, 6.70]) {
-      box(g, [0.36, 0.14, 9], m.walnutDark, x, 3.80, 0);
-      box(g, [0.03, 0.02, 8.2], m.amberGlow, x - Math.sign(x) * 0.19, 3.74, 0);
-    }
-    // Cross timber ceiling coffers
-    for (const z of [-2.8, -0.9, 1.0, 2.9]) {
-      box(g, [13.1, 0.12, 0.16], m.cofferWood, 0, 3.81, z);
-    }
-    for (const x of [-4.2, 0, 4.2]) {
-      box(g, [0.16, 0.10, 8.6], m.cofferWood, x, 3.82, 0);
-    }
-
-    // Suspended Stadium-Halo Chandelier centered over the island bench/rug
-    const halo = new THREE.Group();
-    halo.position.set(0, 3.38, -1.15);
-    g.add(halo);
-    for (const [hx, hz] of [[-2.1, -0.85], [2.1, -0.85], [-2.1, 0.85], [2.1, 0.85]]) {
-      cyl(halo, 0.012, 0.012, 0.48, m.brass, hx, 0.24, hz, 8);
-    }
-    for (const hz of [-0.88, 0.88]) {
-      box(halo, [4.8, 0.075, 0.09], m.anthracite, 0, 0, hz, true);
-      box(halo, [4.72, 0.02, 0.06], m.warmGlow, 0, -0.04, hz);
-      box(halo, [4.82, 0.02, 0.095], m.brass, 0, 0.042, hz);
-    }
-    for (const hx of [-2.36, 2.36]) {
-      box(halo, [0.09, 0.075, 1.68], m.anthracite, hx, 0, 0, true);
-      box(halo, [0.06, 0.02, 1.64], m.warmGlow, hx, -0.04, 0);
-      box(halo, [0.095, 0.02, 1.69], m.brass, hx, 0.042, 0);
-    }
-    // Secondary linear downlight over front half of room
-    box(g, [4.8, 0.06, 0.16], m.anthracite, 0, 3.79, 2.05);
-    box(g, [4.6, 0.02, 0.10], m.warmGlow, 0, 3.755, 2.05);
-
-    // ------------------------------- 3. Fluted Feature Wall & Backlit Crest
-    box(g, [13.2, 1.48, 0.05], m.walnutDark, 0, 3.12, -4.34);
-    for (let x = -6.36; x <= 6.36; x += 0.12) {
-      box(g, [0.065, 1.36, 0.04], m.teakSlat, x, 3.12, -4.31);
-    }
-    // Backlit Buluh FC feature sign
+    // ----------------------------- 2. Painted Plywood Sign & Sheet-Metal Lockers
+    // Painted plywood Buluh FC board bolted onto the block wall above lockers
     const signGroup = new THREE.Group();
-    signGroup.position.set(0, 3.13, -4.24);
+    signGroup.position.set(0, 3.12, -4.30);
     g.add(signGroup);
-    box(signGroup, [4.68, 1.04, 0.04], m.amberGlow, 0, 0, -0.02);
-    box(signGroup, [4.60, 0.96, 0.06], m.walnutDark, 0, 0, 0.01, true);
-    box(signGroup, [4.46, 0.84, 0.02], m.crestSign, 0, 0, 0.045);
+    box(signGroup, [4.2, 0.88, 0.04], m.woodDark, 0, 0, 0, true);
+    panel(signGroup, 4.1, 0.80, m.clubBoard, 0, 0, 0.022);
 
-    // ------------------------------- 4. Boutique Player Locker Alcoves (x8)
-    const LOCKER_W = 1.36, STEP = 1.46;
-    // Continuous dark-walnut plinth & top architectural valence
-    box(g, [12.4, 0.12, 0.66], m.walnutDark, 0, 0.06, -3.99);
-    box(g, [12.42, 0.02, 0.68], m.brass, 0, 0.125, -3.99);
-    box(g, [12.5, 0.10, 0.72], m.walnut, 0, 2.38, -3.97, true);
-    box(g, [12.52, 0.024, 0.73], m.brass, 0, 2.435, -3.97);
-    box(g, [12.1, 0.02, 0.04], m.amberGlow, 0, 2.325, -3.66);
-
-    // 9 vertical walnut pilasters framing the 8 player stalls
-    for (let p = 0; p <= 8; p++) {
-      const px = -5.11 - STEP / 2 + p * STEP;
-      box(g, [0.09, 2.22, 0.64], m.walnut, px, 1.23, -3.99, true);
-      box(g, [0.03, 2.20, 0.02], m.brass, px, 1.23, -3.665);
-    }
+    // 8 Grassroots Sheet-Metal & Plywood Stalls (x = -5.075 + i * 1.45)
+    const LOCKER_W = 1.34, STEP = 1.45;
+    // Simple concrete/timber kerb base under lockers
+    box(g, [12.2, 0.10, 0.60], m.steelFrame, 0, 0.05, -4.00);
 
     for (let i = 0; i < 8; i++) {
-      const x = -5.11 + i * STEP;
-      // Back panel & lower boot cubby shared across stalls
-      box(g, [LOCKER_W, 2.20, 0.04], m.lockerCavity, x, 1.23, -4.28);
-      box(g, [LOCKER_W, 0.05, 0.58], m.walnut, x, 0.46, -3.99);
+      const x = -5.075 + i * STEP;
+      const bodyMat = i % 2 === 0 ? m.steelLocker : m.steelLockerAlt;
 
       if (i === 2) {
-        // === CANON PROP 1: Azam's #7 Stall (Open & Illuminated) ===
-        box(g, [LOCKER_W - 0.06, 0.02, 0.04], m.amberGlow, x, 2.28, -3.86);
-        box(g, [LOCKER_W, 0.04, 0.54], m.walnut, x, 1.02, -3.99);
-        // Crimson leather cubby seat pad inside stall #7
-        box(g, [LOCKER_W - 0.08, 0.055, 0.48], m.leatherRed, x, 0.51, -3.97);
+        // === CANON PROP 1: Azam's Open #7 Metal Locker ===
+        box(g, [LOCKER_W, 2.18, 0.04], m.lockerInside, x, 1.19, -4.26);
+        for (const sx of [-0.65, 0.65]) box(g, [0.04, 2.18, 0.56], bodyMat, x + sx, 1.19, -3.98, true);
+        box(g, [LOCKER_W, 0.04, 0.56], bodyMat, x, 2.26, -3.98);
+        box(g, [LOCKER_W, 0.04, 0.56], bodyMat, x, 0.12, -3.98);
+        box(g, [LOCKER_W - 0.06, 0.03, 0.50], m.plywood, x, 0.96, -3.98);
 
-        // Brass rail + contoured wooden hanger + Azam's #7 Home Jersey
-        cyl(g, 0.014, 0.014, LOCKER_W - 0.08, m.brass, x, 2.06, -3.98, 8, false, [0, 0, Math.PI / 2]);
-        box(g, [0.025, 0.10, 0.02], m.brass, x, 2.00, -3.98);
-        for (const [sx, rot] of [[-0.16, 0.44], [0.16, -0.44]]) {
-          box(g, [0.36, 0.03, 0.025], m.walnut, x + sx, 1.93, -3.98, false, [0, 0, rot]);
+        // Wire coat hanger + Azam's #7 red home shirt
+        cyl(g, 0.008, 0.008, LOCKER_W - 0.08, m.aluFrame, x, 2.02, -3.98, 6, false, [0, 0, Math.PI / 2]);
+        for (const [sx, rot] of [[-0.15, 0.45], [0.15, -0.45]]) {
+          box(g, [0.34, 0.02, 0.015], m.aluFrame, x + sx, 1.92, -3.98, false, [0, 0, rot]);
         }
-        // Jersey torso, collar, sleeves, white-and-gold cuffs, and 3D #7
-        box(g, [0.50, 0.64, 0.055], m.jerseyRed, x, 1.58, -3.98, true);
-        box(g, [0.18, 0.045, 0.062], m.jerseyWhite, x, 1.88, -3.978);
-        box(g, [0.505, 0.03, 0.058], m.gold, x, 1.28, -3.978);
-        for (const [sx, rot] of [[-0.32, 0.34], [0.32, -0.34]]) {
-          box(g, [0.19, 0.33, 0.052], m.jerseyRed, x + sx, 1.70, -3.98, true, [0, 0, rot]);
-          box(g, [0.195, 0.035, 0.056], m.jerseyWhite, x + sx * 1.12, 1.56, -3.978, false, [0, 0, rot]);
+        box(g, [0.48, 0.62, 0.05], m.jerseyRed, x, 1.56, -3.98, true);
+        box(g, [0.17, 0.045, 0.056], m.jerseyWhite, x, 1.85, -3.978);
+        for (const [sx, rot] of [[-0.31, 0.34], [0.31, -0.34]]) {
+          box(g, [0.18, 0.32, 0.048], m.jerseyRed, x + sx, 1.67, -3.98, true, [0, 0, rot]);
+          box(g, [0.185, 0.03, 0.052], m.jerseyWhite, x + sx * 1.1, 1.54, -3.978, false, [0, 0, rot]);
         }
-        plaque(g, 7, m.jerseyWhite, x, 1.60, -3.942, 0.165);
+        plaque(g, 7, m.jerseyWhite, x, 1.58, -3.945, 0.16);
 
-        // Folded match shorts, socks, and shin guards on mid-shelf
-        box(g, [0.42, 0.08, 0.30], m.jerseyWhite, x - 0.22, 1.08, -3.96, true);
-        box(g, [0.40, 0.04, 0.28], m.jerseyRed, x - 0.22, 1.14, -3.96);
-        box(g, [0.22, 0.09, 0.24], m.anthracite, x + 0.28, 1.08, -3.96);
-
-        // Pair of studded boots in lower cubby
+        // Folded shorts & muddy/scuffed boots on bottom metal tray
+        box(g, [0.42, 0.08, 0.28], m.jerseyWhite, x - 0.18, 1.02, -3.96, true);
+        box(g, [0.38, 0.04, 0.26], m.jerseyRed, x - 0.18, 1.08, -3.96);
         for (const sx of [-0.16, 0.16]) {
-          box(g, [0.15, 0.10, 0.31], m.anthracite, x + sx, 0.20, -3.92, true);
-          box(g, [0.13, 0.03, 0.18], m.jerseyRed, x + sx, 0.24, -3.88);
-          box(g, [0.155, 0.025, 0.32], m.gold, x + sx, 0.14, -3.92);
+          box(g, [0.15, 0.10, 0.31], m.steelFrame, x + sx, 0.19, -3.92, true);
+          box(g, [0.155, 0.025, 0.32], m.aluFrame, x + sx, 0.145, -3.92);
         }
 
-        const stallGlow = new THREE.PointLight(0xffd599, 1.8, 2.6, 2);
-        stallGlow.position.set(x, 2.15, -3.80);
-        g.add(stallGlow);
+        // Subtle overhead light spill into open locker #7
+        const stallLight = new THREE.PointLight(0xffe0ad, 1.3, 2.4, 2);
+        stallLight.position.set(x, 2.12, -3.76);
+        g.add(stallLight);
 
-        // Open louvered green lacquer door swung outward on left hinge
-        const openDoor = new THREE.Group();
-        openDoor.position.set(x - 0.64, 1.42, -3.69);
-        box(openDoor, [1.26, 1.78, 0.04], m.lockerLacquer, 0.63, 0, 0, true);
-        box(openDoor, [1.10, 1.60, 0.015], m.wallGreenDark, 0.63, 0, 0.022);
-        box(openDoor, [0.035, 0.26, 0.045], m.brass, 1.14, -0.08, 0.04);
-        plaque(openDoor, 7, m.brass, 0.63, 0.42, 0.032, 0.14);
-        openDoor.rotation.y = -1.26; // Clears mark [-2.8, -3.2] cleanly
-        g.add(openDoor);
+        // Thin sheet-metal locker door swung open on left hinge
+        const door = new THREE.Group();
+        door.position.set(x - 0.64, 1.19, -3.70);
+        box(door, [1.26, 2.12, 0.028], bodyMat, 0.63, 0, 0, true);
+        box(door, [0.22, 0.09, 0.01], m.towelWhite, 0.63, 0.56, 0.018); // Masking-tape name label
+        box(door, [0.04, 0.14, 0.035], m.aluFrame, 1.14, -0.06, 0.025); // Padlock latch
+        door.rotation.y = -1.26;
+        g.add(door);
       } else {
-        // Closed boutique locker upper door + open lower boot niche
-        box(g, [1.28, 1.78, 0.045], m.lockerLacquer, x, 1.42, -3.70, true);
-        // Recessed architectural door moulding
-        box(g, [1.08, 1.56, 0.016], m.wallGreen, x, 1.42, -3.674);
+        // Closed industrial sheet-metal locker with stamped air vents & padlock hasp
+        box(g, [LOCKER_W, 2.18, 0.56], bodyMat, x, 1.19, -3.98, true);
+        box(g, [1.26, 2.10, 0.025], bodyMat, x, 1.19, -3.69, true);
         for (let v = 0; v < 4; v++) {
-          box(g, [0.56, 0.02, 0.02], m.lockerCavity, x, 1.98 + v * 0.06, -3.665);
+          box(g, [0.46, 0.02, 0.015], m.lockerInside, x, 1.92 + v * 0.06, -3.672);
+          box(g, [0.46, 0.02, 0.015], m.lockerInside, x, 0.36 + v * 0.06, -3.672);
         }
-        // Vertical knurled brass handle
-        box(g, [0.035, 0.26, 0.045], m.brass, x + 0.46, 1.24, -3.66);
+        // Padlock latch handle
+        box(g, [0.04, 0.15, 0.035], m.aluFrame, x + 0.48, 1.14, -3.665);
 
         // === CANON PROP 2: Rizal's #10 Brass Plaque at i === 5 ===
+        // Stands out poignantly because it's a real engraved brass plate on a humble metal locker!
         if (i === 5) {
-          box(g, [0.54, 0.34, 0.022], m.walnutDark, x, 1.66, -3.664);
-          box(g, [0.50, 0.30, 0.026], m.wallGreenDark, x, 1.66, -3.660);
-          for (const dy of [-0.14, 0.14]) box(g, [0.50, 0.016, 0.03], m.brass, x, 1.66 + dy, -3.656);
-          plaque(g, 10, m.gold, x, 1.66, -3.648, 0.175);
+          box(g, [0.48, 0.30, 0.018], m.woodDark, x, 1.66, -3.67);
+          box(g, [0.44, 0.26, 0.022], m.brass, x, 1.66, -3.665);
+          box(g, [0.40, 0.22, 0.024], m.lockerInside, x, 1.66, -3.662);
+          plaque(g, 10, m.brass, x, 1.66, -3.65, 0.165);
         } else {
           const squadNums = [1, 4, 7, 6, 8, 10, 9, 11];
-          box(g, [0.38, 0.11, 0.02], m.brass, x, 1.68, -3.664);
-          box(g, [0.32, 0.07, 0.024], m.towelCream, x, 1.68, -3.660);
-          plaque(g, squadNums[i], m.walnutDark, x, 1.52, -3.662, 0.09);
-        }
-
-        // Occasional training boots tucked neatly in lower open cubbies
-        if (i % 2 === 1) {
-          for (const sx of [-0.14, 0.14]) {
-            box(g, [0.13, 0.08, 0.27], m.leatherDark, x + sx, 0.18, -3.90);
-          }
+          // White tape / stencil card holder
+          box(g, [0.28, 0.08, 0.012], m.towelWhite, x, 1.72, -3.672);
+          plaque(g, squadNums[i], m.jerseyWhite, x, 1.54, -3.672, 0.095);
         }
       }
     }
 
-    // Top shelf kit bags, folded towels, and trophy/ball accents
-    for (let i = 0; i < 8; i++) {
-      const sx = -5.11 + i * STEP;
-      if (i % 2 === 0) {
-        box(g, [0.50, 0.11, 0.40], m.towelCream, sx, 2.49, -3.96);
-        box(g, [0.48, 0.09, 0.38], m.towelCrimson, sx, 2.59, -3.96);
-      } else if (i === 1 || i === 7) {
-        // Club holdall bags
-        box(g, [0.62, 0.28, 0.34], i === 1 ? m.leatherRed : m.wallGreen, sx, 2.58, -3.96, true);
-        box(g, [0.63, 0.04, 0.35], m.brass, sx, 2.58, -3.96);
-      }
+    // Clutter on top of lockers: plastic kit crates, spare training cones, duffle bags, towels
+    box(g, [0.54, 0.26, 0.42], m.crateBlue, -4.9, 2.41, -3.96, true);
+    box(g, [0.54, 0.26, 0.42], m.crateBlue, 3.6, 2.41, -3.96, true);
+    box(g, [0.64, 0.28, 0.34], m.towelRed, -0.7, 2.42, -3.96, true); // Nylon kit holdall
+    cyl(g, 0.04, 0.13, 0.28, m.coolerOrange, 1.8, 2.42, -3.96, 10, true); // Stack of cones
+    for (const tx of [-3.4, 0.7, 5.0]) {
+      box(g, [0.44, 0.10, 0.36], m.towelWhite, tx, 2.33, -3.96);
     }
 
-    // --------------------- 5. Central Tufted Island Bench & Captain's Armband
-    // Woven heritage centerpiece rug
-    box(g, [8.8, 0.014, 2.25], m.rug, 0, 0.016, -1.95);
-
-    // Walnut & brushed-brass island bench with crimson button-tufted leather cushion
+    // ----------------------------- 3. Slatted Timber Changing Bench & Armband
     const bz = -1.95;
-    for (const lx of [-2.85, -0.95, 0.95, 2.85]) {
-      box(g, [0.10, 0.36, 0.62], m.anthracite, lx, 0.19, bz, true);
-      box(g, [0.11, 0.04, 0.64], m.brass, lx, 0.03, bz);
-    }
-    // Slatted walnut under-shelf for boots & kit
-    for (const sz of [bz - 0.18, bz, bz + 0.18]) {
-      box(g, [6.1, 0.03, 0.08], m.walnut, 0, 0.15, sz);
-    }
-    // Walnut plinth frame + crimson tufted leather top
-    box(g, [6.45, 0.09, 0.72], m.walnutDark, 0, 0.40, bz, true);
-    box(g, [6.48, 0.02, 0.74], m.brass, 0, 0.445, bz);
-    box(g, [6.36, 0.12, 0.68], m.leatherRed, 0, 0.51, bz, true);
-    // Subtle tufting channels & brass buttons
-    for (let tx = -2.7; tx <= 2.7; tx += 0.6) {
-      box(g, [0.02, 0.125, 0.685], m.walnutDark, tx, 0.51, bz);
-      cyl(g, 0.018, 0.018, 0.015, m.brass, tx + 0.3, 0.572, bz, 8);
+    // Heavy black anti-slip rubber runner mat (replaces luxury woven Persian/club rug!)
+    box(g, [7.6, 0.014, 1.85], m.rubberMat, 0, 0.014, bz);
+    for (let s = -3.5; s <= 3.5; s += 0.35) {
+      box(g, [0.02, 0.016, 1.75], m.concreteFloor, s, 0.015, bz);
     }
 
-    // === CANON PROP 3: Unused Gold Captain's Armband on crisp white towel ===
-    box(g, [0.54, 0.045, 0.40], m.towelCream, 0, 0.59, bz, true);
-    box(g, [0.545, 0.012, 0.04], m.towelCrimson, 0, 0.614, bz + 0.14);
+    // Welded black box-section steel legs + 3 thick varnished timber bench planks
+    for (const lx of [-2.8, -1.4, 0, 1.4, 2.8]) {
+      box(g, [0.06, 0.42, 0.52], m.steelFrame, lx, 0.21, bz, true);
+    }
+    box(g, [5.8, 0.03, 0.34], m.steelFrame, 0, 0.14, bz); // Under-bench boot bar
+    for (const sz of [bz - 0.18, bz, bz + 0.18]) {
+      box(g, [6.3, 0.045, 0.15], m.benchWood, 0, 0.44, sz, true);
+    }
+
+    // === CANON PROP 3: Unused Gold Captain's Armband on a Folded White Towel ===
+    box(g, [0.50, 0.045, 0.36], m.towelWhite, 0, 0.485, bz, true);
     const armband = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.095, 0.095, 0.068, 28, 1, true),
-      new THREE.MeshStandardMaterial({
-        color: 0xe6b43c, roughness: 0.26, metalness: 0.68, side: THREE.DoubleSide,
-      })
+      new THREE.CylinderGeometry(0.092, 0.092, 0.065, 24, 1, true),
+      m.goldBand
     );
-    armband.position.set(0, 0.648, bz);
+    armband.position.set(0, 0.54, bz);
     armband.castShadow = true;
     g.add(armband);
-    // Crimson & white captain stripe accent on the gold armband
     const bandStripe = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.097, 0.097, 0.018, 28, 1, true),
-      new THREE.MeshStandardMaterial({ color: 0x9c1d29, roughness: 0.5, side: THREE.DoubleSide })
+      new THREE.CylinderGeometry(0.094, 0.094, 0.016, 24, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x9c1d29, roughness: 0.6, side: THREE.DoubleSide })
     );
-    bandStripe.position.set(0, 0.648, bz);
+    bandStripe.position.set(0, 0.54, bz);
     g.add(bandStripe);
 
-    // Matchday props on & under bench: folded crimson towel, water carrier, boots, match balls
-    box(g, [0.48, 0.05, 0.36], m.towelCrimson, 2.15, 0.59, bz, true);
-    box(g, [0.44, 0.04, 0.34], m.towelCream, 2.15, 0.635, bz);
-    for (const [bx, rot] of [[-2.35, 0.28], [-1.75, -0.18], [1.95, 0.32]]) {
+    // Grassroots matchday clutter: roll of white sock tape, tossed red towel, muddy boots, mesh ball sack
+    cyl(g, 0.045, 0.045, 0.03, m.towelWhite, -0.52, 0.48, bz + 0.08, 14); // Sock tape roll
+    box(g, [0.46, 0.05, 0.34], m.towelRed, 2.05, 0.485, bz, true, [0, 0.14, 0]);
+    for (const [bx, rot] of [[-2.35, 0.32], [-1.70, -0.22], [2.25, 0.38]]) {
       const boot = new THREE.Group();
-      boot.position.set(bx, 0.165, bz);
+      boot.position.set(bx, 0.16, bz);
       boot.rotation.y = rot;
-      box(boot, [0.14, 0.09, 0.29], m.anthracite, 0, 0.045, 0, true);
-      box(boot, [0.145, 0.02, 0.30], m.brass, 0, 0.01, 0);
+      box(boot, [0.14, 0.09, 0.29], m.steelFrame, 0, 0.045, 0, true);
+      box(boot, [0.145, 0.02, 0.30], m.towelWhite, 0, 0.01, 0);
       g.add(boot);
     }
-    // Two match balls on a low brass wire cradle beside bench end
-    box(g, [0.32, 0.03, 0.62], m.brass, -3.55, 0.04, bz);
-    for (const oz of [-0.15, 0.15]) {
-      const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 2), m.jerseyWhite);
-      ball.position.set(-3.55, 0.14, bz + oz);
+    // Plastic milk crate holding 3 scuffed training balls at bench end
+    box(g, [0.42, 0.26, 0.42], m.crateBlue, -3.55, 0.13, bz, true);
+    for (const [ox, oz] of [[-0.08, -0.08], [0.09, 0.07], [-0.02, 0.08]]) {
+      const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.105, 2), m.towelWhite);
+      ball.position.set(-3.55 + ox, 0.31, bz + oz);
       ball.castShadow = true;
       g.add(ball);
     }
 
-    // --------------------- 6. Pro Tactics Wall & Video Screen (Right Wall)
-    const tbx = 6.80, tbz = -0.6, tby = 1.98;
-    // Walnut architectural surround + backlit LED halo
-    box(g, [0.03, 1.88, 2.96], m.amberGlow, 6.84, tby, tbz);
-    box(g, [0.09, 1.80, 2.88], m.walnutDark, 6.81, tby, tbz, true);
-    box(g, [0.095, 1.82, 2.90], m.brass, 6.82, tby, tbz);
-    // Procedural tactical pitch surface
-    panel(g, 2.70, 1.62, m.tacticsPitch, 6.755, tby, tbz, 0, -Math.PI / 2);
+    // ----------------------------- 4. Dry-Erase Whiteboard & Cork Roster Board
+    const tbx = 6.82, tbz = -0.6, tby = 1.95;
+    // Standard anodised-aluminium school/office whiteboard (no walnut surround or LED halo!)
+    box(g, [0.04, 1.66, 2.74], m.aluFrame, tbx, tby, tbz, true);
+    panel(g, 2.66, 1.58, m.whiteboard, 6.795, tby, tbz, 0, -Math.PI / 2);
 
-    // 3D Cylindrical tactical player magnets (Home 4-3-3 vs Opposition)
+    // Cheap plastic button magnets stuck on whiteboard
     const magnets = [
-      [1.98, -1.72, m.magnetGold], // GK
-      [2.42, -1.28, m.magnetRed], [2.12, -1.32, m.magnetRed],
-      [1.82, -1.32, m.magnetRed], [1.52, -1.28, m.magnetRed],
-      [2.28, -0.72, m.magnetRed], [1.98, -0.82, m.magnetRed], [1.68, -0.72, m.magnetRed],
-      [2.38, -0.12, m.magnetRed], [1.98, -0.02, m.magnetRed], [1.58, -0.12, m.magnetRed],
-      // Opposition markers
-      [2.22, 0.22, m.magnetGreen], [1.76, 0.18, m.magnetGreen],
-      [2.05, -0.35, m.magnetGreen], [1.98, 0.56, m.magnetGold],
+      [1.95, -1.68, m.magnetYellow],
+      [2.38, -1.25, m.magnetRed], [2.10, -1.30, m.magnetRed],
+      [1.80, -1.30, m.magnetRed], [1.52, -1.25, m.magnetRed],
+      [2.24, -0.72, m.magnetRed], [1.95, -0.82, m.magnetRed], [1.66, -0.72, m.magnetRed],
+      [2.34, -0.15, m.magnetRed], [1.95, -0.04, m.magnetRed], [1.56, -0.15, m.magnetRed],
+      [2.18, 0.22, m.magnetBlue], [1.74, 0.18, m.magnetBlue], [2.02, -0.34, m.magnetBlue],
     ];
     for (const [my, mz, mm] of magnets) {
-      cyl(g, 0.034, 0.034, 0.022, mm, 6.742, my, mz, 14, false, [0, 0, Math.PI / 2]);
+      cyl(g, 0.032, 0.032, 0.018, mm, 6.785, my, mz, 10, false, [0, 0, Math.PI / 2]);
+    }
+    // Thin aluminium marker tray with red/black markers & felt eraser block
+    box(g, [0.10, 0.03, 1.80], m.aluFrame, 6.77, 1.11, tbz);
+    box(g, [0.06, 0.04, 0.14], m.steelFrame, 6.76, 1.14, tbz + 0.45);
+    for (const [mz, mc] of [[-0.95, m.magnetRed], [-0.72, m.steelFrame]]) {
+      cyl(g, 0.012, 0.012, 0.14, mc, 6.76, 1.135, mz, 6, false, [Math.PI / 2, 0, 0]);
     }
 
-    // Walnut & brass marker ledge
-    box(g, [0.16, 0.05, 2.76], m.walnut, 6.74, 1.05, tbz, true);
-    for (const [mz, mc] of [[-1.1, m.magnetRed], [-0.85, m.magnetGold], [-0.6, m.jerseyWhite]]) {
-      cyl(g, 0.014, 0.014, 0.16, mc, 6.70, 1.09, mz, 8, false, [Math.PI / 2, 0, 0]);
-    }
-    box(g, [0.08, 0.04, 0.16], m.anthracite, 6.70, 1.09, 0.35);
+    // Pinned Cork Noticeboard beside whiteboard (replaces the pro analytics TV screen!)
+    box(g, [0.04, 0.88, 1.32], m.woodDark, 6.82, 2.02, -2.85, true);
+    panel(g, 1.24, 0.80, m.corkboard, 6.795, 2.02, -2.85, 0, -Math.PI / 2);
 
-    // Mounted Match-Analysis Screen beside tactics board (towards back-right)
-    box(g, [0.06, 0.86, 1.34], m.anthracite, 6.81, 2.04, -2.85, true);
-    panel(g, 1.24, 0.76, m.analysisScreen, 6.775, 2.04, -2.85, 0, -Math.PI / 2);
-
-    // --------------------- 7. Hydration Bar & Fluted-Glass Wet Room (Right-Front)
-    // Built-in walnut hydration counter + glowing glass mini-cooler
-    box(g, [0.52, 0.92, 1.24], m.walnutDark, 6.58, 0.46, 1.62, true);
-    box(g, [0.56, 0.04, 1.28], m.slateApron, 6.57, 0.94, 1.62);
-    // Glass-front drink chiller
-    box(g, [0.04, 0.70, 0.64], m.coolGlow, 6.33, 0.46, 1.45);
-    box(g, [0.05, 0.74, 0.68], m.frostedGlass, 6.31, 0.46, 1.45);
-    // Sports bottles arranged on counter + upper towel cubby
-    for (const bzPos of [1.22, 1.42, 1.62, 1.82, 2.02]) {
-      const bm = bzPos > 1.7 ? m.bottleGold : m.bottleBlue;
-      cyl(g, 0.042, 0.042, 0.23, bm, 6.52, 1.075, bzPos, 10, true);
-      cyl(g, 0.024, 0.028, 0.04, m.jerseyWhite, 6.52, 1.20, bzPos, 8);
+    // ------------- 5. Folding Table Hydration Station & Communal Shower Entrance
+    // Plastic folding trestle table with an orange Igloo water dispenser & bottle crate
+    box(g, [0.58, 0.045, 1.26], m.towelWhite, 6.48, 0.76, 1.62, true);
+    for (const [lx, lz] of [[6.24, 1.08], [6.72, 1.08], [6.24, 2.16], [6.72, 2.16]]) {
+      cyl(g, 0.018, 0.018, 0.75, m.steelFrame, lx, 0.375, lz, 6);
     }
-    box(g, [0.32, 0.34, 1.20], m.walnut, 6.68, 1.98, 1.62, true);
-    for (const tz of [1.32, 1.92]) {
-      box(g, [0.26, 0.10, 0.44], m.towelCream, 6.66, 1.90, tz);
-      box(g, [0.25, 0.08, 0.42], m.towelGreen, 6.66, 2.00, tz);
+    // Big round orange Igloo cooler jug with white lid & spigot
+    cyl(g, 0.21, 0.19, 0.48, m.coolerOrange, 6.48, 1.02, 1.32, 16, true);
+    cyl(g, 0.22, 0.22, 0.05, m.towelWhite, 6.48, 1.28, 1.32, 16);
+    // Blue plastic carrier holding squeeze water bottles + stack of paper cups
+    box(g, [0.34, 0.16, 0.44], m.crateBlue, 6.48, 0.86, 1.92, true);
+    for (const [ox, oz] of [[-0.08, -0.10], [0.08, -0.10], [-0.08, 0.10], [0.08, 0.10]]) {
+      cyl(g, 0.038, 0.038, 0.22, m.bottleClear, 6.48 + ox, 0.96, 1.92 + oz, 8);
     }
 
-    // Architectural anthracite & frosted-glass shower/wet-room portal
-    box(g, [0.12, 2.65, 1.42], m.anthracite, 6.83, 1.325, 3.12);
-    box(g, [0.04, 2.50, 1.24], m.frostedGlass, 6.79, 1.25, 3.12);
-    for (let fz = 2.62; fz <= 3.62; fz += 0.20) {
-      box(g, [0.05, 2.48, 0.02], m.anthracite, 6.79, 1.25, fz);
+    // Tiled wet-room doorway with a rod & translucent PVC shower curtain + plastic laundry bin
+    box(g, [0.12, 2.45, 1.32], m.tileWhite, 6.83, 1.225, 3.12);
+    cyl(g, 0.014, 0.014, 1.22, m.aluFrame, 6.78, 2.28, 3.12, 8, false, [Math.PI / 2, 0, 0]);
+    box(g, [0.03, 2.12, 0.92], m.showerCurtain, 6.78, 1.18, 3.24);
+    const showerBulb = new THREE.PointLight(0xfff2dc, 2.8, 4.0, 2);
+    showerBulb.position.set(6.95, 2.1, 3.12);
+    g.add(showerBulb);
+    box(g, [0.68, 0.02, 0.82], m.rubberMat, 6.32, 0.015, 3.12);
+    // Plastic ventilated laundry hamper overflowing with a red kit towel
+    cyl(g, 0.26, 0.21, 0.62, m.towelWhite, 5.75, 0.31, 2.42, 14, true);
+    box(g, [0.28, 0.10, 0.24], m.towelRed, 5.72, 0.62, 2.42, false, [0.2, 0.3, -0.2]);
+    // Wall peg rail with hanging towels
+    box(g, [0.03, 0.08, 0.72], m.plywood, 6.84, 1.72, 2.38);
+    for (const [tz, tm] of [[2.20, m.towelWhite], [2.52, m.towelRed]]) {
+      box(g, [0.05, 0.46, 0.22], tm, 6.80, 1.46, tz);
     }
-    cyl(g, 0.016, 0.016, 0.48, m.brass, 6.73, 1.18, 2.64, 8);
-    const wetRoomGlow = new THREE.PointLight(0xfff0d8, 3.5, 4.5, 2);
-    wetRoomGlow.position.set(6.95, 2.15, 3.12);
-    g.add(wetRoomGlow);
-    // Slatted teak bath duckboard + woven laundry hamper
-    box(g, [0.76, 0.025, 0.92], m.teakSlat, 6.32, 0.02, 3.12);
-    cyl(g, 0.28, 0.24, 0.68, m.walnut, 5.75, 0.34, 2.38, 16, true);
-    cyl(g, 0.25, 0.25, 0.06, m.towelCream, 5.75, 0.69, 2.38, 16);
 
-    // --------------------- 8. Sports Science & Physio Bay (Left Wall)
-    // Rubberized treatment zone mat
-    box(g, [1.32, 0.014, 2.60], m.slateApron, -6.08, 0.015, 0.80);
-    // Articulated upholstered treatment table with inclined backrest
-    for (const [px, pz] of [[-6.34, -0.12], [-5.70, -0.12], [-6.34, 1.66], [-5.70, 1.66]]) {
-      cyl(g, 0.036, 0.036, 0.72, m.anthracite, px, 0.36, pz, 10, true);
+    // ------------- 6. Basic Vinyl Physio Plinth & Magic-Sponge Bucket (Left Wall)
+    box(g, [1.24, 0.014, 2.45], m.rubberMat, -6.06, 0.015, 0.80);
+    // Simple tubular-steel treatment couch with flat blue vinyl pad & paper-roll bar
+    for (const [px, pz] of [[-6.32, -0.08], [-5.72, -0.08], [-6.32, 1.68], [-5.72, 1.68]]) {
+      cyl(g, 0.028, 0.028, 0.74, m.aluFrame, px, 0.37, pz, 8, true);
     }
-    box(g, [0.68, 0.04, 1.78], m.steel, -6.02, 0.24, 0.77);
-    box(g, [0.84, 0.06, 1.92], m.walnutDark, -6.02, 0.74, 0.78, true);
-    // Flat lower cushion + inclined upper backrest
-    box(g, [0.82, 0.09, 1.34], m.leatherDark, -6.02, 0.81, 0.48, true);
-    box(g, [0.82, 0.09, 0.62], m.leatherDark, -6.02, 0.94, 1.42, true, [0.38, 0, 0]);
-    cyl(g, 0.09, 0.09, 0.62, m.towelCrimson, -6.02, 0.90, 0.02, 14, true, [0, 0, Math.PI / 2]);
+    box(g, [0.58, 0.03, 1.74], m.aluFrame, -6.02, 0.24, 0.80);
+    box(g, [0.76, 0.09, 1.92], m.vinylPlinth, -6.02, 0.78, 0.80, true);
+    box(g, [0.52, 0.07, 0.32], m.vinylPlinth, -6.02, 0.86, 1.52, true, [0.18, 0, 0]);
+    // White hygiene paper roll mounted at end of plinth + strapping tape rolls
+    cyl(g, 0.055, 0.055, 0.62, m.towelWhite, -6.02, 0.78, -0.22, 12, false, [0, 0, Math.PI / 2]);
+    // Blue plastic "magic sponge" water bucket & portable red med-bag under plinth
+    cyl(g, 0.15, 0.12, 0.28, m.crateBlue, -6.02, 0.14, 0.25, 12, true);
+    box(g, [0.36, 0.22, 0.24], m.jerseyRed, -6.02, 0.36, 1.15, true);
 
-    // Rolling stainless medical trolley beside physio head
-    const tx = -6.12, tz = -0.58;
-    for (const [cx, cz] of [[-0.20, -0.18], [0.20, -0.18], [-0.20, 0.18], [0.20, 0.18]]) {
-      cyl(g, 0.014, 0.014, 0.74, m.steel, tx + cx, 0.38, tz + cz, 8);
-    }
-    for (const sy of [0.24, 0.74]) box(g, [0.46, 0.03, 0.42], m.steel, tx, sy, tz, true);
-    box(g, [0.24, 0.14, 0.18], m.jerseyRed, tx - 0.06, 0.82, tz - 0.04, true);
-    cyl(g, 0.04, 0.04, 0.12, m.towelCream, tx + 0.12, 0.81, tz + 0.08, 10);
+    // Metal wall first-aid box with green cross
+    box(g, [0.22, 0.56, 0.48], m.towelWhite, -6.74, 1.95, 0.80, true);
+    box(g, [0.02, 0.18, 0.06], m.medicalGreen, -6.62, 1.95, 0.80);
+    box(g, [0.02, 0.06, 0.18], m.medicalGreen, -6.62, 1.95, 0.80);
 
-    // Wall-mounted medical cabinet with illuminated green cross
-    box(g, [0.28, 0.84, 1.16], m.walnutDark, -6.70, 2.22, 0.80, true);
-    for (const cz of [0.52, 1.08]) {
-      box(g, [0.025, 0.74, 0.50], m.frostedGlass, -6.55, 2.22, cz);
-      box(g, [0.03, 0.16, 0.02], m.brass, -6.53, 2.22, cz + (cz < 0.8 ? 0.18 : -0.18));
-    }
-    box(g, [0.03, 0.22, 0.07], m.medicalGreen, -6.53, 2.22, 0.80);
-    box(g, [0.03, 0.07, 0.22], m.medicalGreen, -6.53, 2.22, 0.80);
+    // Painted wooden "ONE TEAM" board on left wall + plastic rubbish bin
+    const motto = new THREE.Group();
+    motto.position.set(-6.83, 2.22, -1.60);
+    motto.rotation.y = Math.PI / 2;
+    g.add(motto);
+    box(motto, [2.05, 0.86, 0.035], m.woodDark, 0, 0, 0, true);
+    panel(motto, 1.96, 0.78, m.mottoBoard, 0, 0, 0.02);
 
-    // Framed "ONE TEAM" heritage motto on left wall
-    const mottoGroup = new THREE.Group();
-    mottoGroup.position.set(-6.82, 2.28, -1.65);
-    mottoGroup.rotation.y = Math.PI / 2;
-    g.add(mottoGroup);
-    box(mottoGroup, [2.16, 1.02, 0.05], m.walnutDark, 0, 0, 0, true);
-    box(mottoGroup, [2.18, 1.04, 0.02], m.brass, 0, 0, -0.01);
-    panel(mottoGroup, 2.02, 0.88, m.mottoSign, 0, 0, 0.028);
+    cyl(g, 0.18, 0.15, 0.48, m.steelFrame, -6.05, 0.24, -2.65, 12, true);
 
-    // --------------------- 9. Main Tunnel Doorway (Left-Front)
-    box(g, [0.12, 2.68, 1.48], m.walnutDark, -6.84, 1.34, 3.20);
-    box(g, [0.13, 2.70, 1.50], m.brass, -6.85, 1.35, 3.20);
-    box(g, [0.07, 2.52, 1.28], m.walnut, -6.79, 1.26, 3.20);
-    // Vision panel + brass push plate & handle
-    box(g, [0.035, 0.78, 0.42], m.frostedGlass, -6.75, 1.88, 3.20);
-    box(g, [0.04, 0.32, 0.08], m.brass, -6.745, 1.12, 3.56);
-    cyl(g, 0.018, 0.018, 0.24, m.brass, -6.72, 1.12, 3.56, 8, false, [Math.PI / 2, 0, 0]);
+    // ------------- 7. Heavy Painted Timber Tunnel Door (Left-Front)
+    box(g, [0.10, 2.58, 1.42], m.steelFrame, -6.84, 1.29, 3.20);
+    box(g, [0.06, 2.44, 1.24], m.plywood, -6.79, 1.22, 3.20);
+    box(g, [0.07, 0.48, 0.36], m.showerCurtain, -6.78, 1.84, 3.20); // Wire-reinforced vision pane
+    box(g, [0.02, 0.28, 1.22], m.aluFrame, -6.755, 0.16, 3.20); // Aluminium kick-plate!
+    box(g, [0.03, 0.22, 0.07], m.aluFrame, -6.75, 1.08, 3.55);
 
-    const doorSpill = new THREE.PointLight(0xffdba4, 4.5, 6.5, 2);
-    doorSpill.position.set(-6.25, 2.0, 3.20);
+    const doorSpill = new THREE.PointLight(0xffdca2, 4.2, 6.2, 2);
+    doorSpill.position.set(-6.25, 1.95, 3.20);
     g.add(doorSpill);
 
-    // "HOME XI" header plaque above doorway
-    const homeBadge = new THREE.Group();
-    homeBadge.position.set(-6.82, 3.06, 3.20);
-    homeBadge.rotation.y = Math.PI / 2;
-    g.add(homeBadge);
-    box(homeBadge, [1.14, 0.40, 0.04], m.walnutDark, 0, 0, 0);
-    panel(homeBadge, 1.06, 0.34, m.homeSign, 0, 0, 0.024);
+    // Painted "HOME" sign above doorway
+    const home = new THREE.Group();
+    home.position.set(-6.83, 2.98, 3.20);
+    home.rotation.y = Math.PI / 2;
+    g.add(home);
+    box(home, [1.02, 0.36, 0.03], m.woodDark, 0, 0, 0);
+    panel(home, 0.96, 0.30, m.homeSign, 0, 0, 0.018);
 
-    // --------------------- 10. Atmospheric Studio Lighting
-    g.add(new THREE.AmbientLight(0xfff6ea, 0.24));
-    g.add(new THREE.HemisphereLight(0xf3e7d3, 0x2b241d, 0.68));
+    // ------------- 8. Honest Fluorescent Dressing-Room Lighting
+    g.add(new THREE.AmbientLight(0xf6f3ea, 0.28));
+    g.add(new THREE.HemisphereLight(0xede8dc, 0x3b3d39, 0.72));
 
-    const key = new THREE.DirectionalLight(0xffeed6, 2.15);
+    const key = new THREE.DirectionalLight(0xfff2de, 1.95);
     key.position.set(7.5, 9.8, 7.2);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
@@ -749,28 +637,20 @@ export class DressingRoomApp {
     key.shadow.normalBias = 0.025;
     g.add(key);
 
-    const coolFill = new THREE.DirectionalLight(0x9ab8d8, 0.45);
+    const coolFill = new THREE.DirectionalLight(0xa4bed8, 0.45);
     coolFill.position.set(-8, 5, -4);
     g.add(coolFill);
 
-    // Warm overhead pools aligned to the halo chandelier & front zone
-    for (const [lx, lz, intensity] of [
-      [-2.2, -1.4, 6.5],
-      [2.2, -1.4, 6.5],
-      [0, -2.0, 4.5],
-      [-2.8, 2.1, 5.2],
-      [2.8, 2.1, 5.2],
+    // Point lights matched to the 4 ceiling fluorescent battens (slightly cooler/warmer tube mix!)
+    for (const [lx, lz, col, intensity] of [
+      [-3.1, -1.5, 0xf7f2e4, 6.8],
+      [3.1, -1.5, 0xfff0d6, 6.8],
+      [-3.1, 2.0, 0xfff0d6, 6.0],
+      [3.1, 2.0, 0xf4f0e6, 6.0],
     ]) {
-      const pt = new THREE.PointLight(0xffebd0, intensity, 8.5, 2);
-      pt.position.set(lx, 3.32, lz);
+      const pt = new THREE.PointLight(col, intensity, 8.8, 2);
+      pt.position.set(lx, 3.62, lz);
       g.add(pt);
-    }
-
-    // Subtle rim glow washing the fluted teak wall & locker valence
-    for (const lx of [-3.2, 0, 3.2]) {
-      const wash = new THREE.PointLight(0xffd296, 1.4, 3.6, 2);
-      wash.position.set(lx, 2.30, -3.52);
-      g.add(wash);
     }
   }
 
