@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node animations/check.mjs"
+    "check": "node animations/check.mjs",
+    "check:ep13": "node remotion/scripts/check-episode.mjs episodes/episode-13"
   },
   "dependencies": {
     "three": "0.180.0"

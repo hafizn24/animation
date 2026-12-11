@@ -20,7 +20,7 @@ export const Subtitles = ({ lines = [] }) => {
   return (
     <AbsoluteFill style={{
       justifyContent: 'flex-end', alignItems: 'center', pointerEvents: 'none',
-      padding: `0 110px ${Math.round(height * 0.27)}px`,
+      padding: `0 200px ${Math.round(height * 0.27)}px 100px`,
     }}>
       <div style={{
         opacity, transform: `translateY(${(1 - opacity) * 10}px)`,

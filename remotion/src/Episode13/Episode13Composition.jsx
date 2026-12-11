@@ -13,9 +13,15 @@ import { Bed, MASTER_GAIN, VoiceLine } from '../shared/audioKit.jsx';
 import { LetterCard } from './components/LetterCard.jsx';
 import {
   ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES,
-  HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENES, SEGMENTS, SFX_CUES, STANDINGS_DUR,
+  HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES, STANDINGS_DUR,
   STANDINGS_FROM, STANDINGS_MD6, SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,
 } from './timings.js';
+
+const LETTER_LINE = ALL_LINES.find((l) => l.id === 'e13_02');
+const LETTER_CLAUSE = ALL_LINES.find((l) => l.id === 'e13_03');
+const LETTER_OUT = ALL_LINES.find((l) => l.id === 'e13_04');
+const LETTER_FROM = LETTER_LINE.fromFrame;
+const LETTER_FRAMES = LETTER_OUT.fromFrame - LETTER_FROM;
 
 export const EPISODE_13_FRAMES = EPISODE_FRAMES;
 
@@ -23,7 +29,6 @@ export const Episode13Composition = () => {
   const frame = useCurrentFrame();
   const score = scorebugAt(frame);
   const showScorebug = score && frame < STANDINGS_FROM;
-  const scene1 = SCENES[0];
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -36,8 +41,8 @@ export const Episode13Composition = () => {
       <Sequence from={0} durationInFrames={HOOK_FRAMES}>
         <HookTitle text={HOOK_TEXT} />
       </Sequence>
-      <Sequence from={scene1.fromFrame + 24} durationInFrames={216}>
-        <LetterCard />
+      <Sequence from={LETTER_FROM} durationInFrames={LETTER_FRAMES}>
+        <LetterCard clauseAt={LETTER_CLAUSE.fromFrame - LETTER_FROM} outAt={LETTER_FRAMES} />
       </Sequence>
 
       {showScorebug && (

@@ -6,6 +6,7 @@
   "description": "Remotion project – Buluh FC owner-perspective episodes (Ep13-22)",
   "scripts": {
     "studio": "remotion studio",
+    "check:ep13": "node scripts/check-episode.mjs episodes/episode-13",
     "standings": "node scripts/build-standings.mjs",
     "tts:ep13": "python scripts/generate_tts.py ../episodes/episode-13",
     "retime:ep13": "python scripts/retime.py ../episodes/episode-13",

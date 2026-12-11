@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "format": {
+    "aspect": [1080, 1920],
+    "fps": 30,
+    "runtimeSeconds": [60, 75],
+    "narrationShare": [0.7, 0.9],
+    "speakers": ["narrator", "owner", "coach"],
+    "subtitleLanguage": "ms",
+    "hookMaxSeconds": 2,
+    "firstCutMaxSeconds": 2,
+    "maxLineSeconds": 7,
+    "noCta": true,
+    "goalLineX": 34,
+    "ballRadius": 0.11,
+    "netBackX": [34.75, 35.75],
+    "goalWidth": 7.32,
+    "goalHeight": 2.44
+  },
+  "canon": {
+    "club": "Buluh FC",
+    "protagonistRig": "characters/young-owner.js",
+    "debtRm": 326500,
+    "captaincy": {
+      "status": "vacant",
+      "armbandHolder": "coach",
+      "awardedEpisode": 21,
+      "awardedTo": "Azam #7"
+    },
+    "karim": {
+      "status": "departed",
+      "appears": false
+    },
+    "league": {
+      "division": 5,
+      "teams": 12,
+      "matches": 11,
+      "squadNumbers": {
+        "azam": 7,
+        "rizal": 10
+      }
+    },
+    "noCta": true
+  },
+  "episodes": [
+    {
+      "episode": 13,
+      "title": "Duit Tak Tunggu",
+      "matchday": 6,
+      "opponent": "Bintang Timur FC",
+      "result": { "home": 3, "away": 0 },
+      "tableAfter": { "pos": 3, "p": 6, "pts": 11 },
+      "leagueMatchesLeft": 5,
+      "audioScript": "episodes/episode-13/audio-script.json",
+      "story": [
+        "The lawyer's letter fixes the debt at RM326,500 and says the stadium is protected only until the season ends.",
+        "The owner refuses to sell anyone and pledges to keep the squad until the season ends.",
+        "The coach holds the captain's armband; the captaincy stays vacant.",
+        "Buluh beat Bintang Timur 3-0 on Matchday 6 and climb to third on 11 points.",
+        "The win does not reduce the debt; it remains RM326,500."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 6.",
+        "Five league matches remain: Matchdays 7-11.",
+        "Captaincy is vacant; the coach holds the armband until the right moment.",
+        "The owner has pledged not to sell any player until the season ends.",
+        "Stadium protection ends when the season ends."
+      ]
+    }
+  ]
+}

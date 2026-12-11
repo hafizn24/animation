@@ -13,7 +13,10 @@ import * as MOVE from '../../../animations/basic-movement.js';
 
 const SETS = { stadium: LocalSmallStadiumApp, office: YoungOwnerOfficeApp, dressing: DressingRoomApp };
 const KICK_FRAMES = 33; // kick clip duration 1.1s at 30fps
+const KICK_CONTACT = 8; // foot meets ball after the wind-up
 const BALL_FRAMES = 40;
+const NET_CONTACT = KICK_CONTACT + BALL_FRAMES; // goal is official when the ball arrives
+export const GOAL_NET_FRAMES = NET_CONTACT;
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
@@ -25,7 +28,7 @@ function makeActor(spec) {
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
-  cast = [], push = 0.08, durationFrames = 300, goal = null }) {
+  cast = [], push = 0.08, durationFrames = 300, goal = null, timeOffset = 0 }) {
   const scene = new THREE.Scene();
   const set = new SETS[setKey]();
   scene.add(set.group);
@@ -59,10 +62,14 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
   const from = goal ? new THREE.Vector3(...goal.ballFrom) : new THREE.Vector3();
   const to = goal ? new THREE.Vector3(...goal.ballTo) : new THREE.Vector3();
-  const tmp = new THREE.Vector3();
 
   const render = (frame) => {
-    const t = frame / 30;
+    // Clip phase is global across line cuts so looped clips don't pop when the
+    // camera angle changes. Goal state uses the scene-relative frame so the
+    // second angle can start after the net without resetting the beat.
+    const t = (frame + timeOffset) / 30;
+    const gf = goal ? frame + (goal.frameOffset ?? 0) : frame;
+    const release = goal ? goal.atLocalFrame + NET_CONTACT : 0;
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
     cam.lookAt(targetV);
@@ -74,9 +81,13 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     actors.forEach((actor, i) => {
       let pose;
       if (goal && i === goal.scorer) {
-        if (frame < goal.atLocalFrame) pose = MOVE.sample('idle', t + actor.offset);
-        else if (frame < goal.atLocalFrame + KICK_FRAMES) pose = MOVE.sample('kick', (frame - goal.atLocalFrame) / 30);
-        else pose = MOVE.sample('celebrate', t + actor.offset);
+        const local = gf - goal.atLocalFrame;
+        if (local < 0 || gf >= release) pose = MOVE.sample(gf >= release ? 'celebrate' : 'idle', t + actor.offset);
+        else if (local < KICK_FRAMES) pose = MOVE.sample('kick', local / 30);
+        else pose = MOVE.sample('idle', t + actor.offset);
+      } else if (goal && gf < release) {
+        // Everyone else holds idle until the ball actually crosses the line.
+        pose = MOVE.sample('idle', t + actor.offset);
       } else {
         pose = MOVE.sample(actor.clip, t + actor.offset);
       }
@@ -84,12 +95,14 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     });
 
     if (ball) {
-      const p = smooth((frame - goal.atLocalFrame) / BALL_FRAMES);
+      const launch = goal.atLocalFrame + KICK_CONTACT;
+      const p = smooth((gf - launch) / BALL_FRAMES);
       ball.position.lerpVectors(from, to, p);
       ball.position.y += Math.sin(p * Math.PI) * 0.7;
-      ball.visible = frame >= goal.atLocalFrame - 6;
+      const settle = gf - (launch + BALL_FRAMES);
+      if (settle > 0) ball.position.y = Math.max(0.11, ball.position.y - settle * 0.045);
+      ball.visible = true;
     }
-    tmp.copy(cam.position);
     renderer.render(scene, cam);
   };
 

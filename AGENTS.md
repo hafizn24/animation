@@ -61,27 +61,36 @@ workbench, no build) and `remotion/` (Remotion episodes 13–22). Root `characte
   3. `python remotion/scripts/retime.py ../episodes/episode-X` → writes generated
      `audio-script.js`. NEVER hand-edit generated files (`audio-script.js`,
      `remotion/src/data/standings.json`).
-  4. Add `remotion/src/EpisodeX/` (composition + `timings.js` adapter + scene specs).
-  5. Stills first: `npx remotion still src/index.js EpisodeX out/s.png --frame=N --gl=angle`
+  4. Add the episode record to `episodes/story-compliance.json` (canon
+     result/table, story facts, `continuityOpen` for the next episode), then run
+     `node remotion/scripts/check-episode.mjs episodes/episode-X` — it writes
+     `compliance-report.json` and fails on format/canon/goal-geometry breaks.
+  5. Add `remotion/src/EpisodeX/` (composition + `timings.js` adapter + scene specs).
+  6. Stills first: `npx remotion still src/index.js EpisodeX out/s.png --frame=N --gl=angle`
      (--gl=angle required on this Windows box). `shots[]` were framed for landscape —
      fix vertical framing in episode specs, not in `scenes/`.
-  6. Render: `npm --prefix remotion run render:ep13` pattern (per-episode scripts in
+  7. Render: `npm --prefix remotion run render:ep13` pattern (per-episode scripts in
      `remotion/package.json`). Output `remotion/out/` is gitignored.
 - `src/shared/TableauDirector.js` is the only scene engine: pure `f(frame/30)`,
   set + shot/custom camera + cast (marks or explicit positions) in held clips,
   slow push toward target, optional goal beat. Episodes render as line-segments
   (`timings.js` `SEGMENTS`): one angle per line cycling the scene's `shotList`,
-  speaker gets `talk` clip / other lead gets `listen`. `TableauScene.jsx` memoizes the
+  speaker gets `talk` clip / other lead gets `listen`; `timeOffset` keeps looped
+  clips phase-continuous across cuts. Goal beat: scorer kick → ball flight →
+  net, with every other actor held idle until `GOAL_NET_FRAMES`; cut to
+  `goalSecondCamera` just after the net so the celebration is visible.
+  `TableauScene.jsx` memoizes the
   director (Scene3D rebuilds its engine on director identity change).
   Gotcha: if a still shows HUDs over black, check camera aspect — the director
   must receive Scene3D's `{width, height}` or the projection goes NaN silently.
 - Opponents reuse `BuluhPlayerApp` via its optional `kit` palette param (default =
   Buluh kit; viewer/Buluh instances unaffected). Define per-club kits in `clubKits`
-  in `audio-script.json`; cast entries flag `club` (+ `role: gk/def` → `dejected`
-  on second goal segments). Opponents are static idle/dejected only — no match
+  in `audio-script.json`; cast entries flag `club` (+ `role: gk/def` with
+  `clip: dejected`; the director holds them idle until the ball crosses the line).
+  Opponents are static idle/dejected only — no match
   choreography in this format. For goal beats: offset GK/defender from the
-  `ballFrom→ballTo` lane, and mirror `goalSecondCamera` to the GK's side (z sign)
-  or he crops out of the vertical frame.
+  `ballFrom→ballTo` lane, put `ballTo` inside the net (x > 34) and aim
+  `goalSecondCamera` at the scorer/celebration, not at the net.
 - `three` is deliberately NOT a `remotion/` dependency: it resolves once from the
   root `package.json` (0.180.0). A second copy under `remotion/node_modules` breaks
   rendering. The viewer ignores node_modules (CDN import map).

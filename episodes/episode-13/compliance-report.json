@@ -1,0 +1,228 @@
+{
+  "episode": 13,
+  "title": "Duit Tak Tunggu",
+  "checkedAt": "2026-12-11T14:15:44.013Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 60-75s",
+      "ok": true,
+      "detail": "72.43s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "79.8% narration / 20.2% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, owner, coach"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"DUIT TAK TUNGGU\""
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.5s"
+    },
+    {
+      "name": "cut per line <= 7s",
+      "ok": true,
+      "detail": "e13_02 6.27s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "office, dressing, stadium, stadium, stadium, stadium, stadium, dressing"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "goal count matches result",
+      "ok": true,
+      "detail": "3 goal scenes / 3 goals"
+    },
+    {
+      "name": "S4 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S4 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S4 ball under bar",
+      "ok": true,
+      "detail": "y=0.6"
+    },
+    {
+      "name": "S4 ball inside posts",
+      "ok": true,
+      "detail": "z=0.4"
+    },
+    {
+      "name": "S4 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S4 goal beat in line",
+      "ok": true,
+      "detail": "+36f"
+    },
+    {
+      "name": "S5 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S5 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S5 ball under bar",
+      "ok": true,
+      "detail": "y=0.5"
+    },
+    {
+      "name": "S5 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.8"
+    },
+    {
+      "name": "S5 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 goal beat in line",
+      "ok": true,
+      "detail": "+36f"
+    },
+    {
+      "name": "S6 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S6 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S6 ball under bar",
+      "ok": true,
+      "detail": "y=0.7"
+    },
+    {
+      "name": "S6 ball inside posts",
+      "ok": true,
+      "detail": "z=0.2"
+    },
+    {
+      "name": "S6 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 goal beat in line",
+      "ok": true,
+      "detail": "+36f"
+    },
+    {
+      "name": "final score matches story",
+      "ok": true,
+      "detail": "3-0"
+    },
+    {
+      "name": "score never goes backwards",
+      "ok": true,
+      "detail": "0/1/2/3 - 0/0/0/0"
+    },
+    {
+      "name": "matchday matches ledger",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "opponent matches ledger",
+      "ok": true,
+      "detail": "Bintang Timur FC"
+    },
+    {
+      "name": "debt matches ledger",
+      "ok": true,
+      "detail": "RM326500"
+    },
+    {
+      "name": "table after matches ledger",
+      "ok": true,
+      "detail": "3. 11pts (6P)"
+    },
+    {
+      "name": "generated standings match ledger",
+      "ok": true,
+      "detail": "3. 11pts"
+    },
+    {
+      "name": "matches left from canon",
+      "ok": true,
+      "detail": "5 left after 6 played"
+    },
+    {
+      "name": "Karim never appears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2101/2173"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "5 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "5 open threads"
+    }
+  ]
+}

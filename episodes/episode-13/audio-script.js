@@ -48,11 +48,11 @@ export default {
       "id": "e13_01",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Tiga hari lepas, Buluh FC menang lagi. Hari ini, surat peguam pula sampai ke pejabat kelab.",
+      "text": "Hari ini, surat peguam pula sampai ke pejabat kelab.",
       "fromFrame": 0,
-      "audioFrames": 128,
-      "toFrame": 128,
-      "measuredDuration": 4.27
+      "audioFrames": 74,
+      "toFrame": 74,
+      "measuredDuration": 2.45
     },
     {
       "id": "e13_02",
@@ -60,9 +60,9 @@ export default {
       "speaker": "narrator",
       "text": "Dia baca perlahan-lahan. Angkanya sama — RM326,500. Menang berapa kali pun, tak berubah.",
       "ttsText": "Dia baca perlahan-lahan. Angkanya sama, tiga ratus dua puluh enam ribu lima ratus ringgit. Menang berapa kali pun, tak berubah.",
-      "fromFrame": 142,
+      "fromFrame": 88,
       "audioFrames": 188,
-      "toFrame": 330,
+      "toFrame": 276,
       "measuredDuration": 6.27
     },
     {
@@ -70,9 +70,9 @@ export default {
       "scene": 1,
       "speaker": "narrator",
       "text": "Surat itu tulis jelas — stadium dilindungi sampai musim tamat saja.",
-      "fromFrame": 344,
+      "fromFrame": 290,
       "audioFrames": 108,
-      "toFrame": 452,
+      "toFrame": 398,
       "measuredDuration": 3.59
     },
     {
@@ -80,9 +80,9 @@ export default {
       "scene": 1,
       "speaker": "owner",
       "text": "Saya bayar hari ini juga.",
-      "fromFrame": 466,
+      "fromFrame": 412,
       "audioFrames": 44,
-      "toFrame": 510,
+      "toFrame": 456,
       "measuredDuration": 1.46
     },
     {
@@ -90,29 +90,29 @@ export default {
       "scene": 1,
       "speaker": "coach",
       "text": "Menang tak bayar bil elektrik, anak muda.",
-      "fromFrame": 524,
+      "fromFrame": 470,
       "audioFrames": 63,
-      "toFrame": 587,
+      "toFrame": 533,
       "measuredDuration": 2.09
     },
     {
       "id": "e13_06",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Dia letak telefon balik. Keputusan dia berubah hari itu juga.",
-      "fromFrame": 601,
-      "audioFrames": 97,
-      "toFrame": 698,
-      "measuredDuration": 3.23
+      "text": "Dia letak surat balik. Keputusan dia berubah hari itu juga.",
+      "fromFrame": 547,
+      "audioFrames": 93,
+      "toFrame": 640,
+      "measuredDuration": 3.11
     },
     {
       "id": "e13_07",
       "scene": 2,
       "speaker": "owner",
       "text": "Mulai hari ini, tak ada sesiapa kita jual. Kita pertahankan skuad ni sampai tamat musim.",
-      "fromFrame": 718,
+      "fromFrame": 660,
       "audioFrames": 148,
-      "toFrame": 866,
+      "toFrame": 808,
       "measuredDuration": 4.93
     },
     {
@@ -120,9 +120,9 @@ export default {
       "scene": 2,
       "speaker": "coach",
       "text": "Lilitan ni aku pegang dulu. Belum tiba masa sesiapa pegang benda ni.",
-      "fromFrame": 880,
+      "fromFrame": 822,
       "audioFrames": 116,
-      "toFrame": 996,
+      "toFrame": 938,
       "measuredDuration": 3.85
     },
     {
@@ -130,9 +130,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Petang itu, Bintang Timur pula datang. Dia berdiri di tepi padang dan tengok perlawanan seperti biasa.",
-      "fromFrame": 1016,
+      "fromFrame": 958,
       "audioFrames": 147,
-      "toFrame": 1163,
+      "toFrame": 1105,
       "measuredDuration": 4.9
     },
     {
@@ -140,9 +140,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Baru separuh masa pertama, Rizal rembat dari tepi kotak. Gol pertama Buluh masuk bersih.",
-      "fromFrame": 1183,
+      "fromFrame": 1125,
       "audioFrames": 140,
-      "toFrame": 1323,
+      "toFrame": 1265,
       "measuredDuration": 4.68
     },
     {
@@ -150,9 +150,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Gol kedua datang tak lama lepas itu. Stadium yang tadi senyap, terus jadi bising.",
-      "fromFrame": 1343,
+      "fromFrame": 1285,
       "audioFrames": 120,
-      "toFrame": 1463,
+      "toFrame": 1405,
       "measuredDuration": 4.01
     },
     {
@@ -160,9 +160,9 @@ export default {
       "scene": 6,
       "speaker": "narrator",
       "text": "Gol ketiga pula masuk sebelum wisel akhir. Tiga kosong — kemenangan paling lengkap Buluh musim ini.",
-      "fromFrame": 1483,
+      "fromFrame": 1425,
       "audioFrames": 141,
-      "toFrame": 1624,
+      "toFrame": 1566,
       "measuredDuration": 4.71
     },
     {
@@ -171,29 +171,29 @@ export default {
       "speaker": "narrator",
       "text": "Tiga mata lagi masuk liga. Buluh naik tempat ketiga, 11 mata. Hutang? Masih RM326,500.",
       "ttsText": "Tiga mata lagi masuk liga. Buluh naik tempat ketiga, sebelas mata. Hutang? Masih tiga ratus dua puluh enam ribu lima ratus ringgit.",
-      "fromFrame": 1644,
+      "fromFrame": 1586,
       "audioFrames": 188,
-      "toFrame": 1832,
+      "toFrame": 1774,
       "measuredDuration": 6.27
     },
     {
       "id": "e13_14",
       "scene": 8,
       "speaker": "narrator",
-      "text": "Malam itu, surat peguam masih atas meja dia. Kemenangan hari ini tak padam hutang itu.",
-      "fromFrame": 1852,
-      "audioFrames": 131,
-      "toFrame": 1983,
-      "measuredDuration": 4.36
+      "text": "Malam itu, surat peguam masih di tangan dia. Kemenangan hari ini tak padam hutang itu.",
+      "fromFrame": 1794,
+      "audioFrames": 127,
+      "toFrame": 1921,
+      "measuredDuration": 4.24
     },
     {
       "id": "e13_15",
       "scene": 8,
       "speaker": "narrator",
       "text": "Musim masih ada baki lima perlawanan. Dan bila musim tamat nanti — perlindungan pun tamat.",
-      "fromFrame": 1997,
+      "fromFrame": 1935,
       "audioFrames": 140,
-      "toFrame": 2137,
+      "toFrame": 2075,
       "measuredDuration": 4.68
     }
   ],
@@ -206,12 +206,29 @@ export default {
       "shotList": [
         0,
         1,
-        0,
+        2,
         4,
-        1,
-        0
+        3,
+        5
       ],
+      "openingShot": 5,
+      "openingFrames": 45,
       "push": 0.1,
+      "lineCameras": {
+        "e13_05": {
+          "position": [
+            2.7,
+            1.55,
+            -4.2
+          ],
+          "target": [
+            1.0,
+            1.35,
+            -1.9
+          ],
+          "fov": 42
+        }
+      },
       "cast": [
         {
           "kind": "owner",
@@ -233,7 +250,7 @@ export default {
         "letter": true
       },
       "fromFrame": 0,
-      "toFrame": 716
+      "toFrame": 658
     },
     {
       "n": 2,
@@ -245,6 +262,34 @@ export default {
         5
       ],
       "push": 0.08,
+      "lineCameras": {
+        "e13_07": {
+          "position": [
+            2.2,
+            1.7,
+            2.4
+          ],
+          "target": [
+            -0.2,
+            1.2,
+            -0.8
+          ],
+          "fov": 46
+        },
+        "e13_08": {
+          "position": [
+            1.4,
+            1.05,
+            -1.75
+          ],
+          "target": [
+            -2.1,
+            0.9,
+            -2.2
+          ],
+          "fov": 52
+        }
+      },
       "cast": [
         {
           "kind": "owner",
@@ -285,8 +330,8 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 718,
-      "toFrame": 1014
+      "fromFrame": 660,
+      "toFrame": 956
     },
     {
       "n": 3,
@@ -338,8 +383,8 @@ export default {
           "clip": "idle"
         }
       ],
-      "fromFrame": 1016,
-      "toFrame": 1181
+      "fromFrame": 958,
+      "toFrame": 1123
     },
     {
       "n": 4,
@@ -352,16 +397,16 @@ export default {
       "push": 0.05,
       "camera": {
         "position": [
-          14,
-          3.5,
-          10
+          17.5,
+          2.2,
+          -7.2
         ],
         "target": [
-          27,
-          0.8,
+          29,
+          0.9,
           -1.5
         ],
-        "fov": 58
+        "fov": 50
       },
       "cast": [
         {
@@ -404,7 +449,7 @@ export default {
             1.8
           ],
           "rotationY": -1.5708,
-          "clip": "idle"
+          "clip": "dejected"
         },
         {
           "kind": "player",
@@ -416,7 +461,7 @@ export default {
             -1.0
           ],
           "rotationY": -1.2,
-          "clip": "idle"
+          "clip": "dejected"
         }
       ],
       "goal": {
@@ -428,26 +473,26 @@ export default {
           -3
         ],
         "ballTo": [
-          33.8,
-          1.0,
+          35.0,
+          0.6,
           0.4
         ]
       },
       "goalSecondCamera": {
         "position": [
-          37,
-          3,
-          7
+          31,
+          2.6,
+          -6
         ],
         "target": [
-          31,
-          1,
-          0
+          24,
+          1.1,
+          -2
         ],
-        "fov": 55
+        "fov": 50
       },
-      "fromFrame": 1183,
-      "toFrame": 1341
+      "fromFrame": 1125,
+      "toFrame": 1283
     },
     {
       "n": 5,
@@ -460,16 +505,16 @@ export default {
       "push": 0.05,
       "camera": {
         "position": [
-          14,
-          3.5,
-          10
+          17.5,
+          2.2,
+          5.2
         ],
         "target": [
-          27,
-          0.8,
-          -1.5
+          29,
+          0.9,
+          -0.2
         ],
-        "fov": 58
+        "fov": 50
       },
       "cast": [
         {
@@ -477,7 +522,7 @@ export default {
           "number": 11,
           "position": [
             23,
-            3
+            1.6
           ],
           "rotationY": 1.5708,
           "clip": "idle"
@@ -496,8 +541,8 @@ export default {
           "kind": "player",
           "number": 7,
           "position": [
-            22.5,
-            1.8
+            24,
+            4.6
           ],
           "rotationY": 1.5708,
           "clip": "celebrate"
@@ -512,7 +557,7 @@ export default {
             -2.0
           ],
           "rotationY": -1.5708,
-          "clip": "idle"
+          "clip": "dejected"
         },
         {
           "kind": "player",
@@ -524,7 +569,7 @@ export default {
             0.2
           ],
           "rotationY": -1.2,
-          "clip": "idle"
+          "clip": "dejected"
         }
       ],
       "goal": {
@@ -533,29 +578,29 @@ export default {
         "ballFrom": [
           23.5,
           0.11,
-          3
+          1.6
         ],
         "ballTo": [
-          33.8,
-          0.8,
+          35.0,
+          0.5,
           -0.8
         ]
       },
       "goalSecondCamera": {
         "position": [
-          37,
-          3,
-          -7
+          31,
+          2.6,
+          6.5
         ],
         "target": [
-          31,
-          1,
-          0
+          23.5,
+          1.1,
+          2.5
         ],
-        "fov": 55
+        "fov": 50
       },
-      "fromFrame": 1343,
-      "toFrame": 1481
+      "fromFrame": 1285,
+      "toFrame": 1423
     },
     {
       "n": 6,
@@ -568,16 +613,16 @@ export default {
       "push": 0.05,
       "camera": {
         "position": [
-          14,
-          3.5,
-          10
+          17,
+          2.2,
+          -4.6
         ],
         "target": [
-          27,
-          0.8,
-          -1.5
+          29,
+          0.9,
+          0
         ],
-        "fov": 58
+        "fov": 50
       },
       "cast": [
         {
@@ -585,7 +630,7 @@ export default {
           "number": 6,
           "position": [
             23,
-            -2
+            -1.2
           ],
           "rotationY": 1.5708,
           "clip": "idle"
@@ -620,7 +665,7 @@ export default {
             1.9
           ],
           "rotationY": -1.5708,
-          "clip": "idle"
+          "clip": "dejected"
         },
         {
           "kind": "player",
@@ -632,7 +677,7 @@ export default {
             -0.6
           ],
           "rotationY": -1.2,
-          "clip": "idle"
+          "clip": "dejected"
         }
       ],
       "goal": {
@@ -641,29 +686,29 @@ export default {
         "ballFrom": [
           23.5,
           0.11,
-          -2
+          -1.2
         ],
         "ballTo": [
-          33.8,
-          1.2,
+          35.0,
+          0.7,
           0.2
         ]
       },
       "goalSecondCamera": {
         "position": [
-          37,
-          3,
-          7
+          30,
+          2.4,
+          -7
         ],
         "target": [
-          31,
-          1,
-          0
+          22.5,
+          1.1,
+          -1.5
         ],
-        "fov": 55
+        "fov": 52
       },
-      "fromFrame": 1483,
-      "toFrame": 1642
+      "fromFrame": 1425,
+      "toFrame": 1584
     },
     {
       "n": 7,
@@ -673,7 +718,20 @@ export default {
       "shotList": [
         2
       ],
-      "push": 0.05,
+      "push": 0.12,
+      "camera": {
+        "position": [
+          6,
+          2.9,
+          13
+        ],
+        "target": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 48
+      },
       "cast": [
         {
           "kind": "player",
@@ -684,13 +742,21 @@ export default {
         {
           "kind": "player",
           "number": 10,
-          "mark": 2,
+          "position": [
+            2.6,
+            3.4
+          ],
+          "rotationY": 2.4,
           "clip": "celebrate"
         },
         {
           "kind": "player",
           "number": 11,
-          "mark": 3,
+          "position": [
+            -3.0,
+            -2.6
+          ],
+          "rotationY": -2.0,
           "clip": "celebrate"
         },
         {
@@ -726,8 +792,8 @@ export default {
       "hud": {
         "standings": 6
       },
-      "fromFrame": 1644,
-      "toFrame": 1850
+      "fromFrame": 1586,
+      "toFrame": 1792
     },
     {
       "n": 8,
@@ -739,28 +805,47 @@ export default {
         5
       ],
       "push": 0.1,
+      "lineCameras": {
+        "e13_14": {
+          "position": [
+            0.7,
+            1.65,
+            2.2
+          ],
+          "target": [
+            0,
+            1.1,
+            -0.5
+          ],
+          "fov": 46
+        },
+        "e13_15": {
+          "position": [
+            2.6,
+            1.55,
+            1.0
+          ],
+          "target": [
+            0,
+            1.05,
+            -0.7
+          ],
+          "fov": 46
+        }
+      },
       "cast": [
         {
           "kind": "owner",
           "mark": 0,
           "clip": "think",
           "rotationY": 0.15
-        },
-        {
-          "kind": "coach",
-          "position": [
-            -2.2,
-            -2.6
-          ],
-          "rotationY": 0.5,
-          "clip": "idle"
         }
       ],
       "hud": {
         "debt": true
       },
-      "fromFrame": 1852,
-      "toFrame": 2155
+      "fromFrame": 1794,
+      "toFrame": 2093
     }
   ],
   "scoreEvents": [
@@ -795,6 +880,6 @@ export default {
       "crest": 1914199
     }
   },
-  "endCardFrame": 2163,
-  "totalFrames": 2235
+  "endCardFrame": 2101,
+  "totalFrames": 2173
 };

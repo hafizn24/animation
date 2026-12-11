@@ -1,5 +1,6 @@
 import script from '../../../episodes/episode-13/audio-script.js';
 import standingsData from '../data/standings.json';
+import { GOAL_NET_FRAMES } from '../shared/TableauDirector.js';
 
 export const FPS = script.fps;
 export const EPISODE_FRAMES = script.totalFrames;
@@ -28,7 +29,10 @@ export const SUBTITLE_LINES = ALL_LINES.map((line) => ({
 
 /** TV-style segments: one angle per line (≈5s), cut on line boundaries.
  *  Shots cycle the scene's curated shotList; cast world positions never move.
- *  Goal lines split mid-flight into a second angle behind the goal. */
+ *  Goal lines cut just after the net into a celebration angle. `timeOffset`
+ *  keeps looped clips phase-continuous across cuts. */
+const cameraFor = (scene, line) => scene.lineCameras?.[line.id] ?? scene.camera ?? null;
+
 export const SEGMENTS = [];
 for (const scene of SCENES) {
   const lines = ALL_LINES.filter((l) => l.scene === scene.n);
@@ -42,21 +46,34 @@ for (const scene of SCENES) {
       return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
     });
     const common = { sceneN: scene.n, set: scene.set, push: scene.push, cast };
+    const endFrame = idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame;
+
     if (scene.goal) {
-      const split = scene.goal.atLocalFrame + 20;
-      const castB = cast.map((a) => (a.role === 'gk' || a.role === 'def' ? { ...a, clip: 'dejected' } : a));
+      const netFrame = scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES;
+      const split = Math.min(netFrame + 2, endFrame - 1);
       SEGMENTS.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
-        toFrame: line.fromFrame + split, shot: scene.shotList?.[0] ?? scene.shot,
-        camera: scene.camera || null, goal: scene.goal });
-      SEGMENTS.push({ ...common, cast: castB, key: `${line.id}b`, fromFrame: line.fromFrame + split,
-        toFrame: scene.toFrame, shot: scene.shot, camera: scene.goalSecondCamera || scene.camera || null,
-        goal: { ...scene.goal, atLocalFrame: scene.goal.atLocalFrame - split } });
-    } else {
-      SEGMENTS.push({ ...common, key: line.id, fromFrame: line.fromFrame,
-        toFrame: idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame,
-        shot: scene.shotList?.[idx % scene.shotList.length] ?? scene.shot,
-        camera: scene.camera || null });
+        toFrame: split, shot: scene.shotList?.[0] ?? scene.shot, camera: cameraFor(scene, line),
+        goal: scene.goal, timeOffset: line.fromFrame });
+      SEGMENTS.push({ ...common, key: `${line.id}b`, fromFrame: split,
+        toFrame: endFrame, shot: scene.shot, camera: scene.goalSecondCamera || cameraFor(scene, line),
+        goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
+      return;
     }
+
+    // Pattern interrupt: tight opening angle, then cut to the wide before 2s.
+    if (scene.openingShot !== undefined && idx === 0) {
+      const cut = Math.min(line.fromFrame + (scene.openingFrames ?? 45), endFrame - 1);
+      SEGMENTS.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
+        toFrame: cut, shot: scene.openingShot, camera: scene.openingCamera || null, timeOffset: line.fromFrame });
+      SEGMENTS.push({ ...common, key: `${line.id}b`, fromFrame: cut, toFrame: endFrame,
+        shot: scene.shotList?.[idx] ?? scene.shot, camera: cameraFor(scene, line), timeOffset: cut });
+      return;
+    }
+
+    SEGMENTS.push({ ...common, key: line.id, fromFrame: line.fromFrame,
+      toFrame: endFrame,
+      shot: scene.shotList?.[idx % scene.shotList.length] ?? scene.shot,
+      camera: cameraFor(scene, line), timeOffset: line.fromFrame });
   });
 }
 
@@ -66,12 +83,11 @@ export const activeLineAt = (frame) =>
 const lineById = (id) => ALL_LINES.find((l) => l.id === id);
 const sceneByN = (n) => SCENES.find((s) => s.n === n);
 
-/** Score becomes official when the ball hits the net in a goal scene
- *  (kick at +36f, ball flight 40f), otherwise at the anchored line. */
+/** Score becomes official when the ball hits the net in a goal scene. */
 export const SCORE_EVENTS = script.scoreEvents.map((ev) => {
   const line = lineById(ev.afterLine);
   const scene = sceneByN(line.scene);
-  const frame = scene?.goal ? scene.fromFrame + scene.goal.atLocalFrame + 40 : line.fromFrame;
+  const frame = scene?.goal ? scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES : line.fromFrame;
   return { ...ev, frame };
 });
 export const scorebugAt = (frame) =>
@@ -90,15 +106,15 @@ export const SFX_CUES = [
   { frame: 0, file: 'paper', volume: 0.6 },
   ...SCENES.filter((s) => s.goal).flatMap((s) => [
     { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },
-    { frame: s.fromFrame + s.goal.atLocalFrame + 40, file: 'net', volume: 0.5 },
+    { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },
   ]),
-  { frame: sceneByN(6).fromFrame + sceneByN(6).goal.atLocalFrame + 40, file: 'crowd-big', volume: 0.7 },
+  { frame: sceneByN(6).fromFrame + sceneByN(6).goal.atLocalFrame + GOAL_NET_FRAMES, file: 'crowd-big', volume: 0.7 },
   { frame: scene7.fromFrame, file: 'whistle', volume: 0.7 },
 ];
 
 export const CUT_FLASHES = [
   ...SCENES.slice(1).map((s) => ({ at: s.fromFrame, peak: 0.08 })),
-  ...SCENES.filter((s) => s.goal).map((s) => ({ at: s.fromFrame + s.goal.atLocalFrame + 40, peak: 0.14 })),
+  ...SCENES.filter((s) => s.goal).map((s) => ({ at: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, peak: 0.14 })),
 ];
 
 export const BEDS = {

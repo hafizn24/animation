@@ -14,7 +14,7 @@ HUD: Hook "DUIT TAK TUNGGU" (0–1.5s) · kad surat peguam · hutang RM326,500
 SFX/BGM: kertas pada frame 0 · bed pejabat perlahan
 
 NARATOR (V.O.)
-Tiga hari lepas, Buluh FC menang lagi. Hari ini, surat peguam pula sampai ke pejabat kelab.
+Hari ini, surat peguam pula sampai ke pejabat kelab.
 
 Dia baca perlahan-lahan. Angkanya sama — RM326,500. Menang berapa kali pun, tak berubah.
 
@@ -27,7 +27,7 @@ JURULATIH
 Menang tak bayar bil elektrik, anak muda.
 
 NARATOR (V.O.)
-Dia letak telefon balik. Keputusan dia berubah hari itu juga.
+Dia letak surat balik. Keputusan dia berubah hari itu juga.
 
 ---
 
@@ -100,7 +100,7 @@ VISUAL: Bilik kosong. Pemilik muda fikir di bangku. Lilitan kapten kekal di bang
 HUD: hutang RM326,500
 
 NARATOR (V.O.)
-Malam itu, surat peguam masih atas meja dia. Kemenangan hari ini tak padam hutang itu.
+Malam itu, surat peguam masih di tangan dia. Kemenangan hari ini tak padam hutang itu.
 
 Musim masih ada baki lima perlawanan. Dan bila musim tamat nanti — perlindungan pun tamat.
 
