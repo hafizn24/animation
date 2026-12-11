@@ -13,9 +13,12 @@ no build) and `remotion/` (Remotion episodes 13–22, 1080×1920@30). Both impor
   Never invent or hand-copy a score, opponent or table position.
 - `PRODUCTION_RULES.md` holds production rules; its Ep13+ banner supersedes its old
   multi-voice/dual-subtitle sections.
-- Fixed: debt RM326,500; Azam #7; Rizal #10; Karim departed and never appears; captaincy
-  vacant until Ep21 → Azam; no CTAs. Ep13 = MD6, Ep14–18 = MD7–11, Ep19–22 post-season.
-  After Ep13 five league matches remain (MD7–11); nine episodes remain (Ep14–22).
+- Fixed: debt RM326,500 (never cleared in Ep13–22 — only confirmed cash receipts reduce
+  it; see `data/debt-calculation.csv`); Azam #7; Rizal #10; Karim departed, never appears;
+  captaincy vacant until Ep21 → Azam (mentions stay sparse: bench-prop visual, one tease
+  Ep17, award Ep21); no CTAs. Ep13 = MD6, Ep14–18 = MD7–11, Ep19–22 post-season.
+- Done: Ep13, Ep14 (v2 restructured, 7 scenes). After Ep14 four league matches remain
+  (MD8–11); Ep15–22 remain — next scaffold is Ep15 (MD8 vs Metro Selatan).
 - `.env` holds a live `ILMU_API_KEY` for ilmu.ai TTS. Never echo or commit it; keep
   `.env` and `node_modules/` gitignored.
 
@@ -67,8 +70,8 @@ dialogue white + speaker label). 60–75s.
    `goalSecondCamera`), `scoreEvents` (0–0 first, one per goal), `clubKits` for the
    opponent. The manuscript is the creative source.
 3. TTS: `npm --prefix remotion run tts:epN` (per-speaker voices; needs `imageio_ffmpeg` —
-   no ffmpeg on PATH). Existing MP3s are skipped; rerun with
-   `npm --prefix remotion run tts:epN -- --force` after editing text.
+   no ffmpeg on PATH). Existing MP3s are skipped: after editing a few lines, delete just
+   those `eN_NN.mp3` files and rerun (cheaper than `--force`, which redoes every line).
 4. Retime: `npm --prefix remotion run retime:epN` → writes the generated `audio-script.js`
    and locks it (`status: "locked-measured"`). NEVER hand-edit generated files
    (`audio-script.js`, `remotion/src/data/standings.json`).
@@ -77,8 +80,11 @@ dialogue white + speaker label). 60–75s.
    conceded goals, score events, table, debt, captaincy, Karim, no CTA and hook, and
    writes `compliance-report.json`. Scaffold/draft scripts fail until retime locks them.
 6. Adapt `remotion/src/EpisodeN/`: episode-specific inserts, scorebug/standings windows,
-   SFX/BEDS, camera framing. `render:epN` chains the checker, so a non-compliant episode
-   cannot render.
+   SFX/BEDS, camera framing. Any `audio-script.json` edit (cameras/cast included) only
+   reaches the composition after rerunning retime — timings import the generated `.js`.
+   Scaffold SFX lacks Ep13's frame-0 `paper` cue (re-add it) and fires `crowd-big` after
+   the *last* goal scene (only right if that goal is Buluh's winner). Scaffold-added
+   `render:epN` scripts chain the checker (Ep13's hand-written one does not).
 7. Stills before video: `cd remotion && npx remotion still src/index.js EpisodeN out/s.png
    --frame=N --gl=angle` (or `npm --prefix remotion run still:epN`). `--gl=angle` is
    required on this Windows box. Check frame 0 hook, opening cut, every net, standings,
@@ -95,7 +101,8 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 ### Series style lock (Ep13 v4 is the default)
 - **8-scene shape**: office problem → dressing-room decision → stadium match beats (one
   scene per goal, including conceded goals) → post-match aftermath → dressing-room
-  cliffhanger. Adapt only when the story needs it.
+  cliffhanger. Adapt only when the story needs it (Ep14 v2 precedent: 7 scenes, intro
+  merged into the conceded-goal scene, coach joins the final two-shot).
 - **Never fork rigs or sets for an episode.** New sets need explicit approval and the
   `group/mount/dispose` contract.
 - **Held tableaux**: one TV angle per line, cuts on line boundaries, slow push; opponents
@@ -119,7 +126,12 @@ checker skips match/table/goal checks but still enforces canon/format/art.
   `clubKits` in `audio-script.json`; cast entries flag `club` (+ `role: gk/def` with
   `clip: dejected`). For goal beats: offset GK/defenders from the `ballFrom→ballTo` lane,
   put `ballTo` inside the net (x > 34) and aim `goalSecondCamera` at the scorer, not the
-  net.
+  net. Three checker traps: **every** goal (conceded included) must enter the +x net —
+  the checker hard-codes it, so an opponent scorer attacks the same end visually;
+  Buluh scorers' cast entries must **omit** `club` (any `club` value counts as an away
+  goal); the director auto-celebrates whoever `goal.scorer` points at, opponent included.
+- Hook text need not equal the episode title: `HookTitle` is fixed 62px, so keep the hook
+  short enough for one line (Ep14: `BARU SEPARUH MUSIM`, not the full title).
 - `three` is deliberately NOT a `remotion/` dependency: it resolves once from the root
   `package.json` (0.180.0). A second copy under `remotion/node_modules` breaks rendering.
   The viewer ignores node_modules (CDN import map).
@@ -146,7 +158,9 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 
 ## Data files (`data/`)
 - `debt-calculation.csv`: RM450,000 → RM326,500. The RM68,500 pre-Karim-sale reduction has
-  no documented source — do not invent one.
+  no documented source — do not invent one. If a future episode ever reduces the debt,
+  refactor first: the checker compares every episode's `debtRm` against the single global
+  `canon.debtRm`, so lowering it retroactively fails Ep13–14 until it becomes per-episode.
 - `fixtures.csv` + `expected-league-table.csv`: single round-robin projection (66 matches).
   Only Buluh's MD1–5 results are locked canon; the rest is projection.
 - Archived MD3/MD4 standings conflict (Sungai Bunyi W2D1L0 → W1D1L2). Don't reconcile;
@@ -156,4 +170,6 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 - Direct commits on `main` (no PR/CI workflow). No lint or typecheck exists — verification
   is `npm run check` + the episode checker + stills + render QA.
 - Commit generated artifacts (TTS MP3s, `audio-script.js`, `standings.json`, lockfiles);
-  never `out/`, `node_modules/`, `.env`, `__pycache__/`.
+  never `out/` (ignored via `remotion/.gitignore`), `node_modules/`, `.env`, `__pycache__/`.
+- Keep `episodes/story-compliance.json` LF-only: on Windows, Python `write_text` converts
+  to CRLF and turns a one-record edit into a whole-file diff — write bytes instead.
