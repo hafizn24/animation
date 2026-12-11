@@ -1,0 +1,21 @@
+{
+  "name": "buluh-fc-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remotion project – Buluh FC owner-perspective episodes (Ep13-22)",
+  "scripts": {
+    "studio": "remotion studio",
+    "standings": "node scripts/build-standings.mjs",
+    "tts:ep13": "python scripts/generate_tts.py ../episodes/episode-13",
+    "retime:ep13": "python scripts/retime.py ../episodes/episode-13",
+    "still:ep13": "remotion still src/index.js Episode13 out/episode-13-still.png --frame=90 --gl=angle",
+    "render:ep13": "remotion render src/index.js Episode13 out/episode-13.mp4 --codec=h264 --gl=angle"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.543"
+  }
+}

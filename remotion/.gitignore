@@ -1,0 +1,5 @@
+node_modules/
+.remotion/
+out/
+*.log
+__pycache__/

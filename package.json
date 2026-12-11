@@ -1,0 +1,12 @@
+{
+  "name": "3d-character-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node animations/check.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
