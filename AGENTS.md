@@ -72,6 +72,8 @@ dialogue white + speaker label). 60–75s.
 3. TTS: `npm --prefix remotion run tts:epN` (per-speaker voices; needs `imageio_ffmpeg` —
    no ffmpeg on PATH). Existing MP3s are skipped: after editing a few lines, delete just
    those `eN_NN.mp3` files and rerun (cheaper than `--force`, which redoes every line).
+   Very short lines can land ~6 dB under the other stems (Ep14 `e14_05`: −22.7 vs ~−17
+   LUFS); measure the MP3 and normalize that stem directly rather than retrying TTS.
 4. Retime: `npm --prefix remotion run retime:epN` → writes the generated `audio-script.js`
    and locks it (`status: "locked-measured"`). NEVER hand-edit generated files
    (`audio-script.js`, `remotion/src/data/standings.json`).
@@ -83,15 +85,16 @@ dialogue white + speaker label). 60–75s.
    SFX/BEDS, camera framing. Any `audio-script.json` edit (cameras/cast included) only
    reaches the composition after rerunning retime — timings import the generated `.js`.
    Scaffold SFX lacks Ep13's frame-0 `paper` cue (re-add it) and fires `crowd-big` after
-   the *last* goal scene (only right if that goal is Buluh's winner). Scaffold-added
-   `render:epN` scripts chain the checker (Ep13's hand-written one does not).
+   the *last* goal scene (only right if that goal is Buluh's winner).
 7. Stills before video: `cd remotion && npx remotion still src/index.js EpisodeN out/s.png
    --frame=N --gl=angle` (or `npm --prefix remotion run still:epN`). `--gl=angle` is
    required on this Windows box. Check frame 0 hook, opening cut, every net, standings,
    final line, end card. `shots[]` were framed for landscape — fix vertical framing in the
    episode's camera specs, never in `scenes/`.
 8. Render: `npm --prefix remotion run render:epN`; output `remotion/out/` is gitignored.
-   Preview: `npm --prefix remotion run studio`.
+   Scaffolded scripts chain checker → render → `normalize_audio.py` (loudnorm −14 LUFS,
+   TP −1.5); Ep13's hand-written `render:ep13` does neither. Preview:
+   `npm --prefix remotion run studio`.
 
 Ledger record shape: `episode, title, matchday, opponent, result{home,away},
 tableAfter{pos,p,pts}, leagueMatchesLeft, audioScript, story[], continuityOpen[]`.
@@ -138,12 +141,21 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 - Standings are generated: `npm --prefix remotion run standings` recomputes per-matchday
   tables from `data/fixtures.csv`, asserts locked MD1–5 Buluh results and MD11 =
   `data/expected-league-table.csv`.
+- Scene frames are contiguous (`retime.py` `SCENE_PAD = GAP_BETWEEN_SCENES`), so
+  `blackdetect` should flag only the near-black end card. Beds stop with their scene —
+  extend the last one to `EPISODE_FRAMES` (`BEDS.outro`) or the end card plays silent.
+- Mix loudness is a post-render concern: don't raise `MASTER_GAIN` in
+  `src/shared/audioKit.jsx` (voice stems already peak near full scale); `normalize_audio.py`
+  does the −14 LUFS / −1.5 dBTP pass.
 - If a still shows HUDs over black, check the director receives Scene3D's `{width, height}`
   (aspect NaN is silent).
 
 ### Definition of done
 - [ ] `npm run check:episode -- episodes/episode-N` = 100% (the MP4 itself is still QA'd by
       stills + audio peak + runtime).
+- [ ] Final MP4 ≈ −14 LUFS, true peak ≤ −1.5 dBTP, and `blackdetect` clean except the end
+      card. This ffmpeg build lacks `-vsync`: extract exact frames with
+      `-vf trim=start_frame=N:end_frame=N+1 -frames:v 1`.
 - [ ] `npm run check` still ok if rigs/animations changed.
 - [ ] Stills at frame 0, opening cut, every net, standings, last line, end card.
 - [ ] No Ep13-specific insert (lawyer letter) left in a new episode by accident.
