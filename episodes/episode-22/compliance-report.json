@@ -1,0 +1,179 @@
+{
+  "episode": 22,
+  "title": "Jalan Ke Divisyen 4",
+  "phase": "post-season",
+  "checkedAt": "2026-12-12T12:21:03.195Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 60-75s",
+      "ok": true,
+      "detail": "72.80s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "76.5% narration / 23.5% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, coach, owner, azam"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guest dialogue capped",
+      "ok": true,
+      "detail": "1/1: e22_13"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Jalan Ke Divisyen 4"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "18"
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"JALAN KE DIVISYEN 4\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "4 words"
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.3s"
+    },
+    {
+      "name": "cut per line <= 7s",
+      "ok": true,
+      "detail": "e22_10 5.70s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "office, stadium, stadium, dressing, stadium, stadium"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene headings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "debt history arithmetic",
+      "ok": true,
+      "detail": "6 rows"
+    },
+    {
+      "name": "debt matches ledger",
+      "ok": true,
+      "detail": "RM326500 / RM326500"
+    },
+    {
+      "name": "debt change has history",
+      "ok": true,
+      "detail": "unchanged from Episode 21"
+    },
+    {
+      "name": "captaincy state",
+      "ok": true,
+      "detail": "vacant=false, expected=false"
+    },
+    {
+      "name": "Karim never appears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2112/2184"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "5 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "6 open threads"
+    }
+  ]
+}

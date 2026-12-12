@@ -1,0 +1,499 @@
+{
+  "episode": 17,
+  "title": "Satu Lagi Peluang",
+  "phase": "matchday",
+  "checkedAt": "2026-12-12T12:25:49.265Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 60-75s",
+      "ok": true,
+      "detail": "72.67s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "73.2% narration / 26.8% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, owner, coach, azam"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guest dialogue capped",
+      "ok": true,
+      "detail": "1/1: e17_07"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Satu Lagi Peluang"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "18"
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"SATU LAGI PERLAWANAN\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "3 words"
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.2s"
+    },
+    {
+      "name": "cut per line <= 7s",
+      "ok": true,
+      "detail": "e17_12 4.47s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, stadium, stadium"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene headings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S3 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S3 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S3 ball under bar",
+      "ok": true,
+      "detail": "y=0.6"
+    },
+    {
+      "name": "S3 ball inside posts",
+      "ok": true,
+      "detail": "z=0.6"
+    },
+    {
+      "name": "S3 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S3 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S3 goal beat in line",
+      "ok": true,
+      "detail": "+24f"
+    },
+    {
+      "name": "S4 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S4 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S4 ball under bar",
+      "ok": true,
+      "detail": "y=0.7"
+    },
+    {
+      "name": "S4 ball inside posts",
+      "ok": true,
+      "detail": "z=0.2"
+    },
+    {
+      "name": "S4 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S4 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S4 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S4 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S4 goal beat in line",
+      "ok": true,
+      "detail": "+36f"
+    },
+    {
+      "name": "S5 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S5 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S5 ball under bar",
+      "ok": true,
+      "detail": "y=0.5"
+    },
+    {
+      "name": "S5 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.4"
+    },
+    {
+      "name": "S5 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S5 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S5 goal beat in line",
+      "ok": true,
+      "detail": "+12f"
+    },
+    {
+      "name": "S6 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S6 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S6 ball under bar",
+      "ok": true,
+      "detail": "y=0.8"
+    },
+    {
+      "name": "S6 ball inside posts",
+      "ok": true,
+      "detail": "z=-1.2"
+    },
+    {
+      "name": "S6 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S6 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S6 goal beat in line",
+      "ok": true,
+      "detail": "+30f"
+    },
+    {
+      "name": "S7 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S7 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S7 ball under bar",
+      "ok": true,
+      "detail": "y=0.6"
+    },
+    {
+      "name": "S7 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.8"
+    },
+    {
+      "name": "S7 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S7 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S7 goal beat in line",
+      "ok": true,
+      "detail": "+18f"
+    },
+    {
+      "name": "goal scenes = result goals",
+      "ok": true,
+      "detail": "5 scenes / 3-2"
+    },
+    {
+      "name": "Buluh goal scenes = home",
+      "ok": true,
+      "detail": "3 / 3"
+    },
+    {
+      "name": "opponent goal scenes = away",
+      "ok": true,
+      "detail": "2 / 2"
+    },
+    {
+      "name": "score starts 0-0",
+      "ok": true,
+      "detail": "0-0"
+    },
+    {
+      "name": "score increments one goal",
+      "ok": true,
+      "detail": "0-1 1-0 0-1 1-0 1-0"
+    },
+    {
+      "name": "one score event per goal scene",
+      "ok": true,
+      "detail": "5 events / 5 scenes"
+    },
+    {
+      "name": "score events reference lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "score events follow goal lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "final score matches story",
+      "ok": true,
+      "detail": "3-2"
+    },
+    {
+      "name": "score never goes backwards",
+      "ok": true,
+      "detail": "0/0/1/1/2/3 - 0/1/1/2/2/2"
+    },
+    {
+      "name": "script result matches ledger",
+      "ok": true,
+      "detail": "3-2 / 3-2"
+    },
+    {
+      "name": "fixture present",
+      "ok": true,
+      "detail": "MD10"
+    },
+    {
+      "name": "fixture opponent matches ledger",
+      "ok": true,
+      "detail": "Puncak Bumi FC / Puncak Bumi FC"
+    },
+    {
+      "name": "fixture result matches ledger",
+      "ok": true,
+      "detail": "3-2 / 3-2"
+    },
+    {
+      "name": "matchday matches ledger",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "opponent matches ledger",
+      "ok": true,
+      "detail": "Puncak Bumi FC"
+    },
+    {
+      "name": "table after matches ledger",
+      "ok": true,
+      "detail": "1. 23pts (10P)"
+    },
+    {
+      "name": "generated standings match ledger",
+      "ok": true,
+      "detail": "1. 23pts"
+    },
+    {
+      "name": "matches left from canon",
+      "ok": true,
+      "detail": "1 left after 10 played"
+    },
+    {
+      "name": "debt history arithmetic",
+      "ok": true,
+      "detail": "6 rows"
+    },
+    {
+      "name": "debt matches ledger",
+      "ok": true,
+      "detail": "RM326500 / RM326500"
+    },
+    {
+      "name": "debt change has history",
+      "ok": true,
+      "detail": "unchanged from Episode 16"
+    },
+    {
+      "name": "captaincy state",
+      "ok": true,
+      "detail": "vacant=true, expected=true"
+    },
+    {
+      "name": "Karim never appears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2108/2180"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "5 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "6 open threads"
+    }
+  ]
+}

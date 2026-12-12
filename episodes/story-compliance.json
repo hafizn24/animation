@@ -2,12 +2,30 @@
   "version": 1,
   "updated": "2026-12-12",
   "format": {
-    "aspect": [1080, 1920],
+    "aspect": [
+      1080,
+      1920
+    ],
     "fps": 30,
-    "runtimeSeconds": [60, 75],
-    "narrationShare": [0.7, 0.9],
-    "speakers": ["narrator", "owner", "coach", "azam"],
-    "coreSpeakers": ["narrator", "owner", "coach"],
+    "runtimeSeconds": [
+      60,
+      75
+    ],
+    "narrationShare": [
+      0.7,
+      0.9
+    ],
+    "speakers": [
+      "narrator",
+      "owner",
+      "coach",
+      "azam"
+    ],
+    "coreSpeakers": [
+      "narrator",
+      "owner",
+      "coach"
+    ],
     "maxGuestLines": 1,
     "subtitleLanguage": "ms",
     "hookMaxSeconds": 2,
@@ -16,7 +34,10 @@
     "noCta": true,
     "goalLineX": 34,
     "ballRadius": 0.11,
-    "netBackX": [34.75, 35.75],
+    "netBackX": [
+      34.75,
+      35.75
+    ],
     "goalWidth": 7.32,
     "goalHeight": 2.44
   },
@@ -51,8 +72,15 @@
       "title": "Duit Tak Tunggu",
       "matchday": 6,
       "opponent": "Bintang Timur FC",
-      "result": { "home": 3, "away": 0 },
-      "tableAfter": { "pos": 3, "p": 6, "pts": 11 },
+      "result": {
+        "home": 3,
+        "away": 0
+      },
+      "tableAfter": {
+        "pos": 3,
+        "p": 6,
+        "pts": 11
+      },
       "leagueMatchesLeft": 5,
       "debtRm": 326500,
       "audioScript": "episodes/episode-13/audio-script.json",
@@ -76,8 +104,15 @@
       "title": "Separuh Musim, Separuh Harapan",
       "matchday": 7,
       "opponent": "Putra Pelabuhan FC",
-      "result": { "home": 2, "away": 1 },
-      "tableAfter": { "pos": 3, "p": 7, "pts": 14 },
+      "result": {
+        "home": 2,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 3,
+        "p": 7,
+        "pts": 14
+      },
       "leagueMatchesLeft": 4,
       "debtRm": 326500,
       "audioScript": "episodes/episode-14/audio-script.json",
@@ -102,8 +137,15 @@
       "title": "Balas Dendam",
       "matchday": 8,
       "opponent": "Metro Selatan FC",
-      "result": { "home": 3, "away": 1 },
-      "tableAfter": { "pos": 1, "p": 8, "pts": 17 },
+      "result": {
+        "home": 3,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 1,
+        "p": 8,
+        "pts": 17
+      },
       "leagueMatchesLeft": 3,
       "debtRm": 326500,
       "audioScript": "episodes/episode-15/audio-script.json",
@@ -122,6 +164,209 @@
         "Stadium protection ends when the season ends.",
         "Buluh are top on 17 points, one clear of Sri Anggerik; Kota Tua are next and are unbeaten at home.",
         "The foreign-striker rumour is publicly closed: the owner told the press there is no foreign striker."
+      ]
+    },
+    {
+      "episode": 16,
+      "title": "Bila Kaki Mula Berat",
+      "matchday": 9,
+      "opponent": "Kota Tua FC",
+      "result": {
+        "home": 3,
+        "away": 2
+      },
+      "tableAfter": {
+        "pos": 1,
+        "p": 9,
+        "pts": 20
+      },
+      "leagueMatchesLeft": 2,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-16/audio-script.json",
+      "story": [
+        "Buluh travel to Kota Tua on Matchday 9 with heavy legs, a thin bench after the wage cut, and a fringe player in the XI.",
+        "Buluh concede first, Rizal equalises, fringe number 11 puts Buluh ahead, Kota Tua equalise again, and number 11 scores the scrappy winner in a 3-2 win.",
+        "Buluh stay top after Matchday 9 on 20 points; the win does not reduce the RM326,500 debt.",
+        "Rizal is seen holding his thigh after the whistle — his availability for the run-in is an open question.",
+        "The captaincy stays vacant; the gold armband remains on the dressing-room bench."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 9.",
+        "Two league matches remain: Matchdays 10-11.",
+        "Captaincy is vacant; the coach holds the armband until the right moment.",
+        "Rizal's thigh knock after the Kota Tua match needs watching before Puncak Bumi away.",
+        "Buluh top the table on 20 points, three clear of Sri Anggerik.",
+        "A win at Puncak Bumi on Matchday 10 would make the title mathematically uncatchable."
+      ]
+    },
+    {
+      "episode": 17,
+      "title": "Satu Lagi Peluang",
+      "matchday": 10,
+      "opponent": "Puncak Bumi FC",
+      "result": {
+        "home": 3,
+        "away": 2
+      },
+      "tableAfter": {
+        "pos": 1,
+        "p": 10,
+        "pts": 23
+      },
+      "leagueMatchesLeft": 1,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-17/audio-script.json",
+      "story": [
+        "Results elsewhere leave the title one win away: a win at Puncak Bumi on Matchday 10 makes the lead mathematically uncatchable.",
+        "In the dressing room the owner forbids trophy talk; the coach keeps the armband withheld — one match is still to play, and glances at Azam say the rest.",
+        "Buluh fall behind twice to Puncak Bumi (0-1, then 1-2) and answer through Rizal, Azam and Rizal again for a 3-2 win.",
+        "The final whistle confirms Buluh FC champions of Division 5: 23 points to Menara Gading's 19 with a match still to play.",
+        "The RM326,500 debt is unchanged and the captaincy stays vacant for one more match."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 10.",
+        "One league match remains: Matchday 11 against Sri Anggerik at home.",
+        "Buluh are champions-elect in all but ceremony: 23 points, four clear of Menara Gading with one match left.",
+        "Captaincy is still vacant; the coach withheld the armband one last match — the handover is owed to the squad after Sri Anggerik.",
+        "Stadium protection ends when the season ends; the lawyer returns after the final whistle.",
+        "Rizal scored twice at Puncak Bumi after his thigh knock scare against Kota Tua."
+      ]
+    },
+    {
+      "episode": 18,
+      "title": "90 Minit Terakhir",
+      "matchday": 11,
+      "opponent": "Sri Anggerik FC",
+      "result": {
+        "home": 3,
+        "away": 2
+      },
+      "tableAfter": {
+        "pos": 1,
+        "p": 11,
+        "pts": 26
+      },
+      "leagueMatchesLeft": 0,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-18/audio-script.json",
+      "story": [
+        "The final league match: Buluh, already champions, host Sri Anggerik on Matchday 11 in front of a full terrace.",
+        "Buluh win 3-2 the untidy way — Rizal opens, Sri Anggerik equalise twice, Azam restores the lead, and number 11 seals the season.",
+        "After the final whistle Rizal points to the sky for those no longer on the terrace; the owner acknowledges the empty seat without naming anyone.",
+        "The final table is confirmed: Buluh FC champions, P11 W8 D2 L1, 26 points, promoted to Division 4.",
+        "The debt remains RM326,500, the captaincy is still vacant, and the lawyer's freeze ends with the season."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 11; the stadium seizure freeze has now expired with the season.",
+        "No league matches remain: Division 5 is complete and Buluh are promoted to Division 4 as champions on 26 points.",
+        "Captaincy is still vacant; the squad must choose a captain before the new season — the handover is owed.",
+        "The owner has acknowledged the empty terrace seat; the departed No. 8 is honoured but never returns.",
+        "The lawyer returns now that the written agreement has expired; the sponsor question is open.",
+        "Next season in Division 4 will cost more than Division 5 ever did."
+      ]
+    },
+    {
+      "episode": 19,
+      "title": "Keputusan Rasmi",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-19/audio-script.json",
+      "story": [
+        "The official confirmation arrives: Buluh FC finish first in Division 5 and are promoted to Division 4.",
+        "The owner stops rehearsing his Episode 1 speech and says the honest thing — promotion is real, and the RM326,500 debt is unchanged.",
+        "The coach notes that the trophy does not pay the electricity bill; nobody in the squad was sold to make the title happen.",
+        "The final table is read out in full: Buluh 26, Menara Gading 22, Sri Anggerik and Kota Tua 17 each, Puncak Bumi bottom on 6.",
+        "The lawyer's freeze has expired with the season, and the owner faces the same press again with no match left to hide behind."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after promotion; the stadium seizure freeze expired at the final whistle.",
+        "Buluh are promoted to Division 4 as Division 5 champions on 26 points.",
+        "Captaincy is still vacant; the squad gathering to choose a captain comes before the new season.",
+        "The lawyer will call now that the written agreement has expired.",
+        "A sponsor who once said the club was not worthwhile may return — but no money has been received yet.",
+        "Next season in Division 4 will cost more; the owner has publicly said promotion does not pay the debt."
+      ]
+    },
+    {
+      "episode": 20,
+      "title": "Harga Sebuah Kelab",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-20/audio-script.json",
+      "story": [
+        "The lawyer returns now that the written agreement has expired: the stadium seizure is no longer frozen.",
+        "Promotion changes the leverage — a Division 4 club is worth a sponsor's naming-rights enquiry for the first time.",
+        "The owner wants the promotion money spent on the squad; the coach wants the debt paid first. No money has actually been received.",
+        "The owner leaves the pen on the desk and the deal unsigned; the ledger still reads RM326,500.",
+        "The squad is called to gather at an empty stadium to settle the older question of who leads them."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500: no sponsor money has been received and nothing has been signed.",
+        "The stadium seizure freeze has expired; the lawyer's position is now stronger than the club's.",
+        "Captaincy is still vacant; the squad gathering at the empty stadium is next.",
+        "The sponsor naming-rights enquiry is open but unsigned; the owner demanded real money first.",
+        "The owner has refused to spend the promotion bonus as if it were cash in hand.",
+        "Division 4 costs more next season; the debt question and the captaincy question are both unresolved."
+      ]
+    },
+    {
+      "episode": 21,
+      "title": "Warisan Karim",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-21/audio-script.json",
+      "story": [
+        "The squad gathers at an empty stadium and talks about the departed No. 8 who left for RM50,000 and asked them to take the club up a division.",
+        "The owner refuses to choose the captain himself and asks the players who should lead them; Rizal does not nominate Azam — the players do it themselves.",
+        "The players name Azam; he accepts without asking for it, and the owner hands him the gold armband the coach has held all season.",
+        "Azam (#7) is captain — the first on-screen captain since the No. 8 left — and the owner's last act as the man who held every decision.",
+        "The RM326,500 debt is unchanged; the captaincy question from Episode 5 is finally resolved."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500; the captaincy is now resolved.",
+        "Azam (#7) is captain from Episode 21 onward, chosen by the players and handed the armband by the owner.",
+        "The coach held the armband from Episode 5 to Episode 21 and has finally let it go.",
+        "The lawyer's expired freeze and the unsigned sponsor deal remain open into Division 4.",
+        "The departed No. 8's wish — one division closer to Division 1 — is acknowledged but he never returns.",
+        "Next season in Division 4 starts with a captain, a full stadium question, and the same debt."
+      ]
+    },
+    {
+      "episode": 22,
+      "title": "Jalan Ke Divisyen 4",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-22/audio-script.json",
+      "story": [
+        "The young owner walks out of the tunnel behind the team under a new Division 4 sign, messenger bag on his shoulder.",
+        "Azam leads the team out wearing the armband he was handed in Episode 21; the owner walks behind his own captain for the first time.",
+        "The coach's closing line lands: promotion was easy, staying alive is hard.",
+        "The debt is still RM326,500, the stadium agreement is done, and the next season will cost more.",
+        "The narrator closes on the bill that never sleeps; the series ends on a clean Buluh FC / EPISOD 22 card with no CTA."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 at the close of Episode 22; no income has ever repaid it.",
+        "Azam (#7) is captain and leads the team into Division 4; the owner now walks behind him.",
+        "Buluh FC are promoted to Division 4 as Division 5 champions; the lawyer's expired freeze and unsigned sponsor deal carry into the new season.",
+        "The departed No. 8 never returns; his wish for Division 1 is one division closer.",
+        "The coach remains mentor; the owner has learned restraint and trust.",
+        "Series close: the next season will cost more, and the bill is still awake."
       ]
     }
   ]
