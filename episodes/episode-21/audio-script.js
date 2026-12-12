@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 15000,
     "captaincyVacant": false,
     "karimAppears": false
   },
@@ -208,22 +208,22 @@ export default {
       "id": "e21_17",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
+      "text": "Ansuran seterusnya masuk. Hutang tinggal RM15,000.",
+      "ttsText": "Ansuran seterusnya masuk. Hutang tinggal lima belas ribu ringgit.",
       "fromFrame": 1839,
-      "audioFrames": 103,
-      "toFrame": 1942,
-      "measuredDuration": 3.43
+      "audioFrames": 83,
+      "toFrame": 1922,
+      "measuredDuration": 2.78
     },
     {
       "id": "e21_18",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang belum kenal sesiapa.",
-      "fromFrame": 1956,
-      "audioFrames": 124,
-      "toFrame": 2080,
-      "measuredDuration": 4.13
+      "text": "Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang tinggal sikit.",
+      "fromFrame": 1936,
+      "audioFrames": 115,
+      "toFrame": 2051,
+      "measuredDuration": 3.84
     }
   ],
   "scenes": [
@@ -272,7 +272,7 @@ export default {
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -303,7 +303,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -394,7 +394,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 619,
       "toFrame": 991
@@ -519,7 +519,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 991,
       "toFrame": 1502
@@ -584,7 +584,9 @@ export default {
         }
       ],
       "whistle": true,
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 1502,
       "toFrame": 1650
     },
@@ -636,7 +638,9 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 1650,
       "toFrame": 1839
     },
@@ -693,11 +697,11 @@ export default {
         "debt": true
       },
       "fromFrame": 1839,
-      "toFrame": 2100
+      "toFrame": 2071
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 2108,
-  "totalFrames": 2180
+  "endCardFrame": 2079,
+  "totalFrames": 2151
 };

@@ -2,7 +2,7 @@
   "episode": 15,
   "title": "Balas Dendam",
   "phase": "matchday",
-  "checkedAt": "2026-12-12T10:41:17.207Z",
+  "checkedAt": "2026-12-12T13:54:19.594Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "67.03s"
+      "detail": "70.63s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "70.5% narration / 29.5% dialogue"
+      "detail": "72.0% narration / 28.0% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -58,12 +58,12 @@
     {
       "name": "scenes present",
       "ok": true,
-      "detail": "9"
+      "detail": "10"
     },
     {
       "name": "lines present",
       "ok": true,
-      "detail": "17"
+      "detail": "18"
     },
     {
       "name": "hook <= 2s",
@@ -88,7 +88,7 @@
     {
       "name": "known sets",
       "ok": true,
-      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, stadium"
+      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, stadium, office"
     },
     {
       "name": "scene frames ordered",
@@ -131,51 +131,6 @@
       "detail": ""
     },
     {
-      "name": "S3 ball crosses line",
-      "ok": true,
-      "detail": "ball x=35, line=34, trailing edge=34.89"
-    },
-    {
-      "name": "S3 ball inside net",
-      "ok": true,
-      "detail": "leading edge=35.11, net back=35.75"
-    },
-    {
-      "name": "S3 ball under bar",
-      "ok": true,
-      "detail": "y=0.6"
-    },
-    {
-      "name": "S3 ball inside posts",
-      "ok": true,
-      "detail": "z=0.6"
-    },
-    {
-      "name": "S3 scorer index",
-      "ok": true,
-      "detail": "#0"
-    },
-    {
-      "name": "S3 scorer in cast",
-      "ok": true,
-      "detail": "#0"
-    },
-    {
-      "name": "S3 second camera",
-      "ok": true,
-      "detail": "present"
-    },
-    {
-      "name": "S3 ball path",
-      "ok": true,
-      "detail": "3 -> 3"
-    },
-    {
-      "name": "S3 goal beat in line",
-      "ok": true,
-      "detail": "+24f"
-    },
-    {
       "name": "S4 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -188,12 +143,12 @@
     {
       "name": "S4 ball under bar",
       "ok": true,
-      "detail": "y=0.7"
+      "detail": "y=0.6"
     },
     {
       "name": "S4 ball inside posts",
       "ok": true,
-      "detail": "z=0.2"
+      "detail": "z=0.6"
     },
     {
       "name": "S4 scorer index",
@@ -218,7 +173,7 @@
     {
       "name": "S4 goal beat in line",
       "ok": true,
-      "detail": "+36f"
+      "detail": "+24f"
     },
     {
       "name": "S5 ball crosses line",
@@ -233,12 +188,12 @@
     {
       "name": "S5 ball under bar",
       "ok": true,
-      "detail": "y=0.5"
+      "detail": "y=0.7"
     },
     {
       "name": "S5 ball inside posts",
       "ok": true,
-      "detail": "z=-0.4"
+      "detail": "z=0.2"
     },
     {
       "name": "S5 scorer index",
@@ -263,7 +218,7 @@
     {
       "name": "S5 goal beat in line",
       "ok": true,
-      "detail": "+12f"
+      "detail": "+36f"
     },
     {
       "name": "S6 ball crosses line",
@@ -278,12 +233,12 @@
     {
       "name": "S6 ball under bar",
       "ok": true,
-      "detail": "y=0.7"
+      "detail": "y=0.5"
     },
     {
       "name": "S6 ball inside posts",
       "ok": true,
-      "detail": "z=0.2"
+      "detail": "z=-0.4"
     },
     {
       "name": "S6 scorer index",
@@ -307,6 +262,51 @@
     },
     {
       "name": "S6 goal beat in line",
+      "ok": true,
+      "detail": "+12f"
+    },
+    {
+      "name": "S7 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S7 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S7 ball under bar",
+      "ok": true,
+      "detail": "y=0.7"
+    },
+    {
+      "name": "S7 ball inside posts",
+      "ok": true,
+      "detail": "z=0.2"
+    },
+    {
+      "name": "S7 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S7 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S7 goal beat in line",
       "ok": true,
       "detail": "+30f"
     },
@@ -408,17 +408,17 @@
     {
       "name": "debt history arithmetic",
       "ok": true,
-      "detail": "6 rows"
+      "detail": "14 rows"
     },
     {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500 / RM326500"
+      "detail": "RM310000 / RM310000"
     },
     {
       "name": "debt change has history",
       "ok": true,
-      "detail": "unchanged from Episode 14"
+      "detail": "CSV RM310000 / ledger RM310000"
     },
     {
       "name": "captaincy state",
@@ -438,12 +438,12 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@1939/2011"
+      "detail": "@2047/2119"
     },
     {
       "name": "story record present",
       "ok": true,
-      "detail": "5 facts"
+      "detail": "6 facts"
     },
     {
       "name": "continuity handoff present",

@@ -131,16 +131,19 @@ constants, `episodes[]` holds each episode's matchday, result, table snapshot,
 generated `remotion/src/data/standings.json` is truth for tables. This section
 keeps only the rules that do not change per episode:
 
-- **Debt:** RM326,500 at Episode 13. Each ledger record carries its own `debtRm`; that is
-  the per-episode truth. Wins, promotion and verbal promises do not reduce it. Only a
-  confirmed payment, prize or sponsorship receipt may change it — add a row to
+- **Debt:** RM326,500 at Episode 13. Three sponsors (Kek Maju, Apex Corp, Nexus Sports)
+  clear it across Ep15–22: 310,000 / 290,000 / 250,000 / 190,000 / 120,000 / 40,000 /
+  15,000 / 0. Each ledger record carries its own `debtRm`; that is the per-episode truth
+  (the closing balance). Wins and verbal promises do not reduce it. Only a confirmed
+  payment, prize or sponsorship receipt may change it — add a row to
   `data/debt-calculation.csv` with the exact amount and set the new `debtRm` from that
-  episode onward.
+  episode onward. The debt ticker shows the closing balance, so it only appears in scenes
+  at or after that episode's receipt.
 - **Karim:** RM50,000 transfer already applied before the RM331,500 post-Episode-5 balance. He departed in Episode 5 (#8) and never appears again.
 - **Wages:** reduced 35% after Karim's transfer.
 - **Roster:** Azam #7, Rizal #10. Captaincy stays vacant until Episode 21, then Azam; no Buluh player wears the armband before then, and the coach holds it.
 - **League:** 12 Division 5 clubs, single round-robin, 11 matchdays, 66 matches. Champion is promoted. Buluh's MD1–5 results are locked canon; MD6–11 follows the projection in `data/fixtures.csv`. Never hand-copy a table; use the generated standings.
 - **Legal:** stadium seizure is frozen until the season ends under the Episode 13 written agreement; protection ends with the season.
 - **No CTAs.**
-- **Docs:** `files/CONTINUATION.md` and the ledger are current; the pre-reset roadmap is
+- **Docs:** `files/SOURCE_OF_TRUTH.md` and the ledger are current; the pre-reset roadmap is
   archived in commit `c2dfc89` (`git show c2dfc89:remotion/story/episode-6-to-22-roadmap.md`).

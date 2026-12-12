@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 290000,
     "captaincyVacant": true,
     "karimAppears": false,
     "BuluhAfterMd9": {
@@ -213,21 +213,21 @@ export default {
       "id": "e16_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
+      "text": "Lepas match, Apex Corp masuk. Hutang turun ke RM290,000.",
+      "ttsText": "Lepas match, Apex Corp masuk. Hutang turun ke dua ratus sembilan puluh ribu ringgit.",
       "fromFrame": 1752,
-      "audioFrames": 103,
-      "toFrame": 1855,
-      "measuredDuration": 3.43
+      "audioFrames": 121,
+      "toFrame": 1873,
+      "measuredDuration": 4.02
     },
     {
       "id": "e16_18",
       "scene": 10,
       "speaker": "narrator",
       "text": "Rizal pegang peha lepas wisel tadi. Puncak Bumi lepas ni — satu lagi cerita kaki berat.",
-      "fromFrame": 1869,
+      "fromFrame": 1887,
       "audioFrames": 138,
-      "toFrame": 2007,
+      "toFrame": 2025,
       "measuredDuration": 4.59
     }
   ],
@@ -320,7 +320,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 0,
       "toFrame": 270
@@ -445,7 +445,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 270,
       "toFrame": 748
@@ -554,7 +554,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 748,
       "toFrame": 872
@@ -572,7 +573,7 @@ export default {
         "position": [
           21,
           5.5,
-          -10.0
+          -10
         ],
         "target": [
           31,
@@ -655,7 +656,7 @@ export default {
         "position": [
           32,
           2.4,
-          -3.0
+          -3
         ],
         "target": [
           28,
@@ -665,7 +666,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 872,
       "toFrame": 1006
@@ -776,7 +778,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1006,
       "toFrame": 1140
@@ -885,7 +888,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1140,
       "toFrame": 1274
@@ -903,7 +907,7 @@ export default {
         "position": [
           22,
           1.5,
-          7.0
+          7
         ],
         "target": [
           30.5,
@@ -996,7 +1000,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1274,
       "toFrame": 1417
@@ -1087,7 +1092,8 @@ export default {
       "whistle": true,
       "hud": {
         "standings": 9,
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1417,
       "toFrame": 1542
@@ -1140,7 +1146,9 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 1542,
       "toFrame": 1752
     },
@@ -1197,7 +1205,7 @@ export default {
         "debt": true
       },
       "fromFrame": 1752,
-      "toFrame": 2027
+      "toFrame": 2045
     }
   ],
   "scoreEvents": [
@@ -1242,6 +1250,6 @@ export default {
       "crest": 14201450
     }
   },
-  "endCardFrame": 2035,
-  "totalFrames": 2107
+  "endCardFrame": 2053,
+  "totalFrames": 2125
 };

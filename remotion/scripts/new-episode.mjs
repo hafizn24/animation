@@ -209,7 +209,7 @@ Target 60–75s.
   : `captaincy held by ${canon.captaincy.awardedTo}`}; Karim departed and never appears.
 - Previous handoff:
 ${previousHandoff}
-- Title, matchday, result and cliffhanger: files/CONTINUATION.md → Episode ${episode}.
+- Title, matchday, result and cliffhanger: files/SOURCE_OF_TRUTH.md §6 → Episode ${episode}.
 - Fixture truth: data/fixtures.csv. Never invent a result, opponent or table position.
 - Table snapshot: remotion/src/data/standings.json (already generated).
 

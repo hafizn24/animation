@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 120000,
     "captaincyVacant": true,
     "karimAppears": false
   },
@@ -165,24 +165,34 @@ export default {
       "measuredDuration": 4.24
     },
     {
+      "id": "e19_12b",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Penaja hantar ansuran kedua. Baki tinggal RM120,000.",
+      "ttsText": "Penaja hantar ansuran kedua. Baki tinggal seratus dua puluh ribu ringgit.",
+      "fromFrame": 1352,
+      "audioFrames": 110,
+      "toFrame": 1462,
+      "measuredDuration": 3.67
+    },
+    {
       "id": "e19_13",
       "scene": 4,
       "speaker": "owner",
-      "text": "Kita naik. Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Kita naik. Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
-      "fromFrame": 1352,
-      "audioFrames": 138,
-      "toFrame": 1490,
-      "measuredDuration": 4.61
+      "text": "Kita naik. Hutang pun dah kurang.",
+      "fromFrame": 1476,
+      "audioFrames": 63,
+      "toFrame": 1539,
+      "measuredDuration": 2.09
     },
     {
       "id": "e19_14",
       "scene": 4,
       "speaker": "coach",
       "text": "Naik senang. Bayar tu cerita lain.",
-      "fromFrame": 1504,
+      "fromFrame": 1553,
       "audioFrames": 64,
-      "toFrame": 1568,
+      "toFrame": 1617,
       "measuredDuration": 2.15
     },
     {
@@ -190,9 +200,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Dia panggil wartawan yang sama dari hari pertama. Kali ni dia berhenti dan jawab.",
-      "fromFrame": 1588,
+      "fromFrame": 1637,
       "audioFrames": 108,
-      "toFrame": 1696,
+      "toFrame": 1745,
       "measuredDuration": 3.61
     },
     {
@@ -200,9 +210,9 @@ export default {
       "scene": 5,
       "speaker": "owner",
       "text": "Tiada jalan pintas. Itu jawapannya.",
-      "fromFrame": 1710,
+      "fromFrame": 1759,
       "audioFrames": 75,
-      "toFrame": 1785,
+      "toFrame": 1834,
       "measuredDuration": 2.51
     },
     {
@@ -210,9 +220,9 @@ export default {
       "scene": 6,
       "speaker": "narrator",
       "text": "Pejabat liga tutup lampu. Nama Buluh kini dalam senarai Divisyen Empat.",
-      "fromFrame": 1805,
+      "fromFrame": 1854,
       "audioFrames": 110,
-      "toFrame": 1915,
+      "toFrame": 1964,
       "measuredDuration": 3.67
     },
     {
@@ -220,9 +230,9 @@ export default {
       "scene": 6,
       "speaker": "narrator",
       "text": "Peguam tu telefon esok. Kali ni tak ada perlawanan untuk sembunyi belakangnya.",
-      "fromFrame": 1929,
+      "fromFrame": 1978,
       "audioFrames": 110,
-      "toFrame": 2039,
+      "toFrame": 2088,
       "measuredDuration": 3.67
     }
   ],
@@ -272,7 +282,7 @@ export default {
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -303,7 +313,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -381,7 +391,9 @@ export default {
         }
       ],
       "whistle": true,
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 616,
       "toFrame": 775
     },
@@ -505,7 +517,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 775,
       "toFrame": 1211
@@ -560,6 +572,19 @@ export default {
             24.3
           ],
           "fov": 40
+        },
+        "e19_12b": {
+          "position": [
+            1.9,
+            1.72,
+            20.2
+          ],
+          "target": [
+            5,
+            1.28,
+            24.3
+          ],
+          "fov": 40
         }
       },
       "cast": [
@@ -586,7 +611,7 @@ export default {
         "debt": true
       },
       "fromFrame": 1211,
-      "toFrame": 1588
+      "toFrame": 1637
     },
     {
       "n": 5,
@@ -636,9 +661,11 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
-      "fromFrame": 1588,
-      "toFrame": 1805
+      "hud": {
+        "debt": false
+      },
+      "fromFrame": 1637,
+      "toFrame": 1854
     },
     {
       "n": 6,
@@ -692,12 +719,12 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 1805,
-      "toFrame": 2059
+      "fromFrame": 1854,
+      "toFrame": 2108
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 2067,
-  "totalFrames": 2139
+  "endCardFrame": 2116,
+  "totalFrames": 2188
 };

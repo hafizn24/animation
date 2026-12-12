@@ -39,7 +39,7 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 0,
     "captaincyVacant": false,
     "karimAppears": false
   },
@@ -102,7 +102,8 @@
       "id": "e22_10",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Musim depan kos lebih besar dan padang lebih laju. Hutang tu masih di muka surat pertama pejabat, macam selalu."
+      "text": "Musim depan kos lebih besar dan padang lebih laju. Tapi hutang dah tinggal RM15,000 je.",
+      "ttsText": "Musim depan kos lebih besar dan padang lebih laju. Tapi hutang dah tinggal lima belas ribu ringgit je."
     },
     {
       "id": "e22_11",
@@ -138,20 +139,19 @@
       "id": "e22_16",
       "scene": 5,
       "speaker": "owner",
-      "text": "Kita panjat hutang tu esok."
+      "text": "Hari ni kita tutup buku hutang tu."
     },
     {
       "id": "e22_17",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama."
+      "text": "Ansuran terakhir masuk. Bil hutang tu akhirnya sifar."
     },
     {
       "id": "e22_18",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Di luar stadium bil yang tak pernah tidur menunggu pagi esok — sama macam selalu."
+      "text": "Di luar stadium pagi tu sunyi. Tiada lagi surat yang menunggu."
     }
   ],
   "scenes": [
@@ -200,7 +200,7 @@
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -231,7 +231,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -320,7 +320,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -383,7 +383,9 @@
         }
       ],
       "whistle": true,
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 4,
@@ -505,7 +507,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -556,7 +558,9 @@
           "clip": "idle"
         }
       ],
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 6,

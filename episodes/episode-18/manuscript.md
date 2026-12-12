@@ -1,12 +1,12 @@
 # EPISOD 18 — 90 MINIT TERAKHIR
 
-Matchday: 11 · Lawan: Sri Anggerik FC · Keputusan: 3-2 · Hutang RM326,500 kekal. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
+Matchday: 11 · Lawan: Sri Anggerik FC · Keputusan: 3-2 · Hutang turun ke RM190,000 selepas ansuran tiga penaja. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
 Hook: "90 MINIT TERAKHIR" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — TEPI PADANG, HARI PERLAWANAN TERAKHIR
 
 VISUAL: Teres penuh untuk perlawanan terakhir musim. Buluh sudah juara sebelum sepak mula.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Hari terakhir musim. Teres penuh, bendera kat mana-mana, Buluh dah juara sebelum sepak mula.
@@ -22,7 +22,7 @@ Akhirnya ayat betul. Main bola, anak muda.
 ## SCENE 2 — BILIK PERSALINAN, SEBELUM PERLAWANAN
 
 VISUAL: Ucapan terakhir musim. Lilitan kapten masih di bangku.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 PEMILIK
 Untuk semua orang di bangku ni.
@@ -110,17 +110,17 @@ NARATOR (V.O.)
 Lepas wisel dia berdiri kat kerusi kosong hujung teres. Nama lama tak disebut kuat-kuat.
 
 PEMILIK
-Kita naik divisyen. Hutang tu tetap dengan kita.
+Kita naik divisyen. Kali ni kita bayar balik.
 
 ---
 
 ## SCENE 10 — TERES UTARA, MALAM
 
-VISUAL: Teres perlahan kosong. Hutang dan kos musim depan menunggu.
+VISUAL: Teres perlahan kosong. Tiga penaja bayar; kos musim depan menunggu.
 HUD: debt=True
 
 NARATOR (V.O.)
-Tapi hutang RM326,500 tu masih sama.
+Tiga penaja bayar ansuran. Hutang tinggal RM190,000.
 
 NARATOR (V.O.)
 Musim depan kosnya lebih besar. Tapi malam ni biarlah teres penuh dulu.

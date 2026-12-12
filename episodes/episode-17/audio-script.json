@@ -39,7 +39,7 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 250000,
     "captaincyVacant": true,
     "karimAppears": false,
     "BuluhAfterMd10": {
@@ -149,8 +149,8 @@
       "id": "e17_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama."
+      "text": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke RM250,000.",
+      "ttsText": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke dua ratus lima puluh ribu ringgit."
     },
     {
       "id": "e17_18",
@@ -248,7 +248,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -371,7 +371,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -478,7 +478,8 @@
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -494,7 +495,7 @@
         "position": [
           21,
           5.5,
-          -10.0
+          -10
         ],
         "target": [
           31,
@@ -577,7 +578,7 @@
         "position": [
           32,
           2.4,
-          -3.0
+          -3
         ],
         "target": [
           28,
@@ -587,7 +588,8 @@
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -694,7 +696,8 @@
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -793,7 +796,7 @@
         "position": [
           32,
           2.4,
-          -3.0
+          -3
         ],
         "target": [
           28,
@@ -803,7 +806,8 @@
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -819,7 +823,7 @@
         "position": [
           22,
           1.5,
-          7.0
+          7
         ],
         "target": [
           30.5,
@@ -912,7 +916,8 @@
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -1001,7 +1006,8 @@
       "whistle": true,
       "hud": {
         "standings": 10,
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       }
     },
     {
@@ -1052,7 +1058,9 @@
           "clip": "idle"
         }
       ],
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 10,

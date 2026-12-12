@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 250000,
     "captaincyVacant": true,
     "karimAppears": false,
     "BuluhAfterMd10": {
@@ -213,21 +213,21 @@ export default {
       "id": "e17_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
+      "text": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke RM250,000.",
+      "ttsText": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke dua ratus lima puluh ribu ringgit.",
       "fromFrame": 1831,
-      "audioFrames": 103,
-      "toFrame": 1934,
-      "measuredDuration": 3.43
+      "audioFrames": 149,
+      "toFrame": 1980,
+      "measuredDuration": 4.97
     },
     {
       "id": "e17_18",
       "scene": 10,
       "speaker": "narrator",
       "text": "Sri Anggerik minggu depan. Perlawanan terakhir, stadium penuh, lilitan masih menunggu.",
-      "fromFrame": 1948,
+      "fromFrame": 1994,
       "audioFrames": 132,
-      "toFrame": 2080,
+      "toFrame": 2126,
       "measuredDuration": 4.39
     }
   ],
@@ -320,7 +320,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 0,
       "toFrame": 282
@@ -445,7 +445,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 282,
       "toFrame": 758
@@ -554,7 +554,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 758,
       "toFrame": 888
@@ -572,7 +573,7 @@ export default {
         "position": [
           21,
           5.5,
-          -10.0
+          -10
         ],
         "target": [
           31,
@@ -655,7 +656,7 @@ export default {
         "position": [
           32,
           2.4,
-          -3.0
+          -3
         ],
         "target": [
           28,
@@ -665,7 +666,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 888,
       "toFrame": 1025
@@ -774,7 +776,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1025,
       "toFrame": 1168
@@ -875,7 +878,7 @@ export default {
         "position": [
           32,
           2.4,
-          -3.0
+          -3
         ],
         "target": [
           28,
@@ -885,7 +888,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1168,
       "toFrame": 1322
@@ -903,7 +907,7 @@ export default {
         "position": [
           22,
           1.5,
-          7.0
+          7
         ],
         "target": [
           30.5,
@@ -996,7 +1000,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1322,
       "toFrame": 1467
@@ -1087,7 +1092,8 @@ export default {
       "whistle": true,
       "hud": {
         "standings": 10,
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1467,
       "toFrame": 1606
@@ -1140,7 +1146,9 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 1606,
       "toFrame": 1831
     },
@@ -1197,7 +1205,7 @@ export default {
         "debt": true
       },
       "fromFrame": 1831,
-      "toFrame": 2100
+      "toFrame": 2146
     }
   ],
   "scoreEvents": [
@@ -1242,6 +1250,6 @@ export default {
       "crest": 16777215
     }
   },
-  "endCardFrame": 2108,
-  "totalFrames": 2180
+  "endCardFrame": 2154,
+  "totalFrames": 2226
 };

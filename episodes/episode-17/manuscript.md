@@ -1,12 +1,12 @@
 # EPISOD 17 — SATU LAGI PELUANG
 
-Matchday: 10 · Lawan: Puncak Bumi FC · Keputusan: 3-2 · Hutang RM326,500 kekal. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
+Matchday: 10 · Lawan: Puncak Bumi FC · Keputusan: 3-2 · Hutang turun ke RM250,000 selepas Nexus Sports bayar. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
 Hook: "SATU LAGI PERLAWANAN" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — TEPI PADANG, SEBELUM PERLAWANAN
 
 VISUAL: Kira-kira liga jelas sebelum sepak mula: menang di Puncak Bumi, liga selesai.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Matchday sepuluh. Jadual dah tak beri harapan palsu.
@@ -22,7 +22,7 @@ Jangan tergesa, jangan sombong, anak muda.
 ## SCENE 2 — BILIK PERSALINAN, SEBELUM PERLAWANAN
 
 VISUAL: Lilitan kapten di bangku. Jurulatih tahan lilitan itu satu perlawanan lagi.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 PEMILIK
 Satu bola, satu kawan, satu keputusan betul.
@@ -120,7 +120,7 @@ VISUAL: Teres senyap. Lilitan masih menunggu perlawanan terakhir.
 HUD: debt=True
 
 NARATOR (V.O.)
-Tapi hutang RM326,500 tu masih sama.
+Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke RM250,000.
 
 NARATOR (V.O.)
 Sri Anggerik minggu depan. Perlawanan terakhir, stadium penuh, lilitan masih menunggu.

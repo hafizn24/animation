@@ -2,7 +2,7 @@
   "episode": 21,
   "title": "Warisan Karim",
   "phase": "post-season",
-  "checkedAt": "2026-12-12T12:18:59.946Z",
+  "checkedAt": "2026-12-12T13:50:55.622Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "72.67s"
+      "detail": "71.70s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "77.8% narration / 22.2% dialogue"
+      "detail": "77.4% narration / 22.6% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -133,17 +133,17 @@
     {
       "name": "debt history arithmetic",
       "ok": true,
-      "detail": "6 rows"
+      "detail": "14 rows"
     },
     {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500 / RM326500"
+      "detail": "RM15000 / RM15000"
     },
     {
       "name": "debt change has history",
       "ok": true,
-      "detail": "unchanged from Episode 20"
+      "detail": "CSV RM15000 / ledger RM15000"
     },
     {
       "name": "captaincy state",
@@ -163,7 +163,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2108/2180"
+      "detail": "@2079/2151"
     },
     {
       "name": "story record present",

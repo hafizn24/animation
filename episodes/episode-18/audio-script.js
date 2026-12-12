@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 190000,
     "captaincyVacant": true,
     "karimAppears": false,
     "BuluhAfterMd11": {
@@ -203,31 +203,31 @@ export default {
       "id": "e18_16",
       "scene": 9,
       "speaker": "owner",
-      "text": "Kita naik divisyen. Hutang tu tetap dengan kita.",
+      "text": "Kita naik divisyen. Kali ni kita bayar balik.",
       "fromFrame": 1809,
-      "audioFrames": 87,
-      "toFrame": 1896,
-      "measuredDuration": 2.91
+      "audioFrames": 74,
+      "toFrame": 1883,
+      "measuredDuration": 2.48
     },
     {
       "id": "e18_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
-      "fromFrame": 1916,
-      "audioFrames": 103,
-      "toFrame": 2019,
-      "measuredDuration": 3.43
+      "text": "Tiga penaja bayar ansuran. Hutang tinggal RM190,000.",
+      "ttsText": "Tiga penaja bayar ansuran. Hutang tinggal seratus sembilan puluh ribu ringgit.",
+      "fromFrame": 1903,
+      "audioFrames": 102,
+      "toFrame": 2005,
+      "measuredDuration": 3.41
     },
     {
       "id": "e18_18",
       "scene": 10,
       "speaker": "narrator",
       "text": "Musim depan kosnya lebih besar. Tapi malam ni biarlah teres penuh dulu.",
-      "fromFrame": 2033,
+      "fromFrame": 2019,
       "audioFrames": 108,
-      "toFrame": 2141,
+      "toFrame": 2127,
       "measuredDuration": 3.6
     }
   ],
@@ -320,7 +320,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 0,
       "toFrame": 357
@@ -445,7 +445,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 357,
       "toFrame": 812
@@ -556,7 +556,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 812,
       "toFrame": 951
@@ -665,7 +666,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 951,
       "toFrame": 1100
@@ -776,7 +778,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1100,
       "toFrame": 1237
@@ -885,7 +888,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1237,
       "toFrame": 1385
@@ -903,7 +907,7 @@ export default {
         "position": [
           22,
           1.5,
-          7.0
+          7
         ],
         "target": [
           30.5,
@@ -996,7 +1000,8 @@ export default {
         "fov": 50
       },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1385,
       "toFrame": 1503
@@ -1087,7 +1092,8 @@ export default {
       "whistle": true,
       "hud": {
         "standings": 11,
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
       "fromFrame": 1503,
       "toFrame": 1662
@@ -1140,9 +1146,11 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 1662,
-      "toFrame": 1916
+      "toFrame": 1903
     },
     {
       "n": 10,
@@ -1196,8 +1204,8 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 1916,
-      "toFrame": 2161
+      "fromFrame": 1903,
+      "toFrame": 2147
     }
   ],
   "scoreEvents": [
@@ -1242,6 +1250,6 @@ export default {
       "crest": 14201450
     }
   },
-  "endCardFrame": 2169,
-  "totalFrames": 2241
+  "endCardFrame": 2155,
+  "totalFrames": 2227
 };

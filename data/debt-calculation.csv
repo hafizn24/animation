@@ -4,4 +4,12 @@ step,episode,event,change_rm,running_balance_rm,notes
 2,5,Karim (#8) transfer to a Divisyen 4 club,-50000,331500,Fee applied once; do not double-count (episodes/episode-5/script.md)
 3,2 applied by 6,Kek Maju contribution,-5000,326500,Confirmed RM5,000 deducted once from RM331,500 (episode-6-to-22-roadmap.md)
 4,6-12,Matchday wins with no confirmed income,0,326500,Debt unchanged through Matchday 5 (Episode 12); wins do not pay the bill
-5,13-22,No confirmed income through the Division 5 run-in,0,326500,Debt unchanged from Episode 12 through Episode 22; only confirmed cash receipts reduce it
+5,13-14,No confirmed income through the Division 5 title run,0,326500,Debt unchanged from Episode 12 through Episode 14; the sponsor clearance arc starts in Episode 15
+6,15,Kek Maju first sponsor instalment after the MD8 win,-16500,310000,First confirmed cash receipt of the clearance arc (episodes/episode-15/audio-script.json)
+7,16,Apex Corp sponsor deposit after the MD9 away win,-20000,290000,Second sponsor in; Apex Corp is the Ep2 refuser
+8,17,Nexus Sports payment after the Division 5 title is sealed,-40000,250000,Naming-rights deal agreed at the MD10 title win
+9,18,Trophy-day instalment from all three sponsors,-60000,190000,Kek Maju + Apex Corp + Nexus Sports combined instalment
+10,19,Post-season sponsor instalment,-70000,120000,Paid after the official league letter
+11,20,Nexus Sports naming rights signed and paid,-80000,40000,Stadium name sold; largest single receipt of the arc
+12,21,Sponsor instalment,-25000,15000,Paid in the week the captaincy is settled
+13,22,Final instalment clears the debt,-15000,0,Debt reaches zero before the Division 4 season

@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 40000,
     "captaincyVacant": true,
     "karimAppears": false
   },
@@ -58,20 +58,20 @@ export default {
       "id": "e20_02",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Atas meja ada surat cara baru, dan nama penaja yang dulu kata kelab ni tak berbaloi langsung.",
+      "text": "Atas meja ada surat cara baru dari Nexus Sports, penaja yang dulu kata kelab ni tak berbaloi.",
       "fromFrame": 162,
-      "audioFrames": 130,
-      "toFrame": 292,
-      "measuredDuration": 4.34
+      "audioFrames": 136,
+      "toFrame": 298,
+      "measuredDuration": 4.53
     },
     {
       "id": "e20_03",
       "scene": 1,
       "speaker": "narrator",
       "text": "Penaja tu tanya pasal nama stadium. Dia belum jawab apa-apa lagi, pen pun belum bergerak.",
-      "fromFrame": 306,
+      "fromFrame": 312,
       "audioFrames": 135,
-      "toFrame": 441,
+      "toFrame": 447,
       "measuredDuration": 4.49
     },
     {
@@ -79,9 +79,9 @@ export default {
       "scene": 1,
       "speaker": "coach",
       "text": "Bonus naik jangan belanja dulu.",
-      "fromFrame": 455,
+      "fromFrame": 461,
       "audioFrames": 44,
-      "toFrame": 499,
+      "toFrame": 505,
       "measuredDuration": 1.47
     },
     {
@@ -89,29 +89,29 @@ export default {
       "scene": 1,
       "speaker": "narrator",
       "text": "Dia pandang pen atas kertas tu lama. Tanda tangan nampak senang dari jauh.",
-      "fromFrame": 513,
+      "fromFrame": 519,
       "audioFrames": 110,
-      "toFrame": 623,
+      "toFrame": 629,
       "measuredDuration": 3.65
     },
     {
       "id": "e20_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Bonus kalau masuk, dia nak skuad dibayar dan diperkuatkan — bukan dibiar penat macam musim lepas lagi.",
-      "fromFrame": 643,
-      "audioFrames": 137,
-      "toFrame": 780,
-      "measuredDuration": 4.57
+      "text": "Duit penaja tu, dia nak skuad dibayar dan diperkuatkan — bukan dibiar penat macam musim lepas lagi.",
+      "fromFrame": 649,
+      "audioFrames": 147,
+      "toFrame": 796,
+      "measuredDuration": 4.9
     },
     {
       "id": "e20_07",
       "scene": 2,
       "speaker": "coach",
       "text": "Hutang tu tak hilang sebab kita gembira.",
-      "fromFrame": 794,
+      "fromFrame": 810,
       "audioFrames": 66,
-      "toFrame": 860,
+      "toFrame": 876,
       "measuredDuration": 2.19
     },
     {
@@ -119,9 +119,9 @@ export default {
       "scene": 2,
       "speaker": "narrator",
       "text": "Azam tengok dua orang tu bergilir. Dua-dua betul, dua-dua tahu.",
-      "fromFrame": 874,
+      "fromFrame": 890,
       "audioFrames": 99,
-      "toFrame": 973,
+      "toFrame": 989,
       "measuredDuration": 3.3
     },
     {
@@ -129,9 +129,9 @@ export default {
       "scene": 2,
       "speaker": "azam",
       "text": "Skuad tak minta lebih. Mana satu yang betul?",
-      "fromFrame": 987,
+      "fromFrame": 1003,
       "audioFrames": 83,
-      "toFrame": 1070,
+      "toFrame": 1086,
       "measuredDuration": 2.76
     },
     {
@@ -139,9 +139,9 @@ export default {
       "scene": 2,
       "speaker": "narrator",
       "text": "Pertama kali musim ni, tiada siapa jawab cepat.",
-      "fromFrame": 1084,
+      "fromFrame": 1100,
       "audioFrames": 74,
-      "toFrame": 1158,
+      "toFrame": 1174,
       "measuredDuration": 2.47
     },
     {
@@ -149,9 +149,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Petang tu dia jalan sendiri ke tepi padang kosong. Padang ni bagi dia jawapan pelik-pelik.",
-      "fromFrame": 1178,
+      "fromFrame": 1194,
       "audioFrames": 128,
-      "toFrame": 1306,
+      "toFrame": 1322,
       "measuredDuration": 4.25
     },
     {
@@ -159,9 +159,9 @@ export default {
       "scene": 3,
       "speaker": "owner",
       "text": "Aku taknak bina atas duit belum masuk.",
-      "fromFrame": 1320,
+      "fromFrame": 1336,
       "audioFrames": 61,
-      "toFrame": 1381,
+      "toFrame": 1397,
       "measuredDuration": 2.04
     },
     {
@@ -169,9 +169,9 @@ export default {
       "scene": 3,
       "speaker": "coach",
       "text": "Tunggu duit betul-betul masuk, anak muda.",
-      "fromFrame": 1395,
+      "fromFrame": 1411,
       "audioFrames": 67,
-      "toFrame": 1462,
+      "toFrame": 1478,
       "measuredDuration": 2.22
     },
     {
@@ -179,9 +179,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Penaja tu tanya soalan sama minggu depan — nama stadium, harga, masa depan.",
-      "fromFrame": 1482,
+      "fromFrame": 1498,
       "audioFrames": 110,
-      "toFrame": 1592,
+      "toFrame": 1608,
       "measuredDuration": 3.67
     },
     {
@@ -189,30 +189,40 @@ export default {
       "scene": 4,
       "speaker": "owner",
       "text": "Tunjuk duit dulu. Dah cukup janji kosong.",
-      "fromFrame": 1606,
+      "fromFrame": 1622,
       "audioFrames": 80,
-      "toFrame": 1686,
+      "toFrame": 1702,
       "measuredDuration": 2.66
+    },
+    {
+      "id": "e20_15b",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Nexus Sports bayar pendahuluan. Pen akhirnya bergerak.",
+      "fromFrame": 1716,
+      "audioFrames": 82,
+      "toFrame": 1798,
+      "measuredDuration": 2.75
     },
     {
       "id": "e20_16",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
-      "fromFrame": 1706,
-      "audioFrames": 103,
-      "toFrame": 1809,
-      "measuredDuration": 3.43
+      "text": "Nama stadium dijual. Hutang tinggal RM40,000.",
+      "ttsText": "Nama stadium dijual. Hutang tinggal empat puluh ribu ringgit.",
+      "fromFrame": 1818,
+      "audioFrames": 87,
+      "toFrame": 1905,
+      "measuredDuration": 2.89
     },
     {
       "id": "e20_17",
       "scene": 5,
       "speaker": "narrator",
       "text": "Skuad berkumpul di stadium kosong esok. Ada benda lama perlu diselesaikan dulu.",
-      "fromFrame": 1823,
+      "fromFrame": 1919,
       "audioFrames": 112,
-      "toFrame": 1935,
+      "toFrame": 2031,
       "measuredDuration": 3.72
     }
   ],
@@ -262,7 +272,7 @@ export default {
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -293,7 +303,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -309,7 +319,7 @@ export default {
         "fov": 44
       },
       "fromFrame": 0,
-      "toFrame": 643
+      "toFrame": 649
     },
     {
       "n": 2,
@@ -431,10 +441,10 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
-      "fromFrame": 643,
-      "toFrame": 1178
+      "fromFrame": 649,
+      "toFrame": 1194
     },
     {
       "n": 3,
@@ -509,10 +519,10 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
-      "fromFrame": 1178,
-      "toFrame": 1482
+      "fromFrame": 1194,
+      "toFrame": 1498
     },
     {
       "n": 4,
@@ -549,6 +559,19 @@ export default {
             -24
           ],
           "fov": 36
+        },
+        "e20_15b": {
+          "position": [
+            2.4,
+            1.58,
+            -21.8
+          ],
+          "target": [
+            2.75,
+            1.32,
+            -24
+          ],
+          "fov": 36
         }
       },
       "cast": [
@@ -562,9 +585,11 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
-      "fromFrame": 1482,
-      "toFrame": 1706
+      "hud": {
+        "debt": false
+      },
+      "fromFrame": 1498,
+      "toFrame": 1818
     },
     {
       "n": 5,
@@ -618,12 +643,12 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 1706,
-      "toFrame": 1955
+      "fromFrame": 1818,
+      "toFrame": 2051
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 1963,
-  "totalFrames": 2035
+  "endCardFrame": 2059,
+  "totalFrames": 2131
 };

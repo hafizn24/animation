@@ -39,7 +39,7 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 15000,
     "captaincyVacant": false,
     "karimAppears": false
   },
@@ -144,14 +144,14 @@
       "id": "e21_17",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama."
+      "text": "Ansuran seterusnya masuk. Hutang tinggal RM15,000.",
+      "ttsText": "Ansuran seterusnya masuk. Hutang tinggal lima belas ribu ringgit."
     },
     {
       "id": "e21_18",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang belum kenal sesiapa."
+      "text": "Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang tinggal sikit."
     }
   ],
   "scenes": [
@@ -200,7 +200,7 @@
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -231,7 +231,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -320,7 +320,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -443,7 +443,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -506,7 +506,9 @@
         }
       ],
       "whistle": true,
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 5,
@@ -556,7 +558,9 @@
           "clip": "idle"
         }
       ],
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 6,

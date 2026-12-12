@@ -1,12 +1,12 @@
 # EPISOD 19 — KEPUTUSAN RASMI
 
-Matchday: None · Lawan: None · Keputusan: None · Hutang RM326,500 kekal. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
+Matchday: None · Lawan: None · Keputusan: None · Hutang turun ke RM120,000 selepas ansuran kedua. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
 Hook: "BULUH FC JUARA RASMI" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — PEJABAT KELAB, PAGI RASMI
 
 VISUAL: Surat rasmi liga di meja. Pemilik berhenti hafal ucapan lama.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Pagi lepas wisel terakhir, pejabat kelab senyap. Sampul rasmi liga dah sampai.
@@ -38,7 +38,7 @@ Di padang trofi diangkat semua arah. Buluh FC rasmi naik ke Divisyen Empat sebag
 ## SCENE 3 — BILIK PERSALINAN, SELEPAS TROFI
 
 VISUAL: Skuad meraikan dengan sederhana. Tiada muka baharu dibeli.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Skuad yang menang ni tak berubah bulan lepas. Tiada muka baru dibeli.
@@ -65,8 +65,11 @@ HUD: debt=True
 NARATOR (V.O.)
 Malam tu dia jalan tepi padang kosong dengan jurulatih. Lampu stand menyala satu-satu.
 
+NARATOR (V.O.)
+Penaja hantar ansuran kedua. Baki tinggal RM120,000.
+
 PEMILIK
-Kita naik. Tapi hutang RM326,500 tu masih sama.
+Kita naik. Hutang pun dah kurang.
 
 JURULATIH
 Naik senang. Bayar tu cerita lain.

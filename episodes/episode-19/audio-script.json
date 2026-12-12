@@ -39,7 +39,7 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 120000,
     "captaincyVacant": true,
     "karimAppears": false
   },
@@ -117,11 +117,17 @@
       "text": "Malam tu dia jalan tepi padang kosong dengan jurulatih. Lampu stand menyala satu-satu."
     },
     {
+      "id": "e19_12b",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Penaja hantar ansuran kedua. Baki tinggal RM120,000.",
+      "ttsText": "Penaja hantar ansuran kedua. Baki tinggal seratus dua puluh ribu ringgit."
+    },
+    {
       "id": "e19_13",
       "scene": 4,
       "speaker": "owner",
-      "text": "Kita naik. Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Kita naik. Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama."
+      "text": "Kita naik. Hutang pun dah kurang."
     },
     {
       "id": "e19_14",
@@ -200,7 +206,7 @@
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -231,7 +237,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -307,7 +313,9 @@
         }
       ],
       "whistle": true,
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 3,
@@ -429,7 +437,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -471,6 +479,19 @@
           "fov": 40
         },
         "e19_14": {
+          "position": [
+            1.9,
+            1.72,
+            20.2
+          ],
+          "target": [
+            5,
+            1.28,
+            24.3
+          ],
+          "fov": 40
+        },
+        "e19_12b": {
           "position": [
             1.9,
             1.72,
@@ -556,7 +577,9 @@
           "clip": "idle"
         }
       ],
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 6,

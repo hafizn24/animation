@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 0,
     "captaincyVacant": false,
     "karimAppears": false
   },
@@ -138,20 +138,21 @@ export default {
       "id": "e22_10",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Musim depan kos lebih besar dan padang lebih laju. Hutang tu masih di muka surat pertama pejabat, macam selalu.",
+      "text": "Musim depan kos lebih besar dan padang lebih laju. Tapi hutang dah tinggal RM15,000 je.",
+      "ttsText": "Musim depan kos lebih besar dan padang lebih laju. Tapi hutang dah tinggal lima belas ribu ringgit je.",
       "fromFrame": 1100,
-      "audioFrames": 171,
-      "toFrame": 1271,
-      "measuredDuration": 5.69
+      "audioFrames": 142,
+      "toFrame": 1242,
+      "measuredDuration": 4.73
     },
     {
       "id": "e22_11",
       "scene": 4,
       "speaker": "coach",
       "text": "Kata-kata tak bayar bil elektrik.",
-      "fromFrame": 1285,
+      "fromFrame": 1256,
       "audioFrames": 51,
-      "toFrame": 1336,
+      "toFrame": 1307,
       "measuredDuration": 1.7
     },
     {
@@ -159,9 +160,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Azam angguk sekali. Kapten baik tak perlu ucapan panjang.",
-      "fromFrame": 1350,
+      "fromFrame": 1321,
       "audioFrames": 90,
-      "toFrame": 1440,
+      "toFrame": 1411,
       "measuredDuration": 2.99
     },
     {
@@ -169,9 +170,9 @@ export default {
       "scene": 4,
       "speaker": "azam",
       "text": "Kita main bola je. Selebihnya urus sama-sama.",
-      "fromFrame": 1454,
+      "fromFrame": 1425,
       "audioFrames": 93,
-      "toFrame": 1547,
+      "toFrame": 1518,
       "measuredDuration": 3.09
     },
     {
@@ -179,9 +180,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Semua orang senyap. Musim baharu dah dekat.",
-      "fromFrame": 1561,
+      "fromFrame": 1532,
       "audioFrames": 72,
-      "toFrame": 1633,
+      "toFrame": 1604,
       "measuredDuration": 2.39
     },
     {
@@ -189,41 +190,40 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Di pagar teres dia pandang padang kosong lama-lama. Musim lepas jadi kenangan berat.",
-      "fromFrame": 1653,
+      "fromFrame": 1624,
       "audioFrames": 119,
-      "toFrame": 1772,
+      "toFrame": 1743,
       "measuredDuration": 3.98
     },
     {
       "id": "e22_16",
       "scene": 5,
       "speaker": "owner",
-      "text": "Kita panjat hutang tu esok.",
-      "fromFrame": 1786,
-      "audioFrames": 47,
-      "toFrame": 1833,
-      "measuredDuration": 1.57
+      "text": "Hari ni kita tutup buku hutang tu.",
+      "fromFrame": 1757,
+      "audioFrames": 58,
+      "toFrame": 1815,
+      "measuredDuration": 1.93
     },
     {
       "id": "e22_17",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
-      "fromFrame": 1853,
-      "audioFrames": 102,
-      "toFrame": 1955,
-      "measuredDuration": 3.41
+      "text": "Ansuran terakhir masuk. Bil hutang tu akhirnya sifar.",
+      "fromFrame": 1835,
+      "audioFrames": 85,
+      "toFrame": 1920,
+      "measuredDuration": 2.83
     },
     {
       "id": "e22_18",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Di luar stadium bil yang tak pernah tidur menunggu pagi esok — sama macam selalu.",
-      "fromFrame": 1969,
-      "audioFrames": 115,
-      "toFrame": 2084,
-      "measuredDuration": 3.82
+      "text": "Di luar stadium pagi tu sunyi. Tiada lagi surat yang menunggu.",
+      "fromFrame": 1934,
+      "audioFrames": 97,
+      "toFrame": 2031,
+      "measuredDuration": 3.22
     }
   ],
   "scenes": [
@@ -272,7 +272,7 @@ export default {
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -303,7 +303,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -394,7 +394,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 615,
       "toFrame": 944
@@ -459,7 +459,9 @@ export default {
         }
       ],
       "whistle": true,
-      "hud": {},
+      "hud": {
+        "debt": false
+      },
       "fromFrame": 944,
       "toFrame": 1100
     },
@@ -583,10 +585,10 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 1100,
-      "toFrame": 1653
+      "toFrame": 1624
     },
     {
       "n": 5,
@@ -636,9 +638,11 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
-      "fromFrame": 1653,
-      "toFrame": 1853
+      "hud": {
+        "debt": false
+      },
+      "fromFrame": 1624,
+      "toFrame": 1835
     },
     {
       "n": 6,
@@ -692,12 +696,12 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 1853,
-      "toFrame": 2104
+      "fromFrame": 1835,
+      "toFrame": 2051
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 2112,
-  "totalFrames": 2184
+  "endCardFrame": 2059,
+  "totalFrames": 2131
 };

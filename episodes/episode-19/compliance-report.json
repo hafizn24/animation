@@ -2,7 +2,7 @@
   "episode": 19,
   "title": "Keputusan Rasmi",
   "phase": "post-season",
-  "checkedAt": "2026-12-12T12:15:00.969Z",
+  "checkedAt": "2026-12-12T13:50:53.039Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "71.30s"
+      "detail": "72.93s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "75.9% narration / 24.1% dialogue"
+      "detail": "80.5% narration / 19.5% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -63,7 +63,7 @@
     {
       "name": "lines present",
       "ok": true,
-      "detail": "18"
+      "detail": "19"
     },
     {
       "name": "hook <= 2s",
@@ -133,17 +133,17 @@
     {
       "name": "debt history arithmetic",
       "ok": true,
-      "detail": "6 rows"
+      "detail": "14 rows"
     },
     {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500 / RM326500"
+      "detail": "RM120000 / RM120000"
     },
     {
       "name": "debt change has history",
       "ok": true,
-      "detail": "unchanged from Episode 18"
+      "detail": "CSV RM120000 / ledger RM120000"
     },
     {
       "name": "captaincy state",
@@ -163,7 +163,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2067/2139"
+      "detail": "@2116/2188"
     },
     {
       "name": "story record present",

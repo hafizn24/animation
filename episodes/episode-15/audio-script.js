@@ -10,7 +10,7 @@ export default {
   "height": 1920,
   "language": "ms",
   "subtitles": "ms",
-  "format": "series style locked, episode shape per-episode: touchline -> dressing -> goal beats -> terrace press -> terrace night; ~80% narration / ~20% dialogue, one guest line (Azam)",
+  "format": "series style locked, episode shape per-episode: touchline -> dressing -> tunnel mouth -> two-angle goal beats -> terrace press -> office bill; ~80% narration / ~20% dialogue, one guest line (Azam)",
   "cast": {
     "narrator": {
       "voice": "voice_1",
@@ -39,7 +39,7 @@ export default {
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 310000,
     "captaincyVacant": true,
     "karimAppears": false,
     "BuluhAfterMd8": {
@@ -101,124 +101,133 @@ export default {
     },
     {
       "id": "e15_07",
-      "scene": 2,
+      "scene": 3,
       "speaker": "narrator",
       "text": "Azam jawab pendek je.",
-      "fromFrame": 561,
+      "fromFrame": 567,
       "audioFrames": 39,
-      "toFrame": 600,
+      "toFrame": 606,
       "measuredDuration": 1.29
     },
     {
       "id": "e15_07b",
-      "scene": 2,
+      "scene": 3,
       "speaker": "azam",
       "text": "Kita main je. Cerita kosong tak menang match.",
-      "fromFrame": 614,
+      "fromFrame": 620,
       "audioFrames": 83,
-      "toFrame": 697,
+      "toFrame": 703,
       "measuredDuration": 2.78
     },
     {
       "id": "e15_07c",
-      "scene": 2,
+      "scene": 3,
       "speaker": "narrator",
       "text": "Skuad diam. Semua dengar.",
-      "fromFrame": 711,
+      "fromFrame": 717,
       "audioFrames": 47,
-      "toFrame": 758,
+      "toFrame": 764,
       "measuredDuration": 1.58
     },
     {
       "id": "e15_08",
-      "scene": 3,
+      "scene": 4,
       "speaker": "narrator",
       "text": "Rizal buka skor dulu. Satu kosong — cerita kat luar tadi senyap sekejap.",
-      "fromFrame": 778,
+      "fromFrame": 784,
       "audioFrames": 108,
-      "toFrame": 886,
+      "toFrame": 892,
       "measuredDuration": 3.59
     },
     {
       "id": "e15_09",
-      "scene": 4,
+      "scene": 5,
       "speaker": "narrator",
       "text": "Tapi Metro samakan kedudukan. Satu sama. Stadium terus senyap — khabar angin tu tiba-tiba bunyi macam betul.",
-      "fromFrame": 906,
+      "fromFrame": 912,
       "audioFrames": 168,
-      "toFrame": 1074,
+      "toFrame": 1080,
       "measuredDuration": 5.59
     },
     {
       "id": "e15_10",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
       "text": "Azam pula yang jawab. Dua satu — ringkas, sama macam cakap dia dalam bilik persalinan tadi.",
-      "fromFrame": 1094,
+      "fromFrame": 1100,
       "audioFrames": 145,
-      "toFrame": 1239,
+      "toFrame": 1245,
       "measuredDuration": 4.82
     },
     {
       "id": "e15_11",
-      "scene": 6,
+      "scene": 7,
       "speaker": "narrator",
-      "text": "Nombor sebelas tutup perlawanan. Tiga satu — tak ada drama, cuma bola sepak.",
-      "fromFrame": 1259,
-      "audioFrames": 119,
-      "toFrame": 1378,
-      "measuredDuration": 3.97
+      "text": "Haikal, nombor sebelas, tutup perlawanan. Tiga satu — tak ada drama, cuma bola sepak.",
+      "fromFrame": 1265,
+      "audioFrames": 120,
+      "toFrame": 1385,
+      "measuredDuration": 4.0
     },
     {
       "id": "e15_12",
-      "scene": 7,
+      "scene": 8,
       "speaker": "narrator",
       "text": "Tiga mata masuk. Buluh naik tempat pertama — 17 mata, satu mata je depan Sri Anggerik.",
       "ttsText": "Tiga mata masuk. Buluh naik tempat pertama — tujuh belas mata, satu mata je depan Sri Anggerik.",
-      "fromFrame": 1398,
+      "fromFrame": 1405,
       "audioFrames": 128,
-      "toFrame": 1526,
+      "toFrame": 1533,
       "measuredDuration": 4.27
     },
     {
       "id": "e15_13",
-      "scene": 8,
+      "scene": 9,
       "speaker": "narrator",
       "text": "Lepas wisel, dia tak elak. Dia pergi kat wartawan tu.",
-      "fromFrame": 1546,
+      "fromFrame": 1553,
       "audioFrames": 76,
-      "toFrame": 1622,
+      "toFrame": 1629,
       "measuredDuration": 2.53
     },
     {
       "id": "e15_13b",
-      "scene": 8,
+      "scene": 9,
       "speaker": "owner",
       "text": "Tak ada striker asing.",
-      "fromFrame": 1636,
+      "fromFrame": 1643,
       "audioFrames": 34,
-      "toFrame": 1670,
+      "toFrame": 1677,
       "measuredDuration": 1.13
     },
     {
       "id": "e15_14",
-      "scene": 9,
+      "scene": 10,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama.",
-      "fromFrame": 1690,
-      "audioFrames": 103,
-      "toFrame": 1793,
-      "measuredDuration": 3.43
+      "text": "Lepas match, Kek Maju hantar ansuran pertama. Nombor kat bil terus turun.",
+      "fromFrame": 1697,
+      "audioFrames": 111,
+      "toFrame": 1808,
+      "measuredDuration": 3.71
+    },
+    {
+      "id": "e15_14b",
+      "scene": 10,
+      "speaker": "narrator",
+      "text": "Bil tu masih atas meja. Cuma nombornya dah kurang.",
+      "fromFrame": 1822,
+      "audioFrames": 79,
+      "toFrame": 1901,
+      "measuredDuration": 2.62
     },
     {
       "id": "e15_15",
-      "scene": 9,
+      "scene": 10,
       "speaker": "narrator",
       "text": "Lepas ni Kota Tua. Diorang belum kalah kat rumah. Itu cerita lain.",
-      "fromFrame": 1807,
+      "fromFrame": 1915,
       "audioFrames": 104,
-      "toFrame": 1911,
+      "toFrame": 2019,
       "measuredDuration": 3.47
     }
   ],
@@ -236,59 +245,11 @@ export default {
       "openingShot": 0,
       "openingFrames": 36,
       "push": 0.08,
-      "openingCamera": {
-        "position": [
-          -1.2,
-          2,
-          16.8
-        ],
-        "target": [
-          3.8,
-          1.15,
-          24.4
-        ],
-        "fov": 50
-      },
+      "openingCamera": "stadium.techAreaWide",
       "lineCameras": {
-        "e15_01": {
-          "position": [
-            0.4,
-            1.7,
-            19.6
-          ],
-          "target": [
-            4.2,
-            1.3,
-            24.35
-          ],
-          "fov": 48
-        },
-        "e15_03": {
-          "position": [
-            1,
-            1.72,
-            20
-          ],
-          "target": [
-            3.4,
-            1.28,
-            24.2
-          ],
-          "fov": 40
-        },
-        "e15_04": {
-          "position": [
-            1.9,
-            1.72,
-            20.2
-          ],
-          "target": [
-            5,
-            1.28,
-            24.3
-          ],
-          "fov": 40
-        }
+        "e15_01": "stadium.ownerThreeQuarter",
+        "e15_03": "stadium.ownerClose",
+        "e15_04": "stadium.coachClose"
       },
       "cast": [
         {
@@ -311,7 +272,7 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 0,
       "toFrame": 335
@@ -323,76 +284,12 @@ export default {
       "shot": 4,
       "shotList": [
         4,
-        5,
-        3
+        5
       ],
       "push": 0.08,
       "lineCameras": {
-        "e15_05": {
-          "position": [
-            2.6,
-            1.5,
-            1.4
-          ],
-          "target": [
-            0.4,
-            1.35,
-            -0.6
-          ],
-          "fov": 44
-        },
-        "e15_06": {
-          "position": [
-            -1.9,
-            1.5,
-            1.2
-          ],
-          "target": [
-            2.5,
-            1.3,
-            -0.6
-          ],
-          "fov": 42
-        },
-        "e15_07": {
-          "position": [
-            0,
-            2.9,
-            7.6
-          ],
-          "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
-        },
-        "e15_07b": {
-          "position": [
-            1.2,
-            1.6,
-            -1.4
-          ],
-          "target": [
-            -2.2,
-            1.3,
-            -2.9
-          ],
-          "fov": 38
-        },
-        "e15_07c": {
-          "position": [
-            0,
-            3.5,
-            8.2
-          ],
-          "target": [
-            0,
-            1,
-            -1.5
-          ],
-          "fov": 52
-        }
+        "e15_05": "dressing.ownerThreeQuarter",
+        "e15_06": "dressing.coachThreeQuarter"
       },
       "cast": [
         {
@@ -426,6 +323,7 @@ export default {
         },
         {
           "kind": "player",
+          "id": "haikal",
           "number": 11,
           "position": [
             -4.4,
@@ -436,33 +334,86 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "fromFrame": 335,
-      "toFrame": 778
+      "toFrame": 567
     },
     {
       "n": 3,
+      "heading": "MULUT TEROWONG, SEBELUM KELUAR",
+      "set": "stadium",
+      "shot": 6,
+      "shotList": [
+        6,
+        3
+      ],
+      "push": 0.05,
+      "lineCameras": {
+        "e15_07": "stadium.tunnelMouthWide",
+        "e15_07b": "stadium.tunnelMouth",
+        "e15_07c": {
+          "position": [
+            -3.2,
+            2,
+            20.6
+          ],
+          "target": [
+            0.4,
+            1.2,
+            24.9
+          ],
+          "fov": 48
+        }
+      },
+      "cast": [
+        {
+          "kind": "player",
+          "id": "azam",
+          "number": 7,
+          "position": [
+            0,
+            24.8
+          ],
+          "rotationY": 3.1416,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "haikal",
+          "number": 11,
+          "position": [
+            1.5,
+            24.9
+          ],
+          "rotationY": 3.1416,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 10,
+          "position": [
+            -1.7,
+            24.9
+          ],
+          "rotationY": 3.1416,
+          "clip": "idle"
+        }
+      ],
+      "hud": {
+        "debt": false
+      },
+      "fromFrame": 567,
+      "toFrame": 784
+    },
+    {
+      "n": 4,
       "heading": "STADIUM, GOL PEMBUKA RIZAL",
       "set": "stadium",
       "shot": 4,
-      "shotList": [
-        4
-      ],
+      "goalShot": "stadium.goalLow",
+      "goalSecondCamera": "stadium.celebrationSide",
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          7
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
       "cast": [
         {
           "kind": "player",
@@ -533,47 +484,21 @@ export default {
           0.6
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
-      "fromFrame": 778,
-      "toFrame": 906
+      "fromFrame": 784,
+      "toFrame": 912
     },
     {
-      "n": 4,
+      "n": 5,
       "heading": "STADIUM, METRO SAMAKAN",
       "set": "stadium",
       "shot": 4,
-      "shotList": [
-        4
-      ],
+      "goalShot": "stadium.goalHigh",
+      "goalSecondCamera": "stadium.celebrationFar",
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          4.5,
-          10
-        ],
-        "target": [
-          31,
-          0.8,
-          1.4
-        ],
-        "fov": 54
-      },
       "cast": [
         {
           "kind": "player",
@@ -642,47 +567,21 @@ export default {
           0.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          4
-        ],
-        "target": [
-          28.5,
-          1.15,
-          1.2
-        ],
-        "fov": 50
-      },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
-      "fromFrame": 906,
-      "toFrame": 1094
+      "fromFrame": 912,
+      "toFrame": 1100
     },
     {
-      "n": 5,
+      "n": 6,
       "heading": "STADIUM, GOL KEDUA AZAM",
       "set": "stadium",
       "shot": 4,
-      "shotList": [
-        4
-      ],
+      "goalShot": "stadium.goalReverse",
+      "goalSecondCamera": "stadium.celebrationSide",
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          5.5,
-          -10
-        ],
-        "target": [
-          31,
-          0.9,
-          -1.2
-        ],
-        "fov": 56
-      },
       "cast": [
         {
           "kind": "player",
@@ -753,50 +652,39 @@ export default {
           -0.4
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -3.6
-        ],
-        "target": [
-          28,
-          1.15,
-          -1.6
-        ],
-        "fov": 50
-      },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
-      "fromFrame": 1094,
-      "toFrame": 1259
+      "fromFrame": 1100,
+      "toFrame": 1265
     },
     {
-      "n": 6,
-      "heading": "STADIUM, GOL KETIGA #11",
+      "n": 7,
+      "heading": "STADIUM, GOL KETIGA HAIKAL #11",
       "set": "stadium",
       "shot": 4,
-      "shotList": [
-        4
-      ],
-      "push": 0.04,
-      "camera": {
+      "goalShot": "stadium.goalLow",
+      "goalSecondCamera": "stadium.ownBenchStill",
+      "goalCloseCamera": {
         "position": [
-          19,
-          2.6,
-          9.5
+          32.5,
+          1.62,
+          -5.9
         ],
         "target": [
-          31,
-          1,
-          -0.6
+          28.6,
+          1.15,
+          -1.3
         ],
-        "fov": 54
+        "fov": 34
       },
+      "goalCloseFrames": 30,
+      "push": 0.04,
       "cast": [
         {
           "kind": "player",
+          "id": "haikal",
           "number": 11,
           "position": [
             28.5,
@@ -873,47 +761,20 @@ export default {
           0.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          7.6,
-          1.65,
-          21.8
-        ],
-        "target": [
-          6,
-          1.35,
-          25
-        ],
-        "fov": 44
-      },
       "hud": {
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
-      "fromFrame": 1259,
-      "toFrame": 1398
+      "fromFrame": 1265,
+      "toFrame": 1405
     },
     {
-      "n": 7,
+      "n": 8,
       "heading": "STADIUM, WISEL AKHIR",
       "set": "stadium",
       "shot": 2,
-      "shotList": [
-        2
-      ],
+      "camera": "stadium.fullTimeWide",
       "push": 0.06,
-      "camera": {
-        "position": [
-          -3,
-          2.8,
-          -16.5
-        ],
-        "target": [
-          0.8,
-          1.1,
-          1
-        ],
-        "fov": 50
-      },
       "cast": [
         {
           "kind": "player",
@@ -978,13 +839,14 @@ export default {
       "whistle": true,
       "hud": {
         "standings": 8,
-        "scorebug": true
+        "scorebug": true,
+        "debt": false
       },
-      "fromFrame": 1398,
-      "toFrame": 1546
+      "fromFrame": 1405,
+      "toFrame": 1553
     },
     {
-      "n": 8,
+      "n": 9,
       "heading": "TERES UTARA, SELEPAS WISEL",
       "set": "stadium",
       "shot": 1,
@@ -993,32 +855,8 @@ export default {
       ],
       "push": 0.05,
       "lineCameras": {
-        "e15_13": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
-        "e15_13b": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        }
+        "e15_13": "stadium.terracePress",
+        "e15_13b": "stadium.terracePressClose"
       },
       "cast": [
         {
@@ -1031,64 +869,44 @@ export default {
           "clip": "idle"
         }
       ],
-      "hud": {},
-      "fromFrame": 1546,
-      "toFrame": 1690
+      "hud": {
+        "debt": false
+      },
+      "fromFrame": 1553,
+      "toFrame": 1697
     },
     {
-      "n": 9,
-      "heading": "TERES UTARA, MALAM",
-      "set": "stadium",
+      "n": 10,
+      "heading": "PEJABAT, MALAM — BIL ATAS MEJA",
+      "set": "office",
       "bed": "night",
       "shot": 1,
       "shotList": [
-        1
+        1,
+        4
       ],
-      "push": 0.09,
+      "push": 0.1,
       "lineCameras": {
-        "e15_14": {
-          "position": [
-            4.6,
-            1.55,
-            -20.2
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 40
-        },
-        "e15_15": {
-          "position": [
-            -1.6,
-            2,
-            -25.3
-          ],
-          "target": [
-            0.4,
-            1.3,
-            -19.4
-          ],
-          "fov": 52
-        }
+        "e15_14": "office.overDeskClose",
+        "e15_15": "office.overDesk",
+        "e15_14b": "office.overDesk"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            2.75,
-            -24
+            -0.8,
+            -4.9
           ],
-          "rotationY": 0.35,
-          "clip": "idle"
+          "rotationY": 0.12,
+          "clip": "think"
         }
       ],
       "hud": {
         "debt": true
       },
-      "fromFrame": 1690,
-      "toFrame": 1931
+      "fromFrame": 1697,
+      "toFrame": 2039
     }
   ],
   "scoreEvents": [
@@ -1128,6 +946,6 @@ export default {
       "crest": 16777215
     }
   },
-  "endCardFrame": 1939,
-  "totalFrames": 2011
+  "endCardFrame": 2047,
+  "totalFrames": 2119
 };

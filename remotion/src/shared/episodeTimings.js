@@ -5,6 +5,7 @@
 // module the single place where those rules live so a scaffold cannot drift.
 import standingsData from '../data/standings.json';
 import { GOAL_NET_FRAMES } from './TableauDirector.js';
+import { resolveCamera, resolveShot } from './shotPresets.js';
 
 export const TAIL = 10;
 
@@ -13,7 +14,9 @@ export const TAIL = 10;
  *  Goal lines cut just after the net into a celebration angle. `timeOffset`
  *  keeps looped clips phase-continuous across cuts. */
 const buildSegments = (script, ALL_LINES) => {
-  const cameraFor = (scene, line) => scene.lineCameras?.[line.id] ?? scene.camera ?? null;
+  const cameraFor = (scene, line) => resolveCamera(scene.set, scene.lineCameras?.[line.id])
+    ?? resolveCamera(scene.set, scene.camera)
+    ?? null;
   // A cast entry can carry a voice id (`azam`) distinct from its rig kind (`player`).
   const actorId = (a) => a.id ?? a.kind;
   const segments = [];
@@ -35,12 +38,25 @@ const buildSegments = (script, ALL_LINES) => {
       if (scene.goal) {
         const netFrame = scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES;
         const split = Math.min(netFrame + 2, endFrame - 1);
+        // Goal beats always run two angles: `goalShot` (first look) then
+        // `goalSecondCamera` after the net. An optional short third cut
+        // (`goalCloseCamera`) trims the celebration for a close-up.
+        const angle = resolveShot(scene.set, scene.goalShot, scene.shotList?.[0] ?? scene.shot);
         segments.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
-          toFrame: split, shot: scene.shotList?.[0] ?? scene.shot, camera: cameraFor(scene, line),
+          toFrame: split, shot: angle.shot, camera: angle.camera ?? cameraFor(scene, line),
           goal: scene.goal, timeOffset: line.fromFrame });
+        const closeCamera = resolveCamera(scene.set, scene.goalCloseCamera);
+        const closeFrames = closeCamera
+          ? Math.min(scene.goalCloseFrames ?? 30, Math.max(0, endFrame - split - 20)) : 0;
+        const celebrationTo = endFrame - closeFrames;
         segments.push({ ...common, key: `${line.id}b`, fromFrame: split,
-          toFrame: endFrame, shot: scene.shot, camera: scene.goalSecondCamera || cameraFor(scene, line),
+          toFrame: celebrationTo, shot: scene.shot,
+          camera: resolveCamera(scene.set, scene.goalSecondCamera) || cameraFor(scene, line),
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
+        if (closeFrames > 0) {
+          segments.push({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
+            toFrame: endFrame, shot: scene.shot, camera: closeCamera, timeOffset: celebrationTo });
+        }
         return;
       }
 
@@ -48,7 +64,8 @@ const buildSegments = (script, ALL_LINES) => {
       if (scene.openingShot !== undefined && idx === 0) {
         const cut = Math.min(line.fromFrame + (scene.openingFrames ?? 45), endFrame - 1);
         segments.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
-          toFrame: cut, shot: scene.openingShot, camera: scene.openingCamera || null, timeOffset: line.fromFrame });
+          toFrame: cut, shot: scene.openingShot,
+          camera: resolveCamera(scene.set, scene.openingCamera), timeOffset: line.fromFrame });
         segments.push({ ...common, key: `${line.id}b`, fromFrame: cut, toFrame: endFrame,
           shot: scene.shotList?.[idx] ?? scene.shot, camera: cameraFor(scene, line), timeOffset: cut });
         return;

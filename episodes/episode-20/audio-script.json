@@ -39,7 +39,7 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 326500,
+    "debtRm": 40000,
     "captaincyVacant": true,
     "karimAppears": false
   },
@@ -54,7 +54,7 @@
       "id": "e20_02",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Atas meja ada surat cara baru, dan nama penaja yang dulu kata kelab ni tak berbaloi langsung."
+      "text": "Atas meja ada surat cara baru dari Nexus Sports, penaja yang dulu kata kelab ni tak berbaloi."
     },
     {
       "id": "e20_03",
@@ -78,7 +78,7 @@
       "id": "e20_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Bonus kalau masuk, dia nak skuad dibayar dan diperkuatkan — bukan dibiar penat macam musim lepas lagi."
+      "text": "Duit penaja tu, dia nak skuad dibayar dan diperkuatkan — bukan dibiar penat macam musim lepas lagi."
     },
     {
       "id": "e20_07",
@@ -135,11 +135,17 @@
       "text": "Tunjuk duit dulu. Dah cukup janji kosong."
     },
     {
+      "id": "e20_15b",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Nexus Sports bayar pendahuluan. Pen akhirnya bergerak."
+    },
+    {
       "id": "e20_16",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Tapi hutang RM326,500 tu masih sama.",
-      "ttsText": "Tapi hutang tiga ratus dua puluh enam ribu lima ratus ringgit tu masih sama."
+      "text": "Nama stadium dijual. Hutang tinggal RM40,000.",
+      "ttsText": "Nama stadium dijual. Hutang tinggal empat puluh ribu ringgit."
     },
     {
       "id": "e20_17",
@@ -194,7 +200,7 @@
           "position": [
             2.6,
             1.8,
-            4.0
+            4
           ],
           "target": [
             0,
@@ -225,7 +231,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
       "openingCamera": {
         "position": [
@@ -361,7 +367,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -437,7 +443,7 @@
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       }
     },
     {
@@ -475,6 +481,19 @@
             -24
           ],
           "fov": 36
+        },
+        "e20_15b": {
+          "position": [
+            2.4,
+            1.58,
+            -21.8
+          ],
+          "target": [
+            2.75,
+            1.32,
+            -24
+          ],
+          "fov": 36
         }
       },
       "cast": [
@@ -488,7 +507,9 @@
           "clip": "idle"
         }
       ],
-      "hud": {}
+      "hud": {
+        "debt": false
+      }
     },
     {
       "n": 5,

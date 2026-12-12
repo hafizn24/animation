@@ -15,22 +15,28 @@ Commands (all from repo root unless noted):
   `ILMU_API_KEY` for ilmu.ai TTS — never echo or commit it; keep `.env`, `node_modules/` gitignored.
 
 ## Sources of truth
-- Story: `files/JOURNEY.md` (Episodes 1–12), `files/CONTINUATION.md` (Episodes 13–22).
+- Story, characters, canon and open debts: `files/SOURCE_OF_TRUTH.md` (Ep1–22).
   The young owner (`characters/young-owner.js`) is the Ep13+ protagonist.
+  `files/_archive/` holds the old drafts — read them for history only, never as a source.
 - Current canon/format: `episodes/story-compliance.json` (`canon`, `format`, `episodes[]`).
   Results: `data/fixtures.csv`. Tables: generated `remotion/src/data/standings.json`.
   Never invent or hand-copy a score, opponent or table position.
-- Direction: `files/DIVISION5-IMPROVEMENT-PLAN.md` (read the current phase before new work).
+- Direction: `files/EPISODE-IMPROVEMENT-PLAN.md` (read the current phase before new work).
+  Audit evidence: `files/EPISODE-AUDIT.md`. Cleanup record: `files/CLEANUP-MANIFEST.md`.
 - `PRODUCTION_RULES.md` holds production rules; its Ep13+ banner supersedes its old
   multi-voice/dual-subtitle sections.
-- Fixed canon: debt RM326,500 in every Ep13–22 episode (never cleared — only confirmed
-  cash receipts reduce it; per-episode `debtRm` ledger values are truth, audited in
-  `data/debt-calculation.csv`); Azam #7; Rizal #10; Karim departed and never appears;
-  captaincy vacant Ep13–20 (sparse mentions: bench-prop visual, one tease Ep17) → Azam
-  in Ep21, carries it in Ep22; no CTAs. Ep13 = MD6, Ep14–18 = MD7–11, Ep19–22 post-season.
-- Status: **Ep13–22 all built, checker-passed, and rendered** (`remotion/out/`, gitignored).
-  Ep15+ use the shared composition/timings builder + episode CLI. There is no Ep23 story
-  in `CONTINUATION.md` — write one before scaffolding any further episode.
+- Fixed canon: debt starts at RM326,500 and three sponsors clear it across Ep15–22 (Kek Maju,
+  Apex Corp, Nexus Sports) — 310,000 / 290,000 / 250,000 / 190,000 / 120,000 / 40,000 /
+  15,000 / 0; only confirmed cash receipts reduce it; per-episode `debtRm` is that episode's
+  **closing balance** and is truth, audited in `data/debt-calculation.csv`; Azam #7; Rizal
+  #10; Karim departed and never appears; captaincy vacant Ep13–20 (sparse mentions:
+  bench-prop visual, one tease Ep17) → Azam in Ep21, carries it in Ep22; no CTAs.
+  Ep13 = MD6, Ep14–18 = MD7–11, Ep19–22 post-season.
+- Status: Ep13–22 built and checker-passed. Ep15 was re-rendered after the sponsor-debt
+  rework; the Ep16–22 MP4s in `remotion/out/` (gitignored) still carry the pre-rework
+  narration and need `npm run episode -- render N`. Ep15+ use the shared composition/
+  timings builder + episode CLI. There is no Ep23 story in `files/SOURCE_OF_TRUTH.md` —
+  write one before scaffolding any further episode.
 
 ## Shared contracts (both products depend on them)
 - 3 rigs only: `YoungOwnerApp`, `CoachApp`, `BuluhPlayerApp(scene=null, number=7, kit=null)`.
@@ -64,18 +70,28 @@ blocking); only goal beats animate (kick → ball → net → celebrate, cutting
 angle just after the net). Malay-only dual-style subs (narration gold-italic, dialogue
 white + speaker label). 60–75s. Palette: gold `#d8b26a` / near-black / warm white.
 Overlay system: hook (3–5 words, frames 0–45), episode-specific insert (letter/table/
-newspaper), scorebug, debt ticker, top-5 standings, dual-style subs, cut flash, clean
-`Buluh FC / EPISOD N` end card. No CTA.
+newspaper/bill), scorebug, debt ticker, top-5 standings, dual-style subs, cut flash, clean
+`Buluh FC / EPISOD N` end card. No CTA. The debt ticker shows the episode's closing
+balance, so `hud.debt` goes only on scenes at or after that episode's receipt (Ep15: the
+closing office scene).
+
+Camera presets: `remotion/src/shared/shotPresets.js` holds the named library
+(`stadium.goalLow`, `dressing.benchLow`, `office.overDesk`, …). A scene spec uses a name
+anywhere a camera is accepted (`camera`, `openingCamera`, `lineCameras`, `goalShot`,
+`goalSecondCamera`, `goalCloseCamera`) or an explicit `{position,target,fov}`; an unknown
+name throws. Add a new name to the library instead of inlining a duplicate. Goal beats
+always run two angles (`goalShot` before the net, then `goalSecondCamera`); an optional
+`goalCloseCamera` + `goalCloseFrames` adds a short third cut after the celebration.
 
 Episode shape is per-episode, not a template: choose set order/scene list from the story
-(Ep15: touchline → dressing → goals → terrace press, no office; Ep19–22 post-season: no
+(Ep15: touchline → dressing → tunnel mouth → goals → terrace press → office bill; Ep19–22 post-season: no
 goals/scorebug). Keep one scene per goal, conceded included; add a non-goal stadium scene
 only when it carries a beat (reaction, press, debt). **Never fork rigs or sets for an
 episode** — new sets need explicit approval and the `group/mount/dispose` contract; build
 a new rig/set only at 3+ episodes of reuse (a guest voice is cheaper than a guest body).
 
 **When asked to create an episode, do not ask for story/canon/art rules.** Read
-`files/CONTINUATION.md` §Episode N, the previous record's `continuityOpen` in
+`files/SOURCE_OF_TRUTH.md` §6 (Episode N) and §9 (open debts), the previous record's `continuityOpen` in
 `episodes/story-compliance.json`, `data/fixtures.csv`, and the generated standings.
 
 ### Create episode N — runbook
@@ -89,9 +105,12 @@ a new rig/set only at 3+ episodes of reuse (a guest voice is cheaper than a gues
    scripts, no generated `timings.js` (Ep13/14 legacy only).
 2. Author `manuscript.md` + `audio-script.json`: lines (`speaker`), cast voice map, scenes
    with curated `shotList` (≥2 for multi-line scenes), `hud` flags (`debt`, `scorebug`,
-   `standings`), goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
-   `goalSecondCamera`), `scoreEvents` (0–0 first, one per goal), `clubKits`. The
-   manuscript is the creative source. **Budget words before TTS** (measured: narrator
+   `standings`), goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`, `goalShot`,
+   `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`), `scoreEvents` (0–0
+   first, one per goal), `clubKits`. The manuscript is the creative source. When an
+   episode receives money, write the new closing balance into `canon.debtRm`, add the
+   receipt line, and add its `data/debt-calculation.csv` row in the same change.
+   **Budget words before TTS** (measured: narrator
    ≈3.48 w/s, dialogue ≈2.8 w/s — Ep17 first-locked at 76.5s and needed a trim + partial
    re-TTS): aim ~180 spoken words/episode, narrator lines 11–15 words, dialogue 5–8 words,
    narrator words ≥3.3× dialogue words (≈75% share with margin). Short a share/runtime
@@ -111,8 +130,9 @@ a new rig/set only at 3+ episodes of reuse (a guest voice is cheaper than a gues
    included) only reaches the composition after rerunning retime.
 5. Fill ledger `story` + `continuityOpen`, then `npm run episode -- check N`. Validates
    format/art, fixture truth, conceded goals, score events, table, per-episode debt
-   history, captaincy, Karim, no CTA, hook; writes `compliance-report.json`. Draft scripts
-   fail until retime locks them.
+   history (any change from the previous episode needs a CSV row covering that episode with
+   the same balance), captaincy, Karim, no CTA, hook; writes `compliance-report.json`.
+   Draft scripts fail until retime locks them.
 6. Adapt `remotion/src/EpisodeN/`: episode-specific inserts + vertical camera framing.
    Scorebug/standings/debt windows, segments, SFX, BEDS all derive from
    `shared/episodeTimings.js`; add a script-driven flag there rather than forking the
@@ -171,16 +191,24 @@ skips match/table/goal checks but still enforces canon/format/art.
   fresh and normalize once. Verify every MP4 by measuring loudnorm analysis output.
 - If a still shows HUDs over black, check the director receives Scene3D's `{width, height}`
   (aspect NaN is silent).
+- Insert cards are 2D and fixed in frame space. They sit top-right by convention
+  (`right: 44`), so keep them clear of the debt ticker (top-right, ~y 190–330) and of the
+  subtitle bar (bottom third). Ep15 QA caught the bill card under the ticker — always read
+  a still of the closing insert, and take money amounts from `timings.DEBT_RM`, never type
+  them into a component.
 
 ### Definition of done
 - [ ] `npm run episode -- check N` = 100% (MP4 itself still QA'd by stills + audio + runtime).
-- [ ] Final MP4 ≈ −14 LUFS (Ep16–22 landed −13.7 to −14.6), true peak ≤ −1.5 dBTP
+- [ ] Final MP4 ≈ −14 LUFS (Ep16–22 landed −13.7 to −14.6; the Ep15 re-render measured
+      −14.98), true peak ≤ −1.5 dBTP
       (measured, not assumed), `blackdetect` clean except the end card. This ffmpeg build
       lacks `-vsync`: extract exact frames with
       `-vf trim=start_frame=N:end_frame=N+1 -frames:v 1`.
 - [ ] `npm run check` still ok if rigs/animations changed.
 - [ ] Stills at frame 0, opening cut, every net, standings, last line, end card.
-- [ ] No earlier episode's insert (e.g. Ep13 lawyer letter) left in by accident.
+- [ ] No earlier episode's insert (e.g. Ep13 lawyer letter) left in by accident, and no
+      insert card sits under the debt ticker or the subtitle bar.
+- [ ] The debt ticker, any money card and `canon.debtRm` show the same closing balance.
 - [ ] Ledger `story` + `continuityOpen` written for the next episode.
 
 ## Archive (only when current code can't answer)
@@ -191,11 +219,13 @@ skips match/table/goal checks but still enforces canon/format/art.
   (`character-*.js` registries, `update(frame, FPS)`). Borrow components only.
 
 ## Data files (`data/`)
-- `debt-calculation.csv`: RM450,000 → RM326,500. The RM68,500 pre-Karim-sale reduction has
-  no documented source — do not invent one. It is the audited history: each ledger record
-  carries its own `debtRm`; the checker requires the script to match the record and any
-  change from the previous episode to have a CSV row covering that episode with the same
-  balance. A future receipt/expense adds a row; it never edits old episode values.
+- `debt-calculation.csv`: RM450,000 → RM326,500 by Ep6, then the sponsor clearance arc
+  (Ep15–22, rows 6–13) down to RM0. The RM68,500 pre-Karim-sale reduction has no documented
+  source — do not invent one. It is the audited history: each ledger record carries its own
+  `debtRm`; the checker requires the script to match the record and any change from the
+  previous episode to have a CSV row covering that episode with the same balance. A new
+  receipt adds a row; an event row is never edited. A projection row that no longer applies
+  (row 5 was "no income through Ep22") is narrowed and re-noted, not deleted.
 - `fixtures.csv` + `expected-league-table.csv`: single round-robin projection (66 matches).
   Only Buluh's MD1–5 results are locked canon; the rest is projection.
 - Archived MD3/MD4 standings conflict (Sungai Bunyi W2D1L0 → W1D1L2). Don't reconcile;

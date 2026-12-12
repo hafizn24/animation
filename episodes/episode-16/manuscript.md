@@ -1,12 +1,12 @@
 # EPISOD 16 — BILA KAKI MULA BERAT
 
-Matchday: 9 · Lawan: Kota Tua FC · Keputusan: 3-2 · Hutang RM326,500 kekal. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
+Matchday: 9 · Lawan: Kota Tua FC · Keputusan: 3-2 · Hutang turun ke RM290,000 selepas Apex Corp bayar. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
 Hook: "KAKI DAH MULAI BERAT" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — TEPI PADANG, SEBELUM PERLAWANAN
 
 VISUAL: Pemilik dan Jurulatih di tepi padang sebelum sepak mula. Kota Tua belum kalah di gelanggang sendiri.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Petang tu kaki semua orang rasa berat. Kota Tua belum kalah kat rumah musim ni.
@@ -22,7 +22,7 @@ Kaki berat tak lawan semangat kosong.
 ## SCENE 2 — BILIK PERSALINAN, SEBELUM PERLAWANAN
 
 VISUAL: Lilitan kapten emas di atas tuala di bangku. Skuad senyap, kaki berat.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 PEMILIK
 Bangku nipis. Yang masuk main macam utama.
@@ -116,11 +116,11 @@ Kita menang sebab mereka sanggup.
 
 ## SCENE 10 — TERES UTARA, MALAM
 
-VISUAL: Pemilik seorang di teres. Hutang kekal.
+VISUAL: Pemilik seorang di teres. Apex Corp bayar; baki turun ke RM290,000.
 HUD: debt=True
 
 NARATOR (V.O.)
-Tapi hutang RM326,500 tu masih sama.
+Lepas match, Apex Corp masuk. Hutang turun ke RM290,000.
 
 NARATOR (V.O.)
 Rizal pegang peha lepas wisel tadi. Puncak Bumi lepas ni — satu lagi cerita kaki berat.

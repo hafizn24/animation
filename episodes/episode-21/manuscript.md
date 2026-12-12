@@ -1,12 +1,12 @@
 # EPISOD 21 — WARISAN KARIM
 
-Pasca-musim · Hutang RM326,500 kekal. Tiada CTA.
+Pasca-musim · Hutang turun ke RM15,000 selepas ansuran seterusnya. Tiada CTA.
 Hook: "LILITAN AKHIRNYA BERPINDAH" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — PEJABAT KELAB, PAGI PERHIMPUNAN
 
 VISUAL: Lilitan kapten emas dalam bekas di atas meja. Pemilik enggan memilih sendiri.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Pagi tu pejabat kelab dibuka awal. Lilitan kapten emas masih menunggu di meja.
@@ -28,7 +28,7 @@ Dia pegang bekas tu sekejap, lepas tu letak balik. Benda tu memang bukan milik d
 ## SCENE 2 — TEPI PADANG, SKUAD BERKUMPUL
 
 VISUAL: Skuad berkumpul dalam bulatan kecil di stadium kosong.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
 Di tepi padang skuad berkumpul bulatan kecil. Rizal ada, Azam ada, semuanya ada.
@@ -44,7 +44,7 @@ Tanya soalan yang kamu elak musim lepas.
 ## SCENE 3 — BILIK PERSALINAN, PEMAIN MEMILIH
 
 VISUAL: Pemilik tanya pemain. Pemain sendiri sebut nama Azam.
-HUD: debt=True
+HUD: tiada ticker (duit belum masuk)
 
 PEMILIK
 Siapa patut jadi kapten? Sebut nama.
@@ -88,14 +88,14 @@ Yang ni aku serahkan dengan lega.
 
 ## SCENE 6 — TERES UTARA, MALAM
 
-VISUAL: Kapten baharu ada. Hutang belum kenal sesiapa.
+VISUAL: Kapten baharu ada. Bil makin nipis.
 HUD: debt=True
 
 NARATOR (V.O.)
-Tapi hutang RM326,500 tu masih sama.
+Ansuran seterusnya masuk. Hutang tinggal RM15,000.
 
 NARATOR (V.O.)
-Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang belum kenal sesiapa.
+Musim depan Divisyen Empat menunggu. Kapten dah ada, hutang tinggal sikit.
 
 ---
 

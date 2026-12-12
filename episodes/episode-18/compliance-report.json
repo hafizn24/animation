@@ -2,7 +2,7 @@
   "episode": 18,
   "title": "90 Minit Terakhir",
   "phase": "matchday",
-  "checkedAt": "2026-12-12T12:12:49.302Z",
+  "checkedAt": "2026-12-12T13:50:51.735Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "74.70s"
+      "detail": "74.23s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "75.0% narration / 25.0% dialogue"
+      "detail": "75.5% narration / 24.5% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -453,17 +453,17 @@
     {
       "name": "debt history arithmetic",
       "ok": true,
-      "detail": "6 rows"
+      "detail": "14 rows"
     },
     {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500 / RM326500"
+      "detail": "RM190000 / RM190000"
     },
     {
       "name": "debt change has history",
       "ok": true,
-      "detail": "unchanged from Episode 17"
+      "detail": "CSV RM190000 / ledger RM190000"
     },
     {
       "name": "captaincy state",
@@ -483,7 +483,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2169/2241"
+      "detail": "@2155/2227"
     },
     {
       "name": "story record present",

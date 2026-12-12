@@ -1,0 +1,73 @@
+// Named camera presets — one library for every episode.
+//
+// Before this file each episode hand-wrote 13-14 camera objects and the same
+// 15 setups were reused byte-for-byte across eight episodes. Episodes now
+// reference `'stadium.goalLow'` (a name) or pass an explicit
+// `{ position, target, fov }` object when the beat needs a one-off framing.
+// A scene spec may use a preset name anywhere a camera is accepted:
+//
+//   camera: 'office.overDesk'
+//   openingCamera: 'stadium.techAreaWide'
+//   goalShot: 'stadium.goalHigh'          // first goal angle (preset or shot index)
+//   goalSecondCamera: 'stadium.celebrationSide'
+//   goalCloseCamera: { position: [...], target: [...], fov: 36 }
+//   lineCameras: { e20_04: 'dressing.coachThreeQuarter' }
+//
+// Positions are metres in the set's own space (1 unit = 1 m). Keep every name
+// listed here so a typo fails loudly instead of silently using shot 0.
+
+export const SHOT_PRESETS = {
+  // ---------------------------------------------------------------- stadium
+  'stadium.techAreaWide': { position: [-1.2, 2, 16.8], target: [3.8, 1.15, 24.4], fov: 50 },
+  'stadium.ownerThreeQuarter': { position: [0.4, 1.7, 19.6], target: [4.2, 1.3, 24.35], fov: 48 },
+  'stadium.ownerClose': { position: [1, 1.72, 20], target: [3.4, 1.28, 24.2], fov: 40 },
+  'stadium.coachClose': { position: [1.9, 1.72, 20.2], target: [5, 1.28, 24.3], fov: 40 },
+  // Tunnel mouth: camera on the pitch side, dark changing-room entrance behind
+  // the queue. The tunnel is real geometry in scenes/local-small-stadium.js.
+  'stadium.tunnelMouthWide': { position: [4.2, 2.3, 18.6], target: [0.2, 1.3, 24.9], fov: 46 },
+  'stadium.tunnelMouth': { position: [2.6, 1.62, 19.4], target: [-0.1, 1.25, 24.9], fov: 40 },
+  // Goal angles — the three base looks that rotate by goal.
+  'stadium.goalLow': { position: [22, 1.5, 7], target: [30.5, 1, -0.6], fov: 54 },
+  'stadium.goalHigh': { position: [18, 7.4, 9.5], target: [31, 0.8, 1.2], fov: 50 },
+  'stadium.goalReverse': { position: [38, 2.7, -6.2], target: [29, 1.1, -1.2], fov: 48 },
+  'stadium.celebrationSide': { position: [35, 3, -6.8], target: [28.5, 1.1, -1.6], fov: 46 },
+  'stadium.celebrationFar': { position: [34.5, 3.2, 6.4], target: [28.5, 1.05, 1], fov: 46 },
+  'stadium.ownBenchStill': { position: [8.8, 1.85, 20.2], target: [6.1, 1.3, 25], fov: 40 },
+  'stadium.fullTimeWide': { position: [-3, 2.8, -16.5], target: [0.8, 1.1, 1], fov: 50 },
+  'stadium.terracePress': { position: [0.2, 1.75, -19.2], target: [2.7, 1.3, -24], fov: 40 },
+  'stadium.terracePressClose': { position: [2.2, 1.7, -21.4], target: [2.75, 1.3, -24], fov: 34 },
+  'stadium.terraceNight': { position: [4.6, 1.55, -20.2], target: [2.75, 1.35, -24], fov: 40 },
+
+  // --------------------------------------------------------------- dressing
+  'dressing.wide': { position: [0, 2.9, 8.6], target: [0, 1.2, -1], fov: 55 },
+  'dressing.ownerThreeQuarter': { position: [-3.9, 1.75, 3.4], target: [0.4, 1.2, -0.8], fov: 40 },
+  'dressing.coachThreeQuarter': { position: [-0.4, 1.62, 3.4], target: [2.5, 1.2, -0.7], fov: 40 },
+  'dressing.lockerRow': { position: [0, 1.7, 0.4], target: [0, 1.5, -4.3], fov: 55 },
+  'dressing.roomHigh': { position: [0, 3.5, 8.2], target: [0, 1, -1.5], fov: 52 },
+  'dressing.benchLow': { position: [-3.4, 1.4, 1.8], target: [0, 0.7, -1.9], fov: 48 },
+
+  // ----------------------------------------------------------------- office
+  'office.overDesk': { position: [0, 2.15, 1.8], target: [0, 1.25, -3.9], fov: 42 },
+  'office.overDeskClose': { position: [2.6, 1.9, 1.2], target: [-0.6, 1.2, -4.9], fov: 44 },
+  'office.deskThreeQuarter': { position: [2.6, 1.8, 4], target: [0, 1.15, -3.6], fov: 40 },
+  'office.wide': { position: [0, 2.9, 10.4], target: [0, 1.25, -2], fov: 50 },
+};
+
+/** Turn a preset name (or `set.name` shorthand) into a camera object. */
+export const resolveCamera = (setKey, value) => {
+  if (!value) return null;
+  if (typeof value === 'object') return value;
+  const key = value.includes('.') ? value : `${setKey}.${value}`;
+  const preset = SHOT_PRESETS[key];
+  if (!preset) {
+    throw new Error(`unknown camera preset "${key}" (see shared/shotPresets.js)`);
+  }
+  return { position: [...preset.position], target: [...preset.target], fov: preset.fov };
+};
+
+/** A goal scene's first angle: a shot index or a camera preset. */
+export const resolveShot = (setKey, value, fallbackShot = 0) => {
+  if (typeof value === 'number') return { shot: value, camera: null };
+  if (typeof value === 'string') return { shot: fallbackShot, camera: resolveCamera(setKey, value) };
+  return { shot: fallbackShot, camera: null };
+};
