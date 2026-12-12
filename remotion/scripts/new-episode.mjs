@@ -8,7 +8,8 @@
 //
 // The fixture result, opponent and table snapshot are derived from
 // data/fixtures.csv + remotion/src/data/standings.json. Never hand-type them.
-// The generated files are a starting point: author the manuscript and
+// The generated composition is a thin wrapper over the shared engine; the
+// generated files are a starting point: author the manuscript and
 // audio-script.json, run TTS + retime, then fill story/continuityOpen in
 // episodes/story-compliance.json before the checker will pass.
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -16,10 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const TEMPLATE_DIR = path.join(ROOT, 'remotion/src/Episode13');
 const LEDGER_PATH = path.join(ROOT, 'episodes/story-compliance.json');
-const ROOT_PKG_PATH = path.join(ROOT, 'package.json');
-const REMOTION_PKG_PATH = path.join(ROOT, 'remotion/package.json');
 const ROOT_FILE = path.join(ROOT, 'remotion/src/Root.jsx');
 
 const fail = (message) => {
@@ -76,24 +74,23 @@ if (matchdayArg != null && (!Number.isInteger(matchdayArg) || matchdayArg < 1 ||
 }
 
 // ------------------------------------------------------------------ data
-const [ledgerText, standings, fixturesText, rootPkgText, remotionPkgText, rootCode] =
+const [ledgerText, standings, fixturesText, rootCode] =
   await Promise.all([
     readFile(LEDGER_PATH, 'utf8'),
     readFile(path.join(ROOT, 'remotion/src/data/standings.json'), 'utf8').then(JSON.parse),
     readFile(path.join(ROOT, 'data/fixtures.csv'), 'utf8'),
-    readFile(ROOT_PKG_PATH, 'utf8'),
-    readFile(REMOTION_PKG_PATH, 'utf8'),
     readFile(ROOT_FILE, 'utf8'),
   ]);
 
 const ledger = JSON.parse(ledgerText);
-const rootPkg = JSON.parse(rootPkgText);
-const remotionPkg = JSON.parse(remotionPkgText);
 const fixtures = parseCsv(fixturesText);
 const canon = ledger.canon;
 
 const latest = [...ledger.episodes].sort((a, b) => a.episode - b.episode).at(-1);
 if (!latest) fail('episodes/story-compliance.json has no episodes to continue from');
+if (!Number.isInteger(latest.debtRm)) {
+  fail(`ledger episode ${latest.episode} has no debtRm — add it before scaffolding episode ${episode}`);
+}
 if (episode !== latest.episode + 1) {
   fail(`expected episode ${latest.episode + 1}, got ${episode} (episodes must be created in order)`);
 }
@@ -142,13 +139,14 @@ const record = {
   result,
   tableAfter,
   leagueMatchesLeft,
+  debtRm: latest.debtRm,
   audioScript: `episodes/episode-${episode}/audio-script.json`,
   story: [],
   continuityOpen: [],
 };
 
 const scriptCanon = {
-  debtRm: canon.debtRm,
+  debtRm: latest.debtRm,
   captaincyVacant: episode < canon.captaincy.awardedEpisode,
   karimAppears: canon.karim.appears,
 };
@@ -205,7 +203,7 @@ on goal beats. Target 60–75s.
 
 ## Story intake (read first, do not ask the user)
 
-- Canon: debt RM${canon.debtRm.toLocaleString('en-US')}; ${scriptCanon.captaincyVacant
+- Canon: debt RM${latest.debtRm.toLocaleString('en-US')}; ${scriptCanon.captaincyVacant
   ? `captaincy vacant until Episode ${canon.captaincy.awardedEpisode}`
   : `captaincy held by ${canon.captaincy.awardedTo}`}; Karim departed and never appears.
 - Previous handoff:
@@ -311,152 +309,43 @@ NARATOR (V.O.)
 ## Pipeline
 
 \`\`\`bash
-python remotion/scripts/generate_tts.py ../episodes/episode-${episode}
-python remotion/scripts/retime.py ../episodes/episode-${episode}
-node remotion/scripts/check-episode.mjs episodes/episode-${episode}
-npm --prefix remotion run still:ep${episode}
-npm --prefix remotion run render:ep${episode}
+npm run episode -- tts ${episode}
+npm run episode -- retime ${episode}
+npm run episode -- check ${episode}
+npm run episode -- still ${episode} --frame=0
+npm run episode -- render ${episode}
 \`\`\`
 
 The checker fails until \`story\` and \`continuityOpen\` are filled in
 episodes/story-compliance.json and the audio script is locked by retime.py.
 `;
 
-// ------------------------------------------------------------------ code templates
+// ------------------------------------------------------------------ composition
+const composition = `// Episode ${episode} — thin wrapper over the shared engine.
+// TODO: add episode-specific inserts and tune shots/SFX after authoring.
+import React from 'react';
+import { EpisodeComposition } from '../shared/EpisodeComposition.jsx';
+import { buildEpisodeTimings } from '../shared/episodeTimings.js';
+import script from '../../../episodes/episode-${episode}/audio-script.js';
+
+export const EPISODE_${episode}_FRAMES = script.totalFrames;
+
+const timings = buildEpisodeTimings(script);
+
+// Episode-specific inserts, e.g. a letter/table/newspaper card:
+// { key: 'insert', from: timings.ALL_LINES[1].fromFrame, durationInFrames: 120, node: <Card /> }
+const INSERTS = [];
+
+export const Episode${episode}Composition = () => (
+  <EpisodeComposition episode={${episode}} timings={timings} inserts={INSERTS} />
+);
+`;
+
+// ------------------------------------------------------------------ wiring
 const replaceOnce = (text, from, to, label) => {
   if (!text.includes(from)) fail(`template patch failed: ${label}`);
   return text.replace(from, to);
 };
-const replacePattern = (text, re, to, label) => {
-  if (!re.test(text)) fail(`template patch failed: ${label}`);
-  return text.replace(re, to);
-};
-
-let composition = await readFile(path.join(TEMPLATE_DIR, 'Episode13Composition.jsx'), 'utf8');
-composition = composition
-  .replaceAll('Episode13', `Episode${episode}`)
-  .replaceAll('EPISODE_13_FRAMES', `EPISODE_${episode}_FRAMES`)
-  .replaceAll('episode-13', `episode-${episode}`)
-  .replaceAll('e13_', `e${episode}_`)
-  .replace('episode={13}', `episode={${episode}}`);
-composition = replaceOnce(composition,
-  "import { LetterCard } from './components/LetterCard.jsx';\n", '', 'letter import');
-composition = replacePattern(composition,
-  /const LETTER_LINE =[\s\S]*?const LETTER_FRAMES = LETTER_OUT\.fromFrame - LETTER_FROM;\n\n/,
-  '', 'letter constants');
-composition = replacePattern(composition,
-  /      <Sequence from=\{LETTER_FROM\}[\s\S]*?<\/Sequence>\n/, '', 'letter sequence');
-composition = replaceOnce(composition,
-  '  STANDINGS_FROM, STANDINGS_MD6, SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,\n',
-  '  STANDINGS_FROM, STANDINGS_MD, SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,\n'
-    + '  showScorebugAt,\n', 'timings import');
-composition = replaceOnce(composition,
-  'const showScorebug = score && frame < STANDINGS_FROM;',
-  'const showScorebug = score && showScorebugAt(frame);', 'scorebug window');
-composition = replaceOnce(composition,
-  '      <Sequence from={STANDINGS_FROM} durationInFrames={STANDINGS_DUR}>\n'
-    + '        <StandingsCard rows={STANDINGS_MD6} matchday={MATCHDAY} />\n'
-    + '      </Sequence>',
-  '      {STANDINGS_FROM >= 0 && STANDINGS_MD.length > 0 && (\n'
-    + '        <Sequence from={STANDINGS_FROM} durationInFrames={STANDINGS_DUR}>\n'
-    + '          <StandingsCard rows={STANDINGS_MD} matchday={MATCHDAY} />\n'
-    + '        </Sequence>\n'
-    + '      )}', 'standings guard');
-composition = replaceOnce(composition,
-  '      {showScorebug && (',
-  '      {/* Episode-specific inserts (letter/table/newspaper) go here. */}\n\n'
-    + '      {showScorebug && (', 'inserts TODO');
-if (/LETTER_|LetterCard|STANDINGS_MD6/.test(composition)) {
-  fail('template patch failed: leftover Episode 13 references in composition');
-}
-composition = `// Episode ${episode} — scaffolded from Episode 13 v4 (approved format).\n`
-  + '// TODO: add episode-specific inserts, tune SFX/BEDS, and fix vertical framing.\n'
-  + composition;
-
-const bedsBlock = [
-  'const runs = SCENES.reduce((acc, scene) => {',
-  '  const last = acc.at(-1);',
-  '  if (last && last.set === scene.set && last.to === scene.fromFrame) last.to = scene.toFrame;',
-  '  else acc.push({ set: scene.set, from: scene.fromFrame, to: scene.toFrame });',
-  '  return acc;',
-  '}, []);',
-  "const BED_FILE = { office: 'office', dressing: 'locker-room', stadium: 'match' };",
-  'export const BEDS = Object.fromEntries(runs.map((run, i) => [',
-  '  `${run.set}${i}`,',
-  "  { from: run.from, to: run.to, file: BED_FILE[run.set], volume: run.set === 'stadium' ? 0.42 : 0.3 },",
-  ']));',
-  'const lastStadiumRun = [...runs].reverse().find((run) => run.set === \'stadium\');',
-  'if (lastGoal && lastStadiumRun) {',
-  "  BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.4 };",
-  '}',
-].join('\n');
-
-const sfxBlock = [
-  'const goalScenes = SCENES.filter((s) => s.goal);',
-  'const lastGoal = goalScenes.at(-1);',
-  "const stadiumScenes = SCENES.filter((s) => s.set === 'stadium');",
-  'const lastStadium = stadiumScenes.at(-1);',
-  '',
-  'export const SFX_CUES = [',
-  '  ...goalScenes.flatMap((s) => [',
-  "    { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },",
-  "    { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },",
-  '  ]),',
-  '  ...(lastGoal ? [{ frame: lastGoal.fromFrame + lastGoal.goal.atLocalFrame'
-    + " + GOAL_NET_FRAMES, file: 'crowd-big', volume: 0.7 }] : []),",
-  "  ...(lastStadium ? [{ frame: lastStadium.toFrame - 15, file: 'whistle', volume: 0.6 }] : []),",
-  '];',
-].join('\n');
-
-let timings = await readFile(path.join(TEMPLATE_DIR, 'timings.js'), 'utf8');
-timings = timings.replaceAll('episode-13', `episode-${episode}`);
-timings = replaceOnce(timings, 'export const OPPONENT = script.opponent;',
-  "export const OPPONENT = script.opponent ?? 'PENENTANG';", 'opponent fallback');
-timings = replaceOnce(timings, 'export const MATCHDAY = script.matchday;',
-  'export const MATCHDAY = script.matchday ?? null;', 'matchday fallback');
-timings = replaceOnce(timings,
-  'export const STANDINGS_MD6 = standingsData[String(MATCHDAY)];\n'
-    + 'const scene7 = sceneByN(7);\n'
-    + 'export const STANDINGS_FROM = scene7.fromFrame + 30;\n'
-    + 'export const STANDINGS_DUR = Math.min(165, scene7.toFrame - STANDINGS_FROM);',
-  'export const STANDINGS_MD = MATCHDAY == null ? [] : (standingsData[String(MATCHDAY)] ?? []);\n'
-    + 'const standingsScene = SCENES.find((s) => s.hud?.standings);\n'
-    + 'export const STANDINGS_FROM = standingsScene ? Math.max(standingsScene.fromFrame + 30, 60) : -1;\n'
-    + 'export const STANDINGS_DUR = standingsScene ? Math.min(165, standingsScene.toFrame - STANDINGS_FROM) : 0;',
-  'standings window');
-timings = replaceOnce(timings,
-  'export const SCORE_EVENTS = script.scoreEvents.map((ev) => {\n'
-    + '  const line = lineById(ev.afterLine);\n'
-    + '  const scene = sceneByN(line.scene);\n'
-    + '  const frame = scene?.goal ? scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES : line.fromFrame;\n'
-    + '  return { ...ev, frame };\n'
-    + '});',
-  'export const SCORE_EVENTS = (script.scoreEvents ?? []).map((ev) => {\n'
-    + '  const line = lineById(ev.afterLine);\n'
-    + '  const scene = line ? sceneByN(line.scene) : null;\n'
-    + '  const frame = scene?.goal ? scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES : line?.fromFrame ?? 0;\n'
-    + '  return { ...ev, frame };\n'
-    + '});',
-  'score events guard');
-timings = replaceOnce(timings,
-  'export const scorebugAt = (frame) =>\n'
-    + '  [...SCORE_EVENTS].reverse().find((e) => frame >= e.frame) ?? null;',
-  'export const scorebugAt = (frame) =>\n'
-    + '  [...SCORE_EVENTS].reverse().find((e) => frame >= e.frame) ?? null;\n\n'
-    + '/** Show the scorebug only across the flagged match scenes. */\n'
-    + "export const SCOREBUG_SCENES = SCENES.filter((s) => s.hud?.scorebug);\n"
-    + "const scorebugWindow = SCOREBUG_SCENES.length ? SCOREBUG_SCENES : SCENES.filter((s) => s.set === 'stadium');\n"
-    + 'export const SCOREBUG_FROM = scorebugWindow[0]?.fromFrame ?? -1;\n'
-    + 'export const SCOREBUG_TO = scorebugWindow.at(-1)?.toFrame ?? -1;\n'
-    + 'export const showScorebugAt = (frame) =>\n'
-    + '  SCOREBUG_FROM >= 0 && frame >= SCOREBUG_FROM && frame < SCOREBUG_TO;',
-  'scorebug window');
-timings = replacePattern(timings, /export const SFX_CUES = \[[\s\S]*?\n\];/, sfxBlock, 'sfx cues');
-timings = replacePattern(timings, /export const BEDS = \{[\s\S]*?\n\};/, bedsBlock, 'beds');
-timings = `// Episode ${episode} — scaffolded from Episode 13 v4. `
-  + 'Generic defaults; tune SFX/BEDS after authoring.\n' + timings;
-
-// ------------------------------------------------------------------ wiring
 const importLine = `import { Episode${episode}Composition, EPISODE_${episode}_FRAMES }`
   + ` from './Episode${episode}/Episode${episode}Composition.jsx';`;
 if (rootCode.includes(`id="Episode${episode}"`)) fail(`Root.jsx already has Episode${episode}`);
@@ -475,25 +364,6 @@ const compositionBlock = [
 ].join('\n');
 nextRoot = replaceOnce(nextRoot, '  </>\n);', `${compositionBlock}\n  </>\n);`, 'Root composition');
 
-const scriptKeys = {
-  [`tts:ep${episode}`]: `python scripts/generate_tts.py ../episodes/episode-${episode}`,
-  [`retime:ep${episode}`]: `python scripts/retime.py ../episodes/episode-${episode}`,
-  [`check:ep${episode}`]: `node scripts/check-episode.mjs episodes/episode-${episode}`,
-  [`still:ep${episode}`]: `remotion still src/index.js Episode${episode} out/episode-${episode}-still.png --frame=0 --gl=angle`,
-  [`render:ep${episode}`]: `node scripts/check-episode.mjs episodes/episode-${episode} `
-    + `&& remotion render src/index.js Episode${episode} out/episode-${episode}.mp4 --codec=h264 --gl=angle `
-    + `&& python scripts/normalize_audio.py out/episode-${episode}.mp4`,
-};
-for (const key of Object.keys(scriptKeys)) {
-  if (remotionPkg.scripts[key]) fail(`remotion/package.json already has script ${key}`);
-}
-remotionPkg.scripts = { ...remotionPkg.scripts, ...scriptKeys };
-const nextRemotionPkg = `${JSON.stringify(remotionPkg, null, 2)}\n`;
-
-rootPkg.scripts['new:episode'] ??= 'node remotion/scripts/new-episode.mjs';
-rootPkg.scripts['check:episode'] ??= 'node remotion/scripts/check-episode.mjs';
-const nextRootPkg = `${JSON.stringify(rootPkg, null, 2)}\n`;
-
 const formatRecord = (entry) => {
   const nullOr = (value) => (value == null ? 'null' : JSON.stringify(value));
   return [
@@ -507,6 +377,7 @@ const formatRecord = (entry) => {
     `      "tableAfter": ${entry.tableAfter == null
       ? 'null' : `{ "pos": ${entry.tableAfter.pos}, "p": ${entry.tableAfter.p}, "pts": ${entry.tableAfter.pts} }`},`,
     `      "leagueMatchesLeft": ${entry.leagueMatchesLeft},`,
+    `      "debtRm": ${entry.debtRm},`,
     `      "audioScript": ${JSON.stringify(entry.audioScript)},`,
     '      "story": [],',
     '      "continuityOpen": []',
@@ -532,11 +403,8 @@ const files = [
     '// Scaffold bootstrap — retime.py replaces this file after TTS.\n'
       + `// Author episodes/episode-${episode}/audio-script.json, not this file.\n`
       + `export default ${JSON.stringify(bootstrap, null, 2)};\n`],
-  [path.join(ROOT, 'remotion/src', `Episode${episode}`, 'timings.js'), timings],
   [path.join(ROOT, 'remotion/src', `Episode${episode}`, `Episode${episode}Composition.jsx`), composition],
   [ROOT_FILE, nextRoot],
-  [REMOTION_PKG_PATH, nextRemotionPkg],
-  [ROOT_PKG_PATH, nextRootPkg],
   [LEDGER_PATH, nextLedger],
 ];
 
@@ -551,12 +419,12 @@ const summary = [
   '',
   'Next:',
   `  1. Author episodes/episode-${episode}/manuscript.md and audio-script.json.`,
-  `  2. python remotion/scripts/generate_tts.py ../episodes/episode-${episode}`,
-  `  3. python remotion/scripts/retime.py ../episodes/episode-${episode}`,
+  `  2. npm run episode -- tts ${episode}`,
+  `  3. npm run episode -- retime ${episode}`,
   `  4. Fill story + continuityOpen in episodes/story-compliance.json.`,
-  `  5. node remotion/scripts/check-episode.mjs episodes/episode-${episode}`,
-  `  6. npm --prefix remotion run still:ep${episode}`,
-  `  7. npm --prefix remotion run render:ep${episode}`,
+  `  5. npm run episode -- check ${episode}`,
+  `  6. npm run episode -- still ${episode} --frame=0`,
+  `  7. npm run episode -- render ${episode}`,
 ].join('\n');
 
 if (!dryRun) {

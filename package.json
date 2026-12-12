@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "new:episode": "node remotion/scripts/new-episode.mjs",
+    "episode": "node remotion/scripts/episode-cli.mjs",
     "check": "node animations/check.mjs",
-    "check:episode": "node remotion/scripts/check-episode.mjs",
-    "check:ep13": "node remotion/scripts/check-episode.mjs episodes/episode-13"
+    "check:episode": "node remotion/scripts/check-episode.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
