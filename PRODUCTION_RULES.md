@@ -1,8 +1,8 @@
 # Buluh FC — Production Rules (ALL EPISODES)
 
-These rules are mandatory for every episode. They exist so the series keeps the same storytelling structure, pacing, subtitle design and cinematic quality as Episode 1. `PRODUCTION_RULES.md` is the single source of truth; the main project guide (`README.md`) and the story docs (`remotion/story/`) link back to it.
+These rules are mandatory for every episode. They exist so the series keeps the same storytelling structure, pacing, subtitle design and cinematic quality as Episode 1. `PRODUCTION_RULES.md` is the single source of truth; the agent runbook (`AGENTS.md`) and the story docs (`files/`) link back to it.
 
-> **Format update (Episodes 13–22, Ep13 v4):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`. Machine-readable format + canon live in `episodes/story-compliance.json`; `remotion/scripts/check-episode.mjs` is the gate. The new-episode runbook is in `AGENTS.md`.
+> **Format update (Episodes 13–22, Ep13 v4):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply in their updated form. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`. Machine-readable format + canon live in `episodes/story-compliance.json`; `remotion/scripts/check-episode.mjs` is the gate. The new-episode runbook is in `AGENTS.md`.
 
 ---
 
@@ -28,11 +28,13 @@ For every episode, create both of these before touching any Three.js / Remotion 
 - `episodes/episode-X/manuscript.md` — human-readable scene breakdown, timings, visuals, SFX/BGM notes and subtitle text. (`script.md` is the pre-Ep13 name; the Ep13+ pipeline uses `manuscript.md`.)
 - `episodes/episode-X/audio-script.json` — machine-readable source of truth for TTS generation and timed subtitles (lines, speakers, start/end frames).
 
-The `SCENES` array in `remotion/src/EpisodeX/EpisodeXComposition.jsx` and the TTS manifest in `remotion/scripts/generate_tts.py` must mirror `audio-script.json`. When in doubt, the JSON wins.
+The `audio-script.json` drives the generated `audio-script.js`, and the shared timing builder / legacy timings module reads it — never hand-copy frames into a composition. When in doubt, the JSON wins.
 
 ---
 
-## 2. Multi-Voice Structure (MANDATORY)
+## 2. Multi-Voice Structure (SUPERSEDED FOR EP13+)
+
+> The Ep13+ banner replaces this with ~80% narration / ~20% Owner+Coach dialogue. Keep the old rule only as a pre-Ep13 archive note.
 
 Every episode MUST alternate between NARRATOR lines (scene-setting, internal monologue, emotional beats) and CHARACTER DIALOGUE from named characters. A narrator-only episode is rejected. Aim for at least 2 named characters per episode and at least one exchange between them.
 
@@ -48,16 +50,16 @@ All dialogue and narration MUST be natural, casual spoken Malaysian Malay (Bahas
 
 ---
 
-## 4. Episode 1 Dual-Subtitle System (MANDATORY)
+## 4. Dual-Style Malay Subtitles (EP13+; PRE-EP13 MALAY/ENGLISH PAIRING RETIRED)
 
-Render subtitles with `remotion/src/components/Subtitles.jsx`. Two distinct styles, never mixed:
+Render subtitles with `remotion/src/shared/Subtitles.jsx`. Two distinct styles, never mixed:
 
 | Type | Style |
 |---|---|
 | **Narration** | Italic, warm gold (`#d8b26a`), serif (Georgia), at the bottom of frame. No speaker label. |
-| **Character dialogue** | Clean white sans-serif (Arial/Helvetica), with an uppercase gold speaker label above the text (e.g. `PEMILIK`, `PENAJA 1`, `KEK MAJU`, `JURULATIH`). |
+| **Character dialogue** | Clean white sans-serif (Arial/Helvetica), with an uppercase gold speaker label above the text (e.g. `PEMILIK`, `JURULATIH`). |
 
-Both sit inside a subtle dark rounded plate so they stay readable on phone screens. Narration is timed per line, not a permanent overlay. For the 1080x1920 Episode 5 master, `remotion/src/Episode5/components/Episode5Subtitles.jsx` is the same design scaled 1.5x.
+Both sit inside a subtle dark rounded plate so they stay readable on phone screens. Narration is timed per line, not a permanent overlay. Ep13+ subtitles are Malay-only; speaker labels come from `audio-script.json` → `cast[].label`.
 
 ---
 
@@ -82,13 +84,14 @@ No CTA. No credits crawl. Hold the card briefly, then end.
 - Scene and shot durations are locked to the audio script timings. Frames = seconds x FPS (30).
 - Maximum 0.5–0.8s buffer between audio lines.
 - ZERO 5–9 second silent gaps. If a beat feels long, cut it or fill it with narration — never leave dead air.
-- Generate TTS with the project script from `remotion/`.
-- Voice mapping lives in `generate_tts.py`; each distinct character gets a distinct voice where possible.
-- SFX and BGM cues are procedural beds generated by `python scripts/generate_audio_beds.py`.
+- Generate TTS with `npm run episode -- tts N` (from the repo root). Voice mapping lives in `audio-script.json` → `cast`; each character gets its own voice.
+- SFX and BGM are pre-generated WAVs under `remotion/public/audio/sfx/` and `remotion/public/audio/bgm/`; the shared timing builder schedules them.
 
 ---
 
 ## 7. Camera & Animation Standards
+
+> **Ep13+ camera rule:** held tableaux, one TV angle per line (~5s) cycling the set's `shots[]`, same blocking; only goal beats animate. The "never repeat an angle" rule below is superseded for Ep13+.
 
 - Never repeat the same static camera angle more than twice in a scene. Use smooth eased push-ins, pans, cutaways and over-the-shoulder shots.
 - Characters are faceless: exaggerate body language — head shakes on Y axis, nods, shoulder slumps, hand gestures, subtle idle breathing.
@@ -102,13 +105,14 @@ No CTA. No credits crawl. Hold the card briefly, then end.
 
 Before an episode is called finished:
 
-- [ ] `script.md` and `audio-script.json` exist and match the composition.
-- [ ] Narrator and character lines alternate; no narrator-only stretches.
+- [ ] `episodes/episode-X/manuscript.md` and `audio-script.json` exist and match the composition.
+- [ ] The episode checker passes: `npm run episode -- check N`.
+- [ ] No narrator-only stretches beyond the approved 80/20 format; dialogue is Owner/Coach only.
 - [ ] All copy is casual Malay; no formal register, no CTA.
-- [ ] Dual subtitles render correctly.
+- [ ] Malay narration/dialogue subtitles render with distinct styles.
 - [ ] Final line hard-cuts to the black `Buluh FC / EPISOD X` title card.
-- [ ] No silent gap over 0.8s; no repeated static angle; no clipping.
-- [ ] `npm run studio` opens the composition; a still render succeeds.
+- [ ] No silent gap over 0.8s; no clipping; held tableaux hold blocking.
+- [ ] `npm --prefix remotion run studio` opens the composition; stills and the render succeed.
 - [ ] Story docs match the current canon and roadmap.
 
 ---
@@ -117,15 +121,20 @@ Before an episode is called finished:
 
 Current state lives in `episodes/story-compliance.json`: `canon` holds global
 constants, `episodes[]` holds each episode's matchday, result, table snapshot,
-story facts and `continuityOpen`. `data/fixtures.csv` is truth for results and
+`debtRm`, story facts and `continuityOpen`. `data/fixtures.csv` is truth for results and
 generated `remotion/src/data/standings.json` is truth for tables. This section
 keeps only the rules that do not change per episode:
 
-- **Debt:** RM326,500 after the RM5,000 Kek Maju contribution. Wins, promotion and verbal promises do not reduce it. Only a confirmed payment, prize or sponsorship receipt may change it — record the exact amount.
+- **Debt:** RM326,500 at Episode 13. Each ledger record carries its own `debtRm`; that is
+  the per-episode truth. Wins, promotion and verbal promises do not reduce it. Only a
+  confirmed payment, prize or sponsorship receipt may change it — add a row to
+  `data/debt-calculation.csv` with the exact amount and set the new `debtRm` from that
+  episode onward.
 - **Karim:** RM50,000 transfer already applied before the RM331,500 post-Episode-5 balance. He departed in Episode 5 (#8) and never appears again.
 - **Wages:** reduced 35% after Karim's transfer.
 - **Roster:** Azam #7, Rizal #10. Captaincy stays vacant until Episode 21, then Azam; no Buluh player wears the armband before then, and the coach holds it.
 - **League:** 12 Division 5 clubs, single round-robin, 11 matchdays, 66 matches. Champion is promoted. Buluh's MD1–5 results are locked canon; MD6–11 follows the projection in `data/fixtures.csv`. Never hand-copy a table; use the generated standings.
 - **Legal:** stadium seizure is frozen until the season ends under the Episode 13 written agreement; protection ends with the season.
 - **No CTAs.**
-- **Docs:** `files/CONTINUATION.md` and the ledger are current; `remotion/story/episode-6-to-22-roadmap.md` is historical archive.
+- **Docs:** `files/CONTINUATION.md` and the ledger are current; the pre-reset roadmap is
+  archived in commit `c2dfc89` (`git show c2dfc89:remotion/story/episode-6-to-22-roadmap.md`).

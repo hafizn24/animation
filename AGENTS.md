@@ -11,14 +11,19 @@ no build) and `remotion/` (Remotion episodes 13–22, 1080×1920@30). Both impor
 - Current canon/format: `episodes/story-compliance.json` (`canon`, `format`, `episodes[]`).
   Results: `data/fixtures.csv`. Tables: generated `remotion/src/data/standings.json`.
   Never invent or hand-copy a score, opponent or table position.
+- Direction: `files/DIVISION5-IMPROVEMENT-PLAN.md` (read the current phase before
+  starting new episode work).
 - `PRODUCTION_RULES.md` holds production rules; its Ep13+ banner supersedes its old
   multi-voice/dual-subtitle sections.
 - Fixed: debt RM326,500 (never cleared in Ep13–22 — only confirmed cash receipts reduce
-  it; see `data/debt-calculation.csv`); Azam #7; Rizal #10; Karim departed, never appears;
+  it; the per-episode `debtRm` ledger values are truth, with `data/debt-calculation.csv`
+  as the audited history); Azam #7; Rizal #10; Karim departed, never appears;
   captaincy vacant until Ep21 → Azam (mentions stay sparse: bench-prop visual, one tease
   Ep17, award Ep21); no CTAs. Ep13 = MD6, Ep14–18 = MD7–11, Ep19–22 post-season.
-- Done: Ep13, Ep14 (v2 restructured, 7 scenes). After Ep14 four league matches remain
-  (MD8–11); Ep15–22 remain — next scaffold is Ep15 (MD8 vs Metro Selatan).
+- Done: Ep13, Ep14 (v2 restructured, 7 scenes), and the pre-Ep15 refactor (shared
+  composition/timings builder, `npm run episode --` CLI, per-episode debt). After Ep14 four
+  league matches remain (MD8–11); Ep15–22 remain — next scaffold is Ep15 (MD8 vs Metro
+  Selatan).
 - `.env` holds a live `ILMU_API_KEY` for ilmu.ai TTS. Never echo or commit it; keep
   `.env` and `node_modules/` gitignored.
 
@@ -61,43 +66,44 @@ dialogue white + speaker label). 60–75s.
 1. Scaffold: `npm run new:episode -- N --title "..."` (`--dry-run` previews). It derives
    the next Buluh fixture/table from the previous ledger record + `fixtures.csv` +
    `standings.json`; writes `episodes/episode-N/{manuscript.md,audio-script.json,
-   audio-script.js}` and `remotion/src/EpisodeN/` from the Ep13 baseline; registers
-   `EpisodeN` in `Root.jsx`; adds `tts/retime/check/still/render` scripts; appends a
-   ledger record with factual result/table and empty `story`/`continuityOpen`.
+   audio-script.js}` and a thin `remotion/src/EpisodeN/EpisodeNComposition.jsx` over the
+   shared engine; registers `EpisodeN` in `Root.jsx`; and appends a ledger record with
+   factual result/table, the previous record's `debtRm`, and empty
+   `story`/`continuityOpen`. No per-episode npm scripts and no generated `timings.js`.
 2. Author `manuscript.md` + `audio-script.json`: lines (`speaker`), cast voice map, scenes
    with curated `shotList` (≥2 for multi-line scenes), `hud` flags (`debt`, `scorebug`,
    `standings`), goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
    `goalSecondCamera`), `scoreEvents` (0–0 first, one per goal), `clubKits` for the
    opponent. The manuscript is the creative source.
-3. TTS: `npm --prefix remotion run tts:epN` (per-speaker voices; needs `imageio_ffmpeg` —
+3. TTS: `npm run episode -- tts N` (per-speaker voices; needs `imageio_ffmpeg` —
    no ffmpeg on PATH). Existing MP3s are skipped: after editing a few lines, delete just
    those `eN_NN.mp3` files and rerun (cheaper than `--force`, which redoes every line).
    Very short lines can land ~6 dB under the other stems (Ep14 `e14_05`: −22.7 vs ~−17
    LUFS); measure the MP3 and normalize that stem directly rather than retrying TTS.
-4. Retime: `npm --prefix remotion run retime:epN` → writes the generated `audio-script.js`
+4. Retime: `npm run episode -- retime N` → writes the generated `audio-script.js`
    and locks it (`status: "locked-measured"`). NEVER hand-edit generated files
    (`audio-script.js`, `remotion/src/data/standings.json`).
 5. Fill the ledger record's `story` + `continuityOpen`, then
-   `npm run check:episode -- episodes/episode-N`. It validates format/art, fixture truth,
-   conceded goals, score events, table, debt, captaincy, Karim, no CTA and hook, and
-   writes `compliance-report.json`. Scaffold/draft scripts fail until retime locks them.
-6. Adapt `remotion/src/EpisodeN/`: episode-specific inserts, scorebug/standings windows,
-   SFX/BEDS, camera framing. Any `audio-script.json` edit (cameras/cast included) only
-   reaches the composition after rerunning retime — timings import the generated `.js`.
-   Scaffold SFX lacks Ep13's frame-0 `paper` cue (re-add it) and fires `crowd-big` after
-   the *last* goal scene (only right if that goal is Buluh's winner).
-7. Stills before video: `cd remotion && npx remotion still src/index.js EpisodeN out/s.png
-   --frame=N --gl=angle` (or `npm --prefix remotion run still:epN`). `--gl=angle` is
-   required on this Windows box. Check frame 0 hook, opening cut, every net, standings,
+   `npm run episode -- check N`. It validates format/art, fixture truth,
+   conceded goals, score events, table, per-episode debt history, captaincy, Karim, no CTA
+   and hook, and writes `compliance-report.json`. Scaffold/draft scripts fail until retime
+   locks them.
+6. Adapt `remotion/src/EpisodeN/`: add episode-specific inserts and fix vertical camera
+   framing. Scorebug/standings/debt windows, segments, SFX and BEDS all come from
+   `shared/episodeTimings.js`; if an episode genuinely needs a different cue, add a
+   script-driven flag there rather than forking the builder.
+   Any `audio-script.json` edit (cameras/cast included) only reaches the composition after
+   rerunning retime — everything imports the generated `.js`.
+7. Stills before video: `npm run episode -- still N --frame=N` (adds `--gl=angle`, which is
+   required on this Windows box). Check frame 0 hook, opening cut, every net, standings,
    final line, end card. `shots[]` were framed for landscape — fix vertical framing in the
    episode's camera specs, never in `scenes/`.
-8. Render: `npm --prefix remotion run render:epN`; output `remotion/out/` is gitignored.
-   Scaffolded scripts chain checker → render → `normalize_audio.py` (loudnorm −14 LUFS,
-   TP −1.5); Ep13's hand-written `render:ep13` does neither. Preview:
-   `npm --prefix remotion run studio`.
+8. Render: `npm run episode -- render N`; output `remotion/out/` is gitignored. The CLI
+   always chains checker → render → `normalize_audio.py` (loudnorm −14 LUFS, TP −1.5).
+   Preview: `npm --prefix remotion run studio`.
 
 Ledger record shape: `episode, title, matchday, opponent, result{home,away},
-tableAfter{pos,p,pts}, leagueMatchesLeft, audioScript, story[], continuityOpen[]`.
+tableAfter{pos,p,pts}, leagueMatchesLeft, debtRm, audioScript, story[], continuityOpen[]`.
 Post-season: matchday/opponent/result/tableAfter `null`, `leagueMatchesLeft: 0`; the
 checker skips match/table/goal checks but still enforces canon/format/art.
 
@@ -119,7 +125,9 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 ### Remotion internals / gotchas
 - `src/shared/TableauDirector.js` is the only scene engine: pure `f(frame/30)`, set + shot/
   custom camera + cast (marks or explicit positions) in held clips, slow push, optional
-  goal beat. Episodes render as line-segments (`timings.js` `SEGMENTS`): one angle per
+  goal beat. `shared/EpisodeComposition.jsx` is the only composition: Ep13/14 are thin
+  wrappers over their legacy `timings.js`; Ep15+ derive everything from
+  `shared/episodeTimings.js`. Episodes render as line-segments (`SEGMENTS`): one angle per
   line cycling the scene's `shotList`; the speaker gets `talk`, the other lead `listen`;
   `timeOffset` keeps looped clips phase-continuous across cuts. Goal beat: scorer kick →
   ball flight → net (`GOAL_NET_FRAMES`), everyone else held idle; cut to
@@ -151,7 +159,7 @@ checker skips match/table/goal checks but still enforces canon/format/art.
   (aspect NaN is silent).
 
 ### Definition of done
-- [ ] `npm run check:episode -- episodes/episode-N` = 100% (the MP4 itself is still QA'd by
+- [ ] `npm run episode -- check N` = 100% (the MP4 itself is still QA'd by
       stills + audio peak + runtime).
 - [ ] Final MP4 ≈ −14 LUFS, true peak ≤ −1.5 dBTP, and `blackdetect` clean except the end
       card. This ffmpeg build lacks `-vsync`: extract exact frames with
@@ -170,9 +178,10 @@ checker skips match/table/goal checks but still enforces canon/format/art.
 
 ## Data files (`data/`)
 - `debt-calculation.csv`: RM450,000 → RM326,500. The RM68,500 pre-Karim-sale reduction has
-  no documented source — do not invent one. If a future episode ever reduces the debt,
-  refactor first: the checker compares every episode's `debtRm` against the single global
-  `canon.debtRm`, so lowering it retroactively fails Ep13–14 until it becomes per-episode.
+  no documented source — do not invent one. It is the audited history: each ledger record
+  carries its own `debtRm`; the checker requires the script to match the record and any
+  change from the previous episode to have a CSV row covering that episode with the same
+  balance. A future receipt/expense adds a row; it never edits old episode values.
 - `fixtures.csv` + `expected-league-table.csv`: single round-robin projection (66 matches).
   Only Buluh's MD1–5 results are locked canon; the rest is projection.
 - Archived MD3/MD4 standings conflict (Sungai Bunyi W2D1L0 → W1D1L2). Don't reconcile;
