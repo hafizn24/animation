@@ -22,6 +22,7 @@ const scriptPath = path.join(epDir, 'audio-script.js');
 const ledgerPath = path.join(ROOT, 'episodes/story-compliance.json');
 const standingsPath = path.join(ROOT, 'remotion/src/data/standings.json');
 const fixturesPath = path.join(ROOT, 'data/fixtures.csv');
+const debtPath = path.join(ROOT, 'data/debt-calculation.csv');
 
 const parseCsv = (text) => {
   const [head, ...rows] = text.trim().split(/\r?\n/);
@@ -31,10 +32,11 @@ const parseCsv = (text) => {
   ));
 };
 
-const [ledger, standings, fixtures] = await Promise.all([
+const [ledger, standings, fixtures, debtHistory] = await Promise.all([
   readFile(ledgerPath, 'utf8').then(JSON.parse),
   readFile(standingsPath, 'utf8').then(JSON.parse),
   readFile(fixturesPath, 'utf8').then(parseCsv),
+  readFile(debtPath, 'utf8').then(parseCsv),
 ]);
 const { default: script } = await import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`);
 
@@ -242,7 +244,29 @@ if (isMatchEpisode) {
     `${record.leagueMatchesLeft} left after ${record.tableAfter.p} played`);
 }
 
-check('debt matches ledger', script.canon.debtRm === canon.debtRm, `RM${script.canon.debtRm}`);
+// Debt is per-episode: the script and ledger must agree, and any change from
+// the previous episode must be backed by a row in the debt history CSV.
+const coversEpisode = (cell, ep) => {
+  const range = /^(\d+)\s*-\s*(\d+)$/.exec(cell ?? '');
+  if (range) return ep >= Number(range[1]) && ep <= Number(range[2]);
+  return /^\d+$/.test(cell ?? '') && Number(cell) === ep;
+};
+const debtArithmetic = debtHistory.every((row, i) => i === 0
+  || Number(debtHistory[i - 1].running_balance_rm) + Number(row.change_rm)
+    === Number(row.running_balance_rm));
+check('debt history arithmetic', debtArithmetic, `${debtHistory.length} rows`);
+const previousRecord = [...ledger.episodes]
+  .filter((e) => e.episode < record.episode)
+  .sort((a, b) => a.episode - b.episode).at(-1);
+const debtChanged = !previousRecord || record.debtRm !== previousRecord.debtRm;
+const debtRow = debtHistory.find((row) => coversEpisode(row.episode, record.episode));
+check('debt matches ledger', script.canon.debtRm === record.debtRm,
+  `RM${script.canon.debtRm} / RM${record.debtRm}`);
+check('debt change has history', !debtChanged
+  || Boolean(debtRow && Number(debtRow.running_balance_rm) === record.debtRm),
+  debtChanged
+    ? (debtRow ? `CSV RM${debtRow.running_balance_rm} / ledger RM${record.debtRm}` : `no CSV row covers episode ${record.episode}`)
+    : `unchanged from Episode ${previousRecord.episode}`);
 const expectedVacant = script.episode < canon.captaincy.awardedEpisode;
 check('captaincy state', script.canon.captaincyVacant === expectedVacant,
   `vacant=${script.canon.captaincyVacant}, expected=${expectedVacant}`);

@@ -2,7 +2,7 @@
   "episode": 14,
   "title": "Separuh Musim, Separuh Harapan",
   "phase": "matchday",
-  "checkedAt": "2026-12-11T23:06:45.918Z",
+  "checkedAt": "2026-12-12T04:03:07.616Z",
   "ok": true,
   "checks": [
     {
@@ -361,9 +361,19 @@
       "detail": "4 left after 7 played"
     },
     {
+      "name": "debt history arithmetic",
+      "ok": true,
+      "detail": "6 rows"
+    },
+    {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500"
+      "detail": "RM326500 / RM326500"
+    },
+    {
+      "name": "debt change has history",
+      "ok": true,
+      "detail": "unchanged from Episode 13"
     },
     {
       "name": "captaincy state",

@@ -4,3 +4,4 @@ step,episode,event,change_rm,running_balance_rm,notes
 2,5,Karim (#8) transfer to a Divisyen 4 club,-50000,331500,Fee applied once; do not double-count (episodes/episode-5/script.md)
 3,2 applied by 6,Kek Maju contribution,-5000,326500,Confirmed RM5,000 deducted once from RM331,500 (episode-6-to-22-roadmap.md)
 4,6-12,Matchday wins with no confirmed income,0,326500,Debt unchanged through Matchday 5 (Episode 12); wins do not pay the bill
+5,13-22,No confirmed income through the Division 5 run-in,0,326500,Debt unchanged from Episode 12 through Episode 22; only confirmed cash receipts reduce it

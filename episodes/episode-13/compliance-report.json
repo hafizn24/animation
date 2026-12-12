@@ -2,7 +2,7 @@
   "episode": 13,
   "title": "Duit Tak Tunggu",
   "phase": "matchday",
-  "checkedAt": "2026-12-11T15:52:50.795Z",
+  "checkedAt": "2026-12-12T04:03:07.615Z",
   "ok": true,
   "checks": [
     {
@@ -361,9 +361,19 @@
       "detail": "5 left after 6 played"
     },
     {
+      "name": "debt history arithmetic",
+      "ok": true,
+      "detail": "6 rows"
+    },
+    {
       "name": "debt matches ledger",
       "ok": true,
-      "detail": "RM326500"
+      "detail": "RM326500 / RM326500"
+    },
+    {
+      "name": "debt change has history",
+      "ok": true,
+      "detail": "CSV RM326500 / ledger RM326500"
     },
     {
       "name": "captaincy state",

@@ -52,6 +52,7 @@
       "result": { "home": 3, "away": 0 },
       "tableAfter": { "pos": 3, "p": 6, "pts": 11 },
       "leagueMatchesLeft": 5,
+      "debtRm": 326500,
       "audioScript": "episodes/episode-13/audio-script.json",
       "story": [
         "The lawyer's letter fixes the debt at RM326,500 and says the stadium is protected only until the season ends.",
@@ -76,6 +77,7 @@
       "result": { "home": 2, "away": 1 },
       "tableAfter": { "pos": 3, "p": 7, "pts": 14 },
       "leagueMatchesLeft": 4,
+      "debtRm": 326500,
       "audioScript": "episodes/episode-14/audio-script.json",
       "story": [
         "The halfway table after Matchday 6 shows Buluh third on 11 points with two clubs still ahead.",
