@@ -164,7 +164,8 @@ const scriptJson = {
   height: 1920,
   language: 'ms',
   subtitles: 'ms',
-  format: 'owner-perspective 80% narration / 20% dialogue (Owner+Coach only), '
+  format: 'owner-perspective series style, episode shape chosen per episode; '
+    + 'narrator + owner/coach core, guest voices capped by format.maxGuestLines; '
     + 'held tableaux, TV angle cut per line (~5s), goal montage',
   cast: {
     narrator: { voice: 'voice_1', speed: 1.15, label: null, narration: true },
@@ -197,9 +198,9 @@ const goalNote = matchday == null
 
 const manuscript = `# EPISOD ${episode} — ${title.toUpperCase()}
 
-${factLine} Format: Episode 13 v4 owner-perspective — ~80% narration / ~20%
-Owner+Coach dialogue, held tableaux, TV angle cut per line (~5s), goal montage only
-on goal beats. Target 60–75s.
+${factLine} Series style locked (palette, faceless blocks, narration POV, held tableaux,
+TV angle cut per line ~5s, goal montage only on goal beats); episode shape is per-episode.
+Target 60–75s.
 
 ## Story intake (read first, do not ask the user)
 
@@ -212,28 +213,30 @@ ${previousHandoff}
 - Fixture truth: data/fixtures.csv. Never invent a result, opponent or table position.
 - Table snapshot: remotion/src/data/standings.json (already generated).
 
-## Scene shape (default; adapt only when the story needs it)
+## Episode shape (choose from the story)
 
-1. PEJABAT KELAB — the owner faces the episode's new problem. Hook overlay.
-2. BILIK PERSALINAN — the decision is stated in front of the squad/coach.
-3–6. STADIUM — match beats and goal scenes. ${goalNote}
-7. STADIUM — final whistle / immediate aftermath.
-8. BILIK PERSALINAN — quiet aftermath and the cliffhanger.
+- Series style is locked; the scene list is not. Start where the problem starts
+  (office, tunnel, dressing room) and end on the beat that hands off to the next episode.
+- Keep one scene per goal, conceded goals included. Add a non-goal stadium scene only
+  when it carries a beat (a reaction, the press, the debt). ${goalNote}
+- Suggested beats: problem → decision → match → hand-off. Adapt freely; do not copy the
+  previous episode's scene order.
+- Do not add a new set or rig for one episode. Reuse the three sets and three rigs; give
+  a guest one line at most and register the voice in \`cast\` with an \`id\`.
 
-## SCENE 1 — PEJABAT KELAB, PAGI
+## SCENE 1 — <SET>, <TIME>
 
 VISUAL: ...
-HUD: Hook "TODO" (0–1.5s) · debt ticker · letter/table insert if any
-SFX/BGM: paper at frame 0 · office bed
+HUD: hook "TODO" (0–1.5s) · debt/scorebug/standings as needed
+SFX/BGM: paper at frame 0 · set bed
 
 NARATOR (V.O.)
 ...
 
-## SCENE 2 — BILIK PERSALINAN, SEBELUM LATIHAN
+## SCENE 2 — <SET>, <TIME>
 
 VISUAL: ...
-HUD: debt ticker
-SFX/BGM: locker-room bed
+HUD: ...
 
 PEMILIK
 ...
@@ -241,54 +244,20 @@ PEMILIK
 JURULATIH
 ...
 
-## SCENE 3 — STADIUM, PERLAWANAN
+## SCENE 3 — <STADIUM BEAT>
 
 VISUAL: ...
-HUD: scorebug 0–0
-SFX/BGM: match bed
-
-NARATOR (V.O.)
-...
-
-## SCENE 4 — STADIUM, GOL
-
-VISUAL: kicker left, net right; cut to the celebration after the net
-HUD: scorebug · SFX kick, net
+HUD: scorebug
 GOAL: scorer, atLocalFrame, ballFrom, ballTo, goalSecondCamera
 
 NARATOR (V.O.)
 ...
 
-## SCENE 5 — STADIUM, GOL
+## SCENE 4 — <LAST BEAT>
 
 VISUAL: ...
-HUD: scorebug · SFX kick, net
-
-NARATOR (V.O.)
-...
-
-## SCENE 6 — STADIUM, GOL
-
-VISUAL: ...
-HUD: scorebug · SFX kick, net, crowd
-
-NARATOR (V.O.)
-...
-
-## SCENE 7 — STADIUM, WISEL AKHIR
-
-VISUAL: ...
-HUD: scorebug until the whistle
-SFX/BGM: whistle, triumph bed
-
-NARATOR (V.O.)
-...
-
-## SCENE 8 — BILIK PERSALINAN, MALAM
-
-VISUAL: owner alone or with the coach; debt ticker; front-facing coverage
-HUD: debt ticker
-SFX/BGM: locker-room bed
+HUD: debt/standings as needed
+SFX/BGM: hand-off bed
 
 NARATOR (V.O.)
 ...
@@ -296,10 +265,12 @@ NARATOR (V.O.)
 ## Machine-readable checklist (audio-script.json)
 
 - [ ] \`cast\`: narrator voice_1, owner voice_4, coach voice_2; labels PEMILIK/JURULATIH.
+      A guest gets \`id\` on the cast entry and at most \`format.maxGuestLines\` lines.
 - [ ] \`hook\`: 3–5 words, frames 45.
 - [ ] \`lines\`: ids \`e${episode}_01\` … in scene order; speaker + text (+ ttsText for numbers).
-- [ ] \`scenes\`: heading, set, shotList (≥2 for multi-line scenes), cast, push.
-- [ ] \`hud.debt\` on office/dressing scenes; \`hud.scorebug\` on match scenes;
+- [ ] \`scenes\`: heading, set, shotList (≥2 for multi-line scenes), cast, push;
+      \`whistle: true\` on the full-time scene, \`bed: "night"\` when the same set changes mood.
+- [ ] \`hud.debt\` on the debt scenes; \`hud.scorebug\` on match scenes;
       \`hud.standings\` on the scene with the table card.
 - [ ] \`goal\`: scorer, atLocalFrame, ballFrom, ballTo, goalSecondCamera on each goal scene.
 - [ ] \`scoreEvents\`: 0–0 first, then one event per goal after its line.

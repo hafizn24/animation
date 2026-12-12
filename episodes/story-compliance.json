@@ -6,7 +6,9 @@
     "fps": 30,
     "runtimeSeconds": [60, 75],
     "narrationShare": [0.7, 0.9],
-    "speakers": ["narrator", "owner", "coach"],
+    "speakers": ["narrator", "owner", "coach", "azam"],
+    "coreSpeakers": ["narrator", "owner", "coach"],
+    "maxGuestLines": 1,
     "subtitleLanguage": "ms",
     "hookMaxSeconds": 2,
     "firstCutMaxSeconds": 2,
@@ -106,11 +108,11 @@
       "debtRm": 326500,
       "audioScript": "episodes/episode-15/audio-script.json",
       "story": [
-        "Rizal's Episode 7 foreign-striker rumour about Metro Selatan returns to the office as a newspaper clipping.",
-        "The owner admits in the dressing room that he let the rumour run to make the club look bigger, and tells the squad to answer on the pitch.",
-        "Azam answers most simply - play the match, empty stories do not win it - paraphrased by the narrator; the squad listens.",
-        "Buluh beat Metro Selatan 3-1 on Matchday 8: Rizal opens the scoring, Metro equalise, then Azam and the number 11 seal the win.",
-        "Buluh top the table alone after Matchday 8 on 17 points, one point clear of Sri Anggerik; the win does not reduce the RM326,500 debt and the captaincy stays vacant on the dressing-room bench."
+        "Rizal's Episode 7 foreign-striker rumour about Metro Selatan returns as a newspaper clipping; the owner walks past the waiting press without stopping.",
+        "In the dressing room the owner admits he let the rumour run to make the club look bigger, and tells the squad to answer on the pitch.",
+        "Azam answers in his own voice - play the match, empty stories do not win it - and the squad goes quiet.",
+        "Buluh beat Metro Selatan 3-1 on Matchday 8: Rizal opens, Metro equalise, Azam restores the lead and the number 11 seals it.",
+        "After the whistle the owner faces the press and says there is no foreign striker; Buluh top the table on 17 points, one clear of Sri Anggerik, the debt stays RM326,500 and the captaincy stays vacant."
       ],
       "continuityOpen": [
         "Debt remains RM326,500 after Matchday 8.",
@@ -118,7 +120,8 @@
         "Captaincy is vacant; the coach holds the armband until the right moment.",
         "The owner has pledged not to sell any player until the season ends.",
         "Stadium protection ends when the season ends.",
-        "Buluh are top on 17 points, one clear of Sri Anggerik; Kota Tua are next and are unbeaten at home."
+        "Buluh are top on 17 points, one clear of Sri Anggerik; Kota Tua are next and are unbeaten at home.",
+        "The foreign-striker rumour is publicly closed: the owner told the press there is no foreign striker."
       ]
     }
   ]

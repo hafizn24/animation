@@ -18,7 +18,7 @@ const INSERTS = [{
   key: 'rumour-clipping',
   from: CLIP_FROM,
   durationInFrames: CLIP_FRAMES,
-  node: <RumourClippingCard clauseAt={lineFrom('e15_02') - CLIP_FROM} outAt={CLIP_FRAMES} />,
+  node: <RumourClippingCard clauseAt={Math.round(CLIP_FRAMES * 0.45)} outAt={CLIP_FRAMES} />,
 }];
 
 export const Episode15Composition = () => (

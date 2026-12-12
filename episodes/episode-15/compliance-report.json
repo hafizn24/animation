@@ -2,7 +2,7 @@
   "episode": 15,
   "title": "Balas Dendam",
   "phase": "matchday",
-  "checkedAt": "2026-12-12T04:42:23.016Z",
+  "checkedAt": "2026-12-12T10:41:17.207Z",
   "ok": true,
   "checks": [
     {
@@ -23,17 +23,17 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "71.10s"
+      "detail": "67.03s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "77.1% narration / 22.9% dialogue"
+      "detail": "70.5% narration / 29.5% dialogue"
     },
     {
       "name": "speakers allowed",
       "ok": true,
-      "detail": "narrator, owner, coach"
+      "detail": "narrator, owner, coach, azam"
     },
     {
       "name": "narrator present",
@@ -41,9 +41,9 @@
       "detail": ""
     },
     {
-      "name": "dialogue speakers allowed",
+      "name": "guest dialogue capped",
       "ok": true,
-      "detail": "owner, coach"
+      "detail": "1/1: e15_07b"
     },
     {
       "name": "subtitle language",
@@ -58,12 +58,12 @@
     {
       "name": "scenes present",
       "ok": true,
-      "detail": "8"
+      "detail": "9"
     },
     {
       "name": "lines present",
       "ok": true,
-      "detail": "14"
+      "detail": "17"
     },
     {
       "name": "hook <= 2s",
@@ -78,17 +78,17 @@
     {
       "name": "opening cut <= 2s",
       "ok": true,
-      "detail": "1.3s"
+      "detail": "1.2s"
     },
     {
       "name": "cut per line <= 7s",
       "ok": true,
-      "detail": "e15_05 5.83s"
+      "detail": "e15_09 5.60s"
     },
     {
       "name": "known sets",
       "ok": true,
-      "detail": "office, dressing, stadium, stadium, stadium, stadium, stadium, dressing"
+      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, stadium"
     },
     {
       "name": "scene frames ordered",
@@ -238,7 +238,7 @@
     {
       "name": "S5 ball inside posts",
       "ok": true,
-      "detail": "z=-0.8"
+      "detail": "z=-0.4"
     },
     {
       "name": "S5 scorer index",
@@ -308,7 +308,7 @@
     {
       "name": "S6 goal beat in line",
       "ok": true,
-      "detail": "+36f"
+      "detail": "+30f"
     },
     {
       "name": "goal scenes = result goals",
@@ -438,7 +438,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2061/2133"
+      "detail": "@1939/2011"
     },
     {
       "name": "story record present",
@@ -448,7 +448,7 @@
     {
       "name": "continuity handoff present",
       "ok": true,
-      "detail": "6 open threads"
+      "detail": "7 open threads"
     }
   ]
 }

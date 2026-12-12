@@ -14,6 +14,8 @@ export const TAIL = 10;
  *  keeps looped clips phase-continuous across cuts. */
 const buildSegments = (script, ALL_LINES) => {
   const cameraFor = (scene, line) => scene.lineCameras?.[line.id] ?? scene.camera ?? null;
+  // A cast entry can carry a voice id (`azam`) distinct from its rig kind (`player`).
+  const actorId = (a) => a.id ?? a.kind;
   const segments = [];
 
   for (const scene of script.scenes ?? []) {
@@ -22,7 +24,7 @@ const buildSegments = (script, ALL_LINES) => {
       const cast = (scene.cast ?? []).map((a) => {
         let clip = a.clip;
         if (line.speaker && line.speaker !== 'narrator') {
-          if (a.kind === line.speaker) clip = 'talk';
+          if (actorId(a) === line.speaker) clip = 'talk';
           else if (a.kind === 'owner' || a.kind === 'coach') clip = 'listen';
         }
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
@@ -128,6 +130,9 @@ export const buildEpisodeTimings = (script) => {
   const winningGoal = Boolean(lastGoalIsBuluhs) && Boolean(finalScore)
     && finalScore.home > finalScore.away;
   const lastStadium = SCENES.filter((s) => s.set === 'stadium').at(-1);
+  // The whistle belongs to the full-time scene, not the last stadium scene: an
+  // episode can keep playing post-match beats on the same set.
+  const whistleScene = SCENES.find((s) => s.whistle) ?? lastStadium;
 
   const SFX_CUES = [
     { frame: 0, file: 'paper', volume: 0.6 },
@@ -136,7 +141,7 @@ export const buildEpisodeTimings = (script) => {
       { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },
     ]),
     ...(winningGoal ? [{ frame: lastGoalNet, file: 'crowd-big', volume: 0.7 }] : []),
-    ...(lastStadium ? [{ frame: lastStadium.toFrame - 15, file: 'whistle', volume: 0.7 }] : []),
+    ...(whistleScene ? [{ frame: whistleScene.toFrame - 15, file: 'whistle', volume: 0.7 }] : []),
   ];
 
   const CUT_FLASHES = [
@@ -146,25 +151,31 @@ export const buildEpisodeTimings = (script) => {
     })),
   ];
 
+  // A scene can override its bed (`bed: 'night'`) when it stays on the same set
+  // but changes mood — the terrace debt coda must not ride the match crowd.
   const runs = SCENES.reduce((acc, scene) => {
+    const bed = scene.bed ?? scene.set;
     const last = acc.at(-1);
-    if (last && last.set === scene.set && last.to === scene.fromFrame) last.to = scene.toFrame;
-    else acc.push({ set: scene.set, from: scene.fromFrame, to: scene.toFrame });
+    if (last && last.bed === bed && last.to === scene.fromFrame) last.to = scene.toFrame;
+    else acc.push({ bed, from: scene.fromFrame, to: scene.toFrame });
     return acc;
   }, []);
-  const BED_FILE = { office: 'office', dressing: 'locker-room', stadium: 'match' };
+  const BED_FILE = { office: 'office', dressing: 'locker-room', stadium: 'match', night: 'tense' };
   const BEDS = Object.fromEntries(runs.map((run, i) => [
-    `${run.set}${i}`,
+    `${run.bed}${i}`,
     { from: run.from, to: i === runs.length - 1 ? EPISODE_FRAMES : run.to,
-      file: BED_FILE[run.set] ?? 'office', volume: run.set === 'stadium' ? 0.42 : 0.3 },
+      file: BED_FILE[run.bed] ?? 'office',
+      volume: run.bed === 'stadium' ? 0.42 : run.bed === 'night' ? 0.26 : 0.3 },
   ]));
-  const lastStadiumRun = [...runs].reverse().find((run) => run.set === 'stadium');
+  const lastStadiumRun = [...runs].reverse().find((run) => run.bed === 'stadium');
   if (lastGoal && lastStadiumRun) {
     BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.4 };
   }
   // Swell under the last beat and the end card — the dressing-room bed alone reads as silence.
+  // An explicit closing bed (`bed: 'night'`) already carries the ending: do not
+  // lay the triumph swell over a quiet debt/hand-off beat.
   const lastLine = ALL_LINES.at(-1);
-  if (lastLine) {
+  if (lastLine && !SCENES.at(-1)?.bed) {
     BEDS.outro = { from: lastLine.toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.3 };
   }
 

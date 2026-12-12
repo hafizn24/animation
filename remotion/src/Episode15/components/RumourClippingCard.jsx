@@ -4,8 +4,8 @@ import { interpolate, useCurrentFrame } from 'remotion';
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 
 /** The Episode 7 foreign-striker rumour as a newspaper clipping over the
- *  office scene — same shell as Ep13's LetterCard / Ep14's HalfwayTableCard.
- *  The stamp lands when the narration says Rizal spread the story. It stays
+ *  tunnel scene — same shell as Ep13's LetterCard / Ep14's HalfwayTableCard.
+ *  The stamp lands while the narration mentions the waiting press. It stays
  *  framed as rumour: nothing on the card confirms any signing. */
 export const RumourClippingCard = ({ clauseAt = 0, outAt = 240 }) => {
   const frame = useCurrentFrame();
@@ -27,7 +27,7 @@ export const RumourClippingCard = ({ clauseAt = 0, outAt = 240 }) => {
         Striker asing sertai Metro Selatan?
       </div>
       <div style={{ marginTop: 10, fontSize: 18, lineHeight: 1.35, color: '#554637' }}>
-        Bisik-bisik penyokong Divisyen 5 — tiada pengesahan daripada kelab.
+        Bisik-bisik dari dalam kelab — tiada pengesahan.
       </div>
       <div style={{
         opacity: clause, transform: `translateY(${clauseRise}px)`, display: 'inline-block',

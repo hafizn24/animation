@@ -76,9 +76,13 @@ check('narration/dialogue split', share >= fmt.narrationShare[0] && share <= fmt
 const speakers = [...new Set(script.lines.map((l) => l.speaker ?? 'narrator'))];
 check('speakers allowed', speakers.every((s) => fmt.speakers.includes(s)), speakers.join(', '));
 check('narrator present', speakers.includes('narrator'));
-check('dialogue speakers allowed', script.lines.every((l) =>
-  !l.speaker || l.speaker === 'narrator' || ['owner', 'coach'].includes(l.speaker)),
-  speakers.filter((s) => s !== 'narrator').join(', '));
+// Core voices carry the series; guests are capped so a new body needs a real reason.
+const coreSpeakers = fmt.coreSpeakers ?? ['narrator', 'owner', 'coach'];
+const guestLines = script.lines
+  .filter((l) => !coreSpeakers.includes(l.speaker ?? 'narrator'));
+check('guest dialogue capped', guestLines.length <= (fmt.maxGuestLines ?? 0),
+  `${guestLines.length}/${fmt.maxGuestLines ?? 0}${guestLines.length
+    ? `: ${guestLines.map((l) => l.id).join(', ')}` : ''}`);
 check('subtitle language', script.subtitles === fmt.subtitleLanguage, `${script.subtitles}`);
 
 check('title present', typeof record.title === 'string' && record.title.trim().length > 0,

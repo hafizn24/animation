@@ -165,6 +165,7 @@ Step 1 has no documented source. Do not invent one.
 ### Ep15–22 assets: reuse, do not build new rigs or sets
 
 - Reuse all 3 rigs and all 3 sets. Opponents use `BuluhPlayerApp` with per-club kits.
+- Rule of thumb: build a rig or set only when it serves 3+ episodes. The reporter (2 uses: Ep15, Ep19), the team bus (2: Ep16–17), lawyer/sponsor bodies (1 each: Ep20) and a `sit` clip (1: bus only) are deferred on that rule. Azam's voice is the exception — he is in the arc through Ep21.
 - Lawyer (Ep20) and sponsor (Ep20): voice only, or paper only. No body on screen. No new rig.
 - Crowd and the Karim chant (Ep18): sound only.
 - Props to add inside existing sets: captain's armband on Azam's sleeve (Ep22, reuse the bench armband shape), trophy at pitch side (Ep19, reuse the office trophy shape), rectangular `DIVISYEN 4` sign over the tunnel mouth (Ep22).
@@ -173,17 +174,24 @@ Step 1 has no documented source. Do not invent one.
 
 ## 8. Cinematic direction
 
-### Format lock
+### Series style (locked)
 
-- About 80% narration, about 20% dialogue, counted by seconds.
+- About 80% narration, about 20% dialogue, counted by seconds. The checker band is 70–90% narration.
 - Malay third-person voice-over about the owner. Narrator `voice_1`.
-- Dialogue only from Owner (`voice_4`) and Coach (`voice_2`), at deep-story beats.
+- Core dialogue from Owner (`voice_4`) and Coach (`voice_2`), at deep-story beats. Guest voices are capped by `format.maxGuestLines` (Ep15: one Azam line).
 - Length 60–75 seconds.
 - Held tableaux: one TV angle per line, about 5 seconds. Cut on line boundaries. Slow push.
-- Only goal beats animate: kick, ball flight, net, celebrate. Cut to a second angle just after the net.
+- Only goal beats animate: kick, ball flight, net, celebrate. Cut to a second angle just after the net; a reaction cut to the owner is allowed when the beat is the point.
 - Subtitles in Malay only. Narration: gold italic. Dialogue: white with speaker label.
 - Hook: 3–5 words, frames 0–45, one line. Model: Ep14 `BARU SEPARUH MUSIM`.
-- 8-scene shape: office problem, dressing-room decision, match beats (one scene per goal, conceded goals included), aftermath, dressing-room cliffhanger. Ep14 used 7 scenes. That is the allowed exception pattern, not the default.
+- No CTA. Clean `Buluh FC / EPISOD N` end card.
+
+### Episode shape (per episode)
+
+- Choose the set order and scene list from the story, not from the previous episode. Ep13: office → dressing → match → dressing. Ep14: dressing → conceded goal (intro merged) → match → dressing. Ep15: tunnel → dressing → four goal/full-time stadium scenes → terrace press → terrace night.
+- Keep one scene per goal beat, conceded goals included. Add non-goal stadium scenes only when they carry a story beat: a reaction, the press, the debt.
+- The office is not mandatory. If the problem can start in the tunnel or the dressing room, start there.
+- Do not add a new set or rig for one episode. Reuse the three sets and three rigs; build new assets only at 3+ episodes of reuse.
 
 ### Overlay system
 

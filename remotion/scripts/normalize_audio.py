@@ -1,4 +1,4 @@
-"""Normalise a rendered episode's loudness in place (EBU R128, -14 LUFS / -1.5 dBTP).
+"""Normalise a rendered episode's loudness in place (EBU R128, -14 LUFS, <= -1.5 dBTP).
 
 Usage: python scripts/normalize_audio.py out/episode-14.mp4
 
@@ -6,6 +6,9 @@ Video is copied; only the AAC track is re-encoded. The bundled imageio-ffmpeg is
 used because ffmpeg is not on PATH on the render box. One-pass loudnorm is
 dynamic, which also limits the peaks this mix needs: the voice stems already
 peak near full scale, so a static gain to -14 LUFS would clip.
+
+The limiter sits at -2.0 dBTP because the AAC encode adds ~0.3 dB of true-peak
+overshoot; aimed at -1.5 the delivered file lands at ~-1.2.
 """
 
 import os
@@ -16,7 +19,7 @@ from pathlib import Path
 import imageio_ffmpeg
 
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
-LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=11"
+LOUDNORM = "loudnorm=I=-14:TP=-2.0:LRA=11"
 
 
 def main():

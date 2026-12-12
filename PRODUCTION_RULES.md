@@ -2,7 +2,10 @@
 
 These rules are mandatory for every episode. They exist so the series keeps the same storytelling structure, pacing, subtitle design and cinematic quality as Episode 1. `PRODUCTION_RULES.md` is the single source of truth; the agent runbook (`AGENTS.md`) and the story docs (`files/`) link back to it.
 
-> **Format update (Episodes 13–22, Ep13 v4):** owner-perspective format supersedes §2/§4 for new episodes — ~80% Malay narration V.O. (third person about the young owner) / ~20% spoken dialogue by runtime seconds, dialogue only from Owner + Coach at deep-story beats, voices narrator `voice_1` / owner `voice_4` / coach `voice_2`. Malay-only subtitles (narration gold-italic, dialogue white + speaker label). Held tableaux with TV-style angle cuts at line boundaries (~5s per angle, cycling set `shots[]`, same blocking; goals may animate briefly with a mid-goal second angle; opponents appear static idle/dejected in distinct club kits), 60–75s runtime. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply in their updated form. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`. Machine-readable format + canon live in `episodes/story-compliance.json`; `remotion/scripts/check-episode.mjs` is the gate. The new-episode runbook is in `AGENTS.md`.
+> **Format update (Episodes 13–22, Ep13 v4):** the series style is locked; the episode shape is not.
+> **Locked:** owner-perspective Malay narration V.O. (third person about the young owner), ~80% narration / ~20% dialogue by runtime seconds (checker band 70–90%), Malay-only subtitles (narration gold-italic, dialogue white + speaker label), held tableaux with TV-style angle cuts at line boundaries (~5s), only goal beats animate (kick → ball → net → celebrate, second angle just after the net), opponents static idle/dejected in distinct club kits, 60–75s runtime, no CTA, clean `Buluh FC / EPISOD N` end card.
+> **Per episode:** the scene order and set mix. Ep13 used office → dressing → match → dressing; Ep14 merged the intro into the conceded-goal scene; Ep15 opens in the tunnel, keeps the press off-screen and ends on the terrace. Do not copy the previous episode's scene list.
+> **Voices:** narrator `voice_1`, owner `voice_4`, coach `voice_2`. Guest voices are capped by `format.maxGuestLines` (currently one line, Azam `voice_3`) so a new speaker stays a deliberate exception. §§0–1, 3 (casual Malay), 5 (no CTAs), 6–8 still apply in their updated form. Manuscript per episode lives at `episodes/episode-X/manuscript.md`; Remotion project at `remotion/`. Machine-readable format + canon live in `episodes/story-compliance.json`; `remotion/scripts/check-episode.mjs` is the gate. The new-episode runbook is in `AGENTS.md`.
 
 ---
 
@@ -46,7 +49,10 @@ All dialogue and narration MUST be natural, casual spoken Malaysian Malay (Bahas
 
 - DO use: `tak berbaloi`, `boleh la`, `macam mana`, `ambik la`, `je`, `dah`, `kat`, `akak`, `bro`, `memang`, `sikit`, `tengok`.
 - DO NOT use stiff/formal register: `ia`, `beliau`, `apakah`, `walaubagaimanapun`, `mengambil`, `menuju`, `sesungguhnya`, `tertanya-tanya`.
-- Keep sentences short and punchy. One idea per line.
+- Drop written connectors — `namun`, `oleh itu`, `manakala`, `seterusnya`, `justeru`. Say the next beat instead.
+- Football code-switching is natural: `match`, `gol`, `skor`, `wisel`, `padang`, `skuad`. Keep it.
+- Register follows the speaker: the owner is blunt, the coach answers in short proverbs, the narrator is warm, players are the plainest. A player does not talk like the narrator.
+- Keep sentences short and punchy. One idea per line; if it needs a comma to breathe, it is probably two lines.
 
 ---
 
@@ -107,7 +113,7 @@ Before an episode is called finished:
 
 - [ ] `episodes/episode-X/manuscript.md` and `audio-script.json` exist and match the composition.
 - [ ] The episode checker passes: `npm run episode -- check N`.
-- [ ] No narrator-only stretches beyond the approved 80/20 format; dialogue is Owner/Coach only.
+- [ ] No narrator-only stretches beyond the approved 80/20 format; guest dialogue stays under `format.maxGuestLines`.
 - [ ] All copy is casual Malay; no formal register, no CTA.
 - [ ] Malay narration/dialogue subtitles render with distinct styles.
 - [ ] Final line hard-cuts to the black `Buluh FC / EPISOD X` title card.

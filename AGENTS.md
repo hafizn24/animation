@@ -51,12 +51,18 @@ no build) and `remotion/` (Remotion episodes 13–22, 1080×1920@30). Both impor
   `MOVE.CLIPS`.
 
 ## Remotion episodes 13–22 (`remotion/`, `episodes/episode-X/`)
-Format (Ep13 v4): ~80% narration / ~20% dialogue by runtime seconds — Malay third-person
-V.O. about the owner; dialogue only Owner (`voice_4`) + Coach (`voice_2`) at deep-story
-beats; narrator `voice_1`. Held tableaux, one TV angle per line (~5s, cycling `shots[]`,
-same blocking); only goal beats animate (kick → ball → net → celebrate, cutting to a
-second angle just after the net). Malay-only dual-style subs (narration gold-italic,
-dialogue white + speaker label). 60–75s.
+Series style (Ep13 v4): ~80% narration / ~20% dialogue by runtime seconds — Malay
+third-person V.O. about the owner; core dialogue Owner (`voice_4`) + Coach (`voice_2`)
+at deep-story beats; narrator `voice_1`; guest voices capped by `format.maxGuestLines`
+(one line, currently Azam `voice_3`). Held tableaux, one TV angle per line (~5s, cycling
+`shots[]`, same blocking); only goal beats animate (kick → ball → net → celebrate,
+cutting to a second angle just after the net). Malay-only dual-style subs (narration
+gold-italic, dialogue white + speaker label). 60–75s.
+
+Episode shape is per-episode, not a template: choose the set order and scene list from
+the story (Ep15 opens in the tunnel and ends on the terrace; no office). Keep one scene
+per goal, conceded included; add a non-goal stadium scene only when it carries a beat
+(a reaction, the press, the debt).
 
 **When asked to create an episode, do not ask for story/canon/art rules.** Read
 `files/CONTINUATION.md` §Episode N, the previous record's `continuityOpen` in
@@ -99,7 +105,8 @@ dialogue white + speaker label). 60–75s.
    final line, end card. `shots[]` were framed for landscape — fix vertical framing in the
    episode's camera specs, never in `scenes/`.
 8. Render: `npm run episode -- render N`; output `remotion/out/` is gitignored. The CLI
-   always chains checker → render → `normalize_audio.py` (loudnorm −14 LUFS, TP −1.5).
+   always chains checker → render → `normalize_audio.py` (loudnorm −14 LUFS, TP −2.0 to
+   absorb AAC true-peak overshoot; deliverable still ≤ −1.5).
    Preview: `npm --prefix remotion run studio`.
 
 Ledger record shape: `episode, title, matchday, opponent, result{home,away},
@@ -108,12 +115,14 @@ Post-season: matchday/opponent/result/tableAfter `null`, `leagueMatchesLeft: 0`;
 checker skips match/table/goal checks but still enforces canon/format/art.
 
 ### Series style lock (Ep13 v4 is the default)
-- **8-scene shape**: office problem → dressing-room decision → stadium match beats (one
-  scene per goal, including conceded goals) → post-match aftermath → dressing-room
-  cliffhanger. Adapt only when the story needs it (Ep14 v2 precedent: 7 scenes, intro
-  merged into the conceded-goal scene, coach joins the final two-shot).
+- **Series style is locked; scene shape is per-episode.** Keep the palette, faceless
+  blocks, narration POV, held tableaux, line cuts, Malay dual subs, goal grammar, no CTA
+  and end card. Choose the set order and scene list from the story (Ep13: office first;
+  Ep14: intro merged into the conceded goal; Ep15: tunnel first, press and debt on the
+  terrace, no office). One scene per goal, conceded included.
 - **Never fork rigs or sets for an episode.** New sets need explicit approval and the
-  `group/mount/dispose` contract.
+  `group/mount/dispose` contract. Build a new rig/set only at 3+ episodes of reuse; a
+  guest voice is cheaper than a guest body (`format.maxGuestLines`).
 - **Held tableaux**: one TV angle per line, cuts on line boundaries, slow push; opponents
   are static idle/dejected in distinct `clubKits`.
 - **Overlay system**: hook (3–5 words, frames 0–45), episode-specific insert
