@@ -1,0 +1,91 @@
+import React from 'react';
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { TableauScene } from './TableauScene.jsx';
+import { Subtitles } from './Subtitles.jsx';
+import { HookTitle } from './HookTitle.jsx';
+import { EndCard } from './EndCard.jsx';
+import { SafeArea } from './SafeArea.jsx';
+import { Scorebug } from './Scorebug.jsx';
+import { StandingsCard } from './StandingsCard.jsx';
+import { DebtTicker } from './DebtTicker.jsx';
+import { CutFlash } from './CutFlash.jsx';
+import { Bed, MASTER_GAIN, VoiceLine } from './audioKit.jsx';
+
+/** One composition engine for every episode.
+ *
+ *  `timings` is either a legacy Ep13/14 timings module or the object returned by
+ *  `buildEpisodeTimings` for Ep15+. `inserts` is a stable list of
+ *  `{ key, from, durationInFrames, node }` episode-specific paper/table cards. */
+export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
+  const frame = useCurrentFrame();
+  const {
+    ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES, ENDCARD_FROM, HOOK_FRAMES,
+    HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES, STANDINGS_DUR, STANDINGS_FROM,
+    SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,
+  } = timings;
+  // Legacy Ep13 timings export STANDINGS_MD6 and no showScorebugAt; Ep14 and the
+  // shared builder export STANDINGS_MD/showScorebugAt. Both paths stay identical
+  // to their previous compositions.
+  const standingsRows = timings.STANDINGS_MD ?? timings.STANDINGS_MD6 ?? [];
+  const score = scorebugAt(frame);
+  const showScorebug = score
+    && (!timings.showScorebugAt || timings.showScorebugAt(frame))
+    && (STANDINGS_FROM < 0 || frame < STANDINGS_FROM);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      {SEGMENTS.map((seg) => (
+        <Sequence key={seg.key} from={seg.fromFrame} durationInFrames={seg.toFrame - seg.fromFrame}>
+          <TableauScene spec={seg} durationFrames={seg.toFrame - seg.fromFrame} />
+        </Sequence>
+      ))}
+
+      <Sequence from={0} durationInFrames={HOOK_FRAMES}>
+        <HookTitle text={HOOK_TEXT} />
+      </Sequence>
+
+      {inserts.map((insert) => (
+        <Sequence key={insert.key} from={insert.from} durationInFrames={insert.durationInFrames}>
+          {insert.node}
+        </Sequence>
+      ))}
+
+      {showScorebug && (
+        <Scorebug homeName="BULUH FC" awayName={OPPONENT.toUpperCase()}
+          home={score.home} away={score.away} matchday={MATCHDAY} />
+      )}
+      {debtVisibleAt(frame) && <DebtTicker amountRm={DEBT_RM} />}
+
+      {STANDINGS_FROM >= 0 && standingsRows.length > 0 && (
+        <Sequence from={STANDINGS_FROM} durationInFrames={STANDINGS_DUR}>
+          <StandingsCard rows={standingsRows} matchday={MATCHDAY} />
+        </Sequence>
+      )}
+
+      <SafeArea />
+      <Subtitles lines={SUBTITLE_LINES} />
+      <CutFlash flashes={CUT_FLASHES} />
+
+      <Sequence from={ENDCARD_FROM} durationInFrames={ENDCARD_FRAMES}>
+        <EndCard episode={episode} durationInFrames={ENDCARD_FRAMES} />
+      </Sequence>
+
+      {SFX_CUES.map((cue, i) => (
+        <Sequence key={`${cue.frame}-${cue.file}-${i}`} from={cue.frame} durationInFrames={45}>
+          <Audio src={staticFile(`audio/sfx/${cue.file}.wav`)} volume={cue.volume * MASTER_GAIN} />
+        </Sequence>
+      ))}
+
+      {ALL_LINES.map((line) => (
+        <Sequence key={line.id} from={line.fromFrame} durationInFrames={line.audioFrames + TAIL}>
+          <VoiceLine src={staticFile(`audio/tts/${line.id}.mp3`)} endFrame={line.audioFrames + TAIL} />
+        </Sequence>
+      ))}
+
+      {Object.values(BEDS).map((bed) => (
+        <Bed key={bed.file + bed.from} src={staticFile(`audio/bgm/${bed.file}.wav`)}
+          from={bed.from} to={bed.to} baseVolume={bed.volume} lines={ALL_LINES} />
+      ))}
+    </AbsoluteFill>
+  );
+};
