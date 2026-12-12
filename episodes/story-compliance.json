@@ -94,6 +94,32 @@
         "Stadium protection ends when the season ends.",
         "Metro Selatan are next; Rizal's Episode 7 foreign-striker rumour about them is still unresolved."
       ]
+    },
+    {
+      "episode": 15,
+      "title": "Balas Dendam",
+      "matchday": 8,
+      "opponent": "Metro Selatan FC",
+      "result": { "home": 3, "away": 1 },
+      "tableAfter": { "pos": 1, "p": 8, "pts": 17 },
+      "leagueMatchesLeft": 3,
+      "debtRm": 326500,
+      "audioScript": "episodes/episode-15/audio-script.json",
+      "story": [
+        "Rizal's Episode 7 foreign-striker rumour about Metro Selatan returns to the office as a newspaper clipping.",
+        "The owner admits in the dressing room that he let the rumour run to make the club look bigger, and tells the squad to answer on the pitch.",
+        "Azam answers most simply - play the match, empty stories do not win it - paraphrased by the narrator; the squad listens.",
+        "Buluh beat Metro Selatan 3-1 on Matchday 8: Rizal opens the scoring, Metro equalise, then Azam and the number 11 seal the win.",
+        "Buluh top the table alone after Matchday 8 on 17 points, one point clear of Sri Anggerik; the win does not reduce the RM326,500 debt and the captaincy stays vacant on the dressing-room bench."
+      ],
+      "continuityOpen": [
+        "Debt remains RM326,500 after Matchday 8.",
+        "Three league matches remain: Matchdays 9-11.",
+        "Captaincy is vacant; the coach holds the armband until the right moment.",
+        "The owner has pledged not to sell any player until the season ends.",
+        "Stadium protection ends when the season ends.",
+        "Buluh are top on 17 points, one clear of Sri Anggerik; Kota Tua are next and are unbeaten at home."
+      ]
     }
   ]
 }
