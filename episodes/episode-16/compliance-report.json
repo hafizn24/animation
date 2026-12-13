@@ -2,7 +2,7 @@
   "episode": 16,
   "title": "Bila Kaki Mula Berat",
   "phase": "matchday",
-  "checkedAt": "2026-12-12T13:50:49.147Z",
+  "checkedAt": "2026-12-13T00:21:10.708Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "70.83s"
+      "detail": "72.50s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "76.9% narration / 23.1% dialogue"
+      "detail": "77.4% narration / 22.6% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -83,7 +83,7 @@
     {
       "name": "cut per line <= 7s",
       "ok": true,
-      "detail": "e16_18 4.60s"
+      "detail": "e16_17 4.57s"
     },
     {
       "name": "known sets",
@@ -483,7 +483,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2053/2125"
+      "detail": "@2103/2175"
     },
     {
       "name": "story record present",

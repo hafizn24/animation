@@ -5,6 +5,7 @@
   "opponent": "Kota Tua FC",
   "result": "3-2",
   "status": "authored-v1",
+  "scoreAt": "kick",
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -53,110 +54,110 @@
       "id": "e16_01",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Petang tu kaki semua orang rasa berat. Kota Tua belum kalah kat rumah musim ni."
+      "text": "Buluh pergi ke Kota Tua malam ni. Tuan rumah belum kalah di laman sendiri."
     },
     {
       "id": "e16_02",
       "scene": 1,
       "speaker": "owner",
-      "text": "Aku tak cakap besar hari ni."
+      "text": "Aku tak nak janji apa-apa malam ni."
     },
     {
       "id": "e16_03",
       "scene": 1,
       "speaker": "coach",
-      "text": "Kaki berat tak lawan semangat kosong."
+      "text": "Kaki berat pun boleh menang, asal sabar."
     },
     {
       "id": "e16_04",
       "scene": 2,
       "speaker": "owner",
-      "text": "Bangku nipis. Yang masuk main macam utama."
+      "text": "Bangku kita sikit. Yang masuk kena jadi utama."
     },
     {
       "id": "e16_05",
       "scene": 2,
       "speaker": "coach",
-      "text": "Fikir bola pertama. Langkah pertama."
+      "text": "Bola pertama yang tentukan malam ni."
     },
     {
       "id": "e16_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Azam jawab pendek, macam biasa."
+      "text": "Azam angkat tangan. Dia tak pernah cakap banyak sebelum wisel."
     },
     {
       "id": "e16_07",
       "scene": 2,
       "speaker": "azam",
-      "text": "Main pendek je. Tiga mata tetap tiga mata."
+      "text": "Kita main pendek. Menang satu kosong pun cukup."
     },
     {
       "id": "e16_08",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Skuad diam. Semua faham — hari ni hari susah, bukan hari cantik."
+      "text": "Bilik persalinan sunyi. Semua orang tahu malam ni bukan malam untuk main cantik."
     },
     {
       "id": "e16_09",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Kota Tua buka skor dulu. Stadium senyap, kaki Buluh nampak berat."
+      "text": "Kota Tua buka skor dulu. Pemain Buluh tunduk, penyokong rumah bising."
     },
     {
       "id": "e16_10",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Rizal samakan kedudukan. Satu sama — rembatan pendek, cuma kemahuan."
+      "text": "Rizal samakan kedudukan. Satu-satu, lepas rembatan rendah dari dalam kotak."
     },
     {
       "id": "e16_11",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Nombor sebelas buat gol kedua. Dua satu — bangku nipis tiba-tiba rasa penuh."
+      "text": "Nombor sebelas masuk dari bangku dan jaringkan gol kedua. Dua-satu, Buluh di depan."
     },
     {
       "id": "e16_12",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Kota Tua samakan lagi. Dua sama — penat nampak kat setiap langkah orang kita."
+      "text": "Kota Tua samakan lagi. Dua-dua. Pemain Buluh dah nampak penat."
     },
     {
       "id": "e16_13",
       "scene": 7,
       "speaker": "narrator",
-      "text": "Nombor sebelas tutup perlawanan juga. Tiga dua — tak cantik, tapi tiga mata penuh."
+      "text": "Nombor sebelas jaringkan gol ketiga. Tiga-dua. Menang tak cantik pun dikira menang."
     },
     {
       "id": "e16_14",
       "scene": 8,
       "speaker": "narrator",
-      "text": "Tiga mata masuk di tempat lawan. Buluh kekal pertama, dua puluh mata."
+      "text": "Tiga mata dibawa balik. Buluh kekal di atas dengan dua puluh mata."
     },
     {
       "id": "e16_15",
       "scene": 9,
       "speaker": "narrator",
-      "text": "Lepas wisel dia berdiri lama kat pagar teres. Kemenangan tak buat dia lupa apa-apa."
+      "text": "Lepas wisel, pemilik berdiri lama di pagar teres. Dia tak terus balik."
     },
     {
       "id": "e16_16",
       "scene": 9,
       "speaker": "owner",
-      "text": "Kita menang sebab mereka sanggup."
+      "text": "Kita menang sebab pemain sanggup penat."
     },
     {
       "id": "e16_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Lepas match, Apex Corp masuk. Hutang turun ke RM290,000.",
-      "ttsText": "Lepas match, Apex Corp masuk. Hutang turun ke dua ratus sembilan puluh ribu ringgit."
+      "text": "Lepas perlawanan, Apex Corp bayar. Hutang Buluh turun ke RM290,000.",
+      "ttsText": "Lepas perlawanan, Apex Corp bayar. Hutang Buluh turun ke dua ratus sembilan puluh ribu ringgit."
     },
     {
       "id": "e16_18",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Rizal pegang peha lepas wisel tadi. Puncak Bumi lepas ni — satu lagi cerita kaki berat."
+      "text": "Rizal pegang peha masa jalan keluar. Puncak Bumi seterusnya, dan dia tetap mahu main."
     }
   ],
   "scenes": [
@@ -1088,16 +1089,16 @@
         },
         "e16_18": {
           "position": [
-            -1.6,
-            2,
-            -25.3
+            0.3,
+            1.8,
+            -26.3
           ],
           "target": [
-            0.4,
-            1.3,
-            -19.4
+            1.5,
+            1.25,
+            -21.5
           ],
-          "fov": 52
+          "fov": 47
         }
       },
       "cast": [
@@ -1109,10 +1110,21 @@
           ],
           "rotationY": 0.35,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 10,
+          "position": [
+            1.5,
+            -21.6
+          ],
+          "rotationY": 2.95,
+          "clip": "dejected"
         }
       ],
       "hud": {
-        "debt": true
+        "debt": true,
+        "debtUntilLine": "e16_17"
       }
     }
   ],

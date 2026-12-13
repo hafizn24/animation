@@ -106,12 +106,16 @@ export const buildEpisodeTimings = (script) => {
 
   const SEGMENTS = buildSegments(script, ALL_LINES);
 
-  /** Score becomes official when the ball hits the net in a goal scene. */
+  /** Score becomes official when the ball hits the net in a goal scene.
+   *  Narration usually names the goal as the ball leaves the boot, so a script
+   *  can opt into `scoreAt: 'kick'` to change the bug on the kick instead. */
+  const SCORE_AT = script.scoreAt === 'kick' ? 'kick' : 'net';
   const SCORE_EVENTS = (script.scoreEvents ?? []).map((ev) => {
     const line = lineById(ev.afterLine);
     const scene = line ? sceneByN(line.scene) : null;
     const frame = scene?.goal
-      ? scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES
+      ? scene.fromFrame + scene.goal.atLocalFrame
+        + (SCORE_AT === 'kick' ? 0 : GOAL_NET_FRAMES)
       : line?.fromFrame ?? 0;
     return { ...ev, frame };
   });
@@ -132,8 +136,12 @@ export const buildEpisodeTimings = (script) => {
   const STANDINGS_FROM = standingsScene ? Math.max(standingsScene.fromFrame + 30, 60) : -1;
   const STANDINGS_DUR = standingsScene ? Math.min(165, standingsScene.toFrame - STANDINGS_FROM) : 0;
 
-  const DEBT_WINDOWS = SCENES.filter((s) => s.hud?.debt)
-    .map((s) => ({ from: s.fromFrame, to: s.toFrame }));
+  // A script can end the ticker early (`hud.debtUntilLine`) so a closing
+  // reflective beat does not carry the number to the end card.
+  const DEBT_WINDOWS = SCENES.filter((s) => s.hud?.debt).map((s) => ({
+    from: s.fromFrame,
+    to: s.hud.debtUntilLine ? (lineById(s.hud.debtUntilLine)?.toFrame ?? s.toFrame) : s.toFrame,
+  }));
   const debtVisibleAt = (frame) => DEBT_WINDOWS.some((w) => frame >= w.from && frame < w.to);
 
   const goalScenes = SCENES.filter((s) => s.goal);

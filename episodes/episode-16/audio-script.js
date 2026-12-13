@@ -5,6 +5,7 @@ export default {
   "opponent": "Kota Tua FC",
   "result": "3-2",
   "status": "locked-measured",
+  "scoreAt": "kick",
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -53,182 +54,182 @@ export default {
       "id": "e16_01",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Petang tu kaki semua orang rasa berat. Kota Tua belum kalah kat rumah musim ni.",
+      "text": "Buluh pergi ke Kota Tua malam ni. Tuan rumah belum kalah di laman sendiri.",
       "fromFrame": 0,
-      "audioFrames": 119,
-      "toFrame": 119,
-      "measuredDuration": 3.97
+      "audioFrames": 110,
+      "toFrame": 110,
+      "measuredDuration": 3.65
     },
     {
       "id": "e16_02",
       "scene": 1,
       "speaker": "owner",
-      "text": "Aku tak cakap besar hari ni.",
-      "fromFrame": 133,
-      "audioFrames": 50,
-      "toFrame": 183,
-      "measuredDuration": 1.68
+      "text": "Aku tak nak janji apa-apa malam ni.",
+      "fromFrame": 124,
+      "audioFrames": 60,
+      "toFrame": 184,
+      "measuredDuration": 2.01
     },
     {
       "id": "e16_03",
       "scene": 1,
       "speaker": "coach",
-      "text": "Kaki berat tak lawan semangat kosong.",
-      "fromFrame": 197,
-      "audioFrames": 53,
-      "toFrame": 250,
-      "measuredDuration": 1.78
+      "text": "Kaki berat pun boleh menang, asal sabar.",
+      "fromFrame": 198,
+      "audioFrames": 64,
+      "toFrame": 262,
+      "measuredDuration": 2.14
     },
     {
       "id": "e16_04",
       "scene": 2,
       "speaker": "owner",
-      "text": "Bangku nipis. Yang masuk main macam utama.",
-      "fromFrame": 270,
-      "audioFrames": 78,
-      "toFrame": 348,
-      "measuredDuration": 2.6
+      "text": "Bangku kita sikit. Yang masuk kena jadi utama.",
+      "fromFrame": 282,
+      "audioFrames": 82,
+      "toFrame": 364,
+      "measuredDuration": 2.74
     },
     {
       "id": "e16_05",
       "scene": 2,
       "speaker": "coach",
-      "text": "Fikir bola pertama. Langkah pertama.",
-      "fromFrame": 362,
-      "audioFrames": 71,
-      "toFrame": 433,
-      "measuredDuration": 2.38
+      "text": "Bola pertama yang tentukan malam ni.",
+      "fromFrame": 378,
+      "audioFrames": 50,
+      "toFrame": 428,
+      "measuredDuration": 1.66
     },
     {
       "id": "e16_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Azam jawab pendek, macam biasa.",
-      "fromFrame": 447,
-      "audioFrames": 55,
-      "toFrame": 502,
-      "measuredDuration": 1.82
+      "text": "Azam angkat tangan. Dia tak pernah cakap banyak sebelum wisel.",
+      "fromFrame": 442,
+      "audioFrames": 88,
+      "toFrame": 530,
+      "measuredDuration": 2.92
     },
     {
       "id": "e16_07",
       "scene": 2,
       "speaker": "azam",
-      "text": "Main pendek je. Tiga mata tetap tiga mata.",
-      "fromFrame": 516,
-      "audioFrames": 102,
-      "toFrame": 618,
-      "measuredDuration": 3.41
+      "text": "Kita main pendek. Menang satu kosong pun cukup.",
+      "fromFrame": 544,
+      "audioFrames": 93,
+      "toFrame": 637,
+      "measuredDuration": 3.09
     },
     {
       "id": "e16_08",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Skuad diam. Semua faham — hari ni hari susah, bukan hari cantik.",
-      "fromFrame": 632,
-      "audioFrames": 96,
-      "toFrame": 728,
-      "measuredDuration": 3.21
+      "text": "Bilik persalinan sunyi. Semua orang tahu malam ni bukan malam untuk main cantik.",
+      "fromFrame": 651,
+      "audioFrames": 120,
+      "toFrame": 771,
+      "measuredDuration": 4.0
     },
     {
       "id": "e16_09",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Kota Tua buka skor dulu. Stadium senyap, kaki Buluh nampak berat.",
-      "fromFrame": 748,
-      "audioFrames": 104,
-      "toFrame": 852,
-      "measuredDuration": 3.46
+      "text": "Kota Tua buka skor dulu. Pemain Buluh tunduk, penyokong rumah bising.",
+      "fromFrame": 791,
+      "audioFrames": 115,
+      "toFrame": 906,
+      "measuredDuration": 3.82
     },
     {
       "id": "e16_10",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Rizal samakan kedudukan. Satu sama — rembatan pendek, cuma kemahuan.",
-      "fromFrame": 872,
-      "audioFrames": 114,
-      "toFrame": 986,
-      "measuredDuration": 3.79
+      "text": "Rizal samakan kedudukan. Satu-satu, lepas rembatan rendah dari dalam kotak.",
+      "fromFrame": 926,
+      "audioFrames": 116,
+      "toFrame": 1042,
+      "measuredDuration": 3.86
     },
     {
       "id": "e16_11",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Nombor sebelas buat gol kedua. Dua satu — bangku nipis tiba-tiba rasa penuh.",
-      "fromFrame": 1006,
-      "audioFrames": 114,
-      "toFrame": 1120,
-      "measuredDuration": 3.8
+      "text": "Nombor sebelas masuk dari bangku dan jaringkan gol kedua. Dua-satu, Buluh di depan.",
+      "fromFrame": 1062,
+      "audioFrames": 126,
+      "toFrame": 1188,
+      "measuredDuration": 4.21
     },
     {
       "id": "e16_12",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Kota Tua samakan lagi. Dua sama — penat nampak kat setiap langkah orang kita.",
-      "fromFrame": 1140,
-      "audioFrames": 114,
-      "toFrame": 1254,
-      "measuredDuration": 3.79
+      "text": "Kota Tua samakan lagi. Dua-dua. Pemain Buluh dah nampak penat.",
+      "fromFrame": 1208,
+      "audioFrames": 103,
+      "toFrame": 1311,
+      "measuredDuration": 3.43
     },
     {
       "id": "e16_13",
       "scene": 7,
       "speaker": "narrator",
-      "text": "Nombor sebelas tutup perlawanan juga. Tiga dua — tak cantik, tapi tiga mata penuh.",
-      "fromFrame": 1274,
-      "audioFrames": 123,
-      "toFrame": 1397,
-      "measuredDuration": 4.11
+      "text": "Nombor sebelas jaringkan gol ketiga. Tiga-dua. Menang tak cantik pun dikira menang.",
+      "fromFrame": 1331,
+      "audioFrames": 125,
+      "toFrame": 1456,
+      "measuredDuration": 4.18
     },
     {
       "id": "e16_14",
       "scene": 8,
       "speaker": "narrator",
-      "text": "Tiga mata masuk di tempat lawan. Buluh kekal pertama, dua puluh mata.",
-      "fromFrame": 1417,
-      "audioFrames": 105,
-      "toFrame": 1522,
-      "measuredDuration": 3.51
+      "text": "Tiga mata dibawa balik. Buluh kekal di atas dengan dua puluh mata.",
+      "fromFrame": 1476,
+      "audioFrames": 102,
+      "toFrame": 1578,
+      "measuredDuration": 3.41
     },
     {
       "id": "e16_15",
       "scene": 9,
       "speaker": "narrator",
-      "text": "Lepas wisel dia berdiri lama kat pagar teres. Kemenangan tak buat dia lupa apa-apa.",
-      "fromFrame": 1542,
-      "audioFrames": 129,
-      "toFrame": 1671,
-      "measuredDuration": 4.31
+      "text": "Lepas wisel, pemilik berdiri lama di pagar teres. Dia tak terus balik.",
+      "fromFrame": 1598,
+      "audioFrames": 112,
+      "toFrame": 1710,
+      "measuredDuration": 3.73
     },
     {
       "id": "e16_16",
       "scene": 9,
       "speaker": "owner",
-      "text": "Kita menang sebab mereka sanggup.",
-      "fromFrame": 1685,
-      "audioFrames": 47,
-      "toFrame": 1732,
-      "measuredDuration": 1.57
+      "text": "Kita menang sebab pemain sanggup penat.",
+      "fromFrame": 1724,
+      "audioFrames": 54,
+      "toFrame": 1778,
+      "measuredDuration": 1.81
     },
     {
       "id": "e16_17",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Lepas match, Apex Corp masuk. Hutang turun ke RM290,000.",
-      "ttsText": "Lepas match, Apex Corp masuk. Hutang turun ke dua ratus sembilan puluh ribu ringgit.",
-      "fromFrame": 1752,
-      "audioFrames": 121,
-      "toFrame": 1873,
-      "measuredDuration": 4.02
+      "text": "Lepas perlawanan, Apex Corp bayar. Hutang Buluh turun ke RM290,000.",
+      "ttsText": "Lepas perlawanan, Apex Corp bayar. Hutang Buluh turun ke dua ratus sembilan puluh ribu ringgit.",
+      "fromFrame": 1798,
+      "audioFrames": 137,
+      "toFrame": 1935,
+      "measuredDuration": 4.57
     },
     {
       "id": "e16_18",
       "scene": 10,
       "speaker": "narrator",
-      "text": "Rizal pegang peha lepas wisel tadi. Puncak Bumi lepas ni — satu lagi cerita kaki berat.",
-      "fromFrame": 1887,
-      "audioFrames": 138,
-      "toFrame": 2025,
-      "measuredDuration": 4.59
+      "text": "Rizal pegang peha masa jalan keluar. Puncak Bumi seterusnya, dan dia tetap mahu main.",
+      "fromFrame": 1949,
+      "audioFrames": 126,
+      "toFrame": 2075,
+      "measuredDuration": 4.21
     }
   ],
   "scenes": [
@@ -323,7 +324,7 @@ export default {
         "debt": false
       },
       "fromFrame": 0,
-      "toFrame": 270
+      "toFrame": 282
     },
     {
       "n": 2,
@@ -447,8 +448,8 @@ export default {
       "hud": {
         "debt": false
       },
-      "fromFrame": 270,
-      "toFrame": 748
+      "fromFrame": 282,
+      "toFrame": 791
     },
     {
       "n": 3,
@@ -557,8 +558,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 748,
-      "toFrame": 872
+      "fromFrame": 791,
+      "toFrame": 926
     },
     {
       "n": 4,
@@ -669,8 +670,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 872,
-      "toFrame": 1006
+      "fromFrame": 926,
+      "toFrame": 1062
     },
     {
       "n": 5,
@@ -781,8 +782,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1006,
-      "toFrame": 1140
+      "fromFrame": 1062,
+      "toFrame": 1208
     },
     {
       "n": 6,
@@ -891,8 +892,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1140,
-      "toFrame": 1274
+      "fromFrame": 1208,
+      "toFrame": 1331
     },
     {
       "n": 7,
@@ -1003,8 +1004,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1274,
-      "toFrame": 1417
+      "fromFrame": 1331,
+      "toFrame": 1476
     },
     {
       "n": 8,
@@ -1095,8 +1096,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1417,
-      "toFrame": 1542
+      "fromFrame": 1476,
+      "toFrame": 1598
     },
     {
       "n": 9,
@@ -1149,8 +1150,8 @@ export default {
       "hud": {
         "debt": false
       },
-      "fromFrame": 1542,
-      "toFrame": 1752
+      "fromFrame": 1598,
+      "toFrame": 1798
     },
     {
       "n": 10,
@@ -1178,16 +1179,16 @@ export default {
         },
         "e16_18": {
           "position": [
-            -1.6,
-            2,
-            -25.3
+            0.3,
+            1.8,
+            -26.3
           ],
           "target": [
-            0.4,
-            1.3,
-            -19.4
+            1.5,
+            1.25,
+            -21.5
           ],
-          "fov": 52
+          "fov": 47
         }
       },
       "cast": [
@@ -1199,13 +1200,24 @@ export default {
           ],
           "rotationY": 0.35,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 10,
+          "position": [
+            1.5,
+            -21.6
+          ],
+          "rotationY": 2.95,
+          "clip": "dejected"
         }
       ],
       "hud": {
-        "debt": true
+        "debt": true,
+        "debtUntilLine": "e16_17"
       },
-      "fromFrame": 1752,
-      "toFrame": 2045
+      "fromFrame": 1798,
+      "toFrame": 2095
     }
   ],
   "scoreEvents": [
@@ -1250,6 +1262,6 @@ export default {
       "crest": 14201450
     }
   },
-  "endCardFrame": 2053,
-  "totalFrames": 2125
+  "endCardFrame": 2103,
+  "totalFrames": 2175
 };

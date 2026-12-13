@@ -9,13 +9,13 @@ VISUAL: Pemilik dan Jurulatih di tepi padang sebelum sepak mula. Kota Tua belum 
 HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
-Petang tu kaki semua orang rasa berat. Kota Tua belum kalah kat rumah musim ni.
+Buluh pergi ke Kota Tua malam ni. Tuan rumah belum kalah di laman sendiri.
 
 PEMILIK
-Aku tak cakap besar hari ni.
+Aku tak nak janji apa-apa malam ni.
 
 JURULATIH
-Kaki berat tak lawan semangat kosong.
+Kaki berat pun boleh menang, asal sabar.
 
 ---
 
@@ -25,19 +25,19 @@ VISUAL: Lilitan kapten emas di atas tuala di bangku. Skuad senyap, kaki berat.
 HUD: tiada ticker (duit belum masuk)
 
 PEMILIK
-Bangku nipis. Yang masuk main macam utama.
+Bangku kita sikit. Yang masuk kena jadi utama.
 
 JURULATIH
-Fikir bola pertama. Langkah pertama.
+Bola pertama yang tentukan malam ni.
 
 NARATOR (V.O.)
-Azam jawab pendek, macam biasa.
+Azam angkat tangan. Dia tak pernah cakap banyak sebelum wisel.
 
 AZAM (#7)
-Main pendek je. Tiga mata tetap tiga mata.
+Kita main pendek. Menang satu kosong pun cukup.
 
 NARATOR (V.O.)
-Skuad diam. Semua faham — hari ni hari susah, bukan hari cantik.
+Bilik persalinan sunyi. Semua orang tahu malam ni bukan malam untuk main cantik.
 
 ---
 
@@ -47,7 +47,7 @@ VISUAL: Penyerang Kota Tua (kit biru tua emas) jaringkan gol pembuka. Pemain Bul
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Kota Tua buka skor dulu. Stadium senyap, kaki Buluh nampak berat.
+Kota Tua buka skor dulu. Pemain Buluh tunduk, penyokong rumah bising.
 
 ---
 
@@ -57,7 +57,7 @@ VISUAL: Rizal (#10) samakan kedudukan. Azam dan #11 rai.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Rizal samakan kedudukan. Satu sama — rembatan pendek, cuma kemahuan.
+Rizal samakan kedudukan. Satu-satu, lepas rembatan rendah dari dalam kotak.
 
 ---
 
@@ -67,7 +67,7 @@ VISUAL: Pemain bangku #11 buat gol kedua Buluh.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Nombor sebelas buat gol kedua. Dua satu — bangku nipis tiba-tiba rasa penuh.
+Nombor sebelas masuk dari bangku dan jaringkan gol kedua. Dua-satu, Buluh di depan.
 
 ---
 
@@ -77,7 +77,7 @@ VISUAL: Kota Tua samakan dua sama. Penat Buluh jelas kelihatan.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Kota Tua samakan lagi. Dua sama — penat nampak kat setiap langkah orang kita.
+Kota Tua samakan lagi. Dua-dua. Pemain Buluh dah nampak penat.
 
 ---
 
@@ -87,7 +87,7 @@ VISUAL: #11 tutup perlawanan dengan gol kemenangan yang kesat.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Nombor sebelas tutup perlawanan juga. Tiga dua — tak cantik, tapi tiga mata penuh.
+Nombor sebelas jaringkan gol ketiga. Tiga-dua. Menang tak cantik pun dikira menang.
 
 ---
 
@@ -97,7 +97,7 @@ VISUAL: Buluh rai tiga mata di gelanggang lawan. Kedudukan selepas MD9.
 HUD: standings=9, scorebug=True
 
 NARATOR (V.O.)
-Tiga mata masuk di tempat lawan. Buluh kekal pertama, dua puluh mata.
+Tiga mata dibawa balik. Buluh kekal di atas dengan dua puluh mata.
 
 ---
 
@@ -107,10 +107,10 @@ VISUAL: Pemilik di pagar teres, senyap sebelum berbunyi.
 HUD: 
 
 NARATOR (V.O.)
-Lepas wisel dia berdiri lama kat pagar teres. Kemenangan tak buat dia lupa apa-apa.
+Lepas wisel, pemilik berdiri lama di pagar teres. Dia tak terus balik.
 
 PEMILIK
-Kita menang sebab mereka sanggup.
+Kita menang sebab pemain sanggup penat.
 
 ---
 
@@ -120,10 +120,10 @@ VISUAL: Pemilik seorang di teres. Apex Corp bayar; baki turun ke RM290,000.
 HUD: debt=True
 
 NARATOR (V.O.)
-Lepas match, Apex Corp masuk. Hutang turun ke RM290,000.
+Lepas perlawanan, Apex Corp bayar. Hutang Buluh turun ke RM290,000.
 
 NARATOR (V.O.)
-Rizal pegang peha lepas wisel tadi. Puncak Bumi lepas ni — satu lagi cerita kaki berat.
+Rizal pegang peha masa jalan keluar. Puncak Bumi seterusnya, dan dia tetap mahu main.
 
 ---
 
