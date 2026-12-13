@@ -3,6 +3,7 @@ export default {
   "title": "Satu Lagi Peluang",
   "matchday": 10,
   "opponent": "Puncak Bumi FC",
+  "venue": "away",
   "result": "3-2",
   "status": "locked-measured",
   "fps": 30,
@@ -35,7 +36,7 @@ export default {
     }
   },
   "hook": {
-    "text": "SATU LAGI PERLAWANAN",
+    "text": "TINGGAL SATU LANGKAH",
     "frames": 45
   },
   "canon": {
@@ -80,23 +81,13 @@ export default {
       "measuredDuration": 2.63
     },
     {
-      "id": "e17_04",
-      "scene": 2,
-      "speaker": "owner",
-      "text": "Satu bola, satu kawan, satu keputusan betul.",
-      "fromFrame": 282,
-      "audioFrames": 89,
-      "toFrame": 371,
-      "measuredDuration": 2.97
-    },
-    {
       "id": "e17_05",
       "scene": 2,
       "speaker": "coach",
       "text": "Lilitan tu belum untuk sesiapa. Belum.",
-      "fromFrame": 385,
+      "fromFrame": 282,
       "audioFrames": 78,
-      "toFrame": 463,
+      "toFrame": 360,
       "measuredDuration": 2.6
     },
     {
@@ -104,9 +95,9 @@ export default {
       "scene": 2,
       "speaker": "narrator",
       "text": "Pandangan dia singgah kat Azam sekejap. Azam faham.",
-      "fromFrame": 477,
+      "fromFrame": 374,
       "audioFrames": 72,
-      "toFrame": 549,
+      "toFrame": 446,
       "measuredDuration": 2.39
     },
     {
@@ -114,9 +105,9 @@ export default {
       "scene": 2,
       "speaker": "azam",
       "text": "Satu lagi. Kita habiskan betul-betul.",
-      "fromFrame": 563,
+      "fromFrame": 460,
       "audioFrames": 76,
-      "toFrame": 639,
+      "toFrame": 536,
       "measuredDuration": 2.53
     },
     {
@@ -124,19 +115,19 @@ export default {
       "scene": 2,
       "speaker": "narrator",
       "text": "Skuad hanya angguk. Tak ada sorakan, cuma nafas yang tahan.",
-      "fromFrame": 653,
+      "fromFrame": 550,
       "audioFrames": 85,
-      "toFrame": 738,
+      "toFrame": 635,
       "measuredDuration": 2.84
     },
     {
       "id": "e17_09",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Puncak Bumi buka skor dari huru-hara depan gol. Satu kosong, semua diam.",
-      "fromFrame": 758,
+      "text": "Puncak Bumi buka skor selepas huru-hara depan gol. Kosong satu, semua diam.",
+      "fromFrame": 655,
       "audioFrames": 110,
-      "toFrame": 868,
+      "toFrame": 765,
       "measuredDuration": 3.67
     },
     {
@@ -144,29 +135,29 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Rizal samakan. Satu sama — bola kedua, tamatkan macam buku teks.",
-      "fromFrame": 888,
+      "fromFrame": 785,
       "audioFrames": 117,
-      "toFrame": 1005,
+      "toFrame": 902,
       "measuredDuration": 3.89
     },
     {
       "id": "e17_11",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Puncak Bumi depan lagi. Satu dua — stadium Buluh senyap, kepala semua orang kosong.",
-      "fromFrame": 1025,
-      "audioFrames": 123,
-      "toFrame": 1148,
-      "measuredDuration": 4.11
+      "text": "Puncak Bumi depan lagi. Satu dua. Bahagian Buluh senyap.",
+      "fromFrame": 922,
+      "audioFrames": 95,
+      "toFrame": 1017,
+      "measuredDuration": 3.17
     },
     {
       "id": "e17_12",
       "scene": 6,
       "speaker": "narrator",
       "text": "Azam samakan balik. Dua sama — kaki paling dipercayai dalam skuad buat kerja dia.",
-      "fromFrame": 1168,
+      "fromFrame": 1037,
       "audioFrames": 134,
-      "toFrame": 1302,
+      "toFrame": 1171,
       "measuredDuration": 4.46
     },
     {
@@ -174,9 +165,9 @@ export default {
       "scene": 7,
       "speaker": "narrator",
       "text": "Rizal buat gol kemenangan. Tiga dua — dan jurulatih di tepi padang senyum sikit je.",
-      "fromFrame": 1322,
+      "fromFrame": 1191,
       "audioFrames": 125,
-      "toFrame": 1447,
+      "toFrame": 1316,
       "measuredDuration": 4.15
     },
     {
@@ -184,50 +175,30 @@ export default {
       "scene": 8,
       "speaker": "narrator",
       "text": "Dua puluh tiga mata, empat mata depan Menara Gading. Buluh juara Divisyen Lima.",
-      "fromFrame": 1467,
+      "fromFrame": 1336,
       "audioFrames": 119,
-      "toFrame": 1586,
+      "toFrame": 1455,
       "measuredDuration": 3.97
     },
     {
-      "id": "e17_15",
-      "scene": 9,
-      "speaker": "narrator",
-      "text": "Lepas wisel dia tak lari cari kamera. Dia pandang bangku simpanan dulu.",
-      "fromFrame": 1606,
-      "audioFrames": 111,
-      "toFrame": 1717,
-      "measuredDuration": 3.71
-    },
-    {
-      "id": "e17_16",
-      "scene": 9,
-      "speaker": "owner",
-      "text": "Satu perlawanan lagi. Kerja belum habis.",
-      "fromFrame": 1731,
-      "audioFrames": 80,
-      "toFrame": 1811,
-      "measuredDuration": 2.66
-    },
-    {
       "id": "e17_17",
-      "scene": 10,
+      "scene": 9,
       "speaker": "narrator",
       "text": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke RM250,000.",
       "ttsText": "Buluh juara. Nexus Sports telefon malam tu. Hutang turun ke dua ratus lima puluh ribu ringgit.",
-      "fromFrame": 1831,
+      "fromFrame": 1475,
       "audioFrames": 149,
-      "toFrame": 1980,
+      "toFrame": 1624,
       "measuredDuration": 4.97
     },
     {
       "id": "e17_18",
-      "scene": 10,
+      "scene": 9,
       "speaker": "narrator",
       "text": "Sri Anggerik minggu depan. Perlawanan terakhir, stadium penuh, lilitan masih menunggu.",
-      "fromFrame": 1994,
+      "fromFrame": 1638,
       "audioFrames": 132,
-      "toFrame": 2126,
+      "toFrame": 1770,
       "measuredDuration": 4.39
     }
   ],
@@ -327,8 +298,14 @@ export default {
     },
     {
       "n": 2,
-      "heading": "BILIK PERSALINAN, SEBELUM PERLAWANAN",
+      "heading": "BILIK PERSALINAN PUNCAK BUMI, SEBELUM PERLAWANAN",
       "set": "dressing",
+      "setOptions": {
+        "club": "PUNCAK BUMI FC",
+        "boardColor": 1854005,
+        "kitMain": 2059082,
+        "kitTrim": 16777215
+      },
       "shot": 4,
       "shotList": [
         4,
@@ -337,44 +314,19 @@ export default {
       ],
       "push": 0.08,
       "lineCameras": {
-        "e17_04": {
+        "e17_05": "dressing.bandTease",
+        "e17_06": {
           "position": [
-            2.6,
-            1.5,
+            3.4,
+            1.7,
             1.4
-          ],
-          "target": [
-            0.4,
-            1.35,
-            -0.6
-          ],
-          "fov": 44
-        },
-        "e17_05": {
-          "position": [
-            -1.9,
-            1.5,
-            1.2
           ],
           "target": [
             2.5,
             1.3,
-            -0.6
+            -0.7
           ],
-          "fov": 42
-        },
-        "e17_06": {
-          "position": [
-            0,
-            2.9,
-            7.6
-          ],
-          "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
+          "fov": 40
         },
         "e17_07": {
           "position": [
@@ -391,16 +343,16 @@ export default {
         },
         "e17_08": {
           "position": [
-            0,
-            3.5,
-            8.2
+            0.2,
+            3.3,
+            8.4
           ],
           "target": [
-            0,
-            1,
-            -1.5
+            0.6,
+            1.25,
+            -1.2
           ],
-          "fov": 52
+          "fov": 54
         }
       },
       "cast": [
@@ -410,7 +362,7 @@ export default {
             0.4,
             -0.5
           ],
-          "rotationY": 0,
+          "rotationY": 1.5708,
           "clip": "idle"
         },
         {
@@ -430,7 +382,7 @@ export default {
             -2.2,
             -2.9
           ],
-          "rotationY": 0.825,
+          "rotationY": 1.115,
           "clip": "idle"
         },
         {
@@ -440,7 +392,27 @@ export default {
             -4.4,
             -1.4
           ],
-          "rotationY": 0.1,
+          "rotationY": 1.455,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 6,
+          "position": [
+            -3.3,
+            -1.25
+          ],
+          "rotationY": 1.459,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 9,
+          "position": [
+            3.4,
+            -1.5
+          ],
+          "rotationY": -0.785,
           "clip": "idle"
         }
       ],
@@ -448,7 +420,7 @@ export default {
         "debt": false
       },
       "fromFrame": 282,
-      "toFrame": 758
+      "toFrame": 655
     },
     {
       "n": 3,
@@ -557,8 +529,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 758,
-      "toFrame": 888
+      "fromFrame": 655,
+      "toFrame": 785
     },
     {
       "n": 4,
@@ -669,8 +641,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 888,
-      "toFrame": 1025
+      "fromFrame": 785,
+      "toFrame": 922
     },
     {
       "n": 5,
@@ -779,8 +751,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1025,
-      "toFrame": 1168
+      "fromFrame": 922,
+      "toFrame": 1037
     },
     {
       "n": 6,
@@ -891,8 +863,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1168,
-      "toFrame": 1322
+      "fromFrame": 1037,
+      "toFrame": 1191
     },
     {
       "n": 7,
@@ -1003,8 +975,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1322,
-      "toFrame": 1467
+      "fromFrame": 1191,
+      "toFrame": 1336
     },
     {
       "n": 8,
@@ -1095,117 +1067,58 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1467,
-      "toFrame": 1606
+      "fromFrame": 1336,
+      "toFrame": 1475
     },
     {
       "n": 9,
-      "heading": "TERES UTARA, SELEPAS WISEL",
-      "set": "stadium",
-      "shot": 1,
+      "heading": "BILIK PERSALINAN PUNCAK BUMI, MALAM",
+      "set": "dressing",
+      "setOptions": {
+        "club": "PUNCAK BUMI FC",
+        "boardColor": 1854005,
+        "kitMain": 2059082,
+        "kitTrim": 16777215
+      },
+      "bed": "night",
+      "shot": 4,
       "shotList": [
-        1
+        4,
+        5
       ],
       "push": 0.05,
       "lineCameras": {
-        "e17_15": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
-        "e17_16": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        }
-      },
-      "cast": [
-        {
-          "kind": "owner",
-          "position": [
-            2.75,
-            -24
-          ],
-          "rotationY": 0,
-          "clip": "idle"
-        }
-      ],
-      "hud": {
-        "debt": false
-      },
-      "fromFrame": 1606,
-      "toFrame": 1831
-    },
-    {
-      "n": 10,
-      "heading": "TERES UTARA, MALAM",
-      "set": "stadium",
-      "bed": "night",
-      "shot": 1,
-      "shotList": [
-        1
-      ],
-      "push": 0.09,
-      "lineCameras": {
         "e17_17": {
           "position": [
-            4.6,
-            1.55,
-            -20.2
+            0.5,
+            1.45,
+            0.9
           ],
           "target": [
-            2.75,
-            1.35,
-            -24
+            0.75,
+            1.05,
+            -2.25
           ],
-          "fov": 40
+          "fov": 46
         },
-        "e17_18": {
-          "position": [
-            -1.6,
-            2,
-            -25.3
-          ],
-          "target": [
-            0.4,
-            1.3,
-            -19.4
-          ],
-          "fov": 52
-        }
+        "e17_18": "dressing.bandMacro"
       },
       "cast": [
         {
-          "kind": "owner",
+          "kind": "coach",
           "position": [
-            2.75,
-            -24
+            1.1,
+            -2.55
           ],
-          "rotationY": 0.35,
+          "rotationY": -0.16,
           "clip": "idle"
         }
       ],
       "hud": {
         "debt": true
       },
-      "fromFrame": 1831,
-      "toFrame": 2146
+      "fromFrame": 1475,
+      "toFrame": 1790
     }
   ],
   "scoreEvents": [
@@ -1250,6 +1163,6 @@ export default {
       "crest": 16777215
     }
   },
-  "endCardFrame": 2154,
-  "totalFrames": 2226
+  "endCardFrame": 1798,
+  "totalFrames": 1870
 };

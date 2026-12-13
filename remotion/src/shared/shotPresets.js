@@ -45,6 +45,9 @@ export const SHOT_PRESETS = {
   'dressing.lockerRow': { position: [0, 1.7, 0.4], target: [0, 1.5, -4.3], fov: 55 },
   'dressing.roomHigh': { position: [0, 3.5, 8.2], target: [0, 1, -1.5], fov: 52 },
   'dressing.benchLow': { position: [-3.4, 1.4, 1.8], target: [0, 0.7, -1.9], fov: 48 },
+  // The captain's armband on the bench towel: a wide tease and the closing macro.
+  'dressing.bandTease': { position: [-0.7, 1.0, -0.45], target: [0.02, 0.56, -1.95], fov: 38 },
+  'dressing.bandMacro': { position: [0.7, 0.92, -0.45], target: [0, 0.56, -1.95], fov: 38 },
 
   // ----------------------------------------------------------------- office
   'office.overDesk': { position: [0, 2.15, 1.8], target: [0, 1.25, -3.9], fov: 42 },

@@ -32,7 +32,8 @@ const buildSegments = (script, ALL_LINES) => {
         }
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
       });
-      const common = { sceneN: scene.n, set: scene.set, push: scene.push, cast };
+      const common = { sceneN: scene.n, set: scene.set, setOptions: scene.setOptions,
+        push: scene.push, cast };
       const endFrame = idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame;
 
       if (scene.goal) {
@@ -88,6 +89,11 @@ export const buildEpisodeTimings = (script) => {
   const SCENES = script.scenes ?? [];
   const OPPONENT = script.opponent ?? 'PENENTANG';
   const MATCHDAY = script.matchday ?? null;
+  // Venue is in the story bible, not the fixture CSV: an away script flips
+  // the scorebug to home-first (the score events stay Buluh-perspective).
+  const AWAY = script.venue === 'away';
+  const SCOREBUG_HOME = AWAY ? OPPONENT.toUpperCase() : 'BULUH FC';
+  const SCOREBUG_AWAY = AWAY ? 'BULUH FC' : OPPONENT.toUpperCase();
 
   const ALL_LINES = (script.lines ?? []).map((line) => ({
     ...line,
@@ -119,8 +125,10 @@ export const buildEpisodeTimings = (script) => {
       : line?.fromFrame ?? 0;
     return { ...ev, frame };
   });
-  const scorebugAt = (frame) =>
-    [...SCORE_EVENTS].reverse().find((e) => frame >= e.frame) ?? null;
+  const scorebugAt = (frame) => {
+    const ev = [...SCORE_EVENTS].reverse().find((e) => frame >= e.frame) ?? null;
+    return ev && AWAY ? { ...ev, home: ev.away, away: ev.home } : ev;
+  };
 
   /** Show the scorebug only across the flagged match scenes. */
   const scorebugFlagged = SCENES.filter((s) => s.hud?.scorebug);
@@ -208,6 +216,7 @@ export const buildEpisodeTimings = (script) => {
     ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
     DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: script.hook?.frames ?? 45,
     HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENES, SCORE_EVENTS, SEGMENTS,
+    SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, SUBTITLE_LINES, TAIL,
     debtVisibleAt, scorebugAt, showScorebugAt,
   };

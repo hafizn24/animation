@@ -1,11 +1,11 @@
 # EPISOD 17 — SATU LAGI PELUANG
 
 Matchday: 10 · Lawan: Puncak Bumi FC · Keputusan: 3-2 · Hutang turun ke RM250,000 selepas Nexus Sports bayar. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
-Hook: "SATU LAGI PERLAWANAN" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
+Hook: "TINGGAL SATU LANGKAH" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
 
 ## SCENE 1 — TEPI PADANG, SEBELUM PERLAWANAN
 
-VISUAL: Kira-kira liga jelas sebelum sepak mula: menang di Puncak Bumi, liga selesai.
+VISUAL: Kertas keputusan liga MD9 penuh skrin: Buluh 20 mata, satu langkah dari juara. "MENANG = JUARA" dicop merah. Kemudian potong ke tepi padang Puncak Bumi.
 HUD: tiada ticker (duit belum masuk)
 
 NARATOR (V.O.)
@@ -19,13 +19,10 @@ Jangan tergesa, jangan sombong, anak muda.
 
 ---
 
-## SCENE 2 — BILIK PERSALINAN, SEBELUM PERLAWANAN
+## SCENE 2 — BILIK PERSALINAN PUNCAK BUMI, SEBELUM PERLAWANAN
 
-VISUAL: Lilitan kapten di bangku. Jurulatih tahan lilitan itu satu perlawanan lagi.
+VISUAL: Bilik tetamu Puncak Bumi: papan kelab hijau, jersi hijau di penyangkut. Lilitan kapten di bangku; jurulatih tahan lilitan itu satu perlawanan lagi. Tiada dialog pembukaan — kamera terus ke lilitan.
 HUD: tiada ticker (duit belum masuk)
-
-PEMILIK
-Satu bola, satu kawan, satu keputusan betul.
 
 JURULATIH
 Lilitan tu belum untuk sesiapa. Belum.
@@ -47,7 +44,7 @@ VISUAL: Puncak Bumi (kit hijau) buka skor dari huru-hara depan gol.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Puncak Bumi buka skor dari huru-hara depan gol. Satu kosong, semua diam.
+Puncak Bumi buka skor selepas huru-hara depan gol. Kosong satu, semua diam.
 
 ---
 
@@ -67,7 +64,7 @@ VISUAL: Puncak Bumi depan semula, stadium senyap.
 HUD: scorebug=True
 
 NARATOR (V.O.)
-Puncak Bumi depan lagi. Satu dua — stadium Buluh senyap, kepala semua orang kosong.
+Puncak Bumi depan lagi. Satu dua. Bahagian Buluh senyap.
 
 ---
 
@@ -101,22 +98,9 @@ Dua puluh tiga mata, empat mata depan Menara Gading. Buluh juara Divisyen Lima.
 
 ---
 
-## SCENE 9 — TERES UTARA, SELEPAS WISEL
+## SCENE 9 — BILIK PERSALINAN PUNCAK BUMI, MALAM
 
-VISUAL: Pemilik menahan meraikan penuh sebelum satu perlawanan terakhir.
-HUD: 
-
-NARATOR (V.O.)
-Lepas wisel dia tak lari cari kamera. Dia pandang bangku simpanan dulu.
-
-PEMILIK
-Satu perlawanan lagi. Kerja belum habis.
-
----
-
-## SCENE 10 — TERES UTARA, MALAM
-
-VISUAL: Teres senyap. Lilitan masih menunggu perlawanan terakhir.
+VISUAL: Jurulatih berdiri di bangku, lilitan emas di hujung bangku. Kamera pegang dia, kemudian potong dekat ke lilitan — belum ada pemilik. HUD debt=True (RM250,000).
 HUD: debt=True
 
 NARATOR (V.O.)

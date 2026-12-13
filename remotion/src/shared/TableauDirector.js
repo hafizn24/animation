@@ -28,9 +28,9 @@ function makeActor(spec) {
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
-  cast = [], push = 0.08, durationFrames = 300, goal = null, timeOffset = 0 }) {
+  cast = [], push = 0.08, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null }) {
   const scene = new THREE.Scene();
-  const set = new SETS[setKey]();
+  const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
   const amb = set.ambience || {};
   scene.background = new THREE.Color(amb.background ?? 0x11151b);

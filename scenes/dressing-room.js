@@ -95,7 +95,11 @@ function plaque(parent, value, material, x, y, z, height) {
 }
 
 export class DressingRoomApp {
-  constructor(scene = null) {
+  /** `options` is the away-room palette (Ep16/17): same set, opponent board
+   *  and kit colours. Defaults are Buluh's room, so every other episode is
+   *  byte-identical. */
+  constructor(scene = null, options = {}) {
+    this.options = options ?? {};
     this.group = new THREE.Group();
     this.group.name = 'DressingRoom';
     this.ambience = { background: 0x0d1011, fog: null };
@@ -124,6 +128,13 @@ export class DressingRoomApp {
   }
 
   _createMaterials() {
+    const club = this.options.club ?? 'BULUH FC';
+    const clubSub = this.options.sub ?? 'KELAB KOMUNITI  •  EST. 1988';
+    const boardColor = this.options.boardColor ?? 0x8e1d26;
+    const boardHex = `#${boardColor.toString(16).padStart(6, '0')}`;
+    const kitMain = this.options.kitMain ?? 0xb01e28;
+    const kitTrim = this.options.kitTrim ?? 0xf2efe6;
+
     // Scuffed grey painted concrete screed floor with expansion joints
     const concreteTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
       ctx.fillStyle = '#6d706c';
@@ -172,7 +183,7 @@ export class DressingRoomApp {
 
     // Hand-painted plywood club sign above lockers (not backlit!)
     const clubBoardTex = makeCanvasTexture(1024, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#8e1d26';
+      ctx.fillStyle = boardHex;
       ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = '#e8dfc8';
       ctx.lineWidth = 8;
@@ -180,11 +191,11 @@ export class DressingRoomApp {
       ctx.fillStyle = '#f4efe2';
       ctx.font = 'bold 82px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('BULUH FC', w / 2, 126);
+      ctx.fillText(club, w / 2, 126);
       ctx.fillStyle = '#ebd086';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('KELAB KOMUNITI  •  EST. 1988', w / 2, 190);
-    }, 0x8e1d26);
+      ctx.fillText(clubSub, w / 2, 190);
+    }, boardColor);
 
     // Slightly smudged dry-erase magnetic whiteboard with hand-drawn pitch & arrows
     const whiteboardTex = makeCanvasTexture(1024, 640, (ctx, w, h) => {
@@ -268,7 +279,7 @@ export class DressingRoomApp {
       ctx.fillText('ONE TEAM', w / 2, 112);
       ctx.fillStyle = '#e8c468';
       ctx.font = 'bold 24px sans-serif';
-      ctx.fillText('SATU HATI  •  BULUH FC', w / 2, 166);
+      ctx.fillText(`SATU HATI  •  ${club}`, w / 2, 166);
     }, 0x1f4234);
 
     const homeSignTex = makeCanvasTexture(256, 96, (ctx, w, h) => {
@@ -308,8 +319,8 @@ export class DressingRoomApp {
       corkboard: new THREE.MeshStandardMaterial({ map: corkTex, roughness: 0.92 }),
       mottoBoard: new THREE.MeshStandardMaterial({ map: mottoTex, roughness: 0.75 }),
       homeSign: new THREE.MeshStandardMaterial({ map: homeSignTex, roughness: 0.7 }),
-      jerseyRed: mat(0xb01e28, 0.85),
-      jerseyWhite: mat(0xf2efe6, 0.86),
+      jerseyRed: mat(kitMain, 0.85),
+      jerseyWhite: mat(kitTrim, 0.86),
       towelWhite: mat(0xe8e3d6, 0.92),
       towelRed: mat(0x9c1f28, 0.92),
       vinylPlinth: mat(0x1f364d, 0.68),

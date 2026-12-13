@@ -2,7 +2,7 @@
   "episode": 17,
   "title": "Satu Lagi Peluang",
   "phase": "matchday",
-  "checkedAt": "2026-12-12T13:50:50.438Z",
+  "checkedAt": "2026-12-13T11:04:06.572Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "74.20s"
+      "detail": "62.33s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "73.9% narration / 26.1% dialogue"
+      "detail": "79.7% narration / 20.3% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -58,17 +58,17 @@
     {
       "name": "scenes present",
       "ok": true,
-      "detail": "10"
+      "detail": "9"
     },
     {
       "name": "lines present",
       "ok": true,
-      "detail": "18"
+      "detail": "15"
     },
     {
       "name": "hook <= 2s",
       "ok": true,
-      "detail": "1.5s \"SATU LAGI PERLAWANAN\""
+      "detail": "1.5s \"TINGGAL SATU LANGKAH\""
     },
     {
       "name": "hook 3-5 words",
@@ -88,7 +88,7 @@
     {
       "name": "known sets",
       "ok": true,
-      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, stadium, stadium"
+      "detail": "stadium, dressing, stadium, stadium, stadium, stadium, stadium, stadium, dressing"
     },
     {
       "name": "scene frames ordered",
@@ -483,12 +483,12 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2154/2226"
+      "detail": "@1798/1870"
     },
     {
       "name": "story record present",
       "ok": true,
-      "detail": "5 facts"
+      "detail": "6 facts"
     },
     {
       "name": "continuity handoff present",

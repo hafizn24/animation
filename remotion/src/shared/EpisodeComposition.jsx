@@ -51,7 +51,8 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
       ))}
 
       {showScorebug && (
-        <Scorebug homeName="BULUH FC" awayName={OPPONENT.toUpperCase()}
+        <Scorebug homeName={timings.SCOREBUG_HOME ?? 'BULUH FC'}
+          awayName={timings.SCOREBUG_AWAY ?? OPPONENT.toUpperCase()}
           home={score.home} away={score.away} matchday={MATCHDAY} />
       )}
       {debtVisibleAt(frame) && <DebtTicker amountRm={DEBT_RM} />}
