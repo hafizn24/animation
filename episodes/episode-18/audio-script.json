@@ -125,7 +125,7 @@
       "id": "e18_13",
       "scene": 7,
       "speaker": "narrator",
-      "text": "Nombor sebelas tutup musim. Tiga dua — Rizal tunjuk ke langit."
+      "text": "Nombor sebelas tutup musim. Tiga dua — tangan semua ke langit."
     },
     {
       "id": "e18_14",
@@ -173,59 +173,11 @@
       "openingShot": 0,
       "openingFrames": 36,
       "push": 0.08,
-      "openingCamera": {
-        "position": [
-          -1.2,
-          2,
-          16.8
-        ],
-        "target": [
-          3.8,
-          1.15,
-          24.4
-        ],
-        "fov": 50
-      },
+      "openingCamera": "stadium.ownerClose",
       "lineCameras": {
-        "e18_01": {
-          "position": [
-            0.4,
-            1.7,
-            19.6
-          ],
-          "target": [
-            4.2,
-            1.3,
-            24.35
-          ],
-          "fov": 48
-        },
-        "e18_02": {
-          "position": [
-            1,
-            1.72,
-            20
-          ],
-          "target": [
-            3.4,
-            1.28,
-            24.2
-          ],
-          "fov": 40
-        },
-        "e18_03": {
-          "position": [
-            1.9,
-            1.72,
-            20.2
-          ],
-          "target": [
-            5,
-            1.28,
-            24.3
-          ],
-          "fov": 40
-        }
+        "e18_01": "stadium.techAreaWide",
+        "e18_02": "stadium.ownerThreeQuarter",
+        "e18_03": "stadium.coachClose"
       },
       "cast": [
         {
@@ -263,45 +215,9 @@
       ],
       "push": 0.08,
       "lineCameras": {
-        "e18_04": {
-          "position": [
-            2.6,
-            1.5,
-            1.4
-          ],
-          "target": [
-            0.4,
-            1.35,
-            -0.6
-          ],
-          "fov": 44
-        },
-        "e18_05": {
-          "position": [
-            -1.9,
-            1.5,
-            1.2
-          ],
-          "target": [
-            2.5,
-            1.3,
-            -0.6
-          ],
-          "fov": 42
-        },
-        "e18_06": {
-          "position": [
-            0,
-            2.9,
-            7.6
-          ],
-          "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
-        },
+        "e18_04": "dressing.ownerThreeQuarter",
+        "e18_05": "dressing.coachThreeQuarter",
+        "e18_06": "dressing.roomHigh",
         "e18_07": {
           "position": [
             1.2,
@@ -315,19 +231,7 @@
           ],
           "fov": 38
         },
-        "e18_08": {
-          "position": [
-            0,
-            3.5,
-            8.2
-          ],
-          "target": [
-            0,
-            1,
-            -1.5
-          ],
-          "fov": 52
-        }
+        "e18_08": "dressing.wide"
       },
       "cast": [
         {
@@ -383,19 +287,7 @@
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          5.5
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalLow",
       "cast": [
         {
           "kind": "player",
@@ -445,8 +337,8 @@
           "number": 5,
           "role": "def",
           "position": [
-            30.8,
-            -2.8
+            31.9,
+            1.9
           ],
           "rotationY": -1.9,
           "clip": "dejected"
@@ -466,19 +358,7 @@
           0.6
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationSide",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -493,19 +373,7 @@
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          4.5,
-          11
-        ],
-        "target": [
-          31,
-          0.8,
-          1.4
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalHigh",
       "cast": [
         {
           "kind": "player",
@@ -574,19 +442,7 @@
           0.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          4.75
-        ],
-        "target": [
-          28.5,
-          1.15,
-          1.2
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationStand",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -601,19 +457,7 @@
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          8.5
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalReverse",
       "cast": [
         {
           "kind": "player",
@@ -684,19 +528,7 @@
           -0.4
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationCorner",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -711,19 +543,7 @@
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          4.5,
-          11
-        ],
-        "target": [
-          31,
-          0.8,
-          1.4
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalSidelineLow",
       "cast": [
         {
           "kind": "player",
@@ -792,19 +612,7 @@
           -1.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          4.75
-        ],
-        "target": [
-          28.5,
-          1.15,
-          1.2
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationFar",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -819,19 +627,7 @@
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          7
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalBehindNet",
       "cast": [
         {
           "kind": "player",
@@ -902,19 +698,7 @@
           -0.8
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationTerraceLow",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -929,19 +713,7 @@
         2
       ],
       "push": 0.06,
-      "camera": {
-        "position": [
-          -3,
-          2.8,
-          -16.5
-        ],
-        "target": [
-          0.8,
-          1.1,
-          1
-        ],
-        "fov": 50
-      },
+      "camera": "stadium.championLow",
       "cast": [
         {
           "kind": "player",
@@ -1020,32 +792,8 @@
       ],
       "push": 0.05,
       "lineCameras": {
-        "e18_15": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
-        "e18_16": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        }
+        "e18_15": "stadium.emptySeatOver",
+        "e18_16": "stadium.emptySeatReverse"
       },
       "cast": [
         {
@@ -1073,19 +821,7 @@
       ],
       "push": 0.09,
       "lineCameras": {
-        "e18_17": {
-          "position": [
-            4.6,
-            1.55,
-            -20.2
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 40
-        },
+        "e18_17": "stadium.terraceNight",
         "e18_18": {
           "position": [
             -1.6,

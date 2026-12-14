@@ -173,20 +173,20 @@ export default {
       "id": "e18_13",
       "scene": 7,
       "speaker": "narrator",
-      "text": "Nombor sebelas tutup musim. Tiga dua — Rizal tunjuk ke langit.",
+      "text": "Nombor sebelas tutup musim. Tiga dua — tangan semua ke langit.",
       "fromFrame": 1385,
-      "audioFrames": 98,
-      "toFrame": 1483,
-      "measuredDuration": 3.27
+      "audioFrames": 97,
+      "toFrame": 1482,
+      "measuredDuration": 3.22
     },
     {
       "id": "e18_14",
       "scene": 8,
       "speaker": "narrator",
       "text": "Wisel akhir berbunyi. Lapan menang, dua seri, satu kalah — Buluh juara, dua puluh enam mata.",
-      "fromFrame": 1503,
+      "fromFrame": 1502,
       "audioFrames": 139,
-      "toFrame": 1642,
+      "toFrame": 1641,
       "measuredDuration": 4.63
     },
     {
@@ -194,9 +194,9 @@ export default {
       "scene": 9,
       "speaker": "narrator",
       "text": "Lepas wisel dia berdiri kat kerusi kosong hujung teres. Nama lama tak disebut kuat-kuat.",
-      "fromFrame": 1662,
+      "fromFrame": 1661,
       "audioFrames": 133,
-      "toFrame": 1795,
+      "toFrame": 1794,
       "measuredDuration": 4.43
     },
     {
@@ -204,9 +204,9 @@ export default {
       "scene": 9,
       "speaker": "owner",
       "text": "Kita naik divisyen. Kali ni kita bayar balik.",
-      "fromFrame": 1809,
+      "fromFrame": 1808,
       "audioFrames": 74,
-      "toFrame": 1883,
+      "toFrame": 1882,
       "measuredDuration": 2.48
     },
     {
@@ -215,9 +215,9 @@ export default {
       "speaker": "narrator",
       "text": "Tiga penaja bayar ansuran. Hutang tinggal RM190,000.",
       "ttsText": "Tiga penaja bayar ansuran. Hutang tinggal seratus sembilan puluh ribu ringgit.",
-      "fromFrame": 1903,
+      "fromFrame": 1902,
       "audioFrames": 102,
-      "toFrame": 2005,
+      "toFrame": 2004,
       "measuredDuration": 3.41
     },
     {
@@ -225,9 +225,9 @@ export default {
       "scene": 10,
       "speaker": "narrator",
       "text": "Musim depan kosnya lebih besar. Tapi malam ni biarlah teres penuh dulu.",
-      "fromFrame": 2019,
+      "fromFrame": 2018,
       "audioFrames": 108,
-      "toFrame": 2127,
+      "toFrame": 2126,
       "measuredDuration": 3.6
     }
   ],
@@ -245,59 +245,11 @@ export default {
       "openingShot": 0,
       "openingFrames": 36,
       "push": 0.08,
-      "openingCamera": {
-        "position": [
-          -1.2,
-          2,
-          16.8
-        ],
-        "target": [
-          3.8,
-          1.15,
-          24.4
-        ],
-        "fov": 50
-      },
+      "openingCamera": "stadium.ownerClose",
       "lineCameras": {
-        "e18_01": {
-          "position": [
-            0.4,
-            1.7,
-            19.6
-          ],
-          "target": [
-            4.2,
-            1.3,
-            24.35
-          ],
-          "fov": 48
-        },
-        "e18_02": {
-          "position": [
-            1,
-            1.72,
-            20
-          ],
-          "target": [
-            3.4,
-            1.28,
-            24.2
-          ],
-          "fov": 40
-        },
-        "e18_03": {
-          "position": [
-            1.9,
-            1.72,
-            20.2
-          ],
-          "target": [
-            5,
-            1.28,
-            24.3
-          ],
-          "fov": 40
-        }
+        "e18_01": "stadium.techAreaWide",
+        "e18_02": "stadium.ownerThreeQuarter",
+        "e18_03": "stadium.coachClose"
       },
       "cast": [
         {
@@ -337,45 +289,9 @@ export default {
       ],
       "push": 0.08,
       "lineCameras": {
-        "e18_04": {
-          "position": [
-            2.6,
-            1.5,
-            1.4
-          ],
-          "target": [
-            0.4,
-            1.35,
-            -0.6
-          ],
-          "fov": 44
-        },
-        "e18_05": {
-          "position": [
-            -1.9,
-            1.5,
-            1.2
-          ],
-          "target": [
-            2.5,
-            1.3,
-            -0.6
-          ],
-          "fov": 42
-        },
-        "e18_06": {
-          "position": [
-            0,
-            2.9,
-            7.6
-          ],
-          "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
-        },
+        "e18_04": "dressing.ownerThreeQuarter",
+        "e18_05": "dressing.coachThreeQuarter",
+        "e18_06": "dressing.roomHigh",
         "e18_07": {
           "position": [
             1.2,
@@ -389,19 +305,7 @@ export default {
           ],
           "fov": 38
         },
-        "e18_08": {
-          "position": [
-            0,
-            3.5,
-            8.2
-          ],
-          "target": [
-            0,
-            1,
-            -1.5
-          ],
-          "fov": 52
-        }
+        "e18_08": "dressing.wide"
       },
       "cast": [
         {
@@ -459,19 +363,7 @@ export default {
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          5.5
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalLow",
       "cast": [
         {
           "kind": "player",
@@ -521,8 +413,8 @@ export default {
           "number": 5,
           "role": "def",
           "position": [
-            30.8,
-            -2.8
+            31.9,
+            1.9
           ],
           "rotationY": -1.9,
           "clip": "dejected"
@@ -542,19 +434,7 @@ export default {
           0.6
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationSide",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -571,19 +451,7 @@ export default {
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          4.5,
-          11
-        ],
-        "target": [
-          31,
-          0.8,
-          1.4
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalHigh",
       "cast": [
         {
           "kind": "player",
@@ -652,19 +520,7 @@ export default {
           0.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          4.75
-        ],
-        "target": [
-          28.5,
-          1.15,
-          1.2
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationStand",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -681,19 +537,7 @@ export default {
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          8.5
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalReverse",
       "cast": [
         {
           "kind": "player",
@@ -764,19 +608,7 @@ export default {
           -0.4
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationCorner",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -793,19 +625,7 @@ export default {
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          21,
-          4.5,
-          11
-        ],
-        "target": [
-          31,
-          0.8,
-          1.4
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalSidelineLow",
       "cast": [
         {
           "kind": "player",
@@ -874,19 +694,7 @@ export default {
           -1.2
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          4.75
-        ],
-        "target": [
-          28.5,
-          1.15,
-          1.2
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationFar",
       "hud": {
         "scorebug": true,
         "debt": false
@@ -903,19 +711,7 @@ export default {
         4
       ],
       "push": 0.04,
-      "camera": {
-        "position": [
-          22,
-          1.5,
-          7
-        ],
-        "target": [
-          30.5,
-          1,
-          -0.6
-        ],
-        "fov": 54
-      },
+      "goalShot": "stadium.goalBehindNet",
       "cast": [
         {
           "kind": "player",
@@ -986,25 +782,13 @@ export default {
           -0.8
         ]
       },
-      "goalSecondCamera": {
-        "position": [
-          32,
-          2.4,
-          -4.6
-        ],
-        "target": [
-          28,
-          1.1,
-          -1.8
-        ],
-        "fov": 50
-      },
+      "goalSecondCamera": "stadium.celebrationTerraceLow",
       "hud": {
         "scorebug": true,
         "debt": false
       },
       "fromFrame": 1385,
-      "toFrame": 1503
+      "toFrame": 1502
     },
     {
       "n": 8,
@@ -1015,19 +799,7 @@ export default {
         2
       ],
       "push": 0.06,
-      "camera": {
-        "position": [
-          -3,
-          2.8,
-          -16.5
-        ],
-        "target": [
-          0.8,
-          1.1,
-          1
-        ],
-        "fov": 50
-      },
+      "camera": "stadium.championLow",
       "cast": [
         {
           "kind": "player",
@@ -1095,8 +867,8 @@ export default {
         "scorebug": true,
         "debt": false
       },
-      "fromFrame": 1503,
-      "toFrame": 1662
+      "fromFrame": 1502,
+      "toFrame": 1661
     },
     {
       "n": 9,
@@ -1108,32 +880,8 @@ export default {
       ],
       "push": 0.05,
       "lineCameras": {
-        "e18_15": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
-        "e18_16": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        }
+        "e18_15": "stadium.emptySeatOver",
+        "e18_16": "stadium.emptySeatReverse"
       },
       "cast": [
         {
@@ -1149,8 +897,8 @@ export default {
       "hud": {
         "debt": false
       },
-      "fromFrame": 1662,
-      "toFrame": 1903
+      "fromFrame": 1661,
+      "toFrame": 1902
     },
     {
       "n": 10,
@@ -1163,19 +911,7 @@ export default {
       ],
       "push": 0.09,
       "lineCameras": {
-        "e18_17": {
-          "position": [
-            4.6,
-            1.55,
-            -20.2
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 40
-        },
+        "e18_17": "stadium.terraceNight",
         "e18_18": {
           "position": [
             -1.6,
@@ -1204,8 +940,8 @@ export default {
       "hud": {
         "debt": true
       },
-      "fromFrame": 1903,
-      "toFrame": 2147
+      "fromFrame": 1902,
+      "toFrame": 2146
     }
   ],
   "scoreEvents": [
@@ -1250,6 +986,6 @@ export default {
       "crest": 14201450
     }
   },
-  "endCardFrame": 2155,
-  "totalFrames": 2227
+  "endCardFrame": 2154,
+  "totalFrames": 2226
 };

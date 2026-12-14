@@ -573,6 +573,19 @@ export class LocalSmallStadiumApp {
       g.add(pt);
     }
 
+    // One lone faded plastic seat bolted down at the terrace rail — the old
+    // fan's place. Set dressing only: no actor ever sits on it, so the seat
+    // reads as empty in every shot (Ep18's payoff shot).
+    {
+      const sx = 2.0, sz = -24.7;
+      box(g, [0.44, 0.06, 0.40], m.redPaint, sx, 0.44, sz, true);
+      box(g, [0.44, 0.40, 0.05], m.redPaint, sx, 0.66, sz + 0.18, true, [0.12, 0, 0]);
+      for (const [ox, oz] of [[-0.18, -0.16], [0.18, -0.16], [-0.18, 0.16], [0.18, 0.16]]) {
+        cyl(g, 0.017, 0.017, 0.42, m.steelPaint, sx + ox, 0.21, sz + oz, 6);
+      }
+      box(g, [0.50, 0.03, 0.46], m.steelPaint, sx, 0.02, sz);
+    }
+
     // Casual fans leaning along the pitch-side white rails (North & South wings)
     for (let i = 0; i < 34; i++) {
       const fx = -31 + i * 1.85;

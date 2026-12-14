@@ -26,12 +26,30 @@ export const SHOT_PRESETS = {
   // the queue. The tunnel is real geometry in scenes/local-small-stadium.js.
   'stadium.tunnelMouthWide': { position: [4.2, 2.3, 18.6], target: [0.2, 1.3, 24.9], fov: 46 },
   'stadium.tunnelMouth': { position: [2.6, 1.62, 19.4], target: [-0.1, 1.25, 24.9], fov: 40 },
-  // Goal angles — the three base looks that rotate by goal.
+  // Goal angles — the base looks that rotate by goal.
   'stadium.goalLow': { position: [22, 1.5, 7], target: [30.5, 1, -0.6], fov: 54 },
   'stadium.goalHigh': { position: [18, 7.4, 9.5], target: [31, 0.8, 1.2], fov: 50 },
   'stadium.goalReverse': { position: [38, 2.7, -6.2], target: [29, 1.1, -1.2], fov: 48 },
+  // Low across the box from the far touchline: shooter left, net right.
+  'stadium.goalSidelineLow': { position: [24, 1, 12.5], target: [31, 1.15, 0.2], fov: 50 },
+  // From outside the net: the ball flies at the camera and hits the mesh.
+  'stadium.goalBehindNet': { position: [37.8, 1.9, 3.6], target: [29.5, 1.1, -1.8], fov: 52 },
   'stadium.celebrationSide': { position: [35, 3, -6.8], target: [28.5, 1.1, -1.6], fov: 46 },
   'stadium.celebrationFar': { position: [34.5, 3.2, 6.4], target: [28.5, 1.05, 1], fov: 46 },
+  // Down from the main stand: the away team alone on Buluh's pitch.
+  'stadium.celebrationStand': { position: [23, 5.2, 12], target: [28.5, 1.05, 1.2], fov: 46 },
+  // Tight off the corner flag, terrace rail behind the scorer.
+  'stadium.celebrationCorner': { position: [33.6, 1.35, -7.6], target: [28.2, 1.15, -1.9], fov: 44 },
+  // Low hero angle under the celebration, zinc roof and night sky above.
+  'stadium.celebrationTerraceLow': { position: [30.8, 1.6, -7.2], target: [28, 1.3, -1.8], fov: 44 },
+  // The lone terrace seat (x 2.0, z -24.7) beside the owner at (2.75, -24):
+  // a two-shot from the pitch side through a gap in the tin boards, then the
+  // reverse from the terrace side. Both stay clear of the roof poles at
+  // x +-4.8 / +-14.5 (z -25.7) and of the ad boards at z -23.5.
+  'stadium.emptySeatOver': { position: [1.2, 1.7, -20.6], target: [2.5, 1.05, -24.3], fov: 46 },
+  'stadium.emptySeatReverse': { position: [3.2, 2.4, -27.4], target: [2.2, 1.2, -24.2], fov: 46 },
+  // Final whistle: low in front of the celebrating players, terrace behind.
+  'stadium.championLow': { position: [2.4, 1, 7.2], target: [0, 1.15, 0.2], fov: 55 },
   'stadium.ownBenchStill': { position: [8.8, 1.85, 20.2], target: [6.1, 1.3, 25], fov: 40 },
   'stadium.fullTimeWide': { position: [-3, 2.8, -16.5], target: [0.8, 1.1, 1], fov: 50 },
   'stadium.terracePress': { position: [0.2, 1.75, -19.2], target: [2.7, 1.3, -24], fov: 40 },
