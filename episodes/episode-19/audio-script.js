@@ -68,50 +68,50 @@ export default {
       "id": "e19_03",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Dia selalu hafal ucapan untuk hari ni. Pagi ni ayat tu rasa milik orang lain.",
+      "text": "Dulu dia janji bawa Buluh naik. Pagi ni janji tu balik.",
       "fromFrame": 297,
-      "audioFrames": 109,
-      "toFrame": 406,
-      "measuredDuration": 3.64
+      "audioFrames": 86,
+      "toFrame": 383,
+      "measuredDuration": 2.86
     },
     {
       "id": "e19_04",
       "scene": 1,
       "speaker": "coach",
       "text": "Trofi tak bayar bil elektrik.",
-      "fromFrame": 420,
+      "fromFrame": 397,
       "audioFrames": 44,
-      "toFrame": 464,
+      "toFrame": 441,
       "measuredDuration": 1.47
     },
     {
       "id": "e19_05",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Dia lipat ucapan tu. Kali ni dia cakap benda yang dia tahu betul-betul dari hati.",
-      "fromFrame": 478,
-      "audioFrames": 118,
-      "toFrame": 596,
-      "measuredDuration": 3.94
+      "text": "Dia lipat ucapan lama. Kali ni dia cakap ayat sendiri.",
+      "fromFrame": 455,
+      "audioFrames": 87,
+      "toFrame": 542,
+      "measuredDuration": 2.91
     },
     {
       "id": "e19_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Di padang trofi diangkat semua arah. Buluh FC rasmi naik ke Divisyen Empat sebagai juara.",
-      "fromFrame": 616,
-      "audioFrames": 139,
-      "toFrame": 755,
-      "measuredDuration": 4.64
+      "text": "Di padang semua tangan naik. Buluh FC rasmi juara, naik ke Divisyen Empat.",
+      "fromFrame": 562,
+      "audioFrames": 120,
+      "toFrame": 682,
+      "measuredDuration": 4.01
     },
     {
       "id": "e19_07",
       "scene": 3,
       "speaker": "narrator",
       "text": "Skuad yang menang ni tak berubah bulan lepas. Tiada muka baru dibeli.",
-      "fromFrame": 775,
+      "fromFrame": 702,
       "audioFrames": 100,
-      "toFrame": 875,
+      "toFrame": 802,
       "measuredDuration": 3.32
     },
     {
@@ -119,9 +119,9 @@ export default {
       "scene": 3,
       "speaker": "coach",
       "text": "Kita naik sebab tak jual sesiapa.",
-      "fromFrame": 889,
+      "fromFrame": 816,
       "audioFrames": 51,
-      "toFrame": 940,
+      "toFrame": 867,
       "measuredDuration": 1.69
     },
     {
@@ -129,9 +129,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Azam dengar semua tu tanpa senyum besar.",
-      "fromFrame": 954,
+      "fromFrame": 881,
       "audioFrames": 58,
-      "toFrame": 1012,
+      "toFrame": 939,
       "measuredDuration": 1.94
     },
     {
@@ -139,9 +139,9 @@ export default {
       "scene": 3,
       "speaker": "azam",
       "text": "Hutang tu pun kita jawab sama-sama.",
-      "fromFrame": 1026,
+      "fromFrame": 953,
       "audioFrames": 55,
-      "toFrame": 1081,
+      "toFrame": 1008,
       "measuredDuration": 1.83
     },
     {
@@ -149,20 +149,20 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Skuad diam lama. Angka hutang buat kemenangan rasa lain kali ni.",
-      "fromFrame": 1095,
+      "fromFrame": 1022,
       "audioFrames": 96,
-      "toFrame": 1191,
+      "toFrame": 1118,
       "measuredDuration": 3.19
     },
     {
       "id": "e19_12",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Malam tu dia jalan tepi padang kosong dengan jurulatih. Lampu stand menyala satu-satu.",
-      "fromFrame": 1211,
-      "audioFrames": 127,
-      "toFrame": 1338,
-      "measuredDuration": 4.24
+      "text": "Malam tu dia jalan tepi padang dengan jurulatih. Teres belum senyap.",
+      "fromFrame": 1138,
+      "audioFrames": 98,
+      "toFrame": 1236,
+      "measuredDuration": 3.28
     },
     {
       "id": "e19_12b",
@@ -170,9 +170,9 @@ export default {
       "speaker": "narrator",
       "text": "Penaja hantar ansuran kedua. Baki tinggal RM120,000.",
       "ttsText": "Penaja hantar ansuran kedua. Baki tinggal seratus dua puluh ribu ringgit.",
-      "fromFrame": 1352,
+      "fromFrame": 1250,
       "audioFrames": 110,
-      "toFrame": 1462,
+      "toFrame": 1360,
       "measuredDuration": 3.67
     },
     {
@@ -180,9 +180,9 @@ export default {
       "scene": 4,
       "speaker": "owner",
       "text": "Kita naik. Hutang pun dah kurang.",
-      "fromFrame": 1476,
+      "fromFrame": 1374,
       "audioFrames": 63,
-      "toFrame": 1539,
+      "toFrame": 1437,
       "measuredDuration": 2.09
     },
     {
@@ -190,9 +190,9 @@ export default {
       "scene": 4,
       "speaker": "coach",
       "text": "Naik senang. Bayar tu cerita lain.",
-      "fromFrame": 1553,
+      "fromFrame": 1451,
       "audioFrames": 64,
-      "toFrame": 1617,
+      "toFrame": 1515,
       "measuredDuration": 2.15
     },
     {
@@ -200,9 +200,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Dia panggil wartawan yang sama dari hari pertama. Kali ni dia berhenti dan jawab.",
-      "fromFrame": 1637,
+      "fromFrame": 1535,
       "audioFrames": 108,
-      "toFrame": 1745,
+      "toFrame": 1643,
       "measuredDuration": 3.61
     },
     {
@@ -210,105 +210,107 @@ export default {
       "scene": 5,
       "speaker": "owner",
       "text": "Tiada jalan pintas. Itu jawapannya.",
-      "fromFrame": 1759,
+      "fromFrame": 1657,
       "audioFrames": 75,
-      "toFrame": 1834,
+      "toFrame": 1732,
       "measuredDuration": 2.51
     },
     {
       "id": "e19_17",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Pejabat liga tutup lampu. Nama Buluh kini dalam senarai Divisyen Empat.",
-      "fromFrame": 1854,
-      "audioFrames": 110,
-      "toFrame": 1964,
-      "measuredDuration": 3.67
+      "text": "Malam tu pejabat tinggal satu lampu. Penyata bank sampai.",
+      "fromFrame": 1752,
+      "audioFrames": 90,
+      "toFrame": 1842,
+      "measuredDuration": 3.01
     },
     {
       "id": "e19_18",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Peguam tu telefon esok. Kali ni tak ada perlawanan untuk sembunyi belakangnya.",
-      "fromFrame": 1978,
-      "audioFrames": 110,
-      "toFrame": 2088,
-      "measuredDuration": 3.67
+      "text": "Peguam telefon esok. Perlawanan dah habis, tak ada tempat nak sembunyi.",
+      "fromFrame": 1856,
+      "audioFrames": 103,
+      "toFrame": 1959,
+      "measuredDuration": 3.43
     }
   ],
   "scenes": [
     {
       "n": 1,
-      "heading": "PEJABAT KELAB, PAGI RASMI",
+      "heading": "PEJABAT KLAB, PAGI RASMI",
       "set": "office",
       "shot": 0,
       "shotList": [
-        2,
+        4,
         0,
         5,
-        1
+        3
       ],
-      "openingShot": 0,
-      "openingFrames": 40,
-      "push": 0.08,
+      "openingShot": 5,
+      "openingFrames": 45,
+      "push": 0.06,
       "lineCameras": {
+        "e19_01": "office.overDesk",
+        "e19_02": "office.wide",
         "e19_03": {
           "position": [
-            0.2,
-            1.55,
-            1.6
+            1.6,
+            1.66,
+            -1.2
           ],
           "target": [
-            -1.6,
-            1.3,
-            -2.2
+            -0.8,
+            1.35,
+            -4.7
           ],
-          "fov": 42
+          "fov": 40
         },
         "e19_04": {
           "position": [
-            -1.2,
-            1.7,
-            0.4
+            -1.1,
+            1.68,
+            0.9
           ],
           "target": [
-            1.2,
-            1.25,
-            -1.9
+            -2.6,
+            1.3,
+            -2.4
           ],
-          "fov": 48
+          "fov": 36
         },
         "e19_05": {
           "position": [
-            2.6,
-            1.8,
-            4
+            0.6,
+            1.72,
+            -1.4
           ],
           "target": [
-            0,
-            1.15,
-            -3.6
+            -0.8,
+            1.4,
+            -4.7
           ],
-          "fov": 40
+          "fov": 36
         }
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            -1.6,
-            -2.2
+            -0.8,
+            -4.9
           ],
-          "rotationY": 1.4,
+          "rotationY": 0.12,
           "clip": "document"
         },
         {
           "kind": "coach",
           "position": [
-            1.2,
-            -1.9
+            -2.6,
+            -2.4
           ],
-          "rotationY": -1.7,
+          "rotationY": 0.35,
           "clip": "idle"
         }
       ],
@@ -317,42 +319,30 @@ export default {
       },
       "openingCamera": {
         "position": [
-          -3.4,
-          1.9,
-          1.6
+          -6.6,
+          1.55,
+          4.4
         ],
         "target": [
-          -1.2,
-          1.25,
-          -2.3
+          -0.8,
+          1.2,
+          -2.6
         ],
-        "fov": 44
+        "fov": 48
       },
       "fromFrame": 0,
-      "toFrame": 616
+      "toFrame": 562
     },
     {
       "n": 2,
-      "heading": "STADIUM, TROFI DIVISYEN LIMA",
+      "heading": "STADIUM, JUARA DIVISYEN LIMA",
       "set": "stadium",
       "shot": 2,
       "shotList": [
         2
       ],
       "push": 0.06,
-      "camera": {
-        "position": [
-          -3,
-          2.8,
-          -16.5
-        ],
-        "target": [
-          0.8,
-          1.1,
-          1
-        ],
-        "fov": 50
-      },
+      "camera": "stadium.fullTimeWide",
       "cast": [
         {
           "kind": "player",
@@ -382,20 +372,20 @@ export default {
         },
         {
           "kind": "owner",
-          "clip": "celebrate",
           "position": [
-            -1.5,
-            13
+            0.2,
+            4.6
           ],
-          "rotationY": 3.1416
+          "rotationY": 3.05,
+          "clip": "celebrate"
         }
       ],
       "whistle": true,
       "hud": {
         "debt": false
       },
-      "fromFrame": 616,
-      "toFrame": 775
+      "fromFrame": 562,
+      "toFrame": 702
     },
     {
       "n": 3,
@@ -409,71 +399,35 @@ export default {
       ],
       "push": 0.08,
       "lineCameras": {
-        "e19_07": {
+        "e19_07": "dressing.ownerThreeQuarter",
+        "e19_08": "dressing.coachThreeQuarter",
+        "e19_09": {
           "position": [
-            2.6,
-            1.5,
-            1.4
+            -0.2,
+            2.2,
+            2.6
           ],
           "target": [
-            0.4,
-            1.35,
-            -0.6
+            -2.2,
+            1.2,
+            -2.9
           ],
           "fov": 44
         },
-        "e19_08": {
-          "position": [
-            -1.9,
-            1.5,
-            1.2
-          ],
-          "target": [
-            2.5,
-            1.3,
-            -0.6
-          ],
-          "fov": 42
-        },
-        "e19_09": {
-          "position": [
-            0,
-            2.9,
-            7.6
-          ],
-          "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
-        },
         "e19_10": {
           "position": [
-            1.2,
-            1.6,
-            -1.4
+            0.6,
+            1.62,
+            1.6
           ],
           "target": [
             -2.2,
             1.3,
             -2.9
           ],
-          "fov": 38
+          "fov": 40
         },
-        "e19_11": {
-          "position": [
-            0,
-            3.5,
-            8.2
-          ],
-          "target": [
-            0,
-            1,
-            -1.5
-          ],
-          "fov": 52
-        }
+        "e19_11": "dressing.roomHigh"
       },
       "cast": [
         {
@@ -519,8 +473,8 @@ export default {
       "hud": {
         "debt": false
       },
-      "fromFrame": 775,
-      "toFrame": 1211
+      "fromFrame": 702,
+      "toFrame": 1138
     },
     {
       "n": 4,
@@ -536,16 +490,29 @@ export default {
       "lineCameras": {
         "e19_12": {
           "position": [
-            0.4,
+            -0.4,
             1.7,
-            19.6
+            19.8
           ],
           "target": [
-            4.2,
-            1.3,
-            24.35
+            3.6,
+            1.25,
+            24.3
           ],
           "fov": 48
+        },
+        "e19_12b": {
+          "position": [
+            8.6,
+            1.75,
+            20.4
+          ],
+          "target": [
+            4.4,
+            1.2,
+            24.9
+          ],
+          "fov": 46
         },
         "e19_13": {
           "position": [
@@ -562,29 +529,16 @@ export default {
         },
         "e19_14": {
           "position": [
-            1.9,
+            2.6,
             1.72,
-            20.2
+            20.4
           ],
           "target": [
             5,
             1.28,
             24.3
           ],
-          "fov": 40
-        },
-        "e19_12b": {
-          "position": [
-            1.9,
-            1.72,
-            20.2
-          ],
-          "target": [
-            5,
-            1.28,
-            24.3
-          ],
-          "fov": 40
+          "fov": 38
         }
       },
       "cast": [
@@ -608,10 +562,10 @@ export default {
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
-      "fromFrame": 1211,
-      "toFrame": 1637
+      "fromFrame": 1138,
+      "toFrame": 1535
     },
     {
       "n": 5,
@@ -619,35 +573,24 @@ export default {
       "set": "stadium",
       "shot": 1,
       "shotList": [
-        1
+        1,
+        4
       ],
       "push": 0.05,
       "lineCameras": {
-        "e19_15": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
+        "e19_15": "stadium.terracePress",
         "e19_16": {
           "position": [
-            2.4,
-            1.58,
-            -21.8
+            1.4,
+            1.62,
+            -20.8
           ],
           "target": [
             2.75,
             1.32,
             -24
           ],
-          "fov": 36
+          "fov": 40
         }
       },
       "cast": [
@@ -664,67 +607,44 @@ export default {
       "hud": {
         "debt": false
       },
-      "fromFrame": 1637,
-      "toFrame": 1854
+      "fromFrame": 1535,
+      "toFrame": 1752
     },
     {
       "n": 6,
-      "heading": "TERES UTARA, MALAM",
-      "set": "stadium",
+      "heading": "PEJABAT KLAB, MALAM — PENYATA BANK",
+      "set": "office",
       "bed": "night",
-      "shot": 1,
+      "shot": 0,
       "shotList": [
-        1
+        0,
+        4
       ],
       "push": 0.09,
       "lineCameras": {
-        "e19_17": {
-          "position": [
-            4.6,
-            1.55,
-            -20.2
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 40
-        },
-        "e19_18": {
-          "position": [
-            -1.6,
-            2,
-            -25.3
-          ],
-          "target": [
-            0.4,
-            1.3,
-            -19.4
-          ],
-          "fov": 52
-        }
+        "e19_17": "office.wide",
+        "e19_18": "office.overDesk"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            2.75,
-            -24
+            -0.8,
+            -4.9
           ],
-          "rotationY": 0.35,
+          "rotationY": 0.1,
           "clip": "idle"
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
       },
-      "fromFrame": 1854,
-      "toFrame": 2108
+      "fromFrame": 1752,
+      "toFrame": 1979
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 2116,
-  "totalFrames": 2188
+  "endCardFrame": 1987,
+  "totalFrames": 2059
 };

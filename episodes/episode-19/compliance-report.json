@@ -2,7 +2,7 @@
   "episode": 19,
   "title": "Keputusan Rasmi",
   "phase": "post-season",
-  "checkedAt": "2026-12-12T13:50:53.039Z",
+  "checkedAt": "2026-12-14T03:08:57.794Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "72.93s"
+      "detail": "68.63s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "80.5% narration / 19.5% dialogue"
+      "detail": "79.0% narration / 21.0% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -78,7 +78,7 @@
     {
       "name": "opening cut <= 2s",
       "ok": true,
-      "detail": "1.3s"
+      "detail": "1.5s"
     },
     {
       "name": "cut per line <= 7s",
@@ -88,7 +88,7 @@
     {
       "name": "known sets",
       "ok": true,
-      "detail": "office, stadium, dressing, stadium, stadium, stadium"
+      "detail": "office, stadium, dressing, stadium, stadium, office"
     },
     {
       "name": "scene frames ordered",
@@ -163,7 +163,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2116/2188"
+      "detail": "@1987/2059"
     },
     {
       "name": "story record present",

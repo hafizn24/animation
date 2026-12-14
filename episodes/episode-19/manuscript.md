@@ -1,12 +1,13 @@
 # EPISOD 19 — KEPUTUSAN RASMI
 
 Matchday: None · Lawan: None · Keputusan: None · Hutang turun ke RM120,000 selepas ansuran kedua. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
-Hook: "BULUH FC JUARA RASMI" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, hanya babak gol bergerak.
+Hook: "BULUH FC JUARA RASMI" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, tiada perlawanan dalam episod ini.
+Bentuk: surat liga (insert) → padang juara → bilik persalinan → tepi padang malam → teres wartawan → pejabat malam, penyata bank (insert penutup).
 
-## SCENE 1 — PEJABAT KELAB, PAGI RASMI
+## SCENE 1 — PEJABAT KLAB, PAGI RASMI
 
-VISUAL: Surat rasmi liga di meja. Pemilik berhenti hafal ucapan lama.
-HUD: tiada ticker (duit belum masuk)
+VISUAL: Surat rasmi liga di atas meja. Pemilik baca, cop "SAH" turun semasa baris kedudukan.
+HUD: tiada ticker
 
 NARATOR (V.O.)
 Pagi lepas wisel terakhir, pejabat kelab senyap. Sampul rasmi liga dah sampai.
@@ -15,30 +16,30 @@ NARATOR (V.O.)
 Buluh tempat pertama, dua puluh enam mata. Menara Gading dua puluh dua, Sri Anggerik tujuh belas.
 
 NARATOR (V.O.)
-Dia selalu hafal ucapan untuk hari ni. Pagi ni ayat tu rasa milik orang lain.
+Dulu dia janji bawa Buluh naik. Pagi ni janji tu balik.
 
 JURULATIH
 Trofi tak bayar bil elektrik.
 
 NARATOR (V.O.)
-Dia lipat ucapan tu. Kali ni dia cakap benda yang dia tahu betul-betul dari hati.
+Dia lipat ucapan lama. Kali ni dia cakap ayat sendiri.
 
 ---
 
-## SCENE 2 — STADIUM, TROFI DIVISYEN LIMA
+## SCENE 2 — STADIUM, JUARA DIVISYEN LIMA
 
-VISUAL: Perayaan di padang. Buluh rasmi naik ke Divisyen Empat.
-HUD: 
+VISUAL: Perayaan di padang. Semua tangan naik. Tiada trofi prop — gambar hanya tunjuk reaksi skuad.
+HUD: kad kedudukan akhir (insert) di baris ini.
 
 NARATOR (V.O.)
-Di padang trofi diangkat semua arah. Buluh FC rasmi naik ke Divisyen Empat sebagai juara.
+Di padang semua tangan naik. Buluh FC rasmi juara, naik ke Divisyen Empat.
 
 ---
 
 ## SCENE 3 — BILIK PERSALINAN, SELEPAS TROFI
 
 VISUAL: Skuad meraikan dengan sederhana. Tiada muka baharu dibeli.
-HUD: tiada ticker (duit belum masuk)
+HUD: tiada ticker
 
 NARATOR (V.O.)
 Skuad yang menang ni tak berubah bulan lepas. Tiada muka baru dibeli.
@@ -59,11 +60,11 @@ Skuad diam lama. Angka hutang buat kemenangan rasa lain kali ni.
 
 ## SCENE 4 — TEPI PADANG, MALAM
 
-VISUAL: Pemilik dan jurulatih jalan di tepi padang kosong. Lampu stand menyala satu-satu.
-HUD: debt=True
+VISUAL: Pemilik dan jurulatih jalan di tepi padang. Lampu stand menyala satu-satu. Tiada ticker di sini — duit masuk di tengah babak, jadi angka hanya keluar pada penyata di babak akhir.
+HUD: tiada ticker
 
 NARATOR (V.O.)
-Malam tu dia jalan tepi padang kosong dengan jurulatih. Lampu stand menyala satu-satu.
+Malam tu dia jalan tepi padang dengan jurulatih. Lampu stand menyala satu-satu.
 
 NARATOR (V.O.)
 Penaja hantar ansuran kedua. Baki tinggal RM120,000.
@@ -78,8 +79,8 @@ Naik senang. Bayar tu cerita lain.
 
 ## SCENE 5 — TERES UTARA, BERDEPAN WARTAWAN
 
-VISUAL: Pemilik jawab wartawan dengan jujur tentang hutang.
-HUD: 
+VISUAL: Pemilik jawab wartawan (wartawan di luar bingkai) dengan jujur tentang hutang.
+HUD: tiada ticker
 
 NARATOR (V.O.)
 Dia panggil wartawan yang sama dari hari pertama. Kali ni dia berhenti dan jawab.
@@ -89,16 +90,16 @@ Tiada jalan pintas. Itu jawapannya.
 
 ---
 
-## SCENE 6 — TERES UTARA, MALAM
+## SCENE 6 — PEJABAT KLAB, MALAM — PENYATA BANK
 
-VISUAL: Pejabat liga ditutup. Peguam akan telefon esok.
-HUD: debt=True
-
-NARATOR (V.O.)
-Pejabat liga tutup lampu. Nama Buluh kini dalam senarai Divisyen Empat.
+VISUAL: Satu lampu tinggal. Penyata bank sampai; kad penyata menutup episod. Nombor pada kad datang dari `canon.debtRm` dan ledger Ep18.
+HUD: tiada ticker (kad penyata bawa angka)
 
 NARATOR (V.O.)
-Peguam tu telefon esok. Kali ni tak ada perlawanan untuk sembunyi belakangnya.
+Malam tu pejabat tinggal satu lampu. Penyata bank sampai.
+
+NARATOR (V.O.)
+Peguam telefon esok. Perlawanan dah habis, tak ada tempat nak sembunyi.
 
 ---
 
