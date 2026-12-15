@@ -3,7 +3,13 @@
   "season": 2,
   "updated": "2026-12-15",
   "canon": {
-    "club": "Buluh FC"
+    "club": "Buluh FC",
+    "season": 2,
+    "division": 4,
+    "promotedFrom": 5,
+    "promotionTarget": 3,
+    "namingRights": "Nexus Sports",
+    "stadium": "Nexus Arena"
   },
   "episodes": []
 }

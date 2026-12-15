@@ -1,49 +1,172 @@
 {
   "season": 2,
-  "title": "Musim 2",
+  "title": "Musim 2 - Divisyen 4",
   "club": "Buluh FC",
   "episodeStart": 1,
   "episodesDir": "episodes",
   "ledger": "episodes/story-compliance.json",
   "format": {
     "fps": 30,
-    "aspect": [1080, 1920],
-    "runtimeSeconds": [60, 75],
-    "narrationShare": [0.7, 0.9],
-    "speakers": ["narrator", "owner", "coach"],
-    "coreSpeakers": ["narrator", "owner", "coach"],
-    "maxGuestLines": 1,
+    "aspect": [
+      1080,
+      1920
+    ],
+    "runtimeSeconds": [
+      80,
+      95
+    ],
+    "narrationShare": [
+      0.7,
+      0.9
+    ],
+    "speakers": [
+      "narrator",
+      "owner",
+      "coach",
+      "aiman",
+      "azam",
+      "zul",
+      "iqbal",
+      "daniel",
+      "rahmat",
+      "farid",
+      "mazlan"
+    ],
+    "coreSpeakers": [
+      "narrator",
+      "owner",
+      "coach"
+    ],
+    "maxGuestLines": 2,
     "subtitleLanguage": "ms",
     "hookMaxSeconds": 2,
     "firstCutMaxSeconds": 2,
-    "maxLineSeconds": 7,
+    "maxLineSeconds": 8,
     "noCta": true,
-    "castKinds": ["owner", "coach", "player", "peguam"],
-    "sets": ["office", "dressing", "stadium"],
+    "castKinds": [
+      "owner",
+      "coach",
+      "player",
+      "peguam"
+    ],
+    "sets": [
+      "office",
+      "dressing",
+      "stadium"
+    ],
     "ballRadius": 0.11,
     "goalLineX": 34,
-    "netBackX": [34.75, 35.75],
+    "netBackX": [
+      34.75,
+      35.75
+    ],
     "goalWidth": 7.32,
     "goalHeight": 2.44
   },
   "voices": {
-    "narrator": { "voice": "voice_1", "speed": 1.15, "label": null, "narration": true },
-    "owner": { "voice": "voice_4", "speed": 1.0, "label": "PEMILIK" },
-    "coach": { "voice": "voice_2", "speed": 1.08, "label": "JURULATIH" },
-    "azam": { "voice": "voice_3", "speed": 1.05, "label": "AZAM" }
+    "narrator": {
+      "voice": "voice_1",
+      "speed": 1.15,
+      "label": null,
+      "narration": true
+    },
+    "owner": {
+      "voice": "voice_4",
+      "speed": 1.0,
+      "label": "PEMILIK"
+    },
+    "coach": {
+      "voice": "voice_2",
+      "speed": 1.08,
+      "label": "JURULATIH"
+    },
+    "azam": {
+      "voice": "voice_3",
+      "speed": 1.05,
+      "label": "AZAM"
+    }
   },
   "features": {
-    "league": false,
+    "league": true,
     "money": false,
-    "forbiddenLineTerms": []
+    "forbiddenLineTerms": [
+      "karim"
+    ]
   },
   "league": {
     "division": 4,
-    "matches": null,
+    "matches": 11,
     "fixtures": "data/fixtures.csv",
     "expectedTable": "data/expected-league-table.csv",
     "standings": "remotion/src/data/standings.json",
-    "lockedResults": []
+    "lockedResults": [
+      {
+        "matchday": 1,
+        "opponent": "Kota Baja FC",
+        "gf": 1,
+        "ga": 3
+      },
+      {
+        "matchday": 2,
+        "opponent": "Puncak Perak FC",
+        "gf": 2,
+        "ga": 1
+      },
+      {
+        "matchday": 3,
+        "opponent": "Menara Gading FC",
+        "gf": 0,
+        "ga": 1
+      },
+      {
+        "matchday": 4,
+        "opponent": "Gemilang FC",
+        "gf": 2,
+        "ga": 0
+      },
+      {
+        "matchday": 5,
+        "opponent": "Nusa Jaya FC",
+        "gf": 3,
+        "ga": 1
+      },
+      {
+        "matchday": 6,
+        "opponent": "Tanjung Permai FC",
+        "gf": 1,
+        "ga": 0
+      },
+      {
+        "matchday": 7,
+        "opponent": "Bintang Timur FC",
+        "gf": 2,
+        "ga": 1
+      },
+      {
+        "matchday": 8,
+        "opponent": "Lembah Utara FC",
+        "gf": 2,
+        "ga": 2
+      },
+      {
+        "matchday": 9,
+        "opponent": "Sri Mutiara FC",
+        "gf": 4,
+        "ga": 1
+      },
+      {
+        "matchday": 10,
+        "opponent": "Sungai Mas FC",
+        "gf": 0,
+        "ga": 1
+      },
+      {
+        "matchday": 11,
+        "opponent": "Padang Emas FC",
+        "gf": 3,
+        "ga": 2
+      }
+    ]
   },
   "money": {
     "ledgerCsv": "data/debt-calculation.csv"
