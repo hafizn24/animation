@@ -1,50 +1,10 @@
 import * as THREE from 'three';
+import { mat, box, cyl, makeCanvasTexture } from './_kit.js';
 
 // Buluh FC training ground (open air, morning). A mown practice pitch with
 // white line boxes, orange cones, two portable goals, a bib rack, a water
 // cooler and a tree-lined fence behind. Used for academy call-ups and the
 // Mazlan / Rizal agent beat.
-
-const mat = (hex, roughness = 0.88, metalness = 0, extra = {}) =>
-  new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, ...extra });
-
-function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 10, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x3f7a35) {
-  if (typeof document === 'undefined') {
-    const c = new THREE.Color(fallbackHex);
-    const data = new Uint8Array([Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255), 255]);
-    const tex = new THREE.DataTexture(data, 1, 1);
-    tex.needsUpdate = true;
-    return tex;
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  drawFn(canvas.getContext('2d'), w, h);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
 
 function goalNet(parent, x, dir, material, width = 5.2, height = 1.9) {
   const pts = [];

@@ -32,7 +32,7 @@ contradicts this file, this file wins.
 ### Returning (Season 1)
 | Name | Role | Rig | Voice | Notes |
 |---|---|---|---|---|
-| Owner | Young club owner, protagonist | `young-owner` | `voice_4`, PEMILIK | Honest with press. Wants to build properly. |
+| Owner | Young club owner, protagonist | `owner` | `voice_4`, PEMILIK | Honest with press. Wants to build properly. |
 | Coach | Head coach | `coach` | `voice_2`, JURULATIH | Blunt. "Kata-kata tak bayar..." style. |
 | Azam #7 | Defender, club captain | `buluh-player` #7 | `voice_3`, AZAM | Captain since S1 Ep20. Calm leader. |
 | Rizal #10 | Finisher | `buluh-player` #10 | — | Target of Mazlan. Has not answered the offer. |
@@ -45,8 +45,8 @@ contradicts this file, this file wins.
 | Iqbal #14 | Youth midfielder, 18 | `buluh-player` #14 | TBD | Aiman's best friend from the academy. Assist in MD7. |
 | Daniel Tan | Nexus Sports representative | `exec` (`characters/exec.js`) | TBD | Wants results for the naming-rights money. Warns at halfway. |
 | Rahmat #9 | Kota Baja FC striker | `buluh-player` #9 + Kota Baja kit | TBD | League top scorer. Plays MD1. Top-scorer race with Aiman. |
-| Farid | Journalist | voice only | TBD | Press room. Asks hard questions. |
-| Mazlan | Rizal's agent | `peguam` rig (suit) | TBD | Offers Rizal a Div 2 move in Ep9 and Ep20. |
+| Farid | Journalist | `exec` (`characters/exec.js`) | TBD | Press room. Asks hard questions. |
+| Mazlan | Rizal's agent | `peguam` (`characters/peguam.js`) | TBD | Offers Rizal a Div 2 move in Ep9 and Ep20. |
 
 ### Squad data
 `data/players.csv`: Azam #7, Rizal #10, Aiman #11, Zul #1, Iqbal #14, Rahmat #9 (Kota Baja).

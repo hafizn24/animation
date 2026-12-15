@@ -37,6 +37,8 @@ with its data in place.
 - `npm run episode -- still N --frame=N` — one still to `remotion/out/`.
 - `npm run episode -- render N` — check → render → `normalize_audio.py` (~2 min).
 - `npm run check` — animation/rig invariant check (`node animations/check.mjs`).
+- `npm test` — fast contract tests (`remotion/scripts/test.mjs`): sets, rigs, shot presets,
+  viewer (`index.html`) sync, data CSVs, shared timings. Run before stills/render.
 - `npm --prefix remotion run standings` — regenerate tables (only when
   `features.league` is on).
 - `npm --prefix remotion run studio` — preview compositions.
@@ -62,6 +64,8 @@ verification is `npm run check` + the episode checker + stills + render QA.
 - `animations/basic-movement.js`: 18 clips, clock-free, `sample(name, t)` (loops wrap,
   one-shots clamp), complete pose tables, `blend`, `apply`, `reset`. Preserve
   `plant()`/`flatFoot()` ground contact. Verify with `npm run check`.
+- Scene helpers (`mat`, `box`, `cyl`, `panel`, `makeCanvasTexture`) live in `scenes/_kit.js`
+  — import them, never copy them into a new set.
 - 9 sets: `office` (`scenes/young-owner-office.js`), `dressing`
   (`scenes/dressing-room.js`), `stadium` (`scenes/local-small-stadium.js`), `boardroom`
   (`scenes/boardroom.js`), `training_ground` (`scenes/training-ground.js`), `bus`

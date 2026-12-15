@@ -50,6 +50,12 @@
       "peguam",
       "exec"
     ],
+    "listeningKinds": [
+      "owner",
+      "coach",
+      "peguam",
+      "exec"
+    ],
     "sets": [
       "office",
       "dressing",

@@ -99,6 +99,9 @@
       </div>
 
       <div id="char-tools" hidden>
+        <label style="margin-top:0">Cast (data/characters.csv)</label>
+        <div id="roster-list" class="list"></div>
+        <label>Rigs</label>
         <div id="char-list" class="list"></div>
         <label>Animation clip</label>
         <select id="clip"></select>
@@ -149,6 +152,7 @@ import { MamakApp } from './scenes/mamak.js';
 import { PressRoomApp } from './scenes/press-room.js';
 import { AwayStadiumApp } from './scenes/away-stadium.js';
 import { ExecApp } from './characters/exec.js';
+import { PeguamApp } from './characters/peguam.js';
 import * as MOVE from './animations/basic-movement.js';
 
 const $ = (id) => document.getElementById(id);
@@ -170,21 +174,31 @@ const SCENES = {
 
 const CHARS = {
   owner: {
+    listLabel: 'Young owner',
     label: 'Owner', poses: ['idle', 'walk', 'document', 'think', 'point', 'handshake', 'dejected'],
     make: () => new YoungOwnerApp(),
-    note: 'The protagonist. Reads documents, points at the ledger, shakes hands — or slumps when the debt lands.',
+    note: 'The protagonist. Reads documents, points at the ledger, shakes hands — or slumps when a bill lands.',
   },
   coach: {
+    listLabel: 'Coach',
     label: 'Coach', poses: ['idle', 'walk', 'whistle', 'point', 'armsUp', 'handsClasped'],
     make: () => new CoachApp(),
     note: 'The mentor. Use whistle at the touchline, armsUp for a goal, handsClasped for a quiet word.',
   },
   exec: {
+    listLabel: 'Exec / media',
     label: 'Exec / media', poses: ['idle', 'walk', 'document', 'think', 'point', 'handshake', 'dejected'],
     make: () => new ExecApp(),
-    note: 'Daniel Tan (Nexus Sports) and press staff. Navy blazer, gold lanyard and badge.',
+    note: 'Daniel Tan (Nexus Sports) and Farid (journalist). Navy blazer, gold lanyard and badge.',
+  },
+  peguam: {
+    listLabel: 'Suit / agent',
+    label: 'Peguam', poses: ['idle', 'walk', 'document', 'think', 'point', 'handshake', 'dejected'],
+    make: () => new PeguamApp(),
+    note: "Mazlan, Rizal's agent. Plain dark suit and document case — reads as an outsider.",
   },
   player: {
+    listLabel: 'Buluh FC player',
     label: 'Player', poses: ['idle', 'walk', 'run', 'pass', 'tackle', 'celebrate'],
     make: (number) => new BuluhPlayerApp(null, number || 7),
     note: 'The squad, numbered geometrically. Idle variants desync automatically when several are in a scene.',
@@ -200,6 +214,7 @@ const state = {
   cast: [], selected: null, placing: null,
   t: 0, playing: true, loopSeconds: 8,
   charClip: 'idle', charPose: null, solo: null,
+  roster: [], rosterId: null,
 };
 let uid = 0;
 let sceneApp = null;
@@ -461,9 +476,11 @@ function loadScene(key) {
   applyCam();
 }
 
-function loadChar(key) {
+function loadChar(key, number = null, rosterId = null) {
   state.mode = 'chars';
   state.charKey = key;
+  state.charNumber = number ?? (key === 'player' ? 7 : null);
+  state.rosterId = rosterId;
   state.charClip = 'idle';
   state.charPose = null;
   state.t = 0;
@@ -473,10 +490,9 @@ function loadChar(key) {
   disposeSolo();
   studio.visible = true;
   applyAmbience({ background: 0x191d24, fog: null });
-  const number = key === 'player' ? 7 : null;
-  const app = CHARS[key].make(number);
+  const app = CHARS[key].make(state.charNumber);
   world.add(app.group);
-  state.solo = { id: 0, charKey: key, number, app, clip: 'idle', offset: 0, fade: null };
+  state.solo = { id: 0, charKey: key, number: state.charNumber, app, clip: 'idle', offset: 0, fade: null };
   applyShot({ position: [3.2, 1.8, 4.0], target: [0, 0.95, 0], fov: 36 });
   buildClipOptions();
   buildPoseOptions();
@@ -517,10 +533,62 @@ function renderCharList() {
   list.innerHTML = '';
   for (const [key, def] of Object.entries(CHARS)) {
     const b = document.createElement('button');
-    b.textContent = def.label === 'Player' ? 'Buluh FC player' : def.label === 'Owner' ? 'Young owner' : 'Coach';
+    b.textContent = def.listLabel ?? def.label;
     b.classList.toggle('active', key === state.charKey);
-    b.onclick = () => { if (key !== state.charKey || !state.solo) loadChar(key); };
+    b.onclick = () => {
+      if (key !== state.charKey || !state.solo || state.rosterId) loadChar(key);
+    };
     list.appendChild(b);
+  }
+}
+
+function renderRoster() {
+  const list = $('roster-list');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const person of state.roster) {
+    const b = document.createElement('button');
+    b.textContent = person.label;
+    b.title = person.role;
+    b.classList.toggle('active', state.mode === 'chars' && state.rosterId === person.id);
+    b.onclick = () => {
+      if (state.rosterId === person.id && state.solo) return;
+      loadChar(person.rig, person.number, person.id);
+    };
+    list.appendChild(b);
+  }
+}
+
+// Season 2 cast comes from the data CSVs so the viewer never drifts from truth.
+function parseCsvRows(csv) {
+  const [head, ...rows] = csv.trim().split(/\r?\n/);
+  const keys = head.split(',').map((k) => k.trim());
+  return rows.filter(Boolean).map((row) => {
+    const cells = row.split(',');
+    return Object.fromEntries(keys.map((k, i) => [k, (cells[i] ?? '').trim()]));
+  });
+}
+
+async function loadRoster() {
+  try {
+    const charsCsv = await fetch('data/characters.csv')
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    // Non-player cast only: players are previewed through the Player rig.
+    state.roster = parseCsvRows(charsCsv)
+      .map((c) => ({
+        id: `char-${c.id}`,
+        name: c.name,
+        role: c.role,
+        rig: c.rig,
+        number: null,
+        label: `${c.name} — ${c.role}`,
+        note: c.notes ?? '',
+      }))
+      .filter((c) => CHARS[c.rig]);
+    renderRoster();
+  } catch (err) {
+    const list = $('roster-list');
+    if (list) list.textContent = 'Roster needs an HTTP server (data/characters.csv could not load).';
   }
 }
 
@@ -619,7 +687,11 @@ function refreshUI() {
   if (!scenes) {
     buildClipOptions();
     buildPoseOptions();
-    $('notes').textContent = CHARS[state.charKey].note;
+    const person = state.roster.find((r) => r.id === state.rosterId);
+    $('notes').textContent = person
+      ? `${person.name} · ${person.role}. ${person.note}`
+      : CHARS[state.charKey].note;
+    renderRoster();
   }
   syncTimeUI();
   setHud();
@@ -787,7 +859,7 @@ $('copy').onclick = async () => {
     time: +state.t.toFixed(3),
     actors: state.mode === 'scenes'
       ? state.cast.map((a) => ({ character: a.charKey, number: a.number, clip: a.clip, offset: +a.offset.toFixed(2), x: +a.x.toFixed(2), z: +a.z.toFixed(2), rotationY: +a.rotY.toFixed(3) }))
-      : [{ character: state.charKey, clip: state.charPose ? null : state.charClip }],
+      : [{ character: state.charKey, number: state.charNumber ?? null, clip: state.charPose ? null : state.charClip }],
   };
   const text = JSON.stringify(setup, null, 2);
   try {
@@ -824,7 +896,9 @@ function frame(now) {
 $('loop').value = String(state.loopSeconds);
 renderCharList();
 renderSceneList();
+renderRoster();
 loadScene('stadium');
+loadRoster();
 requestAnimationFrame(frame);
 </script>
 </body>

@@ -7,7 +7,8 @@
     "new:episode": "node remotion/scripts/new-episode.mjs",
     "episode": "node remotion/scripts/episode-cli.mjs",
     "check": "node animations/check.mjs",
-    "check:episode": "node remotion/scripts/check-episode.mjs"
+    "check:episode": "node remotion/scripts/check-episode.mjs",
+    "test": "node remotion/scripts/test.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

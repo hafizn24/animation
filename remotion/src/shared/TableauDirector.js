@@ -19,7 +19,7 @@ import { PressRoomApp } from '../../../scenes/press-room.js';
 import { AwayStadiumApp } from '../../../scenes/away-stadium.js';
 import * as MOVE from '../../../animations/basic-movement.js';
 
-const SETS = {
+export const SETS = {
   stadium: LocalSmallStadiumApp, office: YoungOwnerOfficeApp, dressing: DressingRoomApp,
   boardroom: BoardroomApp, training_ground: TrainingGroundApp, bus: TeamBusApp,
   mamak: MamakApp, press_room: PressRoomApp, away_stadium: AwayStadiumApp,
@@ -33,13 +33,19 @@ export const GOAL_NET_FRAMES = NET_CONTACT;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
 
+// Rig factory per cast kind. A new kind needs an entry here, in
+// season.config.json `format.castKinds` and in index.html `CHARS`.
+export const RIGS = {
+  owner: () => new YoungOwnerApp(),
+  coach: () => new CoachApp(),
+  peguam: () => new PeguamApp(),
+  exec: () => new ExecApp(),
+  player: (spec) => new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null),
+};
+
 function makeActor(spec) {
-  if (spec.kind === 'owner') return new YoungOwnerApp();
-  if (spec.kind === 'coach') return new CoachApp();
-  if (spec.kind === 'peguam') return new PeguamApp();
-  if (spec.kind === 'exec') return new ExecApp();
-  const app = new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null);
-  return app;
+  const make = RIGS[spec.kind] ?? RIGS.player;
+  return make(spec);
 }
 
 /** Hand props are parented to the rig's right forearm so they inherit the

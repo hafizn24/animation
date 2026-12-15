@@ -1,59 +1,10 @@
 import * as THREE from 'three';
+import { mat, box, cyl, panel, makeCanvasTexture } from './_kit.js';
 
 // 24-hour mamak restaurant at night. Checker-tiled floor, round marble-look
 // tables with red plastic chairs, a glowing drinks cabinet, the flatbread
 // stall counter at the back, hanging fluorescent tubes and ceiling fans.
 // Used for squad wage talks, the top-scorer race and the final-day eve.
-
-const mat = (hex, roughness = 0.88, metalness = 0, extra = {}) =>
-  new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, ...extra });
-
-function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 12, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function panel(parent, w, h, material, x, y, z, rx = 0, ry = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
-  m.position.set(x, y, z);
-  m.rotation.set(rx, ry, 0);
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x2a2118) {
-  if (typeof document === 'undefined') {
-    const c = new THREE.Color(fallbackHex);
-    const data = new Uint8Array([Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255), 255]);
-    const tex = new THREE.DataTexture(data, 1, 1);
-    tex.needsUpdate = true;
-    return tex;
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  drawFn(canvas.getContext('2d'), w, h);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
 
 export class MamakApp {
   constructor(scene = null, opts = {}) {

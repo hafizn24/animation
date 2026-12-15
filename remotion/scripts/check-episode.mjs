@@ -35,9 +35,12 @@ const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(JSON.parse
 const readCsv = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(parseCsv);
 
 const features = config.features ?? {};
-const [ledger, { default: script }] = await Promise.all([
+const [ledger, { default: script }, { SETS }, MOVE, { resolveCamera }] = await Promise.all([
   readJson(config.ledger),
   import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`),
+  import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/TableauDirector.js')).href),
+  import(pathToFileURL(path.join(ROOT, 'animations/basic-movement.js')).href),
+  import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/shotPresets.js')).href),
 ]);
 const fmt = config.format;
 const canon = ledger.canon ?? {};
@@ -82,6 +85,13 @@ check('narration/dialogue split', share >= fmt.narrationShare[0] && share <= fmt
 
 const speakers = [...new Set(script.lines.map((l) => l.speaker ?? 'narrator'))];
 check('speakers allowed', speakers.every((s) => fmt.speakers.includes(s)), speakers.join(', '));
+const voices = config.voices ?? {};
+const missingVoices = speakers.filter((s) => {
+  const v = voices[s]?.voice;
+  return !v || /^tbd$/i.test(v);
+});
+check('speaker voices assigned', missingVoices.length === 0,
+  missingVoices.length ? `missing voice for: ${missingVoices.join(', ')} (season.config.json voices)` : speakers.join(', '));
 check('narrator present', speakers.includes('narrator'));
 const coreSpeakers = fmt.coreSpeakers ?? ['narrator', 'owner', 'coach'];
 const guestLines = script.lines
@@ -135,6 +145,65 @@ check('player numbers valid', badNumbers.length === 0,
 const clubsUsed = [...new Set(allCast.filter((a) => a.club).map((a) => a.club))];
 const missingKits = clubsUsed.filter((c) => c !== club && !script.clubKits?.[c]);
 check('opponent kits defined', missingKits.length === 0, missingKits.join(', '));
+
+// Set contracts: the director builds sets by key, uses marks by index and
+// resolves every shot/camera name through shotPresets. Validate all three here
+// so a typo fails before the render instead of at frame N.
+const setInfo = {};
+for (const key of new Set(script.scenes.map((s) => s.set))) {
+  const Cls = SETS[key];
+  if (!Cls) { setInfo[key] = null; continue; }
+  const app = new Cls();
+  setInfo[key] = { shots: app.shots.map((sh) => sh.name), marks: app.marks.length };
+  app.dispose();
+}
+const unknownSets = script.scenes.filter((s) => !setInfo[s.set]).map((s) => `S${s.n}:${s.set}`);
+check('set contract exists', unknownSets.length === 0, unknownSets.join(', '));
+
+const markProblems = script.scenes.flatMap((s) => {
+  const info = setInfo[s.set];
+  return (s.cast ?? []).flatMap((a, i) => {
+    const p = [];
+    if (a.mark !== undefined) {
+      if (!Number.isInteger(a.mark)) p.push(`S${s.n}#${i}:mark not integer`);
+      else if (info && (a.mark < 0 || a.mark >= info.marks)) p.push(`S${s.n}#${i}:mark ${a.mark} >= ${info.marks}`);
+    }
+    if (a.position !== undefined && (!Array.isArray(a.position) || a.position.length !== 2
+      || !a.position.every(Number.isFinite))) p.push(`S${s.n}#${i}:bad position`);
+    return p;
+  });
+});
+check('cast marks/positions valid', markProblems.length === 0, markProblems.join(', '));
+
+const clipProblems = allCast
+  .filter((a) => a.clip !== undefined && !MOVE.CLIPS[a.clip])
+  .map((a) => a.clip);
+check('cast clips valid', clipProblems.length === 0,
+  clipProblems.length ? clipProblems.join(', ') : [...new Set(allCast.map((a) => a.clip).filter(Boolean))].join(', ') || 'default');
+
+const cameraRefs = [];
+for (const s of script.scenes) {
+  const info = setInfo[s.set];
+  if (!info) continue;
+  const named = [
+    ['camera', s.camera], ['openingCamera', s.openingCamera], ['goalShot', s.goalShot],
+    ['goalSecondCamera', s.goalSecondCamera], ['goalCloseCamera', s.goalCloseCamera],
+    ...Object.entries(s.lineCameras ?? {}).map(([id, cam]) => [`lineCamera:${id}`, cam]),
+  ];
+  for (const [slot, value] of named) {
+    if (typeof value !== 'string') continue;
+    try { resolveCamera(s.set, value); } catch (err) { cameraRefs.push(`S${s.n}.${slot}: ${err.message}`); }
+  }
+  const shotNames = s.shotList ?? [];
+  for (const name of shotNames) {
+    if (!info.shots.includes(name)) cameraRefs.push(`S${s.n}.shotList: unknown shot "${name}"`);
+  }
+  if (s.shot !== undefined && !info.shots.includes(s.shot)) cameraRefs.push(`S${s.n}.shot: unknown shot "${s.shot}"`);
+  if (typeof s.goalShot === 'number' && (s.goalShot < 0 || s.goalShot >= info.shots.length)) {
+    cameraRefs.push(`S${s.n}.goalShot: index ${s.goalShot} out of range`);
+  }
+}
+check('cameras and shots resolve', cameraRefs.length === 0, cameraRefs.join('; '));
 
 const multiLineScenes = script.scenes.filter((s) => !s.goal
   && script.lines.filter((l) => l.scene === s.n).length > 1);
@@ -293,7 +362,7 @@ check('forbidden line terms absent', hits.length === 0, hits.join(', '));
 
 if (fmt.noCta ?? canon.noCta) {
   check('no CTA language', !script.lines.some((l) =>
-    /subscribe|follow|like|share|langgan|kongsi|klik pautan|link di/i.test(l.text ?? '')));
+    /(subscribe|follow|like|share|langgan|kongsi)|klik pautan|link di/i.test(l.text ?? '')));
 }
 
 check('end card fits before total', script.endCardFrame < script.totalFrames

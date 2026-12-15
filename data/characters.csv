@@ -1,6 +1,6 @@
 id,name,role,rig,voice,voice_label,first_episode,notes
-owner,Owner,Young club owner and protagonist,young-owner,voice_4,PEMILIK,returning,Returns from S1
+owner,Owner,Young club owner and protagonist,owner,voice_4,PEMILIK,returning,Returns from S1
 coach,Coach,Head coach,coach,voice_2,JURULATIH,returning,Returns from S1
 daniel,Daniel Tan,Nexus Sports representative,exec,TBD,DANIEL,S2 Ep1,Wants results after buying the stadium name
-farid,Farid,Journalist,exec (or voice only),TBD,FARID,S2 Ep7,Asks the hard questions in the press room
-mazlan,Mazlan,Rizal's agent,peguam rig (suit),TBD,MAZLAN,S2 Ep9,First offer in Ep9; returns in Ep20
+farid,Farid,Journalist,exec,TBD,FARID,S2 Ep7,Asks the hard questions in the press room
+mazlan,Mazlan,Rizal's agent,peguam,TBD,MAZLAN,S2 Ep9,First offer in Ep9; returns in Ep20

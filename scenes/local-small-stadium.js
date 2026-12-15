@@ -1,41 +1,6 @@
 import * as THREE from 'three';
+import { mat, box, cyl, makeCanvasTexture } from './_kit.js';
 
-// Buluh FC's authentic 5th-division community ground (1 unit = 1 metre).
-// Stripped of big-budget luxuries: worn goalmouth turf, white tubular pitch
-// railings, a modest central corrugated-tin main stand, a 3-step concrete
-// standing "cowshed" opposite, grass banks & ball-stop nets behind the goals,
-// wooden-bench dugouts, manual pegboard scoreboard, local shop tin signs,
-// single-storey clubhouse, and a matchday canopy stall.
-
-const PITCH_L = 68, PITCH_W = 44;
-const HALF_L = PITCH_L / 2, HALF_W = PITCH_W / 2;
-const GOAL_W = 7.32, GOAL_H = 2.44;
-const STAND_FRONT = 27, ROW_RISE = 0.40, ROW_DEPTH = 0.88;
-
-const mat = (hex, roughness = 0.88, metalness = 0, extra = {}) =>
-  new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, ...extra });
-
-function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 10, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-// Classic non-league box/A-frame goal net.
 function grassrootsGoalNet(parent, side, material) {
   const xFront = side * HALF_L;
   const topD = 0.75, botD = 1.75;
@@ -128,26 +93,18 @@ const hash = (i) => {
 };
 
 // Browser-safe CanvasTexture with SSR fallback.
-function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x2b3238) {
-  if (typeof document === 'undefined') {
-    const c = new THREE.Color(fallbackHex);
-    const data = new Uint8Array([
-      Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255), 255,
-    ]);
-    const tex = new THREE.DataTexture(data, 1, 1);
-    tex.needsUpdate = true;
-    return tex;
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  drawFn(ctx, w, h);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
+
+// Buluh FC's authentic 5th-division community ground (1 unit = 1 metre).
+// Stripped of big-budget luxuries: worn goalmouth turf, white tubular pitch
+// railings, a modest central corrugated-tin main stand, a 3-step concrete
+// standing "cowshed" opposite, grass banks & ball-stop nets behind the goals,
+// wooden-bench dugouts, manual pegboard scoreboard, local shop tin signs,
+// single-storey clubhouse, and a matchday canopy stall.
+
+const PITCH_L = 68, PITCH_W = 44;
+const HALF_L = PITCH_L / 2, HALF_W = PITCH_W / 2;
+const GOAL_W = 7.32, GOAL_H = 2.44;
+const STAND_FRONT = 27, ROW_RISE = 0.40, ROW_DEPTH = 0.88;
 
 export class LocalSmallStadiumApp {
   constructor(scene = null, opts = {}) {

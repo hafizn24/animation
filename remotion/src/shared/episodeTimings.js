@@ -3,12 +3,13 @@
 // Everything here is derived from the locked audio-script.js: segments, score
 // events, scorebug/standings/debt windows, SFX cues and BGM beds. Keep this
 // module the single place where those rules live so a scaffold cannot drift.
-import standingsData from '../data/standings.json';
-import seasonConfig from '../../../season.config.json';
+import standingsData from '../data/standings.json' with { type: 'json' };
+import seasonConfig from '../../../season.config.json' with { type: 'json' };
 import { GOAL_NET_FRAMES } from './TableauDirector.js';
 import { resolveCamera, resolveShot } from './shotPresets.js';
 
 export const TAIL = 10;
+const LISTENING_KINDS = seasonConfig.format.listeningKinds ?? ['owner', 'coach'];
 
 /** TV-style segments: one angle per line (~5s), cut on line boundaries.
  *  Shots cycle the scene's curated shotList; cast world positions never move.
@@ -29,7 +30,7 @@ const buildSegments = (script, ALL_LINES) => {
         let clip = a.clip;
         if (line.speaker && line.speaker !== 'narrator') {
           if (actorId(a) === line.speaker) clip = 'talk';
-          else if (a.kind === 'owner' || a.kind === 'coach' || a.kind === 'peguam') clip = 'listen';
+          else if (LISTENING_KINDS.includes(a.kind)) clip = 'listen';
         }
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
       });
@@ -245,6 +246,6 @@ export const buildEpisodeTimings = (script) => {
     HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENES, SCORE_EVENTS, SEGMENTS,
     SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, SUBTITLE_LINES, TAIL,
-    debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt,
+    debtVisibleAt, scorebugAt, showScorebugAt,
   };
 };

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mat, box, cyl, panel, makeCanvasTexture } from './_kit.js';
 
 // Buluh FC's 5th-Division Dressing Room (14 x 9 m, 1 unit = 1 metre).
 // Grounded grassroots aesthetic: scuffed grey concrete screed floor with black
@@ -8,60 +9,6 @@ import * as THREE from 'three';
 // basic vinyl physio plinth, and PVC-curtain communal shower entrance.
 // Canon props preserved: Azam's open #7, Rizal's #10 brass plaque, and the unused
 // gold captain's armband on a folded towel at the centre of the bench.
-
-const mat = (hex, roughness = 0.88, metalness = 0, extra = {}) =>
-  new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, ...extra });
-
-function box(parent, size, material, x = 0, y = 0, z = 0, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function cyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 12, cast = false, rot = null) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
-  m.position.set(x, y, z);
-  if (rot) m.rotation.set(...rot);
-  m.castShadow = cast;
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-// Single-sided inward-facing plane so outside cameras film straight into the room.
-function panel(parent, w, h, material, x, y, z, rx = 0, ry = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
-  m.position.set(x, y, z);
-  m.rotation.set(rx, ry, 0);
-  m.receiveShadow = true;
-  parent.add(m);
-  return m;
-}
-
-function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x5c605e) {
-  if (typeof document === 'undefined') {
-    const c = new THREE.Color(fallbackHex);
-    const data = new Uint8Array([
-      Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255), 255,
-    ]);
-    const tex = new THREE.DataTexture(data, 1, 1);
-    tex.needsUpdate = true;
-    return tex;
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  drawFn(ctx, w, h);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
 
 // 3D seven-segment numbers for Azam's #7 jersey and Rizal's #10 brass plaque.
 const SEG = {
