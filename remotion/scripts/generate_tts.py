@@ -1,6 +1,6 @@
 """Generate the single-voice Malay V.O. for one episode (owner-POV format).
 
-Usage: python scripts/generate_tts.py ../episodes/episode-13 [--force]
+Usage: python scripts/generate_tts.py ../episodes/episode-1 [--force]
 Reads audio-script.json (lines[].ttsText or .text), synthesizes with the
 episode narrator voice via ilmu.ai, trims leading silence + loudness-norms
 with ffmpeg, writes remotion/public/audio/tts/<line-id>.mp3. Skips files
@@ -61,7 +61,7 @@ def synthesize(env, text, voice, speed, destination):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
-    ep_dir = Path(args[0]).resolve() if args else ROOT / "episodes/episode-13"
+    ep_dir = Path(args[0]).resolve() if args else ROOT / "episodes/episode-1"
     script = json.loads((ep_dir / "audio-script.json").read_text(encoding="utf-8"))
     cast = script.get("cast") or {"narrator": script["narrator"]}
     out_dir = SCRIPT_DIR.parent / "public/audio/tts"

@@ -1,6 +1,6 @@
 """Lock an episode timeline to the measured TTS MP3 durations.
 
-Usage: python scripts/retime.py ../episodes/episode-13
+Usage: python scripts/retime.py ../episodes/episode-1
 Reads audio-script.json + remotion/public/audio/tts/<id>.mp3, lays lines out
 sequentially (tail 10f; gap 4f within a scene, 14f between scenes — always
 <=0.8s of air between clip end and next line), and writes audio-script.js
@@ -37,7 +37,7 @@ def duration_of(path):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    ep_dir = Path(args[0]).resolve() if args else SCRIPT_DIR.parents[1] / "episodes/episode-13"
+    ep_dir = Path(args[0]).resolve() if args else SCRIPT_DIR.parents[1] / "episodes/episode-1"
     script = json.loads((ep_dir / "audio-script.json").read_text(encoding="utf-8"))
     tts_dir = SCRIPT_DIR.parent / "public/audio/tts"
 

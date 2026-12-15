@@ -1,6 +1,6 @@
 """Normalise a rendered episode's loudness in place (EBU R128, -14 LUFS, <= -1.5 dBTP).
 
-Usage: python scripts/normalize_audio.py out/episode-14.mp4
+Usage: python scripts/normalize_audio.py out/episode-1.mp4
 
 Video is copied; only the AAC track is re-encoded. The bundled imageio-ffmpeg is
 used because ffmpeg is not on PATH on the render box. One-pass loudnorm is
@@ -9,7 +9,7 @@ peak near full scale, so a static gain to -14 LUFS would clip.
 
 The limiter sits at -4.0 dBTP because the AAC encode's true-peak overshoot
 varies (measured ~0.3-1.6 dB across Ep16-22); aimed at -1.5 the delivered
-file can land above the -1.5 dBTP ceiling (Ep20 measured -0.6 dBTP).
+file can land above the -1.5 dBTP ceiling (measured 0.3-1.6 dB overshoot).
 """
 
 import os

@@ -1,9 +1,10 @@
-// Shared timing builder for Ep15+ (Ep13/14 keep their hand-tuned timings.js).
+// Shared timing builder for every episode (derives all timings from the locked script).
 //
 // Everything here is derived from the locked audio-script.js: segments, score
 // events, scorebug/standings/debt windows, SFX cues and BGM beds. Keep this
 // module the single place where those rules live so a scaffold cannot drift.
 import standingsData from '../data/standings.json';
+import seasonConfig from '../../../season.config.json';
 import { GOAL_NET_FRAMES } from './TableauDirector.js';
 import { resolveCamera, resolveShot } from './shotPresets.js';
 
@@ -92,8 +93,9 @@ export const buildEpisodeTimings = (script) => {
   // Venue is in the story bible, not the fixture CSV: an away script flips
   // the scorebug to home-first (the score events stay Buluh-perspective).
   const AWAY = script.venue === 'away';
-  const SCOREBUG_HOME = AWAY ? OPPONENT.toUpperCase() : 'BULUH FC';
-  const SCOREBUG_AWAY = AWAY ? 'BULUH FC' : OPPONENT.toUpperCase();
+  const CLUB = seasonConfig.club.toUpperCase();
+  const SCOREBUG_HOME = AWAY ? OPPONENT.toUpperCase() : CLUB;
+  const SCOREBUG_AWAY = AWAY ? CLUB : OPPONENT.toUpperCase();
 
   const ALL_LINES = (script.lines ?? []).map((line) => ({
     ...line,

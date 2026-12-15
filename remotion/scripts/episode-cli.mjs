@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // One command surface for every episode:
 //
-//   npm run episode -- tts 15
-//   npm run episode -- retime 15
-//   npm run episode -- check 15
-//   npm run episode -- still 15 --frame=90
-//   npm run episode -- render 15
+//   npm run episode -- new 1 --title "Episode title"
+//   npm run episode -- tts 1
+//   npm run episode -- retime 1
+//   npm run episode -- check 1
+//   npm run episode -- still 1 --frame=90
+//   npm run episode -- render 1
 //
 // Commands run from remotion/ because the TTS/retime/normalize scripts and the
 // Remotion CLI are relative to that package root.
@@ -23,10 +24,14 @@ const fail = (message) => {
 
 const argv = process.argv.slice(2);
 const [command, epArg, ...rest] = argv;
-const commands = ['tts', 'retime', 'check', 'still', 'render'];
+const commands = ['new', 'tts', 'retime', 'check', 'still', 'render'];
 
 if (!commands.includes(command)) {
   fail(`usage: npm run episode -- <${commands.join('|')}> <number> [--frame=N]`);
+}
+if (command === 'new') {
+  run(process.execPath, [path.join('scripts', 'new-episode.mjs'), epArg, ...rest].filter(Boolean));
+  process.exit(0);
 }
 const episode = Number(epArg);
 if (!Number.isInteger(episode) || episode < 1) fail(`episode must be an integer, got ${epArg ?? 'nothing'}`);
@@ -47,11 +52,11 @@ const outName = `out/episode-${episode}`;
 const pythonScript = (name, ...args) => run('python', [path.join('scripts', name), ...args]);
 const remotion = (...args) => run(process.execPath, [REMOTION_CLI, ...args]);
 
-const run = (cmd, args) => {
+function run(cmd, args) {
   console.log(`\n> ${cmd} ${args.join(' ')}`);
   const result = spawnSync(cmd, args, { cwd: REMOTION, stdio: 'inherit' });
   if (result.status !== 0) fail(`${cmd} ${args[0]} exited ${result.status ?? result.error?.message}`);
-};
+}
 
 switch (command) {
   case 'tts':

@@ -2,8 +2,8 @@ import React from 'react';
 
 const GOLD = '#d8b26a';
 
-/** Debt ticker plate, top-right. Amount is canon-locked (see canon in timings). */
-export const DebtTicker = ({ amountRm = 326500 }) => (
+/** Debt ticker plate, top-right. Amount comes from the episode script (`canon.debtRm` / `hud.debt`). */
+export const DebtTicker = ({ amountRm = 0 }) => (
   <div style={{
     position: 'absolute', top: 210, right: 44, pointerEvents: 'none', textAlign: 'right',
     background: 'rgba(5, 8, 16, 0.85)', border: '1px solid #e0525244',

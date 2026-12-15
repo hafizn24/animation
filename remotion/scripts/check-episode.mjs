@@ -1,28 +1,28 @@
 #!/usr/bin/env node
 // Episode format + story/art compliance checker.
 //
-// Usage: node remotion/scripts/check-episode.mjs episodes/episode-13
+// Usage: node remotion/scripts/check-episode.mjs episodes/episode-1
 //
-// Reads the generated audio-script.js, the cross-episode ledger at
-// episodes/story-compliance.json, the generated standings, and the fixture
-// list, then writes <episode>/compliance-report.json. Exit code 1 if any check
-// fails, so the render pipeline stops before a non-compliant episode ships.
+// Reads the generated audio-script.js, the episode ledger
+// (episodes/story-compliance.json), and season.config.json, then writes
+// <episode>/compliance-report.json. Exit code 1 if any check fails, so the
+// render pipeline stops before a non-compliant episode ships.
 //
-// Match episodes are checked against data/fixtures.csv (the fixture result is
-// truth, not the ledger). Post-season episodes (matchday: null) skip the
-// match/table/goal checks but still enforce canon, format and art rules.
+// Every rule comes from season.config.json:
+//  - `format`  : runtime, narration split, speakers, hook, cuts, sets, cast kinds.
+//  - `features`: optional systems. `league` adds fixture/table checks;
+//                `money` adds the debt-ledger checks (canon.debtRm + CSV history);
+//                `forbiddenLineTerms` bans words in any line.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const epArg = process.argv[2] ?? 'episodes/episode-13';
+const config = JSON.parse(await readFile(path.join(ROOT, 'season.config.json'), 'utf8'));
+const ledgerPath = path.join(ROOT, config.ledger);
+const epArg = process.argv[2] ?? `${config.episodesDir}/episode-${config.episodeStart}`;
 const epDir = path.resolve(ROOT, epArg);
 const scriptPath = path.join(epDir, 'audio-script.js');
-const ledgerPath = path.join(ROOT, 'episodes/story-compliance.json');
-const standingsPath = path.join(ROOT, 'remotion/src/data/standings.json');
-const fixturesPath = path.join(ROOT, 'data/fixtures.csv');
-const debtPath = path.join(ROOT, 'data/debt-calculation.csv');
 
 const parseCsv = (text) => {
   const [head, ...rows] = text.trim().split(/\r?\n/);
@@ -31,28 +31,34 @@ const parseCsv = (text) => {
     row.split(',').map((v, i) => [keys[i], v.trim()]),
   ));
 };
+const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(JSON.parse);
+const readCsv = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(parseCsv);
 
-const [ledger, standings, fixtures, debtHistory] = await Promise.all([
-  readFile(ledgerPath, 'utf8').then(JSON.parse),
-  readFile(standingsPath, 'utf8').then(JSON.parse),
-  readFile(fixturesPath, 'utf8').then(parseCsv),
-  readFile(debtPath, 'utf8').then(parseCsv),
+const features = config.features ?? {};
+const [ledger, { default: script }] = await Promise.all([
+  readJson(config.ledger),
+  import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`),
 ]);
-const { default: script } = await import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`);
+const fmt = config.format;
+const canon = ledger.canon ?? {};
+const club = config.club;
+const leagueOn = Boolean(features.league);
+const moneyOn = Boolean(features.money);
+const [fixtures, standings, debtHistory] = await Promise.all([
+  leagueOn ? readCsv(config.league.fixtures) : [],
+  leagueOn ? readJson(config.league.standings) : {},
+  moneyOn ? readCsv(config.money.ledgerCsv) : [],
+]);
 
 const record = ledger.episodes.find((e) => e.episode === script.episode);
-const fmt = ledger.format;
-const canon = ledger.canon;
-const checks = [];
-const check = (name, ok, detail = '') => checks.push({ name, ok: Boolean(ok), detail });
-
 if (!record) {
-  console.error(`FAIL  episode ${script.episode} is not in episodes/story-compliance.json`);
+  console.error(`FAIL  episode ${script.episode} is not in ${config.ledger} — scaffold it with npm run episode -- new`);
   process.exit(1);
 }
 
+const checks = [];
+const check = (name, ok, detail = '') => checks.push({ name, ok: Boolean(ok), detail });
 const secs = (frames) => frames / script.fps;
-const sceneByN = (n) => script.scenes.find((s) => s.n === n);
 const isMatchEpisode = record.matchday !== null && record.matchday !== undefined;
 const result = record.result ?? null;
 
@@ -62,7 +68,8 @@ check('fps', script.fps === fmt.fps, `${script.fps}`);
 check('aspect', script.width === fmt.aspect[0] && script.height === fmt.aspect[1],
   `${script.width}x${script.height}`);
 const runtime = secs(script.totalFrames);
-check('runtime 60-75s', runtime >= fmt.runtimeSeconds[0] && runtime <= fmt.runtimeSeconds[1],
+check(`runtime ${fmt.runtimeSeconds[0]}-${fmt.runtimeSeconds[1]}s`,
+  runtime >= fmt.runtimeSeconds[0] && runtime <= fmt.runtimeSeconds[1],
   `${runtime.toFixed(2)}s`);
 
 const spoken = script.lines.reduce((n, l) => n + l.audioFrames, 0);
@@ -76,7 +83,6 @@ check('narration/dialogue split', share >= fmt.narrationShare[0] && share <= fmt
 const speakers = [...new Set(script.lines.map((l) => l.speaker ?? 'narrator'))];
 check('speakers allowed', speakers.every((s) => fmt.speakers.includes(s)), speakers.join(', '));
 check('narrator present', speakers.includes('narrator'));
-// Core voices carry the series; guests are capped so a new body needs a real reason.
 const coreSpeakers = fmt.coreSpeakers ?? ['narrator', 'owner', 'coach'];
 const guestLines = script.lines
   .filter((l) => !coreSpeakers.includes(l.speaker ?? 'narrator'));
@@ -89,22 +95,22 @@ check('title present', typeof record.title === 'string' && record.title.trim().l
   record.title ?? 'missing');
 check('scenes present', script.scenes.length > 0, `${script.scenes.length}`);
 check('lines present', script.lines.length > 0, `${script.lines.length}`);
-check('hook <= 2s', script.hook && secs(script.hook.frames) <= fmt.hookMaxSeconds,
+check(`hook <= ${fmt.hookMaxSeconds}s`, script.hook && secs(script.hook.frames) <= fmt.hookMaxSeconds,
   script.hook ? `${secs(script.hook.frames).toFixed(1)}s "${script.hook.text}"` : 'missing hook');
 const hookWords = script.hook?.text?.trim().split(/\s+/).length ?? 0;
 check('hook 3-5 words', hookWords >= 3 && hookWords <= 5, `${hookWords} words`);
 const first = script.scenes[0];
-check('opening cut <= 2s', first?.openingShot !== undefined
+check(`opening cut <= ${fmt.firstCutMaxSeconds}s`, first?.openingShot !== undefined
   && secs(first.openingFrames ?? Infinity) <= fmt.firstCutMaxSeconds,
   first?.openingShot !== undefined ? `${secs(first.openingFrames).toFixed(1)}s` : 'no openingShot');
 
 const longest = script.lines.length ? script.lines.reduce((a, l) =>
   (l.toFrame - l.fromFrame > a.toFrame - a.fromFrame ? l : a)) : null;
-check('cut per line <= 7s', longest && secs(longest.toFrame - longest.fromFrame) <= fmt.maxLineSeconds,
+check(`cut per line <= ${fmt.maxLineSeconds}s`, longest
+  && secs(longest.toFrame - longest.fromFrame) <= fmt.maxLineSeconds,
   longest ? `${longest.id} ${secs(longest.toFrame - longest.fromFrame).toFixed(2)}s` : 'no lines');
 
-const sets = ['office', 'dressing', 'stadium'];
-check('known sets', script.scenes.every((s) => sets.includes(s.set)),
+check('known sets', script.scenes.every((s) => fmt.sets.includes(s.set)),
   script.scenes.map((s) => s.set).join(', '));
 check('scene frames ordered', script.scenes.every((s, i, arr) =>
   s.fromFrame < s.toFrame && (i === 0 || arr[i - 1].toFrame <= s.fromFrame)));
@@ -120,15 +126,14 @@ check('scene cast present', script.scenes.every((s) =>
   script.scenes.filter((s) => !s.cast?.length).map((s) => `S${s.n}`).join(', '));
 
 const allCast = script.scenes.flatMap((s) => s.cast ?? []);
-const castKinds = ['owner', 'coach', 'player', 'peguam'];
-const badKinds = allCast.filter((a) => !castKinds.includes(a.kind));
+const badKinds = allCast.filter((a) => !fmt.castKinds.includes(a.kind));
 check('cast kinds valid', badKinds.length === 0,
   [...new Set(badKinds.map((a) => a.kind))].join(', '));
 const badNumbers = allCast.filter((a) => a.kind === 'player' && !Number.isInteger(a.number));
 check('player numbers valid', badNumbers.length === 0,
   badNumbers.map((a) => `#${a.number}`).join(', '));
 const clubsUsed = [...new Set(allCast.filter((a) => a.club).map((a) => a.club))];
-const missingKits = clubsUsed.filter((c) => c !== canon.club && !script.clubKits?.[c]);
+const missingKits = clubsUsed.filter((c) => c !== club && !script.clubKits?.[c]);
 check('opponent kits defined', missingKits.length === 0, missingKits.join(', '));
 
 const multiLineScenes = script.scenes.filter((s) => !s.goal
@@ -167,12 +172,13 @@ goalScenes.forEach((scene) => {
     && goal.atLocalFrame + 48 < scene.toFrame - scene.fromFrame, `+${goal.atLocalFrame}f`);
 });
 
-if (isMatchEpisode) {
+// Goal scenes must match the episode result when the ledger records one.
+if (result) {
   const homeGoals = goalScenes.filter((s) => !scorerClub(s)).length;
   const awayGoals = goalScenes.filter((s) => scorerClub(s)).length;
   check('goal scenes = result goals', goalScenes.length === result.home + result.away,
     `${goalScenes.length} scenes / ${result.home}-${result.away}`);
-  check('Buluh goal scenes = home', homeGoals === result.home, `${homeGoals} / ${result.home}`);
+  check(`${club} goal scenes = home`, homeGoals === result.home, `${homeGoals} / ${result.home}`);
   check('opponent goal scenes = away', awayGoals === result.away, `${awayGoals} / ${result.away}`);
 
   const events = script.scoreEvents ?? [];
@@ -201,88 +207,94 @@ if (isMatchEpisode) {
   check('final score matches story', finalScore?.home === result.home
     && finalScore?.away === result.away,
     `${finalScore?.home}-${finalScore?.away}`);
-  const homeSeries = events.map((e) => e.home);
-  const awaySeries = events.map((e) => e.away);
   const monotonic = (xs) => xs.every((v, i) => i === 0 || v >= xs[i - 1]);
-  check('score never goes backwards', monotonic(homeSeries) && monotonic(awaySeries),
-    `${homeSeries.join('/')} - ${awaySeries.join('/')}`);
+  check('score never goes backwards',
+    monotonic(events.map((e) => e.home)) && monotonic(events.map((e) => e.away)),
+    `${events.map((e) => e.home).join('/')} - ${events.map((e) => e.away).join('/')}`);
+}
 
+if (isMatchEpisode) {
+  check('matchday matches ledger', script.matchday === record.matchday, `${script.matchday}`);
+  check('opponent matches ledger', script.opponent === record.opponent, script.opponent);
   const scriptResult = typeof script.result === 'string'
     ? script.result.split('-').map(Number) : null;
-  check('script result matches ledger', scriptResult?.[0] === result.home
-    && scriptResult?.[1] === result.away,
-    `${script.result} / ${result.home}-${result.away}`);
+  if (result) {
+    check('script result matches ledger', scriptResult?.[0] === result.home
+      && scriptResult?.[1] === result.away,
+      `${script.result} / ${result.home}-${result.away}`);
+  }
+}
 
+// League fixtures + table: only when season.config.json enables the league.
+if (leagueOn && isMatchEpisode) {
+  const league = config.league;
   const fixture = fixtures.find((f) => Number(f.matchday) === record.matchday
-    && (f.team_a === canon.club || f.team_b === canon.club));
-  const buluhIsHome = fixture?.team_a === canon.club;
-  const fixtureHome = fixture ? Number(buluhIsHome ? fixture.score_a : fixture.score_b) : null;
-  const fixtureAway = fixture ? Number(buluhIsHome ? fixture.score_b : fixture.score_a) : null;
-  const fixtureOpponent = fixture ? (buluhIsHome ? fixture.team_b : fixture.team_a) : null;
+    && (f.team_a === club || f.team_b === club));
+  const clubIsHome = fixture?.team_a === club;
+  const fixtureHome = fixture ? Number(clubIsHome ? fixture.score_a : fixture.score_b) : null;
+  const fixtureAway = fixture ? Number(clubIsHome ? fixture.score_b : fixture.score_a) : null;
+  const fixtureOpponent = fixture ? (clubIsHome ? fixture.team_b : fixture.team_a) : null;
   check('fixture present', Boolean(fixture),
-    fixture ? `MD${record.matchday}` : `no Buluh fixture at MD${record.matchday}`);
+    fixture ? `MD${record.matchday}` : `no ${club} fixture at MD${record.matchday}`);
   check('fixture opponent matches ledger', fixtureOpponent === record.opponent,
     `${fixtureOpponent} / ${record.opponent}`);
   check('fixture result matches ledger', fixtureHome === result.home && fixtureAway === result.away,
     `${fixtureHome}-${fixtureAway} / ${result.home}-${result.away}`);
-}
 
-// ---------------------------------------------------------------- story canon
-if (isMatchEpisode) {
-  check('matchday matches ledger', script.matchday === record.matchday, `${script.matchday}`);
-  check('opponent matches ledger', script.opponent === record.opponent, script.opponent);
-
-  const afterKey = Object.keys(script.canon).find((k) => /^BuluhAfter/.test(k));
+  const afterKey = Object.keys(script.canon ?? {}).find((k) => /AfterMd/.test(k));
   const after = afterKey ? script.canon[afterKey] : null;
   check('table after matches ledger', after && after.pos === record.tableAfter.pos
     && after.p === record.tableAfter.p && after.pts === record.tableAfter.pts,
-    after ? `${after.pos}. ${after.pts}pts (${after.p}P)` : 'missing BuluhAfter*');
-
+    after ? `${after.pos}. ${after.pts}pts (${after.p}P)` : 'missing table snapshot in script.canon');
   const table = standings[String(record.matchday)];
-  const buluh = table?.find((r) => r.club === canon.club);
-  check('generated standings match ledger', buluh && buluh.pos === record.tableAfter.pos
-    && buluh.p === record.tableAfter.p && buluh.pts === record.tableAfter.pts,
-    buluh ? `${buluh.pos}. ${buluh.pts}pts` : 'Buluh row missing');
+  const row = table?.find((r) => r.club === club);
+  check('generated standings match ledger', row && row.pos === record.tableAfter.pos
+    && row.p === record.tableAfter.p && row.pts === record.tableAfter.pts,
+    row ? `${row.pos}. ${row.pts}pts` : `${club} row missing`);
   check('matches left from canon', record.leagueMatchesLeft
-    === canon.league.matches - record.tableAfter.p,
+    === league.matches - record.tableAfter.p,
     `${record.leagueMatchesLeft} left after ${record.tableAfter.p} played`);
 }
 
-// Debt is per-episode: the script and ledger must agree, and any change from
-// the previous episode must be backed by a row in the debt history CSV.
-const coversEpisode = (cell, ep) => {
-  const range = /^(\d+)\s*-\s*(\d+)$/.exec(cell ?? '');
-  if (range) return ep >= Number(range[1]) && ep <= Number(range[2]);
-  return /^\d+$/.test(cell ?? '') && Number(cell) === ep;
-};
-const debtArithmetic = debtHistory.every((row, i) => i === 0
-  || Number(debtHistory[i - 1].running_balance_rm) + Number(row.change_rm)
-    === Number(row.running_balance_rm));
-check('debt history arithmetic', debtArithmetic, `${debtHistory.length} rows`);
-const previousRecord = [...ledger.episodes]
-  .filter((e) => e.episode < record.episode)
-  .sort((a, b) => a.episode - b.episode).at(-1);
-const debtChanged = !previousRecord || record.debtRm !== previousRecord.debtRm;
-// The last row covering the episode wins: an episode may now carry several
-// receipts (Ep20 absorbs the whole clearance), and the closing balance is the
-// one the ledger records.
-const debtRow = [...debtHistory].reverse()
-  .find((row) => coversEpisode(row.episode, record.episode));
-check('debt matches ledger', script.canon.debtRm === record.debtRm,
-  `RM${script.canon.debtRm} / RM${record.debtRm}`);
-check('debt change has history', !debtChanged
-  || Boolean(debtRow && Number(debtRow.running_balance_rm) === record.debtRm),
-  debtChanged
-    ? (debtRow ? `CSV RM${debtRow.running_balance_rm} / ledger RM${record.debtRm}` : `no CSV row covers episode ${record.episode}`)
-    : `unchanged from Episode ${previousRecord.episode}`);
-const expectedVacant = script.episode < canon.captaincy.awardedEpisode;
-check('captaincy state', script.canon.captaincyVacant === expectedVacant,
-  `vacant=${script.canon.captaincyVacant}, expected=${expectedVacant}`);
-check('Karim never appears', script.canon.karimAppears === false
-  && !allCast.some((a) => /karim/i.test(a.kind ?? ''))
-  && !script.lines.some((l) => /karim/i.test(l.text)));
-check('no CTA language', !script.lines.some((l) =>
-  /subscribe|follow|like|share|langgan|kongsi|klik pautan|link di/i.test(l.text)));
+// Money: only when season.config.json enables it. The script and ledger must
+// agree, and any change from the previous episode needs a CSV row.
+if (moneyOn) {
+  const coversEpisode = (cell, ep) => {
+    const range = /^(\d+)\s*-\s*(\d+)$/.exec(cell ?? '');
+    if (range) return ep >= Number(range[1]) && ep <= Number(range[2]);
+    return /^\d+$/.test(cell ?? '') && Number(cell) === ep;
+  };
+  const debtArithmetic = debtHistory.every((row, i) => i === 0
+    || Number(debtHistory[i - 1].running_balance_rm) + Number(row.change_rm)
+      === Number(row.running_balance_rm));
+  check('debt history arithmetic', debtArithmetic, `${debtHistory.length} rows`);
+  const previousRecord = [...ledger.episodes]
+    .filter((e) => e.episode < record.episode)
+    .sort((a, b) => a.episode - b.episode).at(-1);
+  const debtChanged = !previousRecord || record.debtRm !== previousRecord.debtRm;
+  const debtRow = [...debtHistory].reverse()
+    .find((row) => coversEpisode(row.episode, record.episode));
+  check('debt matches ledger', script.canon?.debtRm === record.debtRm,
+    `RM${script.canon?.debtRm} / RM${record.debtRm}`);
+  check('debt change has history', !debtChanged
+    || Boolean(debtRow && Number(debtRow.running_balance_rm) === record.debtRm),
+    debtChanged
+      ? (debtRow ? `CSV RM${debtRow.running_balance_rm} / ledger RM${record.debtRm}`
+        : `no CSV row covers episode ${record.episode}`)
+      : `unchanged from Episode ${previousRecord.episode}`);
+}
+
+// ---------------------------------------------------------------- story rules
+const forbidden = features.forbiddenLineTerms ?? [];
+const hits = script.lines.flatMap((l) => forbidden
+  .filter((term) => new RegExp(term, 'i').test(l.text ?? ''))
+  .map((term) => `${l.id}:${term}`));
+check('forbidden line terms absent', hits.length === 0, hits.join(', '));
+
+if (fmt.noCta ?? canon.noCta) {
+  check('no CTA language', !script.lines.some((l) =>
+    /subscribe|follow|like|share|langgan|kongsi|klik pautan|link di/i.test(l.text ?? '')));
+}
 
 check('end card fits before total', script.endCardFrame < script.totalFrames
   && script.endCardFrame > 0, `@${script.endCardFrame}/${script.totalFrames}`);

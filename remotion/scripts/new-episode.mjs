@@ -1,23 +1,24 @@
 #!/usr/bin/env node
-// Scaffold the next Buluh FC episode from the approved Episode 13 format.
+// Scaffold the next episode of the current season.
 //
 // Usage:
-//   node remotion/scripts/new-episode.mjs 14 --title "Separuh Musim, Separuh Harapan"
-//   node remotion/scripts/new-episode.mjs 14 --title "..." --matchday 7
-//   node remotion/scripts/new-episode.mjs 14 --title "..." --dry-run
+//   npm run episode -- new 1 --title "Episode title"
+//   npm run episode -- new 1 --title "Episode title" --dry-run
 //
-// The fixture result, opponent and table snapshot are derived from
-// data/fixtures.csv + remotion/src/data/standings.json. Never hand-type them.
-// The generated composition is a thin wrapper over the shared engine; the
-// generated files are a starting point: author the manuscript and
-// audio-script.json, run TTS + retime, then fill story/continuityOpen in
-// episodes/story-compliance.json before the checker will pass.
+// Season rules come from season.config.json. Episode numbers must be sequential
+// and start at config.episodeStart when the ledger is empty. The scaffold writes:
+//   episodes/episode-N/{manuscript.md, audio-script.json, audio-script.js}
+//   remotion/src/EpisodeN/EpisodeNComposition.jsx
+//   one <Composition> entry in remotion/src/Root.jsx
+//   one record in episodes/story-compliance.json (story/continuityOpen empty)
+// Then author the manuscript + audio-script.json, run TTS + retime, and fill
+// story/continuityOpen before the checker will pass.
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const LEDGER_PATH = path.join(ROOT, 'episodes/story-compliance.json');
+const CONFIG_PATH = path.join(ROOT, 'season.config.json');
 const ROOT_FILE = path.join(ROOT, 'remotion/src/Root.jsx');
 
 const fail = (message) => {
@@ -41,6 +42,13 @@ const pathExists = async (target) => {
     return false;
   }
 };
+
+// ------------------------------------------------------------------ config
+const config = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
+const LEDGER_PATH = path.join(ROOT, config.ledger);
+const leagueOn = Boolean(config.features?.league);
+const moneyOn = Boolean(config.features?.money);
+const club = config.club;
 
 // ------------------------------------------------------------------ CLI
 const argv = process.argv.slice(2);
@@ -66,69 +74,64 @@ for (let i = 0; i < argv.length; i++) {
   }
 }
 
-if (!Number.isInteger(episode) || episode < 1) fail('episode must be an integer, e.g. 14');
+if (!Number.isInteger(episode) || episode < 1) fail('episode must be an integer, e.g. 1');
 if (!title || !title.trim()) fail('--title "Episode title" is required');
 title = title.trim();
-if (matchdayArg != null && (!Number.isInteger(matchdayArg) || matchdayArg < 1 || matchdayArg > 11)) {
-  fail('--matchday must be an integer between 1 and 11');
-}
+if (matchdayArg != null && !leagueOn) fail('--matchday needs features.league = true in season.config.json');
 
 // ------------------------------------------------------------------ data
-const [ledgerText, standings, fixturesText, rootCode] =
-  await Promise.all([
-    readFile(LEDGER_PATH, 'utf8'),
-    readFile(path.join(ROOT, 'remotion/src/data/standings.json'), 'utf8').then(JSON.parse),
-    readFile(path.join(ROOT, 'data/fixtures.csv'), 'utf8'),
-    readFile(ROOT_FILE, 'utf8'),
-  ]);
-
+const [ledgerText, rootCode] = await Promise.all([
+  readFile(LEDGER_PATH, 'utf8'),
+  readFile(ROOT_FILE, 'utf8'),
+]);
 const ledger = JSON.parse(ledgerText);
-const fixtures = parseCsv(fixturesText);
-const canon = ledger.canon;
+const canon = ledger.canon ?? {};
+const sorted = [...ledger.episodes].sort((a, b) => a.episode - b.episode);
+const latest = sorted.at(-1) ?? null;
+const expectedEpisode = latest ? latest.episode + 1 : config.episodeStart;
 
-const latest = [...ledger.episodes].sort((a, b) => a.episode - b.episode).at(-1);
-if (!latest) fail('episodes/story-compliance.json has no episodes to continue from');
-if (!Number.isInteger(latest.debtRm)) {
-  fail(`ledger episode ${latest.episode} has no debtRm — add it before scaffolding episode ${episode}`);
+if (episode !== expectedEpisode) {
+  fail(`expected episode ${expectedEpisode}, got ${episode} (episodes must be created in order)`);
 }
-if (episode !== latest.episode + 1) {
-  fail(`expected episode ${latest.episode + 1}, got ${episode} (episodes must be created in order)`);
-}
-if (await pathExists(path.join(ROOT, 'episodes', `episode-${episode}`))) {
-  fail(`episodes/episode-${episode} already exists`);
+if (await pathExists(path.join(ROOT, config.episodesDir, `episode-${episode}`))) {
+  fail(`${config.episodesDir}/episode-${episode} already exists`);
 }
 if (await pathExists(path.join(ROOT, 'remotion/src', `Episode${episode}`))) {
   fail(`remotion/src/Episode${episode} already exists`);
 }
 
 let matchday = null;
-if (matchdayArg != null) {
-  if (latest.matchday == null) fail('previous episode is post-season; omit --matchday');
-  if (matchdayArg !== latest.matchday + 1) {
-    fail(`expected matchday ${latest.matchday + 1}, got ${matchdayArg}`);
-  }
-  matchday = matchdayArg;
-} else if (latest.matchday != null && latest.matchday < canon.league.matches) {
-  matchday = latest.matchday + 1;
-}
-
 let fixture = null;
+let fixtures = [];
+if (leagueOn && latest?.matchday != null) {
+  fixtures = parseCsv(await readFile(path.join(ROOT, config.league.fixtures), 'utf8'));
+  if (matchdayArg != null) {
+    if (matchdayArg !== latest.matchday + 1) {
+      fail(`expected matchday ${latest.matchday + 1}, got ${matchdayArg}`);
+    }
+    matchday = matchdayArg;
+  } else if (latest.matchday < config.league.matches) {
+    matchday = latest.matchday + 1;
+  }
+}
 if (matchday != null) {
   fixture = fixtures.find((f) => Number(f.matchday) === matchday
-    && (f.team_a === canon.club || f.team_b === canon.club));
-  if (!fixture) fail(`no Buluh fixture at MD${matchday} in data/fixtures.csv`);
+    && (f.team_a === club || f.team_b === club));
+  if (!fixture) fail(`no ${club} fixture at MD${matchday} in ${config.league.fixtures}`);
 }
 
-const buluhIsHome = fixture?.team_a === canon.club;
-const home = fixture ? Number(buluhIsHome ? fixture.score_a : fixture.score_b) : null;
-const away = fixture ? Number(buluhIsHome ? fixture.score_b : fixture.score_a) : null;
-const opponent = fixture ? (buluhIsHome ? fixture.team_b : fixture.team_a) : null;
-const buluhRow = matchday == null ? null : standings[String(matchday)]?.find((r) => r.club === canon.club);
-if (matchday != null && !buluhRow) fail(`standings.json has no Buluh row at MD${matchday}`);
+const clubIsHome = fixture?.team_a === club;
+const home = fixture ? Number(clubIsHome ? fixture.score_a : fixture.score_b) : null;
+const away = fixture ? Number(clubIsHome ? fixture.score_b : fixture.score_a) : null;
+const opponent = fixture ? (clubIsHome ? fixture.team_b : fixture.team_a) : null;
+const standings = matchday == null ? {} : JSON.parse(await readFile(path.join(ROOT, config.league.standings), 'utf8'));
+const clubRow = matchday == null ? null : standings[String(matchday)]?.find((r) => r.club === club);
+if (matchday != null && !clubRow) fail(`standings has no ${club} row at MD${matchday} — run npm --prefix remotion run standings`);
 
 const result = matchday == null ? null : { home, away };
-const tableAfter = matchday == null ? null : { pos: buluhRow.pos, p: buluhRow.p, pts: buluhRow.pts };
-const leagueMatchesLeft = matchday == null ? 0 : canon.league.matches - buluhRow.p;
+const tableAfter = matchday == null ? null : { pos: clubRow.pos, p: clubRow.p, pts: clubRow.pts };
+const leagueMatchesLeft = matchday == null ? 0 : config.league.matches - clubRow.p;
+const previousRm = latest?.debtRm ?? canon.debtRm ?? null;
 
 // ------------------------------------------------------------------ authored skeletons
 const record = {
@@ -139,19 +142,19 @@ const record = {
   result,
   tableAfter,
   leagueMatchesLeft,
-  debtRm: latest.debtRm,
-  audioScript: `episodes/episode-${episode}/audio-script.json`,
+  ...(moneyOn ? { debtRm: previousRm } : {}),
+  audioScript: `${config.episodesDir}/episode-${episode}/audio-script.json`,
   story: [],
   continuityOpen: [],
 };
 
-const scriptCanon = {
-  debtRm: latest.debtRm,
-  captaincyVacant: episode < canon.captaincy.awardedEpisode,
-  karimAppears: canon.karim.appears,
-};
-if (matchday != null) scriptCanon[`BuluhAfterMd${matchday}`] = tableAfter;
+const scriptCanon = {};
+if (moneyOn) scriptCanon.debtRm = previousRm;
+if (matchday != null) scriptCanon[`${club}AfterMd${matchday}`] = tableAfter;
 
+const coreCast = Object.fromEntries(
+  (config.format.coreSpeakers ?? []).map((key) => [key, config.voices[key]]).filter(([, v]) => v),
+);
 const scriptJson = {
   episode,
   title,
@@ -159,19 +162,14 @@ const scriptJson = {
   opponent,
   result: result ? `${result.home}-${result.away}` : null,
   status: 'draft',
-  fps: 30,
-  width: 1080,
-  height: 1920,
+  fps: config.format.fps,
+  width: config.format.aspect[0],
+  height: config.format.aspect[1],
   language: 'ms',
-  subtitles: 'ms',
-  format: 'owner-perspective series style, episode shape chosen per episode; '
-    + 'narrator + owner/coach core, guest voices capped by format.maxGuestLines; '
-    + 'held tableaux, TV angle cut per line (~5s), goal montage',
-  cast: {
-    narrator: { voice: 'voice_1', speed: 1.15, label: null, narration: true },
-    owner: { voice: 'voice_4', speed: 1.0, label: 'PEMILIK' },
-    coach: { voice: 'voice_2', speed: 1.08, label: 'JURULATIH' },
-  },
+  subtitles: config.format.subtitleLanguage,
+  format: 'series style: narrator + core cast; guest voices capped by format.maxGuestLines; '
+    + 'held tableaux, one camera angle per line, goal beats animate',
+  cast: coreCast,
   hook: { text: 'TODO', frames: 45 },
   canon: scriptCanon,
   lines: [],
@@ -182,52 +180,36 @@ const scriptJson = {
 
 const bootstrap = { ...scriptJson, status: 'scaffold', endCardFrame: 0, totalFrames: 72 };
 
-const previousHandoff = latest.continuityOpen?.length
+const previousHandoff = latest?.continuityOpen?.length
   ? latest.continuityOpen.map((line) => `- ${line}`).join('\n')
   : '- (previous episode has no continuityOpen yet)';
 const factLine = matchday == null
-  ? 'Post-season episode — no matchday. Follow the CONTINUATION arc.'
-  : `Matchday ${matchday}: Buluh FC vs ${opponent} — ${home}–${away} target. `
+  ? 'No matchday — write the beats from the season bible.'
+  : `Matchday ${matchday}: ${club} vs ${opponent} — ${home}–${away} target. `
     + `After: position ${tableAfter.pos}, ${tableAfter.p}P, ${tableAfter.pts} pts; `
     + `${leagueMatchesLeft} league matches left.`;
-const goalNote = matchday == null
-  ? 'Post-season: replace the goal scenes with this episode\'s beats; no goal scenes are required.'
-  : 'One scene per goal, including conceded goals. A conceded goal uses the same beat: '
-    + 'put the opponent in the cast (with its club), point goal.scorer at that entry, '
-    + 'and give the Buluh keeper a dejected clip.';
 
 const manuscript = `# EPISOD ${episode} — ${title.toUpperCase()}
 
-${factLine} Series style locked (palette, faceless blocks, narration POV, held tableaux,
-TV angle cut per line ~5s, goal montage only on goal beats); episode shape is per-episode.
-Target 60–75s.
+${factLine} Target ${config.format.runtimeSeconds[0]}–${config.format.runtimeSeconds[1]}s.
 
 ## Story intake (read first, do not ask the user)
 
-- Canon: debt RM${latest.debtRm.toLocaleString('en-US')}; ${scriptCanon.captaincyVacant
-  ? `captaincy vacant until Episode ${canon.captaincy.awardedEpisode}`
-  : `captaincy held by ${canon.captaincy.awardedTo}`}; Karim departed and never appears.
+- Season story bible: files/SOURCE_OF_TRUTH.md.
 - Previous handoff:
 ${previousHandoff}
-- Title, matchday, result and cliffhanger: files/SOURCE_OF_TRUTH.md §6 → Episode ${episode}.
-- Fixture truth: data/fixtures.csv. Never invent a result, opponent or table position.
-- Table snapshot: remotion/src/data/standings.json (already generated).
+- Season rules + limits: season.config.json.
 
 ## Episode shape (choose from the story)
 
-- Series style is locked; the scene list is not. Start where the problem starts
-  (office, tunnel, dressing room) and end on the beat that hands off to the next episode.
-- Keep one scene per goal, conceded goals included. Add a non-goal stadium scene only
-  when it carries a beat (a reaction, the press, the debt). ${goalNote}
-- Suggested beats: problem → decision → match → hand-off. Adapt freely; do not copy the
-  previous episode's scene order.
-- Do not add a new set or rig for one episode. Reuse the three sets and three rigs; give
-  a guest one line at most and register the voice in \`cast\` with an \`id\`.
+- Start where the problem starts; end on the beat that hands off to the next episode.
+- Reuse the existing sets and rigs. A new set or rig needs 3+ episodes of reuse.
+- Suggested beats: setup → decision → consequence → hand-off. Do not copy the previous episode's order.
 
 ## SCENE 1 — <SET>, <TIME>
 
 VISUAL: ...
-HUD: hook "TODO" (0–1.5s) · debt/scorebug/standings as needed
+HUD: hook "${scriptJson.hook.text}" (0–1.5s) · hud flags as needed
 SFX/BGM: paper at frame 0 · set bed
 
 NARATOR (V.O.)
@@ -244,38 +226,16 @@ PEMILIK
 JURULATIH
 ...
 
-## SCENE 3 — <STADIUM BEAT>
-
-VISUAL: ...
-HUD: scorebug
-GOAL: scorer, atLocalFrame, ballFrom, ballTo, goalSecondCamera
-
-NARATOR (V.O.)
-...
-
-## SCENE 4 — <LAST BEAT>
-
-VISUAL: ...
-HUD: debt/standings as needed
-SFX/BGM: hand-off bed
-
-NARATOR (V.O.)
-...
-
 ## Machine-readable checklist (audio-script.json)
 
-- [ ] \`cast\`: narrator voice_1, owner voice_4, coach voice_2; labels PEMILIK/JURULATIH.
-      A guest gets \`id\` on the cast entry and at most \`format.maxGuestLines\` lines.
+- [ ] \`cast\`: core voices from season.config.json \`voices\`; a guest gets \`id\` on the cast entry
+      and at most \`format.maxGuestLines\` lines.
 - [ ] \`hook\`: 3–5 words, frames 45.
 - [ ] \`lines\`: ids \`e${episode}_01\` … in scene order; speaker + text (+ ttsText for numbers).
 - [ ] \`scenes\`: heading, set, shotList (≥2 for multi-line scenes), cast, push;
-      \`whistle: true\` on the full-time scene, \`bed: "night"\` when the same set changes mood.
-- [ ] \`hud.debt\` on the debt scenes; \`hud.scorebug\` on match scenes;
-      \`hud.standings\` on the scene with the table card.
-- [ ] \`goal\`: scorer, atLocalFrame, ballFrom, ballTo, goalSecondCamera on each goal scene.
-- [ ] \`scoreEvents\`: 0–0 first, then one event per goal after its line.
-- [ ] \`clubKits\`: a distinct palette for the opponent.
-- [ ] \`canon.BuluhAfterMd<matchday>\`: pos/p/pts from the table snapshot (match episodes only).
+      optional \`openingShot\` + \`openingFrames\` on scene 1, \`bed: "night"\` for a mood change.
+- [ ] Goal scenes: \`goal\` (scorer, atLocalFrame, ballFrom, ballTo, goalShot, goalSecondCamera)
+      and \`scoreEvents\` (0-0 first, one event per goal).
 
 ## Pipeline
 
@@ -287,17 +247,16 @@ npm run episode -- still ${episode} --frame=0
 npm run episode -- render ${episode}
 \`\`\`
 
-The checker fails until \`story\` and \`continuityOpen\` are filled in
-episodes/story-compliance.json and the audio script is locked by retime.py.
+The checker fails until \`story\` and \`continuityOpen\` are filled in ${config.ledger}
+and the audio script is locked by retime.py.
 `;
 
-// ------------------------------------------------------------------ composition
 const composition = `// Episode ${episode} — thin wrapper over the shared engine.
-// TODO: add episode-specific inserts and tune shots/SFX after authoring.
+// Add episode-specific inserts + camera tweaks after authoring the script.
 import React from 'react';
 import { EpisodeComposition } from '../shared/EpisodeComposition.jsx';
 import { buildEpisodeTimings } from '../shared/episodeTimings.js';
-import script from '../../../episodes/episode-${episode}/audio-script.js';
+import script from '../../../${config.episodesDir}/episode-${episode}/audio-script.js';
 
 export const EPISODE_${episode}_FRAMES = script.totalFrames;
 
@@ -320,24 +279,24 @@ const replaceOnce = (text, from, to, label) => {
 const importLine = `import { Episode${episode}Composition, EPISODE_${episode}_FRAMES }`
   + ` from './Episode${episode}/Episode${episode}Composition.jsx';`;
 if (rootCode.includes(`id="Episode${episode}"`)) fail(`Root.jsx already has Episode${episode}`);
-let nextRoot = replaceOnce(rootCode,
-  "import { Composition } from 'remotion';\n",
-  `import { Composition } from 'remotion';\n${importLine}\n`, 'Root import');
+const firstImport = rootCode.split('\n').find((line) => line.startsWith('import '));
+if (!firstImport) fail('template patch failed: Root import anchor');
+let nextRoot = replaceOnce(rootCode, `${firstImport}\n`, `${firstImport}\n${importLine}\n`, 'Root import');
 const compositionBlock = [
   '    <Composition',
   `      id="Episode${episode}"`,
   `      component={Episode${episode}Composition}`,
   `      durationInFrames={EPISODE_${episode}_FRAMES}`,
-  '      fps={30}',
-  '      width={1080}',
-  '      height={1920}',
+  `      fps={${config.format.fps}}`,
+  `      width={${config.format.aspect[0]}}`,
+  `      height={${config.format.aspect[1]}}`,
   '    />',
 ].join('\n');
 nextRoot = replaceOnce(nextRoot, '  </>\n);', `${compositionBlock}\n  </>\n);`, 'Root composition');
 
 const formatRecord = (entry) => {
   const nullOr = (value) => (value == null ? 'null' : JSON.stringify(value));
-  return [
+  const lines = [
     '    {',
     `      "episode": ${entry.episode},`,
     `      "title": ${JSON.stringify(entry.title)},`,
@@ -348,31 +307,42 @@ const formatRecord = (entry) => {
     `      "tableAfter": ${entry.tableAfter == null
       ? 'null' : `{ "pos": ${entry.tableAfter.pos}, "p": ${entry.tableAfter.p}, "pts": ${entry.tableAfter.pts} }`},`,
     `      "leagueMatchesLeft": ${entry.leagueMatchesLeft},`,
-    `      "debtRm": ${entry.debtRm},`,
+  ];
+  if (entry.debtRm !== undefined) lines.push(`      "debtRm": ${entry.debtRm},`);
+  lines.push(
     `      "audioScript": ${JSON.stringify(entry.audioScript)},`,
     '      "story": [],',
     '      "continuityOpen": []',
     '    }',
-  ].join('\n');
+  );
+  return lines.join('\n');
 };
 
-const episodesEnd = ledgerText.lastIndexOf('\n  ]\n}');
-if (episodesEnd < 0) fail('cannot find the episodes array in episodes/story-compliance.json');
-const beforeEpisodes = ledgerText.slice(0, episodesEnd);
-const afterEpisodes = ledgerText.slice(episodesEnd);
-const separator = beforeEpisodes.trimEnd().endsWith('[') ? '' : ',';
 const today = new Date().toISOString().slice(0, 10);
-const nextLedger = `${beforeEpisodes}${separator}\n${formatRecord(record)}${afterEpisodes}`
-  .replace(/"updated": "[^"]+"/, `"updated": "${today}"`);
+let nextLedger;
+if (/"episodes"\s*:\s*\[\s*\]/.test(ledgerText)) {
+  // Empty season ledger: replace the empty array with the first record.
+  nextLedger = ledgerText
+    .replace(/"episodes"\s*:\s*\[\s*\]/, `"episodes": [\n${formatRecord(record)}\n  ]`)
+    .replace(/"updated": "[^"]+"/, `"updated": "${today}"`);
+} else {
+  const episodesEnd = ledgerText.lastIndexOf('\n  ]\n}');
+  if (episodesEnd < 0) fail(`cannot find the episodes array in ${config.ledger}`);
+  const beforeEpisodes = ledgerText.slice(0, episodesEnd);
+  const afterEpisodes = ledgerText.slice(episodesEnd);
+  const separator = beforeEpisodes.trimEnd().endsWith('[') ? '' : ',';
+  nextLedger = `${beforeEpisodes}${separator}\n${formatRecord(record)}${afterEpisodes}`
+    .replace(/"updated": "[^"]+"/, `"updated": "${today}"`);
+}
 
 // ------------------------------------------------------------------ write
 const files = [
-  [path.join(ROOT, 'episodes', `episode-${episode}`, 'manuscript.md'), manuscript],
-  [path.join(ROOT, 'episodes', `episode-${episode}`, 'audio-script.json'),
+  [path.join(ROOT, config.episodesDir, `episode-${episode}`, 'manuscript.md'), manuscript],
+  [path.join(ROOT, config.episodesDir, `episode-${episode}`, 'audio-script.json'),
     `${JSON.stringify(scriptJson, null, 2)}\n`],
-  [path.join(ROOT, 'episodes', `episode-${episode}`, 'audio-script.js'),
+  [path.join(ROOT, config.episodesDir, `episode-${episode}`, 'audio-script.js'),
     '// Scaffold bootstrap — retime.py replaces this file after TTS.\n'
-      + `// Author episodes/episode-${episode}/audio-script.json, not this file.\n`
+      + `// Author ${config.episodesDir}/episode-${episode}/audio-script.json, not this file.\n`
       + `export default ${JSON.stringify(bootstrap, null, 2)};\n`],
   [path.join(ROOT, 'remotion/src', `Episode${episode}`, `Episode${episode}Composition.jsx`), composition],
   [ROOT_FILE, nextRoot],
@@ -382,17 +352,17 @@ const files = [
 const summary = [
   `Episode ${episode} — ${title}`,
   matchday == null
-    ? 'Post-season episode'
-    : `Matchday ${matchday}: Buluh FC vs ${opponent} (${home}–${away}) → `
+    ? 'No matchday'
+    : `Matchday ${matchday}: ${club} vs ${opponent} (${home}–${away}) → `
       + `position ${tableAfter.pos}, ${tableAfter.pts} pts, ${leagueMatchesLeft} left`,
   dryRun ? 'Dry run — no files written.' : 'Files written:',
   ...files.map(([file]) => `  ${path.relative(ROOT, file)}`),
   '',
   'Next:',
-  `  1. Author episodes/episode-${episode}/manuscript.md and audio-script.json.`,
+  `  1. Author ${config.episodesDir}/episode-${episode}/manuscript.md and audio-script.json.`,
   `  2. npm run episode -- tts ${episode}`,
   `  3. npm run episode -- retime ${episode}`,
-  `  4. Fill story + continuityOpen in episodes/story-compliance.json.`,
+  `  4. Fill story + continuityOpen in ${config.ledger}.`,
   `  5. npm run episode -- check ${episode}`,
   `  6. npm run episode -- still ${episode} --frame=0`,
   `  7. npm run episode -- render ${episode}`,

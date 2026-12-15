@@ -1,13 +1,14 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import seasonConfig from '../../../season.config.json';
 
 const GOLD = '#d8b26a';
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const fmtGd = (gd) => (gd > 0 ? `+${gd}` : `${gd}`);
 
-/** Compact standings card after a matchday: top five plus Buluh if outside.
- *  Highlight row = Buluh FC. */
-export const StandingsCard = ({ rows, matchday, highlightClub = 'Buluh FC' }) => {
+/** Compact standings card after a matchday: top five plus the club if outside.
+ *  Highlight row = `seasonConfig.club`. */
+export const StandingsCard = ({ rows, matchday, highlightClub = seasonConfig.club }) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [0, 14], [0, 1], clampOpts);
   const rise = interpolate(frame, [0, 14], [26, 0], clampOpts);
@@ -58,7 +59,7 @@ export const StandingsCard = ({ rows, matchday, highlightClub = 'Buluh FC' }) =>
         })}
         {me && (
           <div style={{ color: GOLD, fontSize: 22, fontWeight: 700, textAlign: 'center', marginTop: 10 }}>
-            Buluh FC tempat ke-{me.pos} · {me.pts} mata
+            {highlightClub} tempat ke-{me.pos} · {me.pts} mata
           </div>
         )}
       </div>

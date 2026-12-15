@@ -10,12 +10,13 @@ import { StandingsCard } from './StandingsCard.jsx';
 import { DebtTicker } from './DebtTicker.jsx';
 import { CutFlash } from './CutFlash.jsx';
 import { Bed, MASTER_GAIN, VoiceLine } from './audioKit.jsx';
+import seasonConfig from '../../../season.config.json';
 
 /** One composition engine for every episode.
  *
- *  `timings` is either a legacy Ep13/14 timings module or the object returned by
- *  `buildEpisodeTimings` for Ep15+. `inserts` is a stable list of
- *  `{ key, from, durationInFrames, node }` episode-specific paper/table cards. */
+ *  `timings` is the object returned by `buildEpisodeTimings`. `inserts` is a
+ *  stable list of `{ key, from, durationInFrames, node }` episode-specific
+ *  paper/table cards. */
 export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
   const frame = useCurrentFrame();
   const {
@@ -23,10 +24,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
     HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES, STANDINGS_DUR, STANDINGS_FROM,
     SUBTITLE_LINES, TAIL, debtValueAt, debtVisibleAt, scorebugAt,
   } = timings;
-  // Legacy Ep13 timings export STANDINGS_MD6 and no showScorebugAt; Ep14 and the
-  // shared builder export STANDINGS_MD/showScorebugAt. Both paths stay identical
-  // to their previous compositions.
-  const standingsRows = timings.STANDINGS_MD ?? timings.STANDINGS_MD6 ?? [];
+  const standingsRows = timings.STANDINGS_MD ?? [];
   const score = scorebugAt(frame);
   const showScorebug = score
     && (!timings.showScorebugAt || timings.showScorebugAt(frame))
@@ -51,7 +49,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
       ))}
 
       {showScorebug && (
-        <Scorebug homeName={timings.SCOREBUG_HOME ?? 'BULUH FC'}
+        <Scorebug homeName={timings.SCOREBUG_HOME ?? seasonConfig.club.toUpperCase()}
           awayName={timings.SCOREBUG_AWAY ?? OPPONENT.toUpperCase()}
           home={score.home} away={score.away} matchday={MATCHDAY} />
       )}

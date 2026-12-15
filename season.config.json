@@ -1,0 +1,51 @@
+{
+  "season": 2,
+  "title": "Musim 2",
+  "club": "Buluh FC",
+  "episodeStart": 1,
+  "episodesDir": "episodes",
+  "ledger": "episodes/story-compliance.json",
+  "format": {
+    "fps": 30,
+    "aspect": [1080, 1920],
+    "runtimeSeconds": [60, 75],
+    "narrationShare": [0.7, 0.9],
+    "speakers": ["narrator", "owner", "coach"],
+    "coreSpeakers": ["narrator", "owner", "coach"],
+    "maxGuestLines": 1,
+    "subtitleLanguage": "ms",
+    "hookMaxSeconds": 2,
+    "firstCutMaxSeconds": 2,
+    "maxLineSeconds": 7,
+    "noCta": true,
+    "castKinds": ["owner", "coach", "player", "peguam"],
+    "sets": ["office", "dressing", "stadium"],
+    "ballRadius": 0.11,
+    "goalLineX": 34,
+    "netBackX": [34.75, 35.75],
+    "goalWidth": 7.32,
+    "goalHeight": 2.44
+  },
+  "voices": {
+    "narrator": { "voice": "voice_1", "speed": 1.15, "label": null, "narration": true },
+    "owner": { "voice": "voice_4", "speed": 1.0, "label": "PEMILIK" },
+    "coach": { "voice": "voice_2", "speed": 1.08, "label": "JURULATIH" },
+    "azam": { "voice": "voice_3", "speed": 1.05, "label": "AZAM" }
+  },
+  "features": {
+    "league": false,
+    "money": false,
+    "forbiddenLineTerms": []
+  },
+  "league": {
+    "division": 4,
+    "matches": null,
+    "fixtures": "data/fixtures.csv",
+    "expectedTable": "data/expected-league-table.csv",
+    "standings": "remotion/src/data/standings.json",
+    "lockedResults": []
+  },
+  "money": {
+    "ledgerCsv": "data/debt-calculation.csv"
+  }
+}
