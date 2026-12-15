@@ -1,24 +1,27 @@
 import * as THREE from 'three';
 
-// Buluh FC — the executive / media rig (Daniel Tan, Nexus Sports; press staff).
-// Same Roblox block skeleton and clip/pose contract as the other rigs, dressed
-// for the boardroom: navy blazer, open-collar shirt, gold Nexus lanyard with a
-// photo badge, and a folder hand prop. No briefcase, no tie, no glasses.
+// Buluh FC — Executive / Media Rig (Daniel Tan, Nexus Sports; press staff).
+// Strict Roblox block skeleton & pose contract preserved. Tailored navy sports
+// blazer over a crisp open-collar white Oxford shirt, gold Nexus lanyard with
+// metal clip & VIP photo credential pass, sports chronometer watch, Nexus
+// presentation folder in rightForearm, tapered dark chinos, and brown leather
+// loafers. Strictly NO briefcase, NO tie, NO glasses.
 
 const C = {
-  skin: 0xdcb894, hair: 0x1b1a1c, sweater: 0x24324f, rib: 0x18233a,
-  jeans: 0x23262e, jeansDark: 0x191b21, shoes: 0x2b1d14, sole: 0x120c08,
-  leather: 0x3a2b20, leatherDark: 0x241a12, paper: 0xf6f1e4, ink: 0x23252c,
-  shirt: 0xf1f3f7, tie: 0xd8b26a, glass: 0x11131a,
-  lanyard: 0xd8b26a, badge: 0x2f6fd0, badgeInk: 0xffffff,
+  skin: 0xdcb894, hair: 0x19181b, blazer: 0x22314e, blazerDark: 0x162138,
+  chinos: 0x22252d, chinosDark: 0x181a20, shoes: 0x3b2416, sole: 0x140d09,
+  leather: 0x452d1e, leatherDark: 0x291b12, gold: 0xd8b26a, silver: 0xc2c8d0,
+  paper: 0xf6f1e4, folder: 0x16294a, ink: 0x23252c,
+  shirt: 0xf3f5f8, badge: 0x1e5bb8, badgeHeader: 0x9c1d29, badgeInk: 0xffffff,
 };
 
-const plastic = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.72, metalness: 0 });
-const TAU = Math.PI * 2;
+const plastic = (hex, rough = 0.70, metal = 0) =>
+  new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal });
 
-function put(geometry, material, parent, x = 0, y = 0, z = 0) {
+function put(geometry, material, parent, x = 0, y = 0, z = 0, rz = 0) {
   const m = new THREE.Mesh(geometry, material);
   m.position.set(x, y, z);
+  if (rz) m.rotation.z = rz;
   m.castShadow = true;
   parent.add(m);
   return m;
@@ -31,7 +34,6 @@ function joint(parent, x, y, z) {
   return g;
 }
 
-// Welds coincident vertices so a rounded box shades as one smooth solid.
 function weld(geometry) {
   const src = geometry.attributes.position;
   const order = geometry.index;
@@ -82,8 +84,6 @@ const JOINTS = [
   'leftLeg', 'rightLeg', 'leftShin', 'rightShin', 'leftFoot', 'rightFoot',
 ];
 const ZERO = [0, 0, 0];
-
-// Roblox-scale skeleton shared with animations/basic-movement.js.
 const HIP_Y = 0.62, THIGH = 0.27, SHIN = 0.27, ANKLE = 0.08;
 
 const STANCE = {
@@ -161,12 +161,25 @@ export class ExecApp {
     this.parts = {};
     this.pose = 'idle';
     this._m = {
-      skin: plastic(C.skin), hair: plastic(C.hair), sweater: plastic(C.sweater), rib: plastic(C.rib),
-      jeans: plastic(C.jeans), jeansDark: plastic(C.jeansDark), shoes: plastic(C.shoes),
-      sole: plastic(C.sole), leather: plastic(C.leather), leatherDark: plastic(C.leatherDark),
-      paper: plastic(C.paper), ink: plastic(C.ink), shirt: plastic(C.shirt), tie: plastic(C.tie),
-      glass: plastic(C.glass), lanyard: plastic(C.lanyard), badge: plastic(C.badge),
-      badgeInk: plastic(C.badgeInk),
+      skin: plastic(C.skin, 0.74),
+      hair: plastic(C.hair, 0.62),
+      blazer: plastic(C.blazer, 0.66),
+      blazerDark: plastic(C.blazerDark, 0.70),
+      chinos: plastic(C.chinos, 0.74),
+      chinosDark: plastic(C.chinosDark, 0.78),
+      shoes: plastic(C.shoes, 0.42),
+      sole: plastic(C.sole, 0.85),
+      leather: plastic(C.leather, 0.55),
+      leatherDark: plastic(C.leatherDark, 0.62),
+      gold: plastic(C.gold, 0.35, 0.55),
+      silver: plastic(C.silver, 0.3, 0.7),
+      paper: plastic(C.paper, 0.88),
+      folder: plastic(C.folder, 0.68),
+      ink: plastic(C.ink, 0.6),
+      shirt: plastic(C.shirt, 0.75),
+      badge: plastic(C.badge, 0.55),
+      badgeHeader: plastic(C.badgeHeader, 0.6),
+      badgeInk: plastic(C.badgeInk, 0.8),
     };
     this._build();
     this.setPose('idle');
@@ -181,78 +194,109 @@ export class ExecApp {
     g.add(root);
     this.parts.root = root;
 
+    // Pelvis + brown leather belt with brushed gold buckle
     const hips = joint(root, 0, HIP_Y, 0);
     this.parts.hips = hips;
-    put(new THREE.BoxGeometry(0.50, 0.17, 0.25), m.jeans, hips, 0, 0.01, 0);
-    put(new THREE.BoxGeometry(0.51, 0.045, 0.26), m.leatherDark, hips, 0, 0.06, 0);
-    put(new THREE.BoxGeometry(0.06, 0.036, 0.018), m.leather, hips, 0, 0.06, 0.131);
+    put(roundedBox(0.50, 0.17, 0.25, 0.02), m.chinos, hips, 0, 0.01, 0);
+    put(new THREE.BoxGeometry(0.51, 0.042, 0.26), m.leather, hips, 0, 0.065, 0);
+    put(new THREE.BoxGeometry(0.065, 0.046, 0.018), m.gold, hips, 0, 0.065, 0.132);
 
+    // Smart-Casual Navy Sports Blazer Torso
     const torso = joint(hips, 0, 0.08, 0);
     this.parts.torso = torso;
     const TW = 0.54, TH = 0.56, TD = 0.27;
-    put(new THREE.BoxGeometry(TW, TH, TD), m.sweater, torso, 0, TH / 2, 0);
-    put(new THREE.BoxGeometry(TW + 0.012, 0.06, TD + 0.012), m.rib, torso, 0, 0.02, 0);
-    put(new THREE.BoxGeometry(0.32, 0.04, TD - 0.05), m.rib, torso, 0, TH - 0.015, 0);
-    // Open-collar shirt, blazer lapels and the gold Nexus lanyard with badge.
-    put(new THREE.BoxGeometry(0.19, 0.30, 0.012), m.shirt, torso, 0, TH * 0.66, TD / 2 + 0.002);
-    put(new THREE.BoxGeometry(0.07, 0.26, 0.014), m.rib, torso, -0.12, TH * 0.66, TD / 2 + 0.008);
-    put(new THREE.BoxGeometry(0.07, 0.26, 0.014), m.rib, torso, 0.12, TH * 0.66, TD / 2 + 0.008);
-    const strapL = put(new THREE.BoxGeometry(0.032, 0.42, 0.012), m.lanyard, torso, -0.075, TH * 0.62, TD / 2 + 0.014);
-    strapL.rotation.z = -0.16;
-    const strapR = put(new THREE.BoxGeometry(0.032, 0.42, 0.012), m.lanyard, torso, 0.075, TH * 0.62, TD / 2 + 0.014);
-    strapR.rotation.z = 0.16;
-    put(new THREE.BoxGeometry(0.17, 0.12, 0.014), m.badge, torso, 0, TH * 0.43, TD / 2 + 0.016);
-    put(new THREE.BoxGeometry(0.12, 0.025, 0.004), m.badgeInk, torso, 0, TH * 0.46, TD / 2 + 0.024);
-    put(new THREE.BoxGeometry(0.09, 0.012, 0.004), m.badgeInk, torso, 0, TH * 0.425, TD / 2 + 0.024);
+    put(roundedBox(TW, TH, TD, 0.025), m.blazer, torso, 0, TH / 2, 0);
+    put(new THREE.BoxGeometry(TW + 0.01, 0.052, TD + 0.01), m.blazerDark, torso, 0, 0.025, 0);
 
-    // Soft-edged block head with a simple Roblox face.
+    // Open-collar white Oxford shirt with relaxed V-neck skin triangle + collar wings
+    put(new THREE.BoxGeometry(0.19, 0.34, 0.012), m.shirt, torso, 0, TH * 0.66, TD / 2 + 0.003);
+    put(new THREE.BoxGeometry(0.065, 0.09, 0.015), m.skin, torso, 0, TH * 0.89, TD / 2 + 0.005); // Open neck V
+    put(new THREE.BoxGeometry(0.085, 0.058, 0.017), m.shirt, torso, -0.068, TH * 0.91, TD / 2 + 0.008, -0.28);
+    put(new THREE.BoxGeometry(0.085, 0.058, 0.017), m.shirt, torso, 0.068, TH * 0.91, TD / 2 + 0.008, 0.28);
+
+    // Blazer notched lapels + gold Nexus lapel pin + patch pockets
+    put(new THREE.BoxGeometry(0.075, 0.31, 0.015), m.blazerDark, torso, -0.115, TH * 0.66, TD / 2 + 0.009, 0.16);
+    put(new THREE.BoxGeometry(0.075, 0.31, 0.015), m.blazerDark, torso, 0.115, TH * 0.66, TD / 2 + 0.009, -0.16);
+    put(new THREE.BoxGeometry(0.020, 0.020, 0.02), m.gold, torso, -0.12, TH * 0.76, TD / 2 + 0.015);
+    for (const px of [-0.16, 0.16]) {
+      put(new THREE.BoxGeometry(0.12, 0.02, 0.012), m.blazerDark, torso, px, TH * 0.22, TD / 2 + 0.007);
+    }
+
+    // Gold Nexus Neck Lanyard (front straps + neck wrap + silver swivel clip + VIP photo pass)
+    put(new THREE.BoxGeometry(0.20, 0.028, 0.018), m.gold, torso, 0, TH - 0.01, -TD / 2 - 0.006);
+    put(new THREE.BoxGeometry(0.030, 0.40, 0.012), m.gold, torso, -0.068, TH * 0.64, TD / 2 + 0.013, -0.17);
+    put(new THREE.BoxGeometry(0.030, 0.40, 0.012), m.gold, torso, 0.068, TH * 0.64, TD / 2 + 0.013, 0.17);
+    put(new THREE.BoxGeometry(0.022, 0.032, 0.016), m.silver, torso, 0, TH * 0.45, TD / 2 + 0.016);
+    // Detailed Credential Pass Card
+    put(roundedBox(0.15, 0.19, 0.012, 0.005), m.badgeInk, torso, 0, TH * 0.32, TD / 2 + 0.016);
+    put(new THREE.BoxGeometry(0.142, 0.042, 0.014), m.badgeHeader, torso, 0, TH * 0.385, TD / 2 + 0.017);
+    put(new THREE.BoxGeometry(0.142, 0.125, 0.013), m.badge, torso, 0, TH * 0.295, TD / 2 + 0.0165);
+    put(new THREE.BoxGeometry(0.046, 0.056, 0.015), m.skin, torso, -0.038, TH * 0.31, TD / 2 + 0.018); // ID photo square
+    put(new THREE.BoxGeometry(0.062, 0.016, 0.015), m.badgeInk, torso, 0.026, TH * 0.325, TD / 2 + 0.018);
+    put(new THREE.BoxGeometry(0.052, 0.012, 0.015), m.gold, torso, 0.022, TH * 0.295, TD / 2 + 0.018);
+
+    // Clean Block Head + Modern Textured Side-Part Executive Hair (strictly no glasses)
     const head = joint(torso, 0, TH, 0);
     this.parts.head = head;
     put(new THREE.BoxGeometry(0.16, 0.08, 0.16), m.skin, head, 0, 0, 0);
     const HW = 0.33, HH = 0.35, HD = 0.31;
     put(roundedBox(HW, HH, HD, 0.04), m.skin, head, 0, HH / 2, 0);
 
-    // Short side-part hair with a neat back piece.
-    put(new THREE.BoxGeometry(HW + 0.02, 0.06, HD + 0.01), m.hair, head, 0, HH - 0.005, -0.005);
-    put(new THREE.BoxGeometry(HW + 0.02, 0.16, 0.04), m.hair, head, 0, HH * 0.72, -HD / 2 - 0.02);
-    put(new THREE.BoxGeometry(0.18, 0.075, 0.05), m.hair, head, -0.075, HH - 0.03, HD / 2 - 0.01);
-    put(new THREE.BoxGeometry(0.14, 0.07, 0.045), m.hair, head, 0.09, HH - 0.025, HD / 2 - 0.012);
+    put(roundedBox(HW + 0.026, 0.075, HD + 0.02, 0.022), m.hair, head, 0, HH - 0.002, -0.004);
+    put(new THREE.BoxGeometry(HW + 0.022, 0.19, 0.045), m.hair, head, 0, HH * 0.68, -HD / 2 - 0.016);
+    for (const sx of [-1, 1]) {
+      put(new THREE.BoxGeometry(0.022, 0.13, HD * 0.72), m.hair, head, sx * (HW / 2 + 0.005), HH * 0.78, -0.02);
+    }
+    put(new THREE.BoxGeometry(0.19, 0.065, 0.048), m.hair, head, -0.068, HH - 0.02, HD / 2 - 0.008, 0.08);
+    put(new THREE.BoxGeometry(0.13, 0.052, 0.042), m.hair, head, 0.092, HH - 0.028, HD / 2 - 0.010, -0.06);
 
+    // Arms + Shirt Cuffs + Sports Chronometer Watch + Nexus Presentation Folder
     const AW = 0.22;
     for (const side of [-1, 1]) {
       const arm = joint(torso, side * (TW / 2 + AW / 2 - 0.015), 0.48, 0);
       this.parts[side < 0 ? 'leftArm' : 'rightArm'] = arm;
-      put(new THREE.BoxGeometry(AW, 0.28, AW), m.sweater, arm, 0, -0.14, 0);
-      put(new THREE.BoxGeometry(AW + 0.015, 0.045, AW + 0.015), m.rib, arm, 0, -0.275, 0);
+      put(roundedBox(AW, 0.28, AW, 0.02), m.blazer, arm, 0, -0.14, 0);
 
       const forearm = joint(arm, 0, -0.28, 0);
       this.parts[side < 0 ? 'leftForearm' : 'rightForearm'] = forearm;
-      put(new THREE.BoxGeometry(0.21, 0.26, 0.21), m.sweater, forearm, 0, -0.13, 0);
-      put(new THREE.BoxGeometry(0.22, 0.04, 0.22), m.rib, forearm, 0, -0.255, 0);
-      put(new THREE.BoxGeometry(0.23, 0.10, 0.23), m.skin, forearm, 0, -0.31, 0);
+      put(roundedBox(0.21, 0.24, 0.21, 0.02), m.blazer, forearm, 0, -0.12, 0);
+      put(new THREE.BoxGeometry(0.214, 0.032, 0.214), m.shirt, forearm, 0, -0.248, 0);
+      if (side < 0) {
+        // Metallic sports watch on left wrist
+        put(new THREE.BoxGeometry(0.222, 0.026, 0.222), m.silver, forearm, 0, -0.26, 0);
+        put(new THREE.BoxGeometry(0.058, 0.032, 0.016), m.blazerDark, forearm, 0, -0.26, 0.112);
+      }
+      put(roundedBox(0.21, 0.10, 0.21, 0.02), m.skin, forearm, 0, -0.31, 0);
     }
 
-    const document = put(new THREE.BoxGeometry(0.22, 0.012, 0.16), m.paper, this.parts.rightForearm, 0, -0.39, 0.075);
-    document.rotation.x = -0.45;
-    put(new THREE.BoxGeometry(0.14, 0.004, 0.02), m.ink, document, 0, 0.008, -0.02);
-    put(new THREE.BoxGeometry(0.10, 0.004, 0.02), m.ink, document, -0.01, 0.008, 0.025);
+    // Navy & Gold Nexus Sports Presentation Folder in rightForearm
+    const folder = new THREE.Group();
+    folder.position.set(0, -0.39, 0.075);
+    folder.rotation.x = -0.45;
+    put(new THREE.BoxGeometry(0.23, 0.018, 0.17), m.folder, folder, 0, 0, 0);
+    put(new THREE.BoxGeometry(0.232, 0.020, 0.022), m.gold, folder, 0, 0, -0.076); // Gold folder spine
+    put(new THREE.BoxGeometry(0.21, 0.008, 0.15), m.paper, folder, 0, 0.008, 0.005);
+    put(new THREE.BoxGeometry(0.13, 0.004, 0.018), m.ink, folder, 0, 0.013, -0.02);
+    put(new THREE.BoxGeometry(0.09, 0.004, 0.014), m.gold, folder, -0.015, 0.013, 0.022);
+    this.parts.rightForearm.add(folder);
 
+    // Tapered Chinos & Burnished Brown Leather Loafers
     const LW = 0.22;
     for (const side of [-1, 1]) {
       const leg = joint(hips, side * 0.125, 0, 0);
       this.parts[side < 0 ? 'leftLeg' : 'rightLeg'] = leg;
-      put(new THREE.BoxGeometry(LW, THIGH, LW), m.jeans, leg, 0, -THIGH / 2, 0);
-      put(new THREE.BoxGeometry(LW + 0.01, 0.045, LW + 0.01), m.jeansDark, leg, 0, -THIGH + 0.02, 0);
+      put(roundedBox(LW, THIGH, LW, 0.02), m.chinos, leg, 0, -THIGH / 2, 0);
 
       const shin = joint(leg, 0, -THIGH, 0);
       this.parts[side < 0 ? 'leftShin' : 'rightShin'] = shin;
-      put(new THREE.BoxGeometry(LW - 0.01, SHIN, LW - 0.01), m.jeans, shin, 0, -SHIN / 2, 0);
-      put(new THREE.BoxGeometry(LW, 0.04, LW), m.jeansDark, shin, 0, -SHIN + 0.02, 0);
+      put(roundedBox(LW - 0.01, SHIN, LW - 0.01, 0.018), m.chinos, shin, 0, -SHIN / 2, 0);
+      put(new THREE.BoxGeometry(LW, 0.035, LW), m.chinosDark, shin, 0, -SHIN + 0.02, 0);
 
       const foot = joint(shin, 0, -SHIN, 0);
       this.parts[side < 0 ? 'leftFoot' : 'rightFoot'] = foot;
-      put(new THREE.BoxGeometry(LW + 0.01, 0.06, 0.27), m.shoes, foot, 0, -0.04, 0.03);
-      put(new THREE.BoxGeometry(LW + 0.02, 0.02, 0.28), m.sole, foot, 0, -0.07, 0.03);
+      put(roundedBox(LW + 0.008, 0.062, 0.275, 0.015), m.shoes, foot, 0, -0.038, 0.032);
+      put(new THREE.BoxGeometry(LW + 0.012, 0.016, 0.05), m.leatherDark, foot, 0, -0.012, 0.045); // Loafer penny strap
+      put(new THREE.BoxGeometry(LW + 0.018, 0.022, 0.285), m.sole, foot, 0, -0.070, 0.032);
     }
   }
 
@@ -264,7 +308,6 @@ export class ExecApp {
     return true;
   }
 
-  /** Standalone idle: re-applies the held pose so it can be called forever. */
   update(t) {
     applyPose(this.parts, POSES[this.pose] || POSES.idle);
     const breath = Math.sin(t * 1.6);
