@@ -43,7 +43,7 @@ contradicts this file, this file wins.
 | Aiman #11 | Youth striker, 18 | `buluh-player` #11 | TBD | Humble and hungry. Academy. RM10/week. First league goal MD2. Hat-trick MD9. Final-day winner MD11. |
 | Zulkifli "Zul" #1 | Goalkeeper, 27 | `buluh-player` #1 | TBD | Loud, experienced, commands the defence. |
 | Iqbal #14 | Youth midfielder, 18 | `buluh-player` #14 | TBD | Aiman's best friend from the academy. Assist in MD7. |
-| Daniel Tan | Nexus Sports representative | new executive rig (to build) | TBD | Wants results for the naming-rights money. Warns at halfway. |
+| Daniel Tan | Nexus Sports representative | `exec` (`characters/exec.js`) | TBD | Wants results for the naming-rights money. Warns at halfway. |
 | Rahmat #9 | Kota Baja FC striker | `buluh-player` #9 + Kota Baja kit | TBD | League top scorer. Plays MD1. Top-scorer race with Aiman. |
 | Farid | Journalist | voice only | TBD | Press room. Asks hard questions. |
 | Mazlan | Rizal's agent | `peguam` rig (suit) | TBD | Offers Rizal a Div 2 move in Ep9 and Ep20. |
@@ -88,17 +88,18 @@ MD1 10th (0 pts) → MD2 7th (3) → MD3 10th (3) → MD4 5th (6) → MD5 3rd (9
 → MD7 4th (15) → MD8 4th (16) → MD9 2nd (19) → MD10 2nd (19) → MD11 2nd (22).
 Final top 4: Kota Baja 29, Buluh 22, Lembah Utara 20, Menara Gading 19.
 
-## 6. Sets
-Existing (built): `office`, `dressing`, `stadium` (Buluh home).
-New for Season 2 (to build, all 6 approved):
-| Set key | Where used |
-|---|---|
-| `boardroom` | Ep1, Ep11, Ep20 |
-| `training_ground` | Ep2, Ep9 |
-| `bus` | Ep10, Ep14, Ep17 |
-| `mamak` | Ep4, Ep15, Ep18 |
-| `press_room` | Ep7, Ep18 |
-| `away_stadium` | Ep3, Ep8, Ep14, Ep17 |
+## 6. Sets (all built)
+| Set key | File | Where used |
+|---|---|---|
+| `office` | `scenes/young-owner-office.js` | club office |
+| `dressing` | `scenes/dressing-room.js` | home dressing room |
+| `stadium` | `scenes/local-small-stadium.js` | Buluh home (Nexus Arena) |
+| `boardroom` | `scenes/boardroom.js` | Ep1, Ep11, Ep20 |
+| `training_ground` | `scenes/training-ground.js` | Ep2, Ep9 |
+| `bus` | `scenes/team-bus.js` | Ep10, Ep14, Ep17 |
+| `mamak` | `scenes/mamak.js` | Ep4, Ep15, Ep18 |
+| `press_room` | `scenes/press-room.js` | Ep7, Ep18 |
+| `away_stadium` | `scenes/away-stadium.js` | Ep3, Ep8, Ep14, Ep17 |
 
 ## 7. Open threads for Season 3
 - Mazlan's Division 2 offer for Rizal — Rizal has not answered.

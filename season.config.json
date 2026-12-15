@@ -47,12 +47,19 @@
       "owner",
       "coach",
       "player",
-      "peguam"
+      "peguam",
+      "exec"
     ],
     "sets": [
       "office",
       "dressing",
-      "stadium"
+      "stadium",
+      "boardroom",
+      "training_ground",
+      "bus",
+      "mamak",
+      "press_room",
+      "away_stadium"
     ],
     "ballRadius": 0.11,
     "goalLineX": 34,

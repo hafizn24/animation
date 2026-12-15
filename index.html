@@ -142,6 +142,13 @@ import { BuluhPlayerApp } from './characters/buluh-player.js';
 import { LocalSmallStadiumApp } from './scenes/local-small-stadium.js';
 import { YoungOwnerOfficeApp } from './scenes/young-owner-office.js';
 import { DressingRoomApp } from './scenes/dressing-room.js';
+import { BoardroomApp } from './scenes/boardroom.js';
+import { TrainingGroundApp } from './scenes/training-ground.js';
+import { TeamBusApp } from './scenes/team-bus.js';
+import { MamakApp } from './scenes/mamak.js';
+import { PressRoomApp } from './scenes/press-room.js';
+import { AwayStadiumApp } from './scenes/away-stadium.js';
+import { ExecApp } from './characters/exec.js';
 import * as MOVE from './animations/basic-movement.js';
 
 const $ = (id) => document.getElementById(id);
@@ -153,6 +160,12 @@ const SCENES = {
   stadium:  { label: 'Local small stadium', make: () => new LocalSmallStadiumApp() },
   office:   { label: 'Young owner office', make: () => new YoungOwnerOfficeApp() },
   dressing: { label: 'Dressing room', make: () => new DressingRoomApp() },
+  boardroom: { label: 'Boardroom', make: () => new BoardroomApp() },
+  training_ground: { label: 'Training ground', make: () => new TrainingGroundApp() },
+  bus: { label: 'Team bus', make: () => new TeamBusApp() },
+  mamak: { label: 'Mamak', make: () => new MamakApp() },
+  press_room: { label: 'Press room', make: () => new PressRoomApp() },
+  away_stadium: { label: 'Away stadium', make: () => new AwayStadiumApp() },
 };
 
 const CHARS = {
@@ -165,6 +178,11 @@ const CHARS = {
     label: 'Coach', poses: ['idle', 'walk', 'whistle', 'point', 'armsUp', 'handsClasped'],
     make: () => new CoachApp(),
     note: 'The mentor. Use whistle at the touchline, armsUp for a goal, handsClasped for a quiet word.',
+  },
+  exec: {
+    label: 'Exec / media', poses: ['idle', 'walk', 'document', 'think', 'point', 'handshake', 'dejected'],
+    make: () => new ExecApp(),
+    note: 'Daniel Tan (Nexus Sports) and press staff. Navy blazer, gold lanyard and badge.',
   },
   player: {
     label: 'Player', poses: ['idle', 'walk', 'run', 'pass', 'tackle', 'celebrate'],

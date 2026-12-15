@@ -7,12 +7,23 @@ import { YoungOwnerApp } from '../../../characters/young-owner.js';
 import { CoachApp } from '../../../characters/coach.js';
 import { PeguamApp } from '../../../characters/peguam.js';
 import { BuluhPlayerApp } from '../../../characters/buluh-player.js';
+import { ExecApp } from '../../../characters/exec.js';
 import { LocalSmallStadiumApp } from '../../../scenes/local-small-stadium.js';
 import { YoungOwnerOfficeApp } from '../../../scenes/young-owner-office.js';
 import { DressingRoomApp } from '../../../scenes/dressing-room.js';
+import { BoardroomApp } from '../../../scenes/boardroom.js';
+import { TrainingGroundApp } from '../../../scenes/training-ground.js';
+import { TeamBusApp } from '../../../scenes/team-bus.js';
+import { MamakApp } from '../../../scenes/mamak.js';
+import { PressRoomApp } from '../../../scenes/press-room.js';
+import { AwayStadiumApp } from '../../../scenes/away-stadium.js';
 import * as MOVE from '../../../animations/basic-movement.js';
 
-const SETS = { stadium: LocalSmallStadiumApp, office: YoungOwnerOfficeApp, dressing: DressingRoomApp };
+const SETS = {
+  stadium: LocalSmallStadiumApp, office: YoungOwnerOfficeApp, dressing: DressingRoomApp,
+  boardroom: BoardroomApp, training_ground: TrainingGroundApp, bus: TeamBusApp,
+  mamak: MamakApp, press_room: PressRoomApp, away_stadium: AwayStadiumApp,
+};
 const KICK_FRAMES = 33; // kick clip duration 1.1s at 30fps
 const KICK_CONTACT = 8; // foot meets ball after the wind-up
 const BALL_FRAMES = 40;
@@ -26,6 +37,7 @@ function makeActor(spec) {
   if (spec.kind === 'owner') return new YoungOwnerApp();
   if (spec.kind === 'coach') return new CoachApp();
   if (spec.kind === 'peguam') return new PeguamApp();
+  if (spec.kind === 'exec') return new ExecApp();
   const app = new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null);
   return app;
 }

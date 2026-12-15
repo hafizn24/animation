@@ -52,8 +52,8 @@ verification is `npm run check` + the episode checker + stills + render QA.
 - Rules: `season.config.json` (machine) and `PRODUCTION_RULES.md` (craft).
 
 ## Shared contracts (both products depend on them)
-- 4 rigs: `YoungOwnerApp`, `CoachApp`, `BuluhPlayerApp(scene=null, number=7, kit=null)`,
-  `PeguamApp` (`characters/peguam.js`). Each: `group`, `parts`, `setPose(name)`,
+- 5 rigs: `YoungOwnerApp`, `CoachApp`, `BuluhPlayerApp(scene=null, number=7, kit=null)`,
+  `PeguamApp` (suit, `characters/peguam.js`), `ExecApp` (exec/media, `characters/exec.js`, kind `exec`). Each: `group`, `parts`, `setPose(name)`,
   `update(t)`, `mount(scene, {position, rotationY, scale})`, `dispose()`. Skeleton is
   fixed: `HIP_Y 0.62`, thigh/shin `0.27`, ankle `0.08` (`RIG` in
   `animations/basic-movement.js`); joints `head, torso, hips, left/rightArm,
@@ -62,8 +62,11 @@ verification is `npm run check` + the episode checker + stills + render QA.
 - `animations/basic-movement.js`: 18 clips, clock-free, `sample(name, t)` (loops wrap,
   one-shots clamp), complete pose tables, `blend`, `apply`, `reset`. Preserve
   `plant()`/`flatFoot()` ground contact. Verify with `npm run check`.
-- 3 sets: `office` (`scenes/young-owner-office.js`), `dressing`
-  (`scenes/dressing-room.js`), `stadium` (`scenes/local-small-stadium.js`). Each
+- 9 sets: `office` (`scenes/young-owner-office.js`), `dressing`
+  (`scenes/dressing-room.js`), `stadium` (`scenes/local-small-stadium.js`), `boardroom`
+  (`scenes/boardroom.js`), `training_ground` (`scenes/training-ground.js`), `bus`
+  (`scenes/team-bus.js`), `mamak` (`scenes/mamak.js`), `press_room` (`scenes/press-room.js`),
+  `away_stadium` (`scenes/away-stadium.js`). Each
   `group/mount/dispose` + `ambience {background, fog}`, `shots[] {name, position,
   target, fov}`, `marks[] {name, position:[x,z], rotationY}`. 1 unit = 1 m. Office/
   dressing walls are single-sided inward panels; keep exterior cameras working. Stadium

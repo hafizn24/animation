@@ -72,6 +72,25 @@ export const SHOT_PRESETS = {
   'dressing.bandTease': { position: [-0.7, 1.0, -0.45], target: [0.02, 0.56, -1.95], fov: 38 },
   'dressing.bandMacro': { position: [0.7, 0.92, -0.45], target: [0, 0.56, -1.95], fov: 38 },
 
+  // ------------------------------------------------------------ season 2 sets
+  'boardroom.wide': { position: [0, 2.7, 8.4], target: [0, 1.2, -1.4], fov: 48 },
+  'boardroom.headClose': { position: [0.95, 1.55, -1.5], target: [0, 1.27, -3.5], fov: 38 },
+  'boardroom.acrossTable': { position: [-4.7, 1.75, 3.3], target: [0.5, 1.2, -1.0], fov: 42 },
+  'training_ground.wide': { position: [0, 2.7, 13.4], target: [0, 1.05, 0], fov: 46 },
+  'training_ground.low': { position: [4.8, 0.95, 6.8], target: [0.6, 1.0, 0.5], fov: 44 },
+  'training_ground.twoShot': { position: [-3.5, 1.6, 4.8], target: [0.7, 1.15, 0.7], fov: 40 },
+  'bus.aisle': { position: [0, 1.82, 5.1], target: [0, 1.15, -2.4], fov: 52 },
+  'bus.front': { position: [0.15, 1.7, -4.4], target: [0, 1.2, 1.9], fov: 46 },
+  'mamak.wide': { position: [0, 2.35, 7.4], target: [0, 1.1, -1.4], fov: 46 },
+  'mamak.table': { position: [0.2, 1.35, 2.1], target: [0, 1.15, 0.2], fov: 42 },
+  'mamak.side': { position: [3.8, 1.6, 3.2], target: [-0.4, 1.15, 0.2], fov: 44 },
+  'press_room.wide': { position: [0, 2.4, 6.8], target: [0, 1.25, -2.0], fov: 46 },
+  'press_room.speaker': { position: [0.5, 1.55, 0.9], target: [0, 1.25, -2.4], fov: 40 },
+  'press_room.reverse': { position: [2.2, 1.8, -2.9], target: [0, 1.2, 1.8], fov: 46 },
+  'away_stadium.wide': { position: [-11, 4.2, 8.5], target: [8, 1.3, 20.5], fov: 50 },
+  'away_stadium.touchline': { position: [4.2, 1.75, 18.6], target: [9.4, 1.3, 22.6], fov: 46 },
+  'away_stadium.goalEnd': { position: [41, 3.2, 0], target: [32, 1.2, 0], fov: 42 },
+
   // ----------------------------------------------------------------- office
   'office.overDesk': { position: [0, 2.15, 1.8], target: [0, 1.25, -3.9], fov: 42 },
   'office.overDeskClose': { position: [2.6, 1.9, 1.2], target: [-0.6, 1.2, -4.9], fov: 44 },
