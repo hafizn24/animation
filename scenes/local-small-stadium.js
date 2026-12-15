@@ -150,9 +150,10 @@ function makeCanvasTexture(w, h, drawFn, fallbackHex = 0x2b3238) {
 }
 
 export class LocalSmallStadiumApp {
-  constructor(scene = null) {
+  constructor(scene = null, opts = {}) {
     this.group = new THREE.Group();
     this.group.name = 'LocalSmallStadium';
+    this._opts = opts;
     this.ambience = { background: 0x151e29, fog: [0x151e29, 82, 225] };
 
     this.shots = [
@@ -172,6 +173,8 @@ export class LocalSmallStadiumApp {
       { name: 'Left wing', position: [-20, 6], rotationY: Math.PI / 2 },
       { name: 'Goalmouth', position: [-31, 0], rotationY: Math.PI / 2 },
       { name: 'Tunnel mouth', position: [0, 24.8], rotationY: Math.PI },
+      { name: 'Stadium gate', position: [-45.6, 0.6], rotationY: Math.PI / 2 },
+      { name: 'Stadium gate — outside', position: [-47.8, 1.3], rotationY: -Math.PI / 2 },
     ];
 
     this._m = this._createMaterials();
@@ -329,6 +332,10 @@ export class LocalSmallStadiumApp {
       cooler: mat(0xd95b26, 0.65),
       bambooStem: mat(0x4d6b38, 0.82),
       bambooLeaf: mat(0x2b4a26, 0.9),
+      chain: mat(0x77808a, 0.48, 0.55),
+      noticePaper: mat(0xefe7d2, 0.92),
+      sitaRed: mat(0xa3222a, 0.78),
+      noticeInk: mat(0x2a2c31, 0.9),
     };
   }
 
@@ -786,6 +793,89 @@ export class LocalSmallStadiumApp {
     // Match balls on pitch & touchline
     for (const [x, z] of [[4.2, 5.4], [-6.8, -4.2], [10.4, 23.2]]) {
       putBall(g, m, x, z);
+    }
+
+    // -------------------- 14b. Seizure Gate (club entrance, west boundary)
+    // A freestanding double gate at the open end of the perimeter fence: the one
+    // exterior beat the stadium could not previously play. Chain, padlock and a
+    // paper notice are props on the existing set — not a new set.
+    const GATE_X = -46.5, GATE_Z = 35.2;
+    const gateOpen = Boolean(this._opts.gateOpen);
+    for (const px of [-48.9, -44.1]) {
+      box(g, [0.22, 3.05, 0.22], m.steelPaint, px, 1.52, GATE_Z, true);
+    }
+    box(g, [5.0, 0.10, 0.10], m.steelPaint, GATE_X, 2.96, GATE_Z, true);
+    // Two leaves on post pivots so `setOptions.gateOpen` can swing them inward
+    // for the episode that finally gets the seizure lifted.
+    for (const [pivot, dir] of [[-48.9, 1], [-44.1, -1]]) {
+      const leaf = new THREE.Group();
+      leaf.position.set(pivot, 0, GATE_Z);
+      g.add(leaf);
+      for (let i = 0; i < 9; i++) {
+        box(leaf, [0.045, 2.50, 0.045], m.steelPaint, dir * (0.15 + i * 0.30), 1.45, 0.02);
+      }
+      box(leaf, [2.40, 0.08, 0.08], m.steelPaint, dir * 1.20, 1.45, 0.02);
+      box(leaf, [2.40, 0.08, 0.08], m.steelPaint, dir * 1.20, 2.70, 0.02);
+      if (gateOpen) leaf.rotation.y = dir * 1.15;
+    }
+    if (gateOpen) {
+      // The chain that held the gate now lies slack on the concrete outside it.
+      for (let i = 0; i < 14; i++) {
+        const t = i / 13;
+        const link = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.016, 5, 9), m.chain);
+        link.position.set(-47.45 + t * 1.55, 0.03, GATE_Z + 0.62 + Math.sin(Math.PI * t) * 0.32);
+        link.rotation.x = Math.PI / 2;
+        link.rotation.z = i % 2 ? Math.PI / 2 : 0;
+        link.castShadow = true;
+        g.add(link);
+      }
+      box(g, [0.15, 0.09, 0.17], m.chain, -45.9, 0.045, GATE_Z + 0.72, true);
+    }
+    if (!gateOpen) {
+      // Chain sagging across the shut leaves, with the padlock at the low point.
+      for (let i = 0; i < 13; i++) {
+        const t = i / 12;
+        const link = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.016, 5, 9), m.chain);
+        link.position.set(-47.12 + t * 1.24, 1.26 - Math.sin(Math.PI * t) * 0.17, GATE_Z + 0.07);
+        link.rotation.y = Math.PI / 2;
+        link.rotation.z = i % 2 ? Math.PI / 2 : 0;
+        link.castShadow = true;
+        g.add(link);
+      }
+      box(g, [0.15, 0.17, 0.07], m.chain, GATE_X, 1.00, GATE_Z + 0.08, true);
+      const shackle = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 5, 10, Math.PI), m.chain);
+      shackle.position.set(GATE_X, 1.10, GATE_Z + 0.08);
+      g.add(shackle);
+      // Seizure notice taped to the right leaf: paper, red band, printed lines.
+      box(g, [0.72, 0.92, 0.02], m.noticePaper, -45.75, 1.70, GATE_Z + 0.06);
+      box(g, [0.74, 0.16, 0.024], m.sitaRed, -45.75, 2.04, GATE_Z + 0.062);
+      for (let i = 0; i < 5; i++) {
+        box(g, [0.50 - (i % 2) * 0.10, 0.028, 0.026], m.noticeInk,
+          -45.75, 1.78 - i * 0.11, GATE_Z + 0.065);
+      }
+    }
+
+    // Division 4 banner above the tunnel: only when the episode opts in, so the
+    // Division 5 run keeps its old signage.
+    if (this._opts.divisionSign) {
+      const signTex = makeCanvasTexture(512, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#8f1d24';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#f0e8d6';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(6, 6, w - 12, h - 12);
+        ctx.fillStyle = '#f6f0e0';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 62px sans-serif';
+        ctx.fillText('DIVISYEN 4', w / 2, 84);
+      }, 0x8f1d24);
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.6, 0.72),
+        new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.62, side: THREE.DoubleSide }),
+      );
+      sign.position.set(0, 3.18, STAND_FRONT - 0.52);
+      sign.rotation.y = Math.PI;
+      g.add(sign);
     }
 
     // -------------------- 15. Evening Floodlit Ambience

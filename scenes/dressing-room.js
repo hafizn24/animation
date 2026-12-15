@@ -485,20 +485,24 @@ export class DressingRoomApp {
     }
 
     // === CANON PROP 3: Unused Gold Captain's Armband on a Folded White Towel ===
+    // Ep20 hands the band over: `setOptions.armbandTaken` clears it from the
+    // bench for the handover scene while the towel stays behind.
     box(g, [0.50, 0.045, 0.36], m.towelWhite, 0, 0.485, bz, true);
-    const armband = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.092, 0.092, 0.065, 24, 1, true),
-      m.goldBand
-    );
-    armband.position.set(0, 0.54, bz);
-    armband.castShadow = true;
-    g.add(armband);
-    const bandStripe = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.094, 0.094, 0.016, 24, 1, true),
-      new THREE.MeshStandardMaterial({ color: 0x9c1d29, roughness: 0.6, side: THREE.DoubleSide })
-    );
-    bandStripe.position.set(0, 0.54, bz);
-    g.add(bandStripe);
+    if (!this.options.armbandTaken) {
+      const armband = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.092, 0.092, 0.065, 24, 1, true),
+        m.goldBand
+      );
+      armband.position.set(0, 0.54, bz);
+      armband.castShadow = true;
+      g.add(armband);
+      const bandStripe = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.094, 0.094, 0.016, 24, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x9c1d29, roughness: 0.6, side: THREE.DoubleSide })
+      );
+      bandStripe.position.set(0, 0.54, bz);
+      g.add(bandStripe);
+    }
 
     // Grassroots matchday clutter: roll of white sock tape, tossed red towel, muddy boots, mesh ball sack
     cyl(g, 0.045, 0.045, 0.03, m.towelWhite, -0.52, 0.48, bz + 0.08, 14); // Sock tape roll

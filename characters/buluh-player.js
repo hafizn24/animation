@@ -237,15 +237,18 @@ export class BuluhPlayerApp {
     }
     put(new THREE.BoxGeometry(0.30, 0.04, TD - 0.06), m.stripe, torso, 0, TH - 0.015, 0);
 
-    // Club crest and squad number, built geometrically.
-    put(new THREE.BoxGeometry(0.09, 0.11, 0.012), m.crest, torso, -0.13, 0.38, TD / 2 + 0.008);
-    put(new THREE.BoxGeometry(0.065, 0.016, 0.014), m.stripe, torso, -0.13, 0.405, TD / 2 + 0.009);
-    put(new THREE.BoxGeometry(0.30, 0.32, 0.008), m.stripe, torso, 0, 0.34, -TD / 2 - 0.006);
-    const digits = new THREE.Group();
-    digits.position.set(0, 0.34, -TD / 2 - 0.016);
-    digits.rotation.y = Math.PI;
-    torso.add(digits);
-    drawNumber(digits, number, m.ink, 0, 0, 0, 0.26);
+    // Club crest and squad number, built geometrically. number <= 0 is a
+    // non-squad body (press, staff): no crest, no digits.
+    if (number > 0) {
+      put(new THREE.BoxGeometry(0.09, 0.11, 0.012), m.crest, torso, -0.13, 0.38, TD / 2 + 0.008);
+      put(new THREE.BoxGeometry(0.065, 0.016, 0.014), m.stripe, torso, -0.13, 0.405, TD / 2 + 0.009);
+      put(new THREE.BoxGeometry(0.30, 0.32, 0.008), m.stripe, torso, 0, 0.34, -TD / 2 - 0.006);
+      const digits = new THREE.Group();
+      digits.position.set(0, 0.34, -TD / 2 - 0.016);
+      digits.rotation.y = Math.PI;
+      torso.add(digits);
+      drawNumber(digits, number, m.ink, 0, 0, 0, 0.26);
+    }
 
     const head = joint(torso, 0, TH, 0);
     this.parts.head = head;

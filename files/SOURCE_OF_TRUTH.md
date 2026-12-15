@@ -1,6 +1,6 @@
 # Buluh FC — Source of Truth
 
-Last updated: 12 December 2026. Owner of the story: this file.
+Last updated: 14 December 2026. Owner of the story: this file.
 It replaces `files/JOURNEY.md`, `files/CONTINUATION.md` and `files/DIVISION5-IMPROVEMENT-PLAN.md`.
 Those three are frozen in `files/_archive/`. Do not edit them.
 
@@ -28,8 +28,9 @@ Numbers stay in their data files (§10). Production steps stay in `AGENTS.md`.
   pay confirmed cash receipts every episode: RM326,500 → 310,000 → 290,000 → 250,000 →
   190,000 → 120,000 → 40,000 → 15,000 → 0. Ep20 is the naming-rights deal with Nexus
   Sports. Ep22 ends at RM0.
-- Captaincy is vacant until Ep21. The coach holds the yellow band. In Ep21 the players
-  name Azam (#7) captain and the owner hands him the band. Azam carries it in Ep22.
+- Captaincy is awarded in Ep20. The players name Azam (#7) captain, the coach hands the band
+  over. Azam carries it from Ep20 onwards. Ep21/22 are superseded by Ep20 (ledger entries mark
+  `supersededBy: 20`).
 - Karim left after Ep5 and never appears on screen again. His name may appear in a title
   and in the ledger, never in a spoken line.
 - Azam is #7. Rizal is #10. Wages are −35% since Karim left.
@@ -104,9 +105,9 @@ Numbers stay in their data files (§10). Production steps stay in `AGENTS.md`.
 | 17 | 10 | Puncak Bumi | 3–2 | 1st, 23 pts | Champions sealed a round early. Band withheld. Nexus Sports pays (RM250,000). |
 | 18 | 11 | Sri Anggerik | 3–2 | 1st, 26 pts | Final whistle, empty seat, promotion. Three-sponsor instalment (RM190,000). |
 | 19 | — | — | — | — | Official promotion. Owner tells the truth. Second instalment (RM120,000). |
-| 20 | — | — | — | — | Lawyer returns. Naming rights signed with Nexus Sports (RM40,000). |
-| 21 | — | — | — | — | Players name Azam captain. Owner hands over the band (RM15,000 left). |
-| 22 | — | — | — | — | Walk-out under a Division 4 sign. Final instalment clears the debt (RM0). |
+| 20 | — | — | — | — | Lawyer returns. Naming rights signed with Nexus Sports (RM40,000). Captaincy awarded to Azam. |
+| 21 | — | — | — | — | Superseded by Ep20 (captaincy already paid, debt already cleared). |
+| 22 | — | — | — | — | Superseded by Ep20 (captaincy already paid, debt already cleared). |
 
 Final league line: **Buluh FC P11 W8 D2 L1, 24–14, +10, 26 pts, champions, promoted.**
 The full table is `data/expected-league-table.csv`; the per-matchday tables are generated
@@ -126,14 +127,14 @@ into `remotion/src/data/standings.json`. Never hand-copy either.
 | Ep17 | Nexus Sports pays at the title win | RM250,000 |
 | Ep18 | Trophy-day instalment from all three | RM190,000 |
 | Ep19 | Second post-season instalment | RM120,000 |
-| Ep20 | Nexus Sports naming rights signed | RM40,000 |
-| Ep21 | Next instalment | RM15,000 |
-| Ep22 | Final instalment | **RM0** |
+| Ep20 | Nexus Sports naming rights signed (RM40,000) + Jasper by players (RM15,000) — debt clears to RM0 | RM0 (closing balance) |
 
 Rules: wins, promotion and promises do not pay the bill. Only cash received on screen
 reduces it. Every change needs a row in `data/debt-calculation.csv` in the same change as
 the episode. Three sponsors (Kek Maju, Apex Corp, Nexus Sports) clear the debt across
-Ep15–22; Ep22 ends at RM0. The debt ticker shows an episode's closing balance, so it only
+Ep15–20; Ep20 is the finale that closes the debt (RM120k → 40k → 15k → 0) and awards the
+captaincy. Ep21/22 existed in the plan but are superseded by Ep20; their ledger entries
+mark `supersededBy: 20`. The debt ticker shows an episode's closing balance, so it only
 appears in scenes at or after that episode's receipt.
 
 ## 8. Episode status, Ep15–22
@@ -163,7 +164,8 @@ All eight are authored, TTS'd, retimed, checker-passed and rendered. "Quality" b
 | D3 | Sponsor naming rights, unsigned (Ep20) | Ep20 — signed and paid | Paid |
 | D4 | "Promotion bonus" (Ep19, Ep20) | Ep20 — no bonus is spent | Paid |
 | D5 | Rizal's thigh knock (Ep16) | Ep17 — he scores twice | Paid |
-| D6 | Vacant captaincy (Ep5) | Ep21 — Azam named | Paid |
+| D6 | Vacant captaincy (Ep5) | Ep20 — Azam named | Paid |
+| D6b | Ep21 "Warisan Karim" storyline | Superseded by Ep20 — captaincy already awarded | Superseded |
 | D7 | Karim's Division 1 wish (Ep5) | Ep21 acknowledged, open to Ep23+ | Open by design |
 | D8 | #11 unnamed (Ep15, 16, 18) | Ep15 name, Ep18 close-up | Open |
 | D9 | Ep19 "speech since Episode 1" | Ep19 — retarget to the Ep5 promise | **Unearned reference** |

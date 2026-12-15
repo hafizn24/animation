@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { YoungOwnerApp } from '../../../characters/young-owner.js';
 import { CoachApp } from '../../../characters/coach.js';
+import { PeguamApp } from '../../../characters/peguam.js';
 import { BuluhPlayerApp } from '../../../characters/buluh-player.js';
 import { LocalSmallStadiumApp } from '../../../scenes/local-small-stadium.js';
 import { YoungOwnerOfficeApp } from '../../../scenes/young-owner-office.js';
@@ -24,7 +25,47 @@ const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
 function makeActor(spec) {
   if (spec.kind === 'owner') return new YoungOwnerApp();
   if (spec.kind === 'coach') return new CoachApp();
-  return new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null);
+  if (spec.kind === 'peguam') return new PeguamApp();
+  const app = new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null);
+  return app;
+}
+
+/** Hand props are parented to the rig's right forearm so they inherit the
+ *  `document`/`talk` poses. Geometry lives inside the rig group, so the rig's
+ *  dispose() already collects and frees it. */
+function attachProp(app, prop) {
+  const hand = app.parts?.rightForearm;
+  if (!hand || !prop) return;
+  if (prop === 'mic') {
+    const mat = new THREE.MeshStandardMaterial({ color: 0x1b1d22, roughness: 0.6 });
+    const foam = new THREE.MeshStandardMaterial({ color: 0x2c3038, roughness: 0.95 });
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.20, 8), mat);
+    barrel.position.set(0, -0.38, 0.16);
+    barrel.rotation.x = Math.PI / 2.4;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), foam);
+    head.position.set(0, -0.36, 0.25);
+    hand.add(barrel, head);
+  }
+  if (prop === 'pen') {
+    const mat = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.45, metalness: 0.3 });
+    const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.15, 6), mat);
+    pen.position.set(0, -0.40, 0.12);
+    pen.rotation.x = Math.PI / 2.2;
+    hand.add(pen);
+  }
+  if (prop === 'band') {
+    // Captain's band sits on the upper arm, not the wrist: the forearm box is
+    // 0.22 wide, so a 0.078-radius ring would be swallowed whole. Parent to the
+    // arm joint and clear the 0.23 sleeve.
+    const arm = app.parts?.rightArm ?? hand;
+    const gold = new THREE.MeshStandardMaterial({ color: 0xd8b26a, roughness: 0.45, metalness: 0.25 });
+    const cloth = new THREE.MeshStandardMaterial({ color: 0x8f1d24, roughness: 0.85 });
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.172, 0.172, 0.085, 14), gold);
+    band.position.set(0, -0.17, 0);
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.176, 0.176, 0.028, 14), cloth);
+    stripe.position.set(0, -0.17, 0);
+    arm.add(band, stripe);
+  }
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
@@ -43,6 +84,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
   const actors = cast.map((spec, i) => {
     const app = makeActor(spec);
+    attachProp(app, spec.prop);
     const mark = set.marks[spec.mark ?? i] || { position: [0, 0], rotationY: 0 };
     const x = spec.position ? spec.position[0] : mark.position[0];
     const z = spec.position ? spec.position[1] : mark.position[1];

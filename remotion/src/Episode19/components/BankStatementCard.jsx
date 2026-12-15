@@ -14,7 +14,7 @@ export const BankStatementCard = ({ previousRm, closingRm, outAt = 240 }) => {
   const paid = Math.max(0, Number(previousRm) - Number(closingRm));
   return (
     <div style={{
-      position: 'absolute', left: 0, right: 0, top: 300, margin: '0 auto', width: 700,
+      position: 'absolute', left: 0, right: 0, top: 342, margin: '0 auto', width: 700,
       pointerEvents: 'none', opacity, transform: `translateY(${rise}px)`,
       background: '#f6f1e4', borderRadius: 6, padding: '26px 34px 22px',
       boxShadow: '0 20px 64px rgba(0,0,0,0.78)', fontFamily: 'Arial, Helvetica, sans-serif',

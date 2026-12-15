@@ -4,7 +4,7 @@
   "matchday": null,
   "opponent": null,
   "result": null,
-  "status": "authored-v1",
+  "status": "authored-v2",
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -39,8 +39,8 @@
     "frames": 45
   },
   "canon": {
-    "debtRm": 40000,
-    "captaincyVacant": true,
+    "debtRm": 0,
+    "captaincyVacant": false,
     "karimAppears": false
   },
   "lines": [
@@ -48,116 +48,163 @@
       "id": "e20_01",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Seminggu selepas trofi, peguam tu telefon. Perjanjian bekukan sitaan dah tamat dengan musim."
+      "text": "Peguam datang pagi-pagi. Dia tak tunggu dipanggil."
     },
     {
       "id": "e20_02",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Atas meja ada surat cara baru dari Nexus Sports, penaja yang dulu kata kelab ni tak berbaloi."
+      "text": "Nexus Sports nak nama stadium. Duit ikut belakang."
     },
     {
       "id": "e20_03",
       "scene": 1,
-      "speaker": "narrator",
-      "text": "Penaja tu tanya pasal nama stadium. Dia belum jawab apa-apa lagi, pen pun belum bergerak."
+      "speaker": "owner",
+      "text": "Tunjuk duit dulu."
     },
     {
       "id": "e20_04",
       "scene": 1,
-      "speaker": "coach",
-      "text": "Bonus naik jangan belanja dulu."
+      "speaker": "narrator",
+      "text": "Dia letak pen atas kertas. Pen tu masih tegak."
     },
     {
       "id": "e20_05",
       "scene": 1,
-      "speaker": "narrator",
-      "text": "Dia pandang pen atas kertas tu lama. Tanda tangan nampak senang dari jauh."
+      "speaker": "coach",
+      "text": "Hutang tu tak hilang sebab kita gembira."
     },
     {
       "id": "e20_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Duit penaja tu, dia nak skuad dibayar dan diperkuatkan — bukan dibiar penat macam musim lepas lagi."
+      "text": "Skuad dah dengar pasal bonus. Jurulatih masuk dan tutup cerita."
     },
     {
       "id": "e20_07",
       "scene": 2,
-      "speaker": "coach",
-      "text": "Hutang tu tak hilang sebab kita gembira."
+      "speaker": "narrator",
+      "text": "Tak ada bonus naik. Gaji pun belum tentu."
     },
     {
       "id": "e20_08",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Azam tengok dua orang tu bergilir. Dua-dua betul, dua-dua tahu."
+      "text": "Coach tak bagi ruang untuk harapan kosong."
     },
     {
       "id": "e20_09",
-      "scene": 2,
-      "speaker": "azam",
-      "text": "Skuad tak minta lebih. Mana satu yang betul?"
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Azam pandang kawan-kawan. Dia angkat tangan."
     },
     {
       "id": "e20_10",
-      "scene": 2,
-      "speaker": "narrator",
-      "text": "Pertama kali musim ni, tiada siapa jawab cepat."
+      "scene": 3,
+      "speaker": "azam",
+      "text": "Aku sanggup."
     },
     {
       "id": "e20_11",
-      "scene": 3,
+      "scene": 4,
       "speaker": "narrator",
-      "text": "Petang tu dia jalan sendiri ke tepi padang kosong. Padang ni bagi dia jawapan pelik-pelik."
+      "text": "Dia letak tali lengan atas bangku. Dia tak sebut nama."
     },
     {
       "id": "e20_12",
-      "scene": 3,
-      "speaker": "owner",
-      "text": "Aku taknak bina atas duit belum masuk."
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Skuad angkat tangan. Semua."
     },
     {
       "id": "e20_13",
-      "scene": 3,
+      "scene": 5,
       "speaker": "coach",
-      "text": "Tunggu duit betul-betul masuk, anak muda."
+      "text": "Dah lama aku simpan. Awak yang pakai."
     },
     {
       "id": "e20_14",
-      "scene": 4,
-      "speaker": "narrator",
-      "text": "Penaja tu tanya soalan sama minggu depan — nama stadium, harga, masa depan."
+      "scene": 5,
+      "speaker": "owner",
+      "text": "Bukan aku yang pilih. Skuad yang pilih."
     },
     {
       "id": "e20_15",
-      "scene": 4,
-      "speaker": "owner",
-      "text": "Tunjuk duit dulu. Dah cukup janji kosong."
-    },
-    {
-      "id": "e20_15b",
-      "scene": 4,
+      "scene": 6,
       "speaker": "narrator",
-      "text": "Nexus Sports bayar pendahuluan. Pen akhirnya bergerak."
+      "text": "Peguam telefon. Duit pertama masuk, sitaan dibuka."
     },
     {
       "id": "e20_16",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
-      "text": "Nama stadium dijual. Hutang tinggal RM40,000.",
-      "ttsText": "Nama stadium dijual. Hutang tinggal empat puluh ribu ringgit."
+      "text": "Rantai jatuh atas simen. Pintu stadium terbuka semula."
     },
     {
       "id": "e20_17",
-      "scene": 5,
+      "scene": 6,
+      "speaker": "owner",
+      "text": "Nama dijual. Pintu pula dibuka."
+    },
+    {
+      "id": "e20_18",
+      "scene": 7,
       "speaker": "narrator",
-      "text": "Skuad berkumpul di stadium kosong esok. Ada benda lama perlu diselesaikan dulu."
+      "text": "Dua resit lagi masuk minggu yang sama."
+    },
+    {
+      "id": "e20_19",
+      "scene": 7,
+      "speaker": "narrator",
+      "text": "Dua puluh lima ribu. Kemudian lima belas ribu."
+    },
+    {
+      "id": "e20_20",
+      "scene": 8,
+      "speaker": "narrator",
+      "text": "Angka atas skrin turun sampai sifar."
+    },
+    {
+      "id": "e20_21",
+      "scene": 8,
+      "speaker": "owner",
+      "text": "Sifar."
+    },
+    {
+      "id": "e20_22",
+      "scene": 9,
+      "speaker": "narrator",
+      "text": "Malam berikutnya, skuad beratur di mulut terowong."
+    },
+    {
+      "id": "e20_23",
+      "scene": 9,
+      "speaker": "narrator",
+      "text": "Azam depan. Tali lengan dah sampai tangan dia."
+    },
+    {
+      "id": "e20_24",
+      "scene": 9,
+      "speaker": "narrator",
+      "text": "Hutang dah sifar. Tapi bill elektrik tak tidur."
+    },
+    {
+      "id": "e20_25",
+      "scene": 9,
+      "speaker": "narrator",
+      "text": "Dia jalan belakang kapten dia sendiri."
+    },
+    {
+      "id": "e20_26",
+      "scene": 9,
+      "speaker": "coach",
+      "text": "Naik senang. Kekal susah."
     }
   ],
   "scenes": [
     {
       "n": 1,
-      "heading": "PEJABAT KELAB, PEGUAM KEMBALI",
+      "heading": "PEJABAT KLAB, PEGUAM KEMBALI",
       "set": "office",
       "shot": 0,
       "shotList": [
@@ -167,84 +214,107 @@
         1
       ],
       "openingShot": 0,
-      "openingFrames": 40,
+      "openingFrames": 36,
+      "openingCamera": {
+        "position": [
+          1.8,
+          1.62,
+          -0.4
+        ],
+        "target": [
+          -0.8,
+          1.3,
+          -4.9
+        ],
+        "fov": 42
+      },
       "push": 0.08,
       "lineCameras": {
-        "e20_03": {
+        "e20_01": "office.wide",
+        "e20_02": {
           "position": [
-            0.2,
-            1.55,
-            1.6
+            -0.9,
+            1.65,
+            -0.4
           ],
           "target": [
-            -1.6,
+            -2.6,
             1.3,
+            -2.0
+          ],
+          "fov": 36
+        },
+        "e20_03": {
+          "position": [
+            0.9,
+            1.55,
             -2.2
           ],
-          "fov": 42
+          "target": [
+            -0.8,
+            1.32,
+            -4.9
+          ],
+          "fov": 34
         },
         "e20_04": {
           "position": [
-            -1.2,
-            1.7,
-            0.4
+            1.9,
+            1.85,
+            0.0
           ],
           "target": [
-            1.2,
-            1.25,
-            -1.9
+            -0.9,
+            1.05,
+            -3.8
           ],
-          "fov": 48
+          "fov": 38
         },
         "e20_05": {
           "position": [
-            2.6,
-            1.8,
-            4
+            0.9,
+            1.6,
+            -3.4
           ],
           "target": [
-            0,
-            1.15,
-            -3.6
+            2.4,
+            1.3,
+            -2.2
           ],
-          "fov": 40
+          "fov": 34
         }
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            -1.6,
-            -2.2
+            -0.8,
+            -4.9
           ],
-          "rotationY": 1.4,
+          "rotationY": 0.3,
           "clip": "document"
+        },
+        {
+          "kind": "peguam",
+          "position": [
+            -2.6,
+            -2.0
+          ],
+          "rotationY": 2.55,
+          "clip": "idle"
         },
         {
           "kind": "coach",
           "position": [
-            1.2,
-            -1.9
+            2.4,
+            -2.2
           ],
-          "rotationY": -1.7,
+          "rotationY": -2.25,
           "clip": "idle"
         }
       ],
       "hud": {
         "debt": false
-      },
-      "openingCamera": {
-        "position": [
-          -3.4,
-          1.9,
-          1.6
-        ],
-        "target": [
-          -1.2,
-          1.25,
-          -2.3
-        ],
-        "fov": 44
       }
     },
     {
@@ -257,89 +327,53 @@
         5,
         3
       ],
+      "openingShot": 5,
+      "openingFrames": 36,
       "push": 0.08,
       "lineCameras": {
-        "e20_06": {
-          "position": [
-            2.6,
-            1.5,
-            1.4
-          ],
-          "target": [
-            0.4,
-            1.35,
-            -0.6
-          ],
-          "fov": 44
-        },
+        "e20_06": "dressing.wide",
         "e20_07": {
           "position": [
-            -1.9,
-            1.5,
-            1.2
+            1.8,
+            1.7,
+            4.2
           ],
           "target": [
-            2.5,
-            1.3,
-            -0.6
+            0.9,
+            1.15,
+            0.3
           ],
-          "fov": 42
+          "fov": 40
         },
         "e20_08": {
           "position": [
-            0,
-            2.9,
-            7.6
+            -1.6,
+            1.7,
+            3.0
           ],
           "target": [
-            0.2,
-            1.15,
-            -1.2
-          ],
-          "fov": 50
-        },
-        "e20_09": {
-          "position": [
+            0.7,
             1.2,
-            1.6,
-            -1.4
+            0.2
           ],
-          "target": [
-            -2.2,
-            1.3,
-            -2.9
-          ],
-          "fov": 38
-        },
-        "e20_10": {
-          "position": [
-            0,
-            3.5,
-            8.2
-          ],
-          "target": [
-            0,
-            1,
-            -1.5
-          ],
-          "fov": 52
+          "fov": 40
         }
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            0.4,
-            -0.5
+            2.2,
+            0.3
           ],
-          "rotationY": 0,
+          "rotationY": 0.25,
           "clip": "idle"
         },
         {
           "kind": "coach",
           "position": [
-            2.5,
-            -0.6
+            0.9,
+            0.5
           ],
           "rotationY": 0.15,
           "clip": "idle"
@@ -349,20 +383,20 @@
           "id": "azam",
           "number": 7,
           "position": [
-            -2.2,
-            -2.9
+            -2.0,
+            -0.9
           ],
-          "rotationY": 0.825,
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "number": 11,
           "position": [
-            -4.4,
-            -1.4
+            -4.0,
+            0.2
           ],
-          "rotationY": 0.1,
+          "rotationY": 0.2,
           "clip": "idle"
         }
       ],
@@ -372,73 +406,80 @@
     },
     {
       "n": 3,
-      "heading": "TEPI PADANG, PETANG",
-      "set": "stadium",
-      "shot": 0,
+      "heading": "BILIK PERSALINAN, TANGAN AZAM",
+      "set": "dressing",
+      "shot": 4,
       "shotList": [
-        0,
-        5,
-        3
+        4,
+        5
       ],
-      "push": 0.08,
+      "push": 0.07,
       "lineCameras": {
-        "e20_11": {
+        "e20_09": {
           "position": [
-            0.4,
-            1.7,
-            19.6
+            1.6,
+            1.95,
+            4.8
           ],
           "target": [
-            4.2,
+            -0.6,
+            1.05,
+            -1.2
+          ],
+          "fov": 54
+        },
+        "e20_10": {
+          "position": [
+            -0.2,
+            1.65,
+            2.2
+          ],
+          "target": [
+            -2.0,
             1.3,
-            24.35
+            -0.9
           ],
-          "fov": 48
-        },
-        "e20_12": {
-          "position": [
-            1,
-            1.72,
-            20
-          ],
-          "target": [
-            3.4,
-            1.28,
-            24.2
-          ],
-          "fov": 40
-        },
-        "e20_13": {
-          "position": [
-            1.9,
-            1.72,
-            20.2
-          ],
-          "target": [
-            5,
-            1.28,
-            24.3
-          ],
-          "fov": 40
+          "fov": 38
         }
       },
       "cast": [
         {
           "kind": "owner",
-          "rotationY": 2.96,
-          "clip": "idle",
           "position": [
-            3.4,
-            24.2
-          ]
+            2.2,
+            0.3
+          ],
+          "rotationY": 0.25,
+          "clip": "idle"
         },
         {
           "kind": "coach",
           "position": [
-            5,
-            24.3
+            0.9,
+            0.5
           ],
-          "rotationY": 3.32,
+          "rotationY": 0.15,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "number": 7,
+          "position": [
+            -2.0,
+            -0.9
+          ],
+          "rotationY": 0.5,
+          "clip": "wave"
+        },
+        {
+          "kind": "player",
+          "number": 11,
+          "position": [
+            -4.0,
+            0.2
+          ],
+          "rotationY": 0.2,
           "clip": "idle"
         }
       ],
@@ -448,63 +489,58 @@
     },
     {
       "n": 4,
-      "heading": "TERES UTARA, PENAJA BERTANYA LAGI",
-      "set": "stadium",
-      "shot": 1,
+      "heading": "BILIK PERSALINAN, TALI LENGAN",
+      "set": "dressing",
+      "shot": 3,
       "shotList": [
-        1
+        3,
+        5,
+        4
       ],
-      "push": 0.05,
+      "push": 0.07,
       "lineCameras": {
-        "e20_14": {
-          "position": [
-            1.2,
-            1.6,
-            -20.9
-          ],
-          "target": [
-            2.75,
-            1.35,
-            -24
-          ],
-          "fov": 44
-        },
-        "e20_15": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        },
-        "e20_15b": {
-          "position": [
-            2.4,
-            1.58,
-            -21.8
-          ],
-          "target": [
-            2.75,
-            1.32,
-            -24
-          ],
-          "fov": 36
-        }
+        "e20_11": "dressing.bandMacro",
+        "e20_12": "dressing.roomHigh"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            2.75,
-            -24
+            2.2,
+            0.3
           ],
-          "rotationY": 0,
+          "rotationY": 0.25,
           "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            0.9,
+            0.5
+          ],
+          "rotationY": 0.15,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "number": 7,
+          "position": [
+            -2.0,
+            -0.9
+          ],
+          "rotationY": 0.5,
+          "clip": "wave"
+        },
+        {
+          "kind": "player",
+          "number": 11,
+          "position": [
+            -4.0,
+            0.2
+          ],
+          "rotationY": 0.2,
+          "clip": "wave"
         }
       ],
       "hud": {
@@ -513,55 +549,417 @@
     },
     {
       "n": 5,
-      "heading": "TERES UTARA, MALAM",
-      "set": "stadium",
-      "bed": "night",
-      "shot": 1,
+      "heading": "BILIK PERSALINAN, KAPTEN DIPILIH",
+      "set": "dressing",
+      "setOptions": {
+        "armbandTaken": true
+      },
+      "shot": 0,
       "shotList": [
-        1
+        4,
+        3
       ],
-      "push": 0.09,
+      "push": 0.06,
       "lineCameras": {
-        "e20_16": {
+        "e20_13": {
           "position": [
-            4.6,
-            1.55,
-            -20.2
+            2.4,
+            1.9,
+            5.4
           ],
           "target": [
-            2.75,
-            1.35,
-            -24
+            -0.4,
+            1.15,
+            -0.2
           ],
-          "fov": 40
+          "fov": 55
         },
-        "e20_17": {
+        "e20_14": {
           "position": [
-            -1.6,
-            2,
-            -25.3
+            4.0,
+            1.75,
+            3.2
           ],
           "target": [
-            0.4,
-            1.3,
-            -19.4
+            1.9,
+            1.2,
+            0.0
           ],
-          "fov": 52
+          "fov": 42
         }
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            2.75,
-            -24
+            2.2,
+            0.3
           ],
-          "rotationY": 0.35,
+          "rotationY": 0.25,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            0.9,
+            0.5
+          ],
+          "rotationY": 0.15,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "number": 7,
+          "position": [
+            -2.0,
+            -0.9
+          ],
+          "rotationY": 0.5,
+          "clip": "idle",
+          "prop": "band"
+        },
+        {
+          "kind": "player",
+          "number": 11,
+          "position": [
+            -4.0,
+            0.2
+          ],
+          "rotationY": 0.2,
           "clip": "idle"
         }
       ],
       "hud": {
-        "debt": true
+        "debt": false
+      }
+    },
+    {
+      "n": 6,
+      "heading": "PINTU STADIUM, RANTAI DIBUKA",
+      "set": "stadium",
+      "setOptions": {
+        "gateOpen": true
+      },
+      "shot": 0,
+      "shotList": [
+        5,
+        3
+      ],
+      "push": 0.06,
+      "lineCameras": {
+        "e20_15": {
+          "position": [
+            -38.5,
+            3.8,
+            48.0
+          ],
+          "target": [
+            -46.2,
+            1.2,
+            36.0
+          ],
+          "fov": 50
+        },
+        "e20_16": {
+          "position": [
+            -45.2,
+            0.75,
+            37.3
+          ],
+          "target": [
+            -46.3,
+            0.28,
+            35.7
+          ],
+          "fov": 42
+        },
+        "e20_17": {
+          "position": [
+            -42.4,
+            1.9,
+            42.0
+          ],
+          "target": [
+            -46.4,
+            1.35,
+            37.8
+          ],
+          "fov": 50
+        }
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "position": [
+            -46.7,
+            38.9
+          ],
+          "rotationY": 1.5,
+          "clip": "idle"
+        },
+        {
+          "kind": "peguam",
+          "position": [
+            -44.9,
+            38.4
+          ],
+          "rotationY": -1.3,
+          "clip": "idle"
+        }
+      ],
+      "hud": {
+        "debt": 40000
+      }
+    },
+    {
+      "n": 7,
+      "heading": "PEJABAT KLAB, MALAM — RESIT KEDUA",
+      "set": "office",
+      "bed": "night",
+      "shot": 0,
+      "shotList": [
+        0,
+        4
+      ],
+      "push": 0.09,
+      "lineCameras": {
+        "e20_18": "office.wide",
+        "e20_19": {
+          "position": [
+            2.0,
+            1.72,
+            -0.8
+          ],
+          "target": [
+            -0.8,
+            1.28,
+            -4.9
+          ],
+          "fov": 38
+        }
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "position": [
+            -0.8,
+            -4.9
+          ],
+          "rotationY": 0.2,
+          "clip": "document"
+        },
+        {
+          "kind": "peguam",
+          "position": [
+            -2.6,
+            -2.0
+          ],
+          "rotationY": 2.55,
+          "clip": "document"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            2.4,
+            -2.2
+          ],
+          "rotationY": -2.25,
+          "clip": "idle"
+        }
+      ],
+      "hud": {
+        "debt": 40000,
+        "debtAfter": [
+          {
+            "line": "e20_19",
+            "rm": 15000
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "heading": "PEJABAT KLAB, MALAM — SIFAR",
+      "set": "office",
+      "bed": "night",
+      "shot": 4,
+      "shotList": [
+        4,
+        0
+      ],
+      "push": 0.09,
+      "lineCameras": {
+        "e20_20": "office.wide",
+        "e20_21": {
+          "position": [
+            2.0,
+            1.72,
+            -0.8
+          ],
+          "target": [
+            -0.8,
+            1.28,
+            -4.9
+          ],
+          "fov": 38
+        }
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "position": [
+            -0.8,
+            -4.9
+          ],
+          "rotationY": 0.2,
+          "clip": "document"
+        },
+        {
+          "kind": "peguam",
+          "position": [
+            -2.6,
+            -2.0
+          ],
+          "rotationY": 2.55,
+          "clip": "document"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            2.4,
+            -2.2
+          ],
+          "rotationY": -2.25,
+          "clip": "idle"
+        }
+      ],
+      "hud": {
+        "debt": 0
+      }
+    },
+    {
+      "n": 9,
+      "heading": "MULUT TEROWONG, MALAM — DIVISYEN EMPAT",
+      "set": "stadium",
+      "setOptions": {
+        "divisionSign": true
+      },
+      "bed": "night",
+      "shot": 0,
+      "shotList": [
+        0
+      ],
+      "push": 0.06,
+      "lineCameras": {
+        "e20_22": {
+          "position": [
+            4.8,
+            2.5,
+            17.8
+          ],
+          "target": [
+            0.0,
+            1.3,
+            24.7
+          ],
+          "fov": 50
+        },
+        "e20_23": "stadium.tunnelMouth",
+        "e20_24": {
+          "position": [
+            4.6,
+            2.1,
+            19.0
+          ],
+          "target": [
+            0.3,
+            1.4,
+            24.8
+          ],
+          "fov": 50
+        },
+        "e20_25": {
+          "position": [
+            4.8,
+            1.7,
+            22.4
+          ],
+          "target": [
+            0.4,
+            1.15,
+            24.9
+          ],
+          "fov": 44
+        },
+        "e20_26": {
+          "position": [
+            1.4,
+            1.7,
+            21.4
+          ],
+          "target": [
+            -0.7,
+            1.2,
+            24.9
+          ],
+          "fov": 44
+        }
+      },
+      "cast": [
+        {
+          "kind": "player",
+          "id": "azam",
+          "number": 7,
+          "position": [
+            0.0,
+            24.2
+          ],
+          "rotationY": 3.14,
+          "clip": "idle",
+          "prop": "band"
+        },
+        {
+          "kind": "owner",
+          "position": [
+            0.9,
+            25.3
+          ],
+          "rotationY": 3.14,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            -0.9,
+            25.0
+          ],
+          "rotationY": 3.14,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 11,
+          "position": [
+            -1.9,
+            24.6
+          ],
+          "rotationY": 3.14,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "number": 8,
+          "position": [
+            1.7,
+            24.9
+          ],
+          "rotationY": 3.14,
+          "clip": "idle"
+        }
+      ],
+      "hud": {
+        "debt": 0
       }
     }
   ],

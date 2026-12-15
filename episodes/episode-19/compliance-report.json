@@ -2,7 +2,7 @@
   "episode": 19,
   "title": "Keputusan Rasmi",
   "phase": "post-season",
-  "checkedAt": "2026-12-14T03:08:57.794Z",
+  "checkedAt": "2026-12-14T09:29:52.110Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 60-75s",
       "ok": true,
-      "detail": "68.63s"
+      "detail": "74.53s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "79.0% narration / 21.0% dialogue"
+      "detail": "76.9% narration / 23.1% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -43,7 +43,7 @@
     {
       "name": "guest dialogue capped",
       "ok": true,
-      "detail": "1/1: e19_10"
+      "detail": "1/1: e19_11"
     },
     {
       "name": "subtitle language",
@@ -63,32 +63,32 @@
     {
       "name": "lines present",
       "ok": true,
-      "detail": "19"
+      "detail": "23"
     },
     {
       "name": "hook <= 2s",
       "ok": true,
-      "detail": "1.5s \"BULUH FC JUARA RASMI\""
+      "detail": "1.5s \"PINTU MASIH BERKUNCI\""
     },
     {
       "name": "hook 3-5 words",
       "ok": true,
-      "detail": "4 words"
+      "detail": "3 words"
     },
     {
       "name": "opening cut <= 2s",
       "ok": true,
-      "detail": "1.5s"
+      "detail": "1.3s"
     },
     {
       "name": "cut per line <= 7s",
       "ok": true,
-      "detail": "e19_02 4.67s"
+      "detail": "e19_09 3.40s"
     },
     {
       "name": "known sets",
       "ok": true,
-      "detail": "office, stadium, dressing, stadium, stadium, office"
+      "detail": "stadium, office, dressing, stadium, office, stadium"
     },
     {
       "name": "scene frames ordered",
@@ -163,7 +163,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@1987/2059"
+      "detail": "@2164/2236"
     },
     {
       "name": "story record present",

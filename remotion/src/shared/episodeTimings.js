@@ -28,7 +28,7 @@ const buildSegments = (script, ALL_LINES) => {
         let clip = a.clip;
         if (line.speaker && line.speaker !== 'narrator') {
           if (actorId(a) === line.speaker) clip = 'talk';
-          else if (a.kind === 'owner' || a.kind === 'coach') clip = 'listen';
+          else if (a.kind === 'owner' || a.kind === 'coach' || a.kind === 'peguam') clip = 'listen';
         }
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
       });
@@ -146,11 +146,35 @@ export const buildEpisodeTimings = (script) => {
 
   // A script can end the ticker early (`hud.debtUntilLine`) so a closing
   // reflective beat does not carry the number to the end card.
-  const DEBT_WINDOWS = SCENES.filter((s) => s.hud?.debt).map((s) => ({
-    from: s.fromFrame,
-    to: s.hud.debtUntilLine ? (lineById(s.hud.debtUntilLine)?.toFrame ?? s.toFrame) : s.toFrame,
-  }));
+  // `debt: 0` is a real window (the finale counts down to zero) — truthiness
+  // would silently drop it. `false` still means "no ticker in this scene".
+  // `hud.debtAfter: [{ line, rm }]` splits one scene into countdown steps so
+  // the ticker moves on the line that reports the money, not at the cut.
+  const DEBT_WINDOWS = SCENES
+    .filter((s) => s.hud?.debt !== false && s.hud?.debt != null)
+    .flatMap((s) => {
+      const end = s.hud.debtUntilLine ? (lineById(s.hud.debtUntilLine)?.toFrame ?? s.toFrame) : s.toFrame;
+      const start = typeof s.hud.debt === 'number' ? s.hud.debt : null;
+      const steps = (s.hud.debtAfter ?? [])
+        .map((step) => ({ from: lineById(step.line)?.toFrame ?? end, rm: step.rm }))
+        .filter((step) => step.from > s.fromFrame && step.from < end)
+        .sort((a, b) => a.from - b.from);
+      const windows = [];
+      let from = s.fromFrame;
+      let rm = start;
+      for (const step of steps) {
+        windows.push({ from, to: step.from, rm });
+        from = step.from;
+        rm = step.rm;
+      }
+      windows.push({ from, to: end, rm });
+      return windows;
+    });
   const debtVisibleAt = (frame) => DEBT_WINDOWS.some((w) => frame >= w.from && frame < w.to);
+  const debtValueAt = (frame) => {
+    const win = DEBT_WINDOWS.find((w) => frame >= w.from && frame < w.to);
+    return win?.rm ?? script.canon?.debtRm ?? null;
+  };
 
   const goalScenes = SCENES.filter((s) => s.goal);
   const lastGoal = goalScenes.at(-1);
@@ -215,9 +239,10 @@ export const buildEpisodeTimings = (script) => {
   return {
     ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
     DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: script.hook?.frames ?? 45,
+    debtValueAt,
     HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENES, SCORE_EVENTS, SEGMENTS,
     SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, SUBTITLE_LINES, TAIL,
-    debtVisibleAt, scorebugAt, showScorebugAt,
+    debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt,
   };
 };

@@ -120,7 +120,7 @@ check('scene cast present', script.scenes.every((s) =>
   script.scenes.filter((s) => !s.cast?.length).map((s) => `S${s.n}`).join(', '));
 
 const allCast = script.scenes.flatMap((s) => s.cast ?? []);
-const castKinds = ['owner', 'coach', 'player'];
+const castKinds = ['owner', 'coach', 'player', 'peguam'];
 const badKinds = allCast.filter((a) => !castKinds.includes(a.kind));
 check('cast kinds valid', badKinds.length === 0,
   [...new Set(badKinds.map((a) => a.kind))].join(', '));
@@ -263,7 +263,11 @@ const previousRecord = [...ledger.episodes]
   .filter((e) => e.episode < record.episode)
   .sort((a, b) => a.episode - b.episode).at(-1);
 const debtChanged = !previousRecord || record.debtRm !== previousRecord.debtRm;
-const debtRow = debtHistory.find((row) => coversEpisode(row.episode, record.episode));
+// The last row covering the episode wins: an episode may now carry several
+// receipts (Ep20 absorbs the whole clearance), and the closing balance is the
+// one the ledger records.
+const debtRow = [...debtHistory].reverse()
+  .find((row) => coversEpisode(row.episode, record.episode));
 check('debt matches ledger', script.canon.debtRm === record.debtRm,
   `RM${script.canon.debtRm} / RM${record.debtRm}`);
 check('debt change has history', !debtChanged

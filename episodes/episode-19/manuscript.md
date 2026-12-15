@@ -1,10 +1,12 @@
 # EPISOD 19 — KEPUTUSAN RASMI
 
 Matchday: None · Lawan: None · Keputusan: None · Hutang turun ke RM120,000 selepas ansuran kedua. Tiada CTA. Karim tidak muncul dalam baris mana-mana episod ini.
-Hook: "BULUH FC JUARA RASMI" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, tiada perlawanan dalam episod ini.
-Bentuk: surat liga (insert) → padang juara → bilik persalinan → tepi padang malam → teres wartawan → pejabat malam, penyata bank (insert penutup).
 
-## SCENE 1 — PEJABAT KLAB, PAGI RASMI
+Hook: "BULUH FC JUARA RASMI" (0–1.5s). Gaya siri kekal: tableaux pegang, satu sudut TV per baris, tiada perlawanan dalam episod ini.
+
+Bentuk: surat liga (insert) → padang juara → bilik persalinan → tepi padang malam pintu tertutup — peguam & pemilik berdepan → teres wartawan → pejabat malam, penyata bank (insert penutup).
+
+## SCENE 1 — PEJABAT KELAB, PAGI RASMI
 
 VISUAL: Surat rasmi liga di atas meja. Pemilik baca, cop "SAH" turun semasa baris kedudukan.
 HUD: tiada ticker
@@ -58,22 +60,19 @@ Skuad diam lama. Angka hutang buat kemenangan rasa lain kali ni.
 
 ---
 
-## SCENE 4 — TEPI PADANG, MALAM
+## SCENE 4 — PINTU STADIUM, MALAM
 
-VISUAL: Pemilik dan jurulatih jalan di tepi padang. Lampu stand menyala satu-satu. Tiada ticker di sini — duit masuk di tengah babak, jadi angka hanya keluar pada penyata di babak akhir.
+VISUAL: Pemilik dan Peguam berdiri di hadapan pintu terbuka yang tertutup dengan rantai dan papan "SEIZURE NOTICE". Rumput kosong di sebelah.
 HUD: tiada ticker
 
 NARATOR (V.O.)
-Malam tu dia jalan tepi padang dengan jurulatih. Lampu stand menyala satu-satu.
+Malam tu pejabat tinggal satu lampu. Peguam telefon esok. Bila dia sampai, pintu stadium masih berkunci.
 
 NARATOR (V.O.)
-Penaja hantar ansuran kedua. Baki tinggal RM120,000.
+Peguam tunggu luar pintu. Dia bawa kertas Nexus Sports.
 
-PEMILIK
-Kita naik. Hutang pun dah kurang.
-
-JURULATIH
-Naik senang. Bayar tu cerita lain.
+NARATOR (V.O.)
+Pemilik beri tahu dia tak baca malam ni. Dia tunggu pagi.
 
 ---
 

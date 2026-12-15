@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "format": {
     "aspect": [
       1080,
@@ -48,7 +48,7 @@
     "captaincy": {
       "status": "vacant",
       "armbandHolder": "coach",
-      "awardedEpisode": 21,
+      "awardedEpisode": 20,
       "awardedTo": "Azam #7"
     },
     "karim": {
@@ -278,19 +278,19 @@
       "debtRm": 120000,
       "audioScript": "episodes/episode-19/audio-script.json",
       "story": [
-        "The official confirmation arrives: Buluh FC finish first in Division 5 and are promoted to Division 4.",
-        "The coach notes that the trophy does not pay the electricity bill; nobody in the squad was sold to make the title happen.",
-        "The final table is read out in full: Buluh 26, Menara Gading 22, Sri Anggerik and Kota Tua 17 each, Puncak Bumi bottom on 6.",
-        "The lawyer's freeze has expired with the season, and the owner faces the same press again with no match left to hide behind.",
-        "A second post-season instalment arrives; the debt falls to RM120,000."
+        "The official league letter confirms Buluh FC as Division 5 champions on 26 points, promoted to Division 4.",
+        "The owner faces the same reporter who questioned him in Episode 15, now with a microphone and a face, and says the promotion was built on the sale of the No. 8.",
+        "The coach's line cuts through the celebration: the trophy does not pay the electricity bill.",
+        "A second post-season instalment arrives; the debt falls to RM120,000 and the ticker appears only after the receipt.",
+        "The lawyer returns as the seizure freeze expires and leaves the Nexus Sports naming-rights offer on the desk; the pen has not moved."
       ],
       "continuityOpen": [
-        "Buluh are promoted to Division 4 as Division 5 champions on 26 points.",
-        "Captaincy is still vacant; the squad gathering to choose a captain comes before the new season.",
-        "The lawyer will call now that the written agreement has expired.",
-        "A sponsor who once said the club was not worthwhile may return — but no money has been received yet.",
-        "Next season in Division 4 will cost more; the owner has publicly said promotion does not pay the debt.",
-        "Debt is RM120,000 after the second post-season instalment; the stadium seizure freeze expired at the final whistle."
+        "Buluh are Division 4-bound as Division 5 champions on 26 points.",
+        "The owner has publicly owned the cost of promotion: the No. 8 was sold in Episode 5 to keep the club alive.",
+        "The stadium seizure freeze has expired; the lawyer is back with a naming-rights offer.",
+        "Captaincy is still vacant; the armband sits on the dressing-room bench.",
+        "Debt is RM120,000 after the second post-season instalment.",
+        "The Nexus Sports offer is unsigned; the owner has demanded cash before he sells the stadium name."
       ]
     },
     {
@@ -301,22 +301,22 @@
       "result": null,
       "tableAfter": null,
       "leagueMatchesLeft": 0,
-      "debtRm": 40000,
+      "debtRm": 0,
       "audioScript": "episodes/episode-20/audio-script.json",
       "story": [
-        "The lawyer returns now that the written agreement has expired: the stadium seizure is no longer frozen.",
-        "Promotion changes the leverage — a Division 4 club is worth a sponsor's naming-rights enquiry for the first time.",
-        "The owner wants the promotion money spent on the squad; the coach wants the debt paid first. No money has actually been received.",
-        "The squad is called to gather at an empty stadium to settle the older question of who leads them.",
-        "The owner signs the Nexus Sports naming-rights deal; the stadium name is sold and the debt falls to RM40,000."
+        "The lawyer and Nexus Sports bring the naming-rights deal to the office; the owner refuses to sign until the money is real.",
+        "The coach kills the promotion-bonus rumour in front of the squad: no bonus exists, and the debt comes first.",
+        "The players themselves name Azam captain; the owner hands over the gold armband the coach has held since Episode 5.",
+        "Nexus Sports pays in three receipts on screen: RM80,000, RM25,000 and RM15,000, and the ticker counts the debt from RM120,000 to zero.",
+        "The stadium name is sold, the gate chain comes off, and Azam leads the squad out of the tunnel under a Division 4 sign with the debt at RM0."
       ],
       "continuityOpen": [
-        "The stadium seizure freeze has expired; the lawyer's position is now stronger than the club's.",
-        "Captaincy is still vacant; the squad gathering at the empty stadium is next.",
-        "The sponsor naming-rights enquiry is open but unsigned; the owner demanded real money first.",
-        "The owner has refused to spend the promotion bonus as if it were cash in hand.",
-        "Division 4 costs more next season; the debt question and the captaincy question are both unresolved.",
-        "Debt is RM40,000 after the naming-rights payment."
+        "Series close: Buluh FC are a Division 4 club with a sold stadium name and a cleared debt.",
+        "Azam (#7) is captain, chosen by the players and handed the armband by the owner.",
+        "The coach held the armband from Episode 5 to Episode 20 and has finally let it go.",
+        "The departed No. 8 never returns; the club is one division closer to his wish.",
+        "Division 4 will cost more, but the bill starts the new season at zero.",
+        "Debt is RM0; the captaincy is resolved; no thread is left open for an Episode 21."
       ]
     },
     {
@@ -343,7 +343,9 @@
         "The departed No. 8's wish — one division closer to Division 1 — is acknowledged but he never returns.",
         "Next season in Division 4 starts with a captain, a full stadium question, and the same debt.",
         "Debt is RM15,000; the captaincy is now resolved."
-      ]
+      ],
+      "supersededBy": 20,
+      "supersededNote": "Compressed into Episode 20 as the two-part finale; record kept for history only."
     },
     {
       "episode": 22,
@@ -369,7 +371,9 @@
         "The coach remains mentor; the owner has learned restraint and trust.",
         "Series close: the next season will cost more, and the bill is still awake.",
         "The debt is cleared to RM0 at the close of Episode 22."
-      ]
+      ],
+      "supersededBy": 20,
+      "supersededNote": "Compressed into Episode 20 as the two-part finale; record kept for history only."
     }
   ]
 }

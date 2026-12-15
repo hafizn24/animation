@@ -21,7 +21,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
   const {
     ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES, ENDCARD_FROM, HOOK_FRAMES,
     HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES, STANDINGS_DUR, STANDINGS_FROM,
-    SUBTITLE_LINES, TAIL, debtVisibleAt, scorebugAt,
+    SUBTITLE_LINES, TAIL, debtValueAt, debtVisibleAt, scorebugAt,
   } = timings;
   // Legacy Ep13 timings export STANDINGS_MD6 and no showScorebugAt; Ep14 and the
   // shared builder export STANDINGS_MD/showScorebugAt. Both paths stay identical
@@ -55,7 +55,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
           awayName={timings.SCOREBUG_AWAY ?? OPPONENT.toUpperCase()}
           home={score.home} away={score.away} matchday={MATCHDAY} />
       )}
-      {debtVisibleAt(frame) && <DebtTicker amountRm={DEBT_RM} />}
+      {debtVisibleAt(frame) && <DebtTicker amountRm={debtValueAt(frame)} />}
 
       {STANDINGS_FROM >= 0 && standingsRows.length > 0 && (
         <Sequence from={STANDINGS_FROM} durationInFrames={STANDINGS_DUR}>

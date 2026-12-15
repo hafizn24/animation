@@ -55,6 +55,11 @@ export const SHOT_PRESETS = {
   'stadium.terracePress': { position: [0.2, 1.75, -19.2], target: [2.7, 1.3, -24], fov: 40 },
   'stadium.terracePressClose': { position: [2.2, 1.7, -21.4], target: [2.75, 1.3, -24], fov: 34 },
   'stadium.terraceNight': { position: [4.6, 1.55, -20.2], target: [2.75, 1.35, -24], fov: 40 },
+  // Seizure gate at the open end of the west boundary fence: chain, padlock,
+  // paper notice. Camera sits outside the ground looking back at the stand.
+  'stadium.gate': { position: [-46.5, 1.68, 42.2], target: [-46.5, 1.4, 35.2], fov: 40 },
+  'stadium.gateLow': { position: [-45.2, 0.8, 40.2], target: [-46.4, 1.15, 35.2], fov: 46 },
+  'stadium.gateWide': { position: [-40.5, 3.6, 45.5], target: [-46.5, 1.2, 35.0], fov: 50 },
 
   // --------------------------------------------------------------- dressing
   'dressing.wide': { position: [0, 2.9, 8.6], target: [0, 1.2, -1], fov: 55 },
