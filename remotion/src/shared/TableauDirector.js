@@ -95,7 +95,10 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   scene.background = new THREE.Color(amb.background ?? 0x11151b);
   scene.fog = amb.fog ? new THREE.Fog(amb.fog[0], amb.fog[1], amb.fog[2]) : null;
 
-  const shotDef = camera || set.shots[shot] || set.shots[0];
+  // Shots may be given as a numeric index or a named shot from set.shots.
+  const shotByName = typeof shot === 'string'
+    ? set.shots.find((sh) => sh.name === shot) : null;
+  const shotDef = camera || shotByName || set.shots[shot] || set.shots[0];
   const targetV = new THREE.Vector3(...shotDef.target);
   const posV = new THREE.Vector3(...shotDef.position);
   const cam = new THREE.PerspectiveCamera(shotDef.fov || 45, width / height, 0.1, 500);

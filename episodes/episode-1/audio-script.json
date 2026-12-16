@@ -1,0 +1,325 @@
+{
+  "episode": 1,
+  "title": "Nama Yang Dijual",
+  "matchday": null,
+  "opponent": null,
+  "result": null,
+  "status": "authored",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "subtitles": "ms",
+  "format": "fast-cut vertical series: narrator + core cast; guest voices capped by format.maxGuestLines; new camera angle every <= format.cutCadenceSeconds, 1-3 word caption chunks, top status strip, 2-3 full-frame reveal cards, goal beats animate",
+  "cast": {
+    "narrator": {
+      "voice": "voice_1",
+      "speed": 1.15,
+      "label": null,
+      "narration": true
+    },
+    "owner": {
+      "voice": "voice_4",
+      "speed": 1.0,
+      "label": "PEMILIK"
+    },
+    "coach": {
+      "voice": "voice_2",
+      "speed": 1.08,
+      "label": "JURULATIH"
+    },
+    "daniel": {
+      "voice": "voice_5",
+      "speed": 1.0,
+      "label": "DANIEL"
+    }
+  },
+  "hook": {
+    "text": "STADIUM KINI NEXUS",
+    "frames": 45
+  },
+  "canon": {},
+  "lines": [
+    {
+      "id": "e1_01",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Pagi-pagi lagi pemilik dah dipanggil ke bilik mesyuarat kat tingkat atas pejabat kelab."
+    },
+    {
+      "id": "e1_02",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Di hujung meja panjang, Daniel Tan dari Nexus Sports dah menunggu sejak awal pagi tadi."
+    },
+    {
+      "id": "e1_03",
+      "scene": 1,
+      "speaker": "owner",
+      "text": "Saya dah sampai. Jadi, apa yang awak nak?"
+    },
+    {
+      "id": "e1_04",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Daniel tak jawab. Dia cuma letak satu fail tebal atas meja kayu di depan pemilik tu."
+    },
+    {
+      "id": "e1_05",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Fail tu tebal. Ada jadual liga, senarai kelab, dan satu helaian sasaran dicetak besar."
+    },
+    {
+      "id": "e1_06",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Nexus Sports dah beli hak nama stadium sejak hujung musim lepas tu."
+    },
+    {
+      "id": "e1_07",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Hari ni nama baru tu rasmi. Mulai sekarang, stadium kecil kita dikenali sebagai Nexus Arena."
+    },
+    {
+      "id": "e1_08",
+      "scene": 2,
+      "speaker": "owner",
+      "text": "Nama dah ditukar. Jadi apa lagi yang awak nak?"
+    },
+    {
+      "id": "e1_09",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Daniel buka fail kedua. Dia tolak satu helaian kertas ke depan pemilik perlahan-lahan."
+    },
+    {
+      "id": "e1_10",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Kertas tu ada sasaran musim. Daniel tak banyak cakap, dia biar pemilik baca sendiri."
+    },
+    {
+      "id": "e1_11",
+      "scene": 3,
+      "speaker": "daniel",
+      "text": "Saya nak awak bawa kelab ni naik ke Divisyen 3 musim ni."
+    },
+    {
+      "id": "e1_12",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Dia sebut sasaran tu perlahan je, macam satu arahan yang dah ditetapkan, bukan harapan."
+    },
+    {
+      "id": "e1_13",
+      "scene": 3,
+      "speaker": "owner",
+      "text": "Memang tak senang. Banyak kelab yang lebih besar."
+    },
+    {
+      "id": "e1_14",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Daniel pandang dia tajam. Sekejap bilik tu sunyi, tiada siapa berani bergerak atau bersuara."
+    },
+    {
+      "id": "e1_15",
+      "scene": 3,
+      "speaker": "daniel",
+      "text": "Dua pasukan teratas naik. Nexus nak nampak hasil."
+    },
+    {
+      "id": "e1_16",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Daniel bangun, angkat beg, dan tinggalkan fail tu terbuka atas meja mesyuarat."
+    },
+    {
+      "id": "e1_17",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Divisyen 4 memang lebih besar dari kelas Buluh FC sekarang. Semua orang tahu."
+    },
+    {
+      "id": "e1_18",
+      "scene": 4,
+      "speaker": "owner",
+      "text": "Bagi saya satu musim. Saya nak bina pasukan dari akademi."
+    },
+    {
+      "id": "e1_19",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Pemilik tu duduk seorang diri dalam bilik tu. Perlawanan pertama belum bermula lagi."
+    },
+    {
+      "id": "e1_20",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Dia pandang ke luar tingkap. Stadium lama tu masih berdiri, cuma namanya dah lain."
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "BILIK MESYUARAT, PAGI",
+      "set": "boardroom",
+      "shot": "Wide — from the door",
+      "shotList": [
+        "boardroom.twoShot",
+        "boardroom.ownerMid",
+        "boardroom.danielClose"
+      ],
+      "openingShot": "Head of table — close",
+      "openingFrames": 40,
+      "push": 0.08,
+      "lineCameras": {
+        "e1_01": "boardroom.twoShot",
+        "e1_02": "boardroom.twoShot",
+        "e1_03": "boardroom.ownerMid",
+        "e1_04": "boardroom.danielClose",
+        "e1_05": "boardroom.twoShot"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "daniel",
+          "mark": 2,
+          "clip": "idle"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 2,
+      "heading": "HAK NAMA STADIUM",
+      "set": "boardroom",
+      "shot": "Wide — from the door",
+      "shotList": [
+        "boardroom.twoShot",
+        "boardroom.ownerMid",
+        "boardroom.danielClose"
+      ],
+      "push": 0.07,
+      "lineCameras": {
+        "e1_06": "boardroom.danielClose",
+        "e1_07": "boardroom.twoShot",
+        "e1_08": "boardroom.ownerMid",
+        "e1_09": "boardroom.danielClose",
+        "e1_10": "boardroom.twoShot"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "daniel",
+          "mark": 2,
+          "clip": "idle"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 3,
+      "heading": "SASARAN MUSIM",
+      "set": "boardroom",
+      "shot": "Wide — from the door",
+      "shotList": [
+        "boardroom.twoShot",
+        "boardroom.ownerMid",
+        "boardroom.danielClose"
+      ],
+      "push": 0.07,
+      "lineCameras": {
+        "e1_11": "boardroom.twoShot",
+        "e1_12": "boardroom.twoShot",
+        "e1_13": "boardroom.ownerMid",
+        "e1_14": "boardroom.danielClose",
+        "e1_15": "boardroom.twoShot"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "daniel",
+          "mark": 2,
+          "clip": "idle"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 4,
+      "heading": "DANIEL PERGI",
+      "set": "boardroom",
+      "shot": "Wide — from the door",
+      "shotList": [
+        "boardroom.twoShot",
+        "boardroom.ownerMid",
+        "boardroom.danielClose"
+      ],
+      "push": 0.06,
+      "lineCameras": {
+        "e1_16": "boardroom.twoShot",
+        "e1_17": "boardroom.twoShot",
+        "e1_18": "boardroom.ownerMid"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "daniel",
+          "mark": 2,
+          "clip": "idle"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 5,
+      "heading": "SEORANG DIRI",
+      "set": "boardroom",
+      "shot": "Wide — from the door",
+      "shotList": [
+        "boardroom.twoShot",
+        "boardroom.ownerMid",
+        "boardroom.ownerWindow"
+      ],
+      "push": 0.05,
+      "lineCameras": {
+        "e1_19": "boardroom.ownerWindow",
+        "e1_20": "boardroom.headClose"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "think"
+        }
+      ],
+      "hud": {}
+    }
+  ],
+  "scoreEvents": [],
+  "clubKits": {},
+  "casualizedWith": "ilmu-mini-v3.3"
+}

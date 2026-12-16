@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": 2,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "canon": {
     "club": "Buluh FC",
     "season": 2,
@@ -11,5 +11,26 @@
     "namingRights": "Nexus Sports",
     "stadium": "Nexus Arena"
   },
-  "episodes": []
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "Nama Yang Dijual",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-1/audio-script.json",
+      "story": [
+        "Nexus Sports naming rights are official: the stadium is now Nexus Arena.",
+        "Daniel Tan sets the target for the season: promotion to Division 3 (top two).",
+        "The owner asks for one season and plans to build the squad from the academy."
+      ],
+      "continuityOpen": [
+        "Division 4 is bigger than our class.",
+        "Daniel Tan and Nexus Sports expect results on the pitch this season.",
+        "The owner has one season to build a team for Division 3, starting from the academy."
+      ]
+    }
+  ]
 }

@@ -29,6 +29,10 @@ const buildSegments = (script, ALL_LINES) => {
   const cameraFor = (scene, line) => resolveCamera(scene.set, scene.lineCameras?.[line.id])
     ?? resolveCamera(scene.set, scene.camera)
     ?? null;
+  // A shotList entry can be a set shot name or a camera preset name (`set.name`).
+  const shotRef = (scene, ref) => (typeof ref === 'string' && ref.includes('.')
+    ? { shot: scene.shot ?? 0, camera: resolveCamera(scene.set, ref) }
+    : { shot: ref, camera: null });
   // A cast entry can carry a voice id (`azam`) distinct from its rig kind (`player`).
   const actorId = (a) => a.id ?? a.kind;
   const segments = [];
@@ -86,12 +90,13 @@ const buildSegments = (script, ALL_LINES) => {
           const bFrom = fromFrame + Math.round((span * b) / beats);
           const bTo = fromFrame + Math.round((span * (b + 1)) / beats);
           if (bTo <= bFrom) continue;
+          const beat = shotRef(scene, shotList[(idx + b) % shotList.length]);
           segments.push({
             ...common,
             key: beats === 1 ? keyPrefix : `${keyPrefix}_${b + 1}`,
             fromFrame: bFrom, toFrame: bTo,
-            shot: shotList[(idx + b) % shotList.length],
-            camera: isFirstBeatOfLine && b === 0 ? lineCamera : null,
+            shot: beat.shot,
+            camera: isFirstBeatOfLine && b === 0 ? (lineCamera ?? beat.camera) : beat.camera,
             timeOffset: bFrom,
           });
         }
@@ -100,9 +105,11 @@ const buildSegments = (script, ALL_LINES) => {
       // Pattern interrupt: tight opening angle, then cut to the wide before 2s.
       if (scene.openingShot !== undefined && idx === 0) {
         const cut = Math.min(line.fromFrame + (scene.openingFrames ?? 45), endFrame - 1);
+        const open = shotRef(scene, scene.openingShot);
         segments.push({ ...common, key: `${line.id}_open`, fromFrame: line.fromFrame,
-          toFrame: cut, shot: scene.openingShot,
-          camera: resolveCamera(scene.set, scene.openingCamera), timeOffset: line.fromFrame });
+          toFrame: cut, shot: open.shot,
+          camera: resolveCamera(scene.set, scene.openingCamera) ?? open.camera,
+          timeOffset: line.fromFrame });
         pushBeats(cut, endFrame, `${line.id}_rest`, true);
         return;
       }
@@ -284,11 +291,16 @@ export const buildEpisodeTimings = (script) => {
   // episode can keep playing post-match beats on the same set.
   const whistleScene = SCENES.find((s) => s.whistle) ?? lastStadium;
 
+  // Whoosh policy from season.config.json `format.cutWhoosh`:
+  // 'scene' (default) = scene cuts only, 'all' = every cut, 'none' = no whoosh.
+  const CUT_WHOOSH = FMT.cutWhoosh ?? 'scene';
+  const whooshCuts = CUT_WHOOSH === 'none' ? []
+    : CUTS.filter((c) => CUT_WHOOSH === 'all' || c.kind === 'scene');
   const SFX_CUES = [
     { frame: 0, file: 'paper', volume: 0.6 },
-    // Every cut gets a soft whoosh (scene cuts louder than angle cuts) so the
-    // fast-cut rhythm reads on sound as well as picture.
-    ...CUTS.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.34 : 0.2 })),
+    // Scene cuts get a soft whoosh; angle cuts stay silent by default so fast-cut
+    // scenes are not crowded with effects.
+    ...whooshCuts.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.34 : 0.2 })),
     ...goalScenes.flatMap((s) => [
       { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },
       { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },

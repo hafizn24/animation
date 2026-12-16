@@ -189,9 +189,12 @@ check('timing: beats cycle shotList angles',
 check('timing: cut markers generated', timings.CUTS.length === timings.SEGMENTS.length - 1
   && timings.CUTS.every((c) => c.at > 0 && (c.kind === 'scene' || c.kind === 'angle')),
   `${timings.CUTS.length} cuts`);
-check('timing: whoosh SFX on cuts',
-  timings.SFX_CUES.filter((c) => c.file === 'whoosh').length === timings.CUTS.length,
-  `${timings.SFX_CUES.length} cues`);
+const whooshMode = config.format.cutWhoosh ?? 'scene';
+const expectedWhooshes = whooshMode === 'none' ? 0 : timings.CUTS
+  .filter((c) => whooshMode === 'all' || c.kind === 'scene').length;
+check('timing: whoosh cues follow format.cutWhoosh',
+  timings.SFX_CUES.filter((c) => c.file === 'whoosh').length === expectedWhooshes,
+  `${timings.SFX_CUES.length} cues (${whooshMode})`);
 
 const maxWords = config.format.captions?.maxWords ?? 3;
 const chunks = timings.CAPTION_CHUNKS;

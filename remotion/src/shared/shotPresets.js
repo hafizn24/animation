@@ -76,6 +76,12 @@ export const SHOT_PRESETS = {
   'boardroom.wide': { position: [0, 2.7, 8.4], target: [0, 1.2, -1.4], fov: 48 },
   'boardroom.headClose': { position: [0.95, 1.55, -1.5], target: [0, 1.27, -3.5], fov: 38 },
   'boardroom.acrossTable': { position: [-4.7, 1.75, 3.3], target: [0.5, 1.2, -1.0], fov: 42 },
+  // Vertical (9:16) framing: medium two-shot, close on the owner, close on the
+  // NEXUS rep at the right side, and the owner with the pitch window behind.
+  'boardroom.twoShot': { position: [0.9, 1.75, 2.8], target: [0.95, 1.25, -2.3], fov: 52 },
+  'boardroom.danielClose': { position: [0.3, 1.6, 1.8], target: [1.45, 1.25, -1.1], fov: 38 },
+  'boardroom.ownerMid': { position: [-1.6, 1.55, 0.4], target: [0, 1.25, -3.55], fov: 40 },
+  'boardroom.ownerWindow': { position: [0.65, 1.62, -1.2], target: [0, 1.25, -3.55], fov: 42 },
   'training_ground.wide': { position: [0, 2.7, 13.4], target: [0, 1.05, 0], fov: 46 },
   'training_ground.low': { position: [4.8, 0.95, 6.8], target: [0.6, 1.0, 0.5], fov: 44 },
   'training_ground.twoShot': { position: [-3.5, 1.6, 4.8], target: [0.7, 1.15, 0.7], fov: 40 },

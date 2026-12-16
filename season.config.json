@@ -44,6 +44,7 @@
     "maxLineSeconds": 8,
     "cutCadenceSeconds": 2.5,
     "goalMaxCutSeconds": 4.2,
+    "cutWhoosh": "scene",
     "minShotList": 3,
     "captions": {
       "mode": "chunk",
@@ -106,6 +107,11 @@
       "voice": "voice_3",
       "speed": 1.05,
       "label": "AZAM"
+    },
+    "daniel": {
+      "voice": "voice_5",
+      "speed": 1.0,
+      "label": "DANIEL"
     }
   },
   "features": {

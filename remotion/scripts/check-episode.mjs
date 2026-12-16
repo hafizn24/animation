@@ -197,7 +197,14 @@ for (const s of script.scenes) {
   }
   const shotNames = s.shotList ?? [];
   for (const name of shotNames) {
-    if (!info.shots.includes(name)) cameraRefs.push(`S${s.n}.shotList: unknown shot "${name}"`);
+    if (info.shots.includes(name)) continue;
+    if (typeof name === 'string' && name.includes('.')) {
+      try { resolveCamera(s.set, name); continue; } catch (err) {
+        cameraRefs.push(`S${s.n}.shotList: ${err.message}`);
+        continue;
+      }
+    }
+    cameraRefs.push(`S${s.n}.shotList: unknown shot "${name}"`);
   }
   if (s.shot !== undefined && !info.shots.includes(s.shot)) cameraRefs.push(`S${s.n}.shot: unknown shot "${s.shot}"`);
   if (typeof s.goalShot === 'number' && (s.goalShot < 0 || s.goalShot >= info.shots.length)) {
