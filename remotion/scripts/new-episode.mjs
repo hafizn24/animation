@@ -167,8 +167,9 @@ const scriptJson = {
   height: config.format.aspect[1],
   language: 'ms',
   subtitles: config.format.subtitleLanguage,
-  format: 'series style: narrator + core cast; guest voices capped by format.maxGuestLines; '
-    + 'held tableaux, one camera angle per line, goal beats animate',
+  format: 'fast-cut vertical series: narrator + core cast; guest voices capped by format.maxGuestLines; '
+    + 'new camera angle every <= format.cutCadenceSeconds, 1-3 word caption chunks, top status strip, '
+    + '2-3 full-frame reveal cards, goal beats animate',
   cast: coreCast,
   hook: { text: 'TODO', frames: 45 },
   canon: scriptCanon,
@@ -202,15 +203,24 @@ ${previousHandoff}
 
 ## Episode shape (choose from the story)
 
-- Start where the problem starts; end on the beat that hands off to the next episode.
+- Reference format (fast-cut vertical story): thumb-stop hook in the first 2 s, then a new
+  camera angle every ~2–2.5 s (never longer than \`format.cutCadenceSeconds\`, 2.5 s).
+  One beat per idea: setup → reveal → reaction → consequence → hand-off.
+- Every scene needs at least \`format.minShotList\` (3) distinct angles in \`shotList\`; long
+  lines are split into equal beats that cycle the list automatically.
+- Add 2–3 full-frame paper reveal beats (offer, letter, statement, table, news) with
+  \`RevealCard\` inserts, each <= \`format.revealSeconds\` (3 s); pass any amount from the
+  script/ledger, never type it in the component.
+- Captions are 1–3 word chunks derived from the lines; the top status strip shows
+  EPISOD | MATCHDAY | KEDUDUKAN (override with \`statusStrip.cells\` if the story needs it).
 - Reuse the existing sets and rigs. A new set or rig needs 3+ episodes of reuse.
-- Suggested beats: setup → decision → consequence → hand-off. Do not copy the previous episode's order.
 
 ## SCENE 1 — <SET>, <TIME>
 
-VISUAL: ...
-HUD: hook "${scriptJson.hook.text}" (0–1.5s) · hud flags as needed
-SFX/BGM: paper at frame 0 · set bed
+VISUAL: ... (list 3+ angles; name the opening tight angle)
+HUD: hook "${scriptJson.hook.text}" (0–1.5s) · status strip · hud flags as needed
+REVEAL: optional RevealCard beat (kicker/title/rows/amount)
+SFX/BGM: paper at frame 0 · whoosh on cuts · set bed
 
 NARATOR (V.O.)
 ...
@@ -232,8 +242,10 @@ JURULATIH
       and at most \`format.maxGuestLines\` lines.
 - [ ] \`hook\`: 3–5 words, frames 45.
 - [ ] \`lines\`: ids \`e${episode}_01\` … in scene order; speaker + text (+ ttsText for numbers).
-- [ ] \`scenes\`: heading, set, shotList (≥2 for multi-line scenes), cast, push;
+- [ ] \`scenes\`: heading, set, shotList (>= ${config.format.minShotList ?? 3} angles), cast, push/drift;
       optional \`openingShot\` + \`openingFrames\` on scene 1, \`bed: "night"\` for a mood change.
+- [ ] \`statusStrip\`: optional \`{ cells: [{ label, value }] }\` override; derived from the
+      episode/matchday/canon snapshot when omitted.
 - [ ] Goal scenes: \`goal\` (scorer, atLocalFrame, ballFrom, ballTo, goalShot, goalSecondCamera)
       and \`scoreEvents\` (0-0 first, one event per goal).
 
@@ -262,8 +274,13 @@ export const EPISODE_${episode}_FRAMES = script.totalFrames;
 
 const timings = buildEpisodeTimings(script);
 
-// Episode-specific inserts, e.g. a letter/table/newspaper card:
-// { key: 'insert', from: timings.ALL_LINES[1].fromFrame, durationInFrames: 120, node: <Card /> }
+// Episode-specific inserts. Full-frame reveal beats use the shared RevealCard
+// (2-3 s max, amount passed from the script/ledger — never typed in the card):
+// import { RevealCard } from '../shared/RevealCard.jsx';
+// const INSERTS = [
+//   { key: 'reveal_offer', from: timings.ALL_LINES[1].fromFrame, durationInFrames: 75,
+//     node: <RevealCard kicker="TAWARAN" title="Kontrak Baharu" rows={[{ label: 'Nilai', value: 'RM 600,000' }]} note="+ BONUS" durationInFrames={75} /> },
+// ];
 const INSERTS = [];
 
 export const Episode${episode}Composition = () => (

@@ -8,6 +8,7 @@ import { SafeArea } from './SafeArea.jsx';
 import { Scorebug } from './Scorebug.jsx';
 import { StandingsCard } from './StandingsCard.jsx';
 import { DebtTicker } from './DebtTicker.jsx';
+import { StatusStrip } from './StatusStrip.jsx';
 import { CutFlash } from './CutFlash.jsx';
 import { Bed, MASTER_GAIN, VoiceLine } from './audioKit.jsx';
 import seasonConfig from '../../../season.config.json';
@@ -16,13 +17,14 @@ import seasonConfig from '../../../season.config.json';
  *
  *  `timings` is the object returned by `buildEpisodeTimings`. `inserts` is a
  *  stable list of `{ key, from, durationInFrames, node }` episode-specific
- *  paper/table cards. */
+ *  cards; full-frame reveal beats render `<RevealCard ... />` as the node. */
 export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
   const frame = useCurrentFrame();
   const {
-    ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES, ENDCARD_FROM, HOOK_FRAMES,
-    HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES, STANDINGS_DUR, STANDINGS_FROM,
-    SUBTITLE_LINES, TAIL, debtValueAt, debtVisibleAt, scorebugAt,
+    ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES,
+    ENDCARD_FROM, HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES,
+    STANDINGS_DUR, STANDINGS_FROM, STATUS_CELLS, STATUS_STRIP, SUBTITLE_LINES, TAIL,
+    debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt, statusStripVisibleAt,
   } = timings;
   const standingsRows = timings.STANDINGS_MD ?? [];
   const score = scorebugAt(frame);
@@ -48,6 +50,10 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
         </Sequence>
       ))}
 
+      {STATUS_STRIP && STATUS_CELLS?.length > 0 && (!statusStripVisibleAt || statusStripVisibleAt(frame)) && (
+        <StatusStrip cells={STATUS_CELLS} />
+      )}
+
       {showScorebug && (
         <Scorebug homeName={timings.SCOREBUG_HOME ?? seasonConfig.club.toUpperCase()}
           awayName={timings.SCOREBUG_AWAY ?? OPPONENT.toUpperCase()}
@@ -62,7 +68,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
       )}
 
       <SafeArea />
-      <Subtitles lines={SUBTITLE_LINES} />
+      <Subtitles lines={SUBTITLE_LINES} chunks={CAPTION_CHUNKS} mode={CAPTIONS_MODE} />
       <CutFlash flashes={CUT_FLASHES} />
 
       <Sequence from={ENDCARD_FROM} durationInFrames={ENDCARD_FRAMES}>

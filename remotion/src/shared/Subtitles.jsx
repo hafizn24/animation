@@ -2,20 +2,59 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 const GOLD = '#d8b26a';
+const OUTLINE = '0 3px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000, 0 0 16px rgba(0,0,0,0.95)';
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const highlight = (text, narration) => text.split(/(RM[\d,]+)/g).map((part, i) =>
   /^RM[\d,]+$/.test(part)
     ? <span key={i} style={{ color: narration ? '#ffffff' : GOLD, fontWeight: 800 }}>{part}</span>
     : <span key={i}>{part}</span>);
 
-/** Dual subtitle plate: narration = gold italic serif, no label;
- *  character dialogue = white sans with uppercase gold speaker label. */
-export const Subtitles = ({ lines = [] }) => {
+/** Chunk captions (reference vertical-story style): 1-3 outlined words at a
+ *  time, lower third, synced to the audio span. Narration = gold italic serif;
+ *  dialogue = white bold sans with an uppercase gold speaker label. */
+const ChunkCaptions = ({ chunks }) => {
+  const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  const active = [...chunks].reverse().find((c) => frame >= c.start && frame < c.end);
+  if (!active) return null;
+  const opacity = Math.max(0, Math.min(clamp01((frame - active.start) / 5), clamp01((active.end - frame) / 5)));
+  const narration = active.narration !== false;
+  return (
+    <AbsoluteFill style={{
+      justifyContent: 'flex-end', alignItems: 'center', pointerEvents: 'none',
+      padding: `0 60px ${Math.round(height * 0.24)}px`,
+    }}>
+      <div style={{
+        opacity, transform: `translateY(${(1 - opacity) * 10}px) scale(${0.94 + opacity * 0.06})`,
+        textAlign: 'center', maxWidth: 960,
+      }}>
+        {!narration && active.speakerLabel && (
+          <div style={{
+            display: 'inline-block', marginBottom: 10, padding: '5px 16px', borderRadius: 999,
+            background: 'rgba(5, 8, 16, 0.86)', border: `1px solid ${GOLD}88`,
+            color: GOLD, fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 800,
+            fontSize: 22, letterSpacing: 4,
+          }}>{active.speakerLabel}</div>
+        )}
+        <div style={narration ? {
+          color: '#eccb86', fontFamily: 'Georgia, serif', fontStyle: 'italic', fontWeight: 800,
+          fontSize: 66, lineHeight: 1.12, letterSpacing: 0.5, textShadow: OUTLINE,
+        } : {
+          color: '#ffffff', fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 900,
+          fontSize: 64, lineHeight: 1.1, letterSpacing: 1, textShadow: OUTLINE,
+        }}>{highlight(active.text, narration)}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Legacy full-line plate (kept as a fallback when format.captions.mode = 'line'). */
+const LineCaptions = ({ lines }) => {
   const frame = useCurrentFrame();
   const { height } = useVideoConfig();
   const active = [...lines].reverse().find((l) => frame >= l.start && frame < l.end);
   if (!active) return null;
-  const opacity = Math.max(0, Math.min(
-    Math.min(1, (frame - active.start) / 8), Math.min(1, (active.end - frame) / 8)));
+  const opacity = Math.max(0, Math.min(clamp01((frame - active.start) / 8), clamp01((active.end - frame) / 8)));
   const narration = active.narration !== false;
   return (
     <AbsoluteFill style={{
@@ -45,4 +84,13 @@ export const Subtitles = ({ lines = [] }) => {
       </div>
     </AbsoluteFill>
   );
+};
+
+/** Dual caption layer. `mode = 'chunk'` renders timed word chunks; `'line'`
+ *  renders the classic full-line plate. Both share narration/dialogue styles. */
+export const Subtitles = ({ lines = [], chunks = null, mode = 'line' }) => {
+  if (mode === 'chunk' && Array.isArray(chunks) && chunks.length > 0) {
+    return <ChunkCaptions chunks={chunks} />;
+  }
+  return <LineCaptions lines={lines} />;
 };

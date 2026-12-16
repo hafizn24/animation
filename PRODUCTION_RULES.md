@@ -7,8 +7,21 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 - Faceless block characters; body language carries emotion. Hair = top cap + back piece;
   blank face front. Metre scale, never `group.scale`.
 - Palette: gold `#d8b26a`, near-black, warm white. Keep one palette across a season.
-- Held tableaux, one camera angle per line (~5 s) cycling the scene's `shotList`. Cut on
-  line boundaries. Only goal/key-action beats animate.
+- Fast-cut vertical story format (reference style): a new camera angle every ~2–2.5 s,
+  never longer than `format.cutCadenceSeconds` (2.5 s). Long lines split into equal beats
+  that cycle the scene's `shotList`; give every scene at least `format.minShotList` (3)
+  distinct angles. Cut on line and beat boundaries. Only goal/key-action beats animate.
+- Add movement inside a beat: slow `push` (negative pulls back) and optional lateral
+  `drift` in metres. Cast marks never move between beats.
+- Reference rhythm: hook in the first 2 s, idea → reveal → reaction → consequence.
+  Use close/reaction angles as cutaways, not only wides.
+- Full-frame reveal cards: 2–3 per episode (offer, letter, statement, table, news), each
+  ≤ `format.revealSeconds` (3 s), built with the shared `RevealCard`. Center the paper,
+  keep it above the subtitle bar and below the status strip. Amounts come from the
+  script/ledger, never typed in the component.
+- Persistent top status strip: 2–4 cells (EPISOD | MATCHDAY | KEDUDUKAN | LIGA). Driven
+  by `timings.STATUS_CELLS`; override with `script.statusStrip.cells`. No money cell
+  while `features.money` is off.
 - Goal beats: two angles minimum (`goalShot` → net → `goalSecondCamera`); optional third
   short cut after the celebration. Never reuse the same goal angle in consecutive goals.
 - Keep one scene per goal, conceded included. Add a non-goal stadium scene only when it
@@ -16,23 +29,27 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 - Shots are framed for landscape by default; fix vertical framing in episode camera
   specs or `shotPresets.js`, never in `scenes/`.
 - New rig or set only at 3+ episodes of reuse. A guest voice is cheaper than a guest body.
-- Insert cards are 2D, fixed to the frame, top-right by convention. Keep them clear of
-  the ticker area and the subtitle bar.
+- Other insert cards are 2D, fixed to the frame, top-right by convention. Keep them clear
+  of the ticker area and the subtitle bar.
 
 ## Audio
 - Malay V.O. narration + short dialogue. Narration/dialogue split and guest caps come
   from `season.config.json` format.
 - Beds: office, dressing (locker-room), stadium (match/night). A scene may set
   `bed: 'night'` when the same set changes mood.
+- Cuts get a soft `whoosh` (scene cuts louder than angle cuts); derived in
+  `episodeTimings.js`. Do not add per-episode cut SFX by hand.
 - TTS per speaker voice from `season.config.json`. Re-run only the lines you changed.
 - Loudness only after render (`normalize_audio.py`): target −14 LUFS, true peak ≤ −1.5
   dBTP, one pass only.
 
 ## Text and subtitles
-- Malay-only subtitles: narration gold-italic, dialogue white + speaker label.
+- Malay-only chunk captions: 1–3 words at a time (`format.captions`), outlined for
+  readability, synced to the audio span. Narration = gold italic serif; dialogue =
+  white bold sans with an uppercase gold speaker label.
 - Subtitles match the spoken line, timed to the audio.
 - No call-to-action language in any line.
-- Hook: 3–5 words, frames 0–45, one line.
+- Hook: 3–5 words, frames 0–45, one line, readable on frame 0.
 - End card: clean black, club name + `EPISOD N`, no CTA.
 
 ## Continuity

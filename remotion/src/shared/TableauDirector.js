@@ -87,7 +87,7 @@ function attachProp(app, prop) {
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
-  cast = [], push = 0.08, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null }) {
+  cast = [], push = 0.08, drift = 0, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null }) {
   const scene = new THREE.Scene();
   const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
@@ -122,6 +122,10 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
   const from = goal ? new THREE.Vector3(...goal.ballFrom) : new THREE.Vector3();
   const to = goal ? new THREE.Vector3(...goal.ballTo) : new THREE.Vector3();
+  // Lateral camera drift (metres over the segment): scene `drift` gives the
+  // reference-story move-in feel without moving any actor or mark.
+  const camRight = new THREE.Vector3().crossVectors(targetV.clone().sub(posV), new THREE.Vector3(0, 1, 0));
+  if (camRight.lengthSq() > 1e-6) camRight.normalize();
 
   const render = (frame) => {
     // Clip phase is global across line cuts so looped clips don't pop when the
@@ -132,6 +136,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     const release = goal ? goal.atLocalFrame + NET_CONTACT : 0;
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
+    if (drift) cam.position.addScaledVector(camRight, drift * progress);
     cam.lookAt(targetV);
     if (Math.abs(cam.fov - (shotDef.fov || 45)) > 0.01) {
       cam.fov = shotDef.fov || 45;

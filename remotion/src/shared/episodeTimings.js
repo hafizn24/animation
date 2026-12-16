@@ -1,21 +1,31 @@
 // Shared timing builder for every episode (derives all timings from the locked script).
 //
-// Everything here is derived from the locked audio-script.js: segments, score
-// events, scorebug/standings/debt windows, SFX cues and BGM beds. Keep this
-// module the single place where those rules live so a scaffold cannot drift.
+// Everything here is derived from the locked audio-script.js: beat-cut segments,
+// caption chunks, status strip cells, score events, scorebug/standings/debt
+// windows, SFX cues and BGM beds. Keep this module the single place where those
+// rules live so a scaffold cannot drift.
 import standingsData from '../data/standings.json' with { type: 'json' };
 import seasonConfig from '../../../season.config.json' with { type: 'json' };
 import { GOAL_NET_FRAMES } from './TableauDirector.js';
 import { resolveCamera, resolveShot } from './shotPresets.js';
 
 export const TAIL = 10;
-const LISTENING_KINDS = seasonConfig.format.listeningKinds ?? ['owner', 'coach'];
+const FMT = seasonConfig.format ?? {};
+const LISTENING_KINDS = FMT.listeningKinds ?? ['owner', 'coach'];
 
-/** TV-style segments: one angle per line (~5s), cut on line boundaries.
+/** Fast-cut pacing: every camera angle holds for at most `cutCadenceSeconds`
+ *  (2.5 s by default, matching the reference vertical stories where the
+ *  average shot is ~2.1 s). Long lines are split into equal beats that cycle
+ *  the scene's shotList, so a 5 s line shows two or three angles. */
+const cutCadenceFrames = (fps) => Math.max(15, Math.round((FMT.cutCadenceSeconds ?? 2.5) * fps));
+
+/** TV-style segments: one angle per beat, cut every <= cutCadenceSeconds.
  *  Shots cycle the scene's curated shotList; cast world positions never move.
  *  Goal lines cut just after the net into a celebration angle. `timeOffset`
- *  keeps looped clips phase-continuous across cuts. */
+ *  keeps looped clips phase-continuous across cuts (Sequence-local frames). */
 const buildSegments = (script, ALL_LINES) => {
+  const FPS = script.fps ?? 30;
+  const CADENCE = cutCadenceFrames(FPS);
   const cameraFor = (scene, line) => resolveCamera(scene.set, scene.lineCameras?.[line.id])
     ?? resolveCamera(scene.set, scene.camera)
     ?? null;
@@ -25,6 +35,7 @@ const buildSegments = (script, ALL_LINES) => {
 
   for (const scene of script.scenes ?? []) {
     const lines = ALL_LINES.filter((l) => l.scene === scene.n);
+    const shotList = scene.shotList?.length ? scene.shotList : [scene.shot ?? 0];
     lines.forEach((line, idx) => {
       const cast = (scene.cast ?? []).map((a) => {
         let clip = a.clip;
@@ -35,8 +46,9 @@ const buildSegments = (script, ALL_LINES) => {
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
       });
       const common = { sceneN: scene.n, set: scene.set, setOptions: scene.setOptions,
-        push: scene.push, cast };
+        push: scene.push, drift: scene.drift, cast };
       const endFrame = idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame;
+      const lineCamera = cameraFor(scene, line);
 
       if (scene.goal) {
         const netFrame = scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES;
@@ -46,7 +58,7 @@ const buildSegments = (script, ALL_LINES) => {
         // (`goalCloseCamera`) trims the celebration for a close-up.
         const angle = resolveShot(scene.set, scene.goalShot, scene.shotList?.[0] ?? scene.shot);
         segments.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
-          toFrame: split, shot: angle.shot, camera: angle.camera ?? cameraFor(scene, line),
+          toFrame: split, shot: angle.shot, camera: angle.camera ?? lineCamera,
           goal: scene.goal, timeOffset: line.fromFrame });
         const closeCamera = resolveCamera(scene.set, scene.goalCloseCamera);
         const closeFrames = closeCamera
@@ -54,7 +66,7 @@ const buildSegments = (script, ALL_LINES) => {
         const celebrationTo = endFrame - closeFrames;
         segments.push({ ...common, key: `${line.id}b`, fromFrame: split,
           toFrame: celebrationTo, shot: scene.shot,
-          camera: resolveCamera(scene.set, scene.goalSecondCamera) || cameraFor(scene, line),
+          camera: resolveCamera(scene.set, scene.goalSecondCamera) || lineCamera,
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
         if (closeFrames > 0) {
           segments.push({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
@@ -63,25 +75,75 @@ const buildSegments = (script, ALL_LINES) => {
         return;
       }
 
+      /** Split [fromFrame, toFrame) into equal beats <= CADENCE, cycling shots.
+       *  Beat 0 may reuse the line/scene camera override; later beats vary the
+       *  angle via shotList so a static `camera` never freezes the whole line. */
+      const pushBeats = (fromFrame, toFrame, keyPrefix, isFirstBeatOfLine) => {
+        const span = toFrame - fromFrame;
+        if (span <= 0) return;
+        const beats = Math.max(1, Math.ceil(span / CADENCE));
+        for (let b = 0; b < beats; b++) {
+          const bFrom = fromFrame + Math.round((span * b) / beats);
+          const bTo = fromFrame + Math.round((span * (b + 1)) / beats);
+          if (bTo <= bFrom) continue;
+          segments.push({
+            ...common,
+            key: beats === 1 ? keyPrefix : `${keyPrefix}_${b + 1}`,
+            fromFrame: bFrom, toFrame: bTo,
+            shot: shotList[(idx + b) % shotList.length],
+            camera: isFirstBeatOfLine && b === 0 ? lineCamera : null,
+            timeOffset: bFrom,
+          });
+        }
+      };
+
       // Pattern interrupt: tight opening angle, then cut to the wide before 2s.
       if (scene.openingShot !== undefined && idx === 0) {
         const cut = Math.min(line.fromFrame + (scene.openingFrames ?? 45), endFrame - 1);
-        segments.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
+        segments.push({ ...common, key: `${line.id}_open`, fromFrame: line.fromFrame,
           toFrame: cut, shot: scene.openingShot,
           camera: resolveCamera(scene.set, scene.openingCamera), timeOffset: line.fromFrame });
-        segments.push({ ...common, key: `${line.id}b`, fromFrame: cut, toFrame: endFrame,
-          shot: scene.shotList?.[idx] ?? scene.shot, camera: cameraFor(scene, line), timeOffset: cut });
+        pushBeats(cut, endFrame, `${line.id}_rest`, true);
         return;
       }
 
-      segments.push({ ...common, key: line.id, fromFrame: line.fromFrame,
-        toFrame: endFrame,
-        shot: scene.shotList?.[idx % scene.shotList.length] ?? scene.shot,
-        camera: cameraFor(scene, line), timeOffset: line.fromFrame });
+      pushBeats(line.fromFrame, endFrame, line.id, true);
     });
   }
-  return segments;
+  return [...segments].sort((a, b) => a.fromFrame - b.fromFrame);
 };
+
+/** Split each line into short caption chunks (<= format.captions.maxWords)
+ *  whose durations follow the chunk's character weight across the audio span. */
+const buildCaptionChunks = (ALL_LINES, script, maxWords) => ALL_LINES.flatMap((line) => {
+  const text = (line.text ?? '').trim();
+  if (!text) return [];
+  const words = text.split(/\s+/);
+  const groups = [];
+  for (let i = 0; i < words.length; i += maxWords) groups.push(words.slice(i, i + maxWords));
+  const weights = groups.map((g) => g.join(' ').length + 2);
+  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+  const span = Math.max(1, line.audioFrames || (line.toFrame - line.fromFrame) || 1);
+  let cursor = line.fromFrame;
+  return groups.map((group, i) => {
+    const dur = i === groups.length - 1
+      ? line.fromFrame + span - cursor
+      : Math.max(1, Math.round((span * weights[i]) / totalWeight));
+    const start = cursor;
+    const end = Math.max(start + 1, start + dur);
+    cursor = end;
+    return {
+      id: `${line.id}_c${i + 1}`,
+      lineId: line.id,
+      start, end,
+      text: group.join(' '),
+      chunkIndex: i,
+      chunkCount: groups.length,
+      narration: !line.speaker || line.speaker === 'narrator',
+      speakerLabel: script.cast?.[line.speaker]?.label ?? null,
+    };
+  });
+});
 
 export const buildEpisodeTimings = (script) => {
   const FPS = script.fps ?? 30;
@@ -113,7 +175,35 @@ export const buildEpisodeTimings = (script) => {
     speakerLabel: script.cast?.[line.speaker]?.label ?? null,
   }));
 
+  const CAPTIONS_MODE = FMT.captions?.mode ?? 'chunk';
+  const CAPTION_MAX_WORDS = Math.max(1, FMT.captions?.maxWords ?? 3);
+  const CAPTION_CHUNKS = buildCaptionChunks(ALL_LINES, script, CAPTION_MAX_WORDS);
+
   const SEGMENTS = buildSegments(script, ALL_LINES);
+  const CUTS = SEGMENTS.slice(1).map((seg, i) => ({
+    at: seg.fromFrame,
+    kind: SEGMENTS[i].sceneN === seg.sceneN ? 'angle' : 'scene',
+  }));
+
+  /** Status strip cells (top HUD: e.g. EPISOD | MATCHDAY | KEDUDUKAN).
+   *  A script can override via `statusStrip.cells`; otherwise derive from the
+   *  episode record + canon snapshot. Money never appears here while the
+   *  money feature is off. */
+  const STATUS_STRIP = FMT.statusStrip !== false;
+  const STATUS_CELLS = (() => {
+    const explicit = script.statusStrip?.cells;
+    if (Array.isArray(explicit) && explicit.length > 0) {
+      return explicit.filter((c) => c && c.label && c.value != null).slice(0, 4);
+    }
+    const afterKey = Object.keys(script.canon ?? {}).find((k) => /AfterMd/.test(k));
+    const snap = afterKey ? script.canon[afterKey] : null;
+    const cells = [{ label: 'EPISOD', value: String(script.episode ?? '') }];
+    if (MATCHDAY != null) cells.push({ label: 'MATCHDAY', value: String(MATCHDAY) });
+    if (snap?.pos != null) cells.push({ label: 'KEDUDUKAN', value: `#${snap.pos}` });
+    cells.push({ label: 'LIGA', value: `DIV ${seasonConfig.league?.division ?? '-'}` });
+    return cells.slice(0, 3);
+  })();
+  const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM;
 
   /** Score becomes official when the ball hits the net in a goal scene.
    *  Narration usually names the goal as the ball leaves the boot, so a script
@@ -196,6 +286,9 @@ export const buildEpisodeTimings = (script) => {
 
   const SFX_CUES = [
     { frame: 0, file: 'paper', volume: 0.6 },
+    // Every cut gets a soft whoosh (scene cuts louder than angle cuts) so the
+    // fast-cut rhythm reads on sound as well as picture.
+    ...CUTS.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.34 : 0.2 })),
     ...goalScenes.flatMap((s) => [
       { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },
       { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },
@@ -205,7 +298,7 @@ export const buildEpisodeTimings = (script) => {
   ];
 
   const CUT_FLASHES = [
-    ...SCENES.slice(1).map((s) => ({ at: s.fromFrame, peak: 0.08 })),
+    ...CUTS.map((c) => ({ at: c.at, peak: c.kind === 'scene' ? 0.08 : 0.05 })),
     ...goalScenes.map((s) => ({
       at: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, peak: 0.14,
     })),
@@ -240,12 +333,13 @@ export const buildEpisodeTimings = (script) => {
   }
 
   return {
-    ALL_LINES, BEDS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
+    ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUTS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
     DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: script.hook?.frames ?? 45,
     debtValueAt,
     HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENES, SCORE_EVENTS, SEGMENTS,
     SCOREBUG_HOME, SCOREBUG_AWAY,
-    SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, SUBTITLE_LINES, TAIL,
-    debtVisibleAt, scorebugAt, showScorebugAt,
+    SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, STATUS_CELLS, STATUS_STRIP,
+    SUBTITLE_LINES, TAIL,
+    debtVisibleAt, scorebugAt, showScorebugAt, statusStripVisibleAt,
   };
 };

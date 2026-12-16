@@ -83,22 +83,32 @@ verification is `npm run check` + the episode checker + stills + render QA.
 
 ## Remotion engine
 - `remotion/src/shared/TableauDirector.js` — the only scene engine: pure `f(frame/30)`,
-  set + shot/custom camera + cast in held clips, slow push, optional goal beat.
+  set + shot/custom camera + cast in held clips, slow push (`push`, negative pulls back),
+  lateral `drift` in metres, optional goal beat.
 - `remotion/src/shared/EpisodeComposition.jsx` — the only composition: segments from
-  `shared/episodeTimings.js`, inserts, hook, scorebug, debt ticker, standings, safe area,
-  subtitles, cut flash, end card, SFX, voice lines, beds.
+  `shared/episodeTimings.js`, inserts, hook, status strip, scorebug, debt ticker,
+  standings, safe area, chunk captions, cut flash, end card, SFX, voice lines, beds.
 - `remotion/src/shared/episodeTimings.js` — derives everything from the locked script:
-  SEGMENTS (one angle per line, `shotList` cycles, `lineCameras` override), goal beats
-  (kick → net → second camera → optional third), scorebug/standings/debt windows, SFX
-  cues, BGM beds. Extend flags here, not by forking per episode.
+  SEGMENTS (fast-cut beats: long lines split into equal angles <= `format.cutCadenceSeconds`
+  that cycle `shotList`; `lineCameras` override), `CUTS` + whoosh SFX, `CAPTION_CHUNKS`
+  (<= `format.captions.maxWords` words), `STATUS_CELLS`, goal beats
+  (kick → net → second camera → optional third), scorebug/standings/debt windows,
+  BGM beds. Extend flags here, not by forking per episode.
+- `remotion/src/shared/Subtitles.jsx` — chunk captions (reference style) with legacy
+  full-line plate fallback (`format.captions.mode = 'line'`).
+- `remotion/src/shared/StatusStrip.jsx` — top HUD strip of 2–4 cells from timings.
+- `remotion/src/shared/RevealCard.jsx` — shared full-frame paper reveal beat (offer,
+  letter, statement, table). Centered document, 2–3 s max, amount passed as a prop.
 - `remotion/src/shared/shotPresets.js` — named camera library. A scene spec accepts a
   name (`'office.wide'`) anywhere a camera goes; unknown names throw. Add new names here.
 - Episode wrapper (`remotion/src/EpisodeN/EpisodeNComposition.jsx`) is thin: it only
   wires episode-specific inserts (`INSERTS` with `{key, from, durationInFrames, node}`)
   and any per-line camera overrides live in the script, not the wrapper.
-- Insert cards are 2D, fixed to the frame, top-right by convention (`right: 44`). Keep
-  them clear of the debt ticker (~y 190–330) and the subtitle bar (bottom third). Never
-  type money amounts into a component; pass them from the script/ledger.
+- Insert cards: full-frame story beats use `RevealCard` centered above the subtitle
+  bar; other cards are 2D, fixed to the frame, top-right by convention (`right: 44`). Keep
+  them clear of the status strip (top ~88–175), debt ticker (~y 210–320) and subtitle
+  bar (bottom third). Never type money amounts into a component; pass them from the
+  script/ledger.
 - `three` is NOT a `remotion/` dependency: it resolves once from the root
   `package.json` (0.180.0). A second copy under `remotion/node_modules` breaks rendering.
 - Loudness is post-render only (`normalize_audio.py`, loudnorm −14 LUFS, TP −4.0).
@@ -109,16 +119,19 @@ verification is `npm run check` + the episode checker + stills + render QA.
 ### Create episode N — runbook
 1. `npm run episode -- new N --title "..."` (sequential; `--dry-run` previews).
 2. Author `manuscript.md` + `audio-script.json`: lines (`speaker`), cast, scenes with
-   curated `shotList` (≥2 for multi-line scenes), `hud` flags (`debt`, `scorebug`,
-   `standings`), goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`, `goalShot`,
-   `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`), `scoreEvents`
-   (0-0 first, one per goal), `clubKits`. Budget words before TTS: aim ~180 spoken
-   words; narrator ≈3.48 w/s, dialogue ≈2.8 w/s. Checker traps: forbidden terms are
-   scanned as plain regex substrings (no word boundaries); avoid CTA substrings
-   (`like`, `share`, `follow`, `kongsi`, `langgan`, …) in lines.
+   curated `shotList` (≥ `format.minShotList`, 3 angles; beats auto-cut every ≤ 2.5 s),
+   optional `push`/`drift`, `hud` flags (`debt`, `scorebug`, `standings`), optional
+   `statusStrip.cells`, goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
+   `goalShot`, `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`),
+   `scoreEvents` (0-0 first, one per goal), `clubKits`. Budget words before TTS: aim
+   ~180 spoken words; narrator ≈3.48 w/s, dialogue ≈2.8 w/s. Keep lines short so captions
+   chunk at 1–3 words. Checker traps: forbidden terms are scanned as plain regex
+   substrings (no word boundaries); avoid CTA substrings (`like`, `share`, `follow`,
+   `kongsi`, `langgan`, …) in lines.
 3. `npm run episode -- tts N` then `npm run episode -- retime N`.
 4. Fill `story` + `continuityOpen` in the ledger, then `npm run episode -- check N`.
-5. Add episode-specific inserts in `remotion/src/EpisodeN/`.
+5. Add 2–3 full-frame `RevealCard` beats (≤ `format.revealSeconds`) and any other
+   episode inserts in `remotion/src/EpisodeN/`.
 6. `npm run episode -- still N --frame=N` and check framing before video.
 7. `npm run episode -- render N`.
 
@@ -127,8 +140,11 @@ verification is `npm run check` + the episode checker + stills + render QA.
 - [ ] Final MP4 ≈ −14 LUFS (measure with loudnorm analysis), true peak ≤ −1.5 dBTP,
       `blackdetect` clean except the end card.
 - [ ] `npm run check` ok if rigs/animations changed.
-- [ ] Stills at frame 0, opening cut, every key beat, last line, end card.
-- [ ] No old episode insert left in, and no card under the debt ticker or subtitle bar.
+- [ ] Stills at frame 0, opening cut, every key beat, reveal cards, last line, end card.
+- [ ] Cut cadence passes (new angle every ≤ 2.5 s), captions chunk at 1–3 words,
+      status strip visible above scorebug/ticker.
+- [ ] No old episode insert left in, and no card under the status strip, debt ticker or
+      subtitle bar.
 - [ ] Ledger `story` + `continuityOpen` written for the next episode.
 
 ## Data files (`data/`)

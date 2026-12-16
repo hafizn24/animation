@@ -150,10 +150,12 @@ check('player numbers valid', numbers.every(Number.isInteger)
 
 // --------------------------------------------------- shared timing builder
 const fakeScript = {
-  fps: 30, totalFrames: 2400, endCardFrame: 2328, subtitles: 'ms', hook: { text: 'a b c', frames: 45 },
+  fps: 30, totalFrames: 2400, endCardFrame: 2328, episode: 1, subtitles: 'ms',
+  hook: { text: 'a b c', frames: 45 },
   matchday: null, opponent: null,
   scenes: [{
-    n: 1, set: 'office', fromFrame: 0, toFrame: 300, heading: 'Test', shotList: ['Wide', 'Close'],
+    n: 1, set: 'office', fromFrame: 0, toFrame: 300, heading: 'Test',
+    shotList: ['Wide', 'Close', 'Low'],
     shot: 'Wide', cast: [
       { kind: 'owner', id: 'owner', mark: 0 },
       { kind: 'exec', id: 'daniel', mark: 1 },
@@ -161,18 +163,52 @@ const fakeScript = {
     ],
   }],
   lines: [
-    { id: 't01', scene: 1, speaker: 'owner', text: 'x', fromFrame: 0, toFrame: 120, audioFrames: 100 },
+    { id: 't01', scene: 1, speaker: 'owner', text: 'one two three four five six seven', fromFrame: 0, toFrame: 120, audioFrames: 100 },
     { id: 't02', scene: 1, speaker: 'narrator', text: 'y', fromFrame: 120, toFrame: 240, audioFrames: 100 },
   ],
 };
 const timings = buildEpisodeTimings(fakeScript);
 const castOf = (seg) => Object.fromEntries(seg.cast.map((a) => [a.id ?? a.kind, a.clip]));
-const seg1 = castOf(timings.SEGMENTS[0]);
-const seg2 = castOf(timings.SEGMENTS[1]);
+const t01Segs = timings.SEGMENTS.filter((s) => s.key.startsWith('t01'));
+const t02Segs = timings.SEGMENTS.filter((s) => s.key.startsWith('t02'));
+const seg1 = castOf(t01Segs[0]);
+const seg2 = castOf(t02Segs[0]);
 check('timing: speaker talks, listeners listen',
   seg1.owner === 'talk' && seg1.daniel === 'listen' && seg1.azam === undefined,
   JSON.stringify(seg1));
 check('timing: narration keeps authored clips', seg2.owner === undefined && seg2.daniel === undefined, JSON.stringify(seg2));
+
+const cadence = config.format.cutCadenceSeconds ?? 2.5;
+const tooLong = timings.SEGMENTS.filter((s) => (s.toFrame - s.fromFrame) / 30 > cadence + 0.05);
+check('timing: beat cuts stay within cadence', tooLong.length === 0
+  && timings.SEGMENTS.length > 2,
+  `${timings.SEGMENTS.length} segments, max ${Math.max(...timings.SEGMENTS.map((s) => (s.toFrame - s.fromFrame) / 30)).toFixed(2)}s`);
+check('timing: beats cycle shotList angles',
+  new Set(t01Segs.map((s) => s.shot)).size >= 2 && t01Segs.every((s, i) => i === 0 || s.timeOffset === s.fromFrame),
+  t01Segs.map((s) => s.shot).join(', '));
+check('timing: cut markers generated', timings.CUTS.length === timings.SEGMENTS.length - 1
+  && timings.CUTS.every((c) => c.at > 0 && (c.kind === 'scene' || c.kind === 'angle')),
+  `${timings.CUTS.length} cuts`);
+check('timing: whoosh SFX on cuts',
+  timings.SFX_CUES.filter((c) => c.file === 'whoosh').length === timings.CUTS.length,
+  `${timings.SFX_CUES.length} cues`);
+
+const maxWords = config.format.captions?.maxWords ?? 3;
+const chunks = timings.CAPTION_CHUNKS;
+const words = chunks.map((c) => c.text).join(' ');
+check('timing: caption chunks cover the line',
+  words === 'one two three four five six seven y'
+  && chunks.every((c) => c.end > c.start && c.text.split(/\s+/).length <= maxWords),
+  `${chunks.length} chunks`);
+const t01Chunks = chunks.filter((c) => c.lineId === 't01');
+check('timing: caption chunks span the line audio',
+  t01Chunks[0].start === 0 && t01Chunks.at(-1).end === 100
+  && t01Chunks.every((c, i) => i === 0 || c.start === t01Chunks[i - 1].end),
+  `${t01Chunks.length} chunks -> ${t01Chunks.at(-1)?.end}f`);
+check('timing: status strip cells derived',
+  timings.STATUS_CELLS.length >= 2 && timings.STATUS_CELLS.some((c) => c.label === 'EPISOD')
+  && timings.statusStripVisibleAt(0) && !timings.statusStripVisibleAt(timings.ENDCARD_FROM),
+  timings.STATUS_CELLS.map((c) => `${c.label}:${c.value}`).join(' | '));
 
 console.log(`\n${failed === 0 ? 'PASS' : 'FAIL'}  ${failed === 0 ? 'all contract tests passed' : `${failed} failed`}`);
 process.exitCode = failed === 0 ? 0 : 1;

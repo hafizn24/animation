@@ -35,12 +35,13 @@ const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(JSON.parse
 const readCsv = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(parseCsv);
 
 const features = config.features ?? {};
-const [ledger, { default: script }, { SETS }, MOVE, { resolveCamera }] = await Promise.all([
+const [ledger, { default: script }, { SETS }, MOVE, { resolveCamera }, { buildEpisodeTimings }] = await Promise.all([
   readJson(config.ledger),
   import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`),
   import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/TableauDirector.js')).href),
   import(pathToFileURL(path.join(ROOT, 'animations/basic-movement.js')).href),
   import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/shotPresets.js')).href),
+  import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/episodeTimings.js')).href),
 ]);
 const fmt = config.format;
 const canon = ledger.canon ?? {};
@@ -205,15 +206,47 @@ for (const s of script.scenes) {
 }
 check('cameras and shots resolve', cameraRefs.length === 0, cameraRefs.join('; '));
 
+const minShotList = fmt.minShotList ?? 3;
 const multiLineScenes = script.scenes.filter((s) => !s.goal
   && script.lines.filter((l) => l.scene === s.n).length > 1);
 const badCoverage = multiLineScenes.filter((s) => {
   const lineCount = script.lines.filter((l) => l.scene === s.n).length;
-  return (s.shotList?.length ?? 0) < 2
+  return (s.shotList?.length ?? 0) < minShotList
     && Object.keys(s.lineCameras ?? {}).length < lineCount;
 });
-check('multi-line scenes cut angles', badCoverage.length === 0,
+check(`multi-line scenes cut angles (shotList >= ${minShotList})`, badCoverage.length === 0,
   badCoverage.map((s) => `S${s.n}`).join(', '));
+
+// ---------------------------------------------------------------- pacing
+// Fast-cut vertical format: beat cuts every <= cutCadenceSeconds (goal beats
+// get a little more room), 1-3 word caption chunks, and a status strip.
+let cutSegments = [];
+try {
+  const timings = buildEpisodeTimings(script);
+  cutSegments = timings.SEGMENTS ?? [];
+  const cadence = fmt.cutCadenceSeconds ?? 2.5;
+  const goalTol = fmt.goalMaxCutSeconds ?? 4.2;
+  const tooLong = cutSegments.filter((seg) => {
+    const dur = secs(seg.toFrame - seg.fromFrame);
+    return seg.goal ? dur > goalTol + 0.05 : dur > cadence + 0.05;
+  });
+  check(`cut cadence <= ${cadence}s`, tooLong.length === 0,
+    tooLong.length
+      ? tooLong.map((s) => `${s.key} ${secs(s.toFrame - s.fromFrame).toFixed(2)}s`).join(', ')
+      : `${cutSegments.length} cuts, avg ${(secs(script.totalFrames) / cutSegments.length).toFixed(2)}s`);
+  const chunks = timings.CAPTION_CHUNKS ?? [];
+  const maxWords = fmt.captions?.maxWords ?? 3;
+  const badChunks = chunks.filter((c) => !c.text?.trim() || c.end <= c.start
+    || c.text.trim().split(/\s+/).length > maxWords);
+  check(`caption chunks <= ${maxWords} words`, chunks.length > 0 && badChunks.length === 0,
+    `${chunks.length} chunks${badChunks.length ? ` (${badChunks.length} bad)` : ''}`);
+  const stripCells = timings.STATUS_CELLS ?? [];
+  check('status strip cells present', fmt.statusStrip === false
+    || stripCells.every((c) => c.label && c.value != null),
+    stripCells.map((c) => `${c.label}:${c.value}`).join(' | '));
+} catch (err) {
+  check('timings build', false, err.message);
+}
 
 // ---------------------------------------------------------------- goals
 const ballR = fmt.ballRadius;

@@ -42,6 +42,15 @@
     "hookMaxSeconds": 2,
     "firstCutMaxSeconds": 2,
     "maxLineSeconds": 8,
+    "cutCadenceSeconds": 2.5,
+    "goalMaxCutSeconds": 4.2,
+    "minShotList": 3,
+    "captions": {
+      "mode": "chunk",
+      "maxWords": 3
+    },
+    "statusStrip": true,
+    "revealSeconds": 3,
     "noCta": true,
     "castKinds": [
       "owner",
