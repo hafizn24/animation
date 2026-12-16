@@ -35,11 +35,23 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 ## Audio
 - Malay V.O. narration + short dialogue. Narration/dialogue split and guest caps come
   from `season.config.json` format.
+- Script register: casual spoken Malay for *every* line and the hook — contractions
+  (`tak`, `dah`, `nak`, `macam`, `diorang`) and natural particles (`lah`, `kan`, `pun`),
+  short sentences, but grammar still correct (clear affixes, natural particle placement).
+  Formal baku is out: `tidak dapat` → `tak boleh`, `telah` → `dah`, `oleh itu` → `sebab tu`,
+  `beliau` → `dia`, `adalah` dropped. Proper nouns, team names, and figures stay exact.
+  Draft lines may be plain; `ilmu-mini-v3.3` rewrites them into this register
+  (`npm run episode -- casual N`, stamps `casualizedWith` in the script; `--force` redoes).
+  It is a chat model, not TTS — the speech endpoint rejects it.
+- `text` is the line as heard and captioned, so author it in the casual register itself.
+  `ttsText` is pronunciation-only (numbers, `RM600` → "enam ratus ringgit"), never a
+  second formal version of the line.
 - Beds: office, dressing (locker-room), stadium (match/night). A scene may set
   `bed: 'night'` when the same set changes mood.
 - Cuts get a soft `whoosh` (scene cuts louder than angle cuts); derived in
   `episodeTimings.js`. Do not add per-episode cut SFX by hand.
-- TTS per speaker voice from `season.config.json`. Re-run only the lines you changed.
+- TTS per speaker voice from `season.config.json`, spoken by `ilmu-tts-v2.1`
+  (`TTS_MODEL` env overrides). Re-run only the lines you changed.
 - Loudness only after render (`normalize_audio.py`): target −14 LUFS, true peak ≤ −1.5
   dBTP, one pass only.
 

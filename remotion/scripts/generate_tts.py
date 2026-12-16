@@ -1,10 +1,12 @@
-"""Generate the single-voice Malay V.O. for one episode (owner-POV format).
+"""Generate per-speaker Malay voice lines for one episode.
 
 Usage: python scripts/generate_tts.py ../episodes/episode-1 [--force]
-Reads audio-script.json (lines[].ttsText or .text), synthesizes with the
-episode narrator voice via ilmu.ai, trims leading silence + loudness-norms
-with ffmpeg, writes remotion/public/audio/tts/<line-id>.mp3. Skips files
-that already exist unless --force. Run retime.py afterwards to lock frames.
+Reads audio-script.json (lines[].ttsText or .text — .text is casual spoken
+Malay, rewritten beforehand by casualize_malay.py), synthesizes each
+speaker's voice via ilmu.ai TTS (ilmu-tts-v2.1; TTS_MODEL env overrides),
+trims leading silence + loudness-norms with ffmpeg, writes
+remotion/public/audio/tts/<line-id>.mp3. Skips files that already exist
+unless --force. Run retime.py afterwards to lock frames.
 """
 
 import json
@@ -18,6 +20,7 @@ import imageio_ffmpeg
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parents[1]
 API = "https://api.ilmu.ai/v1/audio/speech"
+DEFAULT_MODEL = "ilmu-tts-v2.1"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 
@@ -34,7 +37,7 @@ def load_env():
 
 def synthesize(env, text, voice, speed, destination):
     payload = json.dumps({
-        "model": env.get("TTS_MODEL") or "ilmu-tts-v2.1",
+        "model": env.get("TTS_MODEL") or DEFAULT_MODEL,
         "input": text,
         "voice": voice,
         "language": "ms",
@@ -67,6 +70,7 @@ def main():
     out_dir = SCRIPT_DIR.parent / "public/audio/tts"
     out_dir.mkdir(parents=True, exist_ok=True)
     env = load_env()
+    print(f"tts model: {env.get('TTS_MODEL') or DEFAULT_MODEL}")
     for line in script["lines"]:
         dest = out_dir / f"{line['id']}.mp3"
         if dest.exists() and not force:

@@ -214,6 +214,10 @@ ${previousHandoff}
 - Captions are 1–3 word chunks derived from the lines; the top status strip shows
   EPISOD | MATCHDAY | KEDUDUKAN (override with \`statusStrip.cells\` if the story needs it).
 - Reuse the existing sets and rigs. A new set or rig needs 3+ episodes of reuse.
+- Write every line and the hook in casual spoken Malay (contractions \`tak/dah/nak\`,
+  particles \`lah/kan/pun\`, grammar still correct — see PRODUCTION_RULES.md Audio).
+  Draft plain if easier, then run \`npm run episode -- casual ${episode}\`
+  (ilmu-mini-v3.3 rewrite) before TTS.
 
 ## SCENE 1 — <SET>, <TIME>
 
@@ -241,7 +245,8 @@ JURULATIH
 - [ ] \`cast\`: core voices from season.config.json \`voices\`; a guest gets \`id\` on the cast entry
       and at most \`format.maxGuestLines\` lines.
 - [ ] \`hook\`: 3–5 words, frames 45.
-- [ ] \`lines\`: ids \`e${episode}_01\` … in scene order; speaker + text (+ ttsText for numbers).
+- [ ] \`lines\`: ids \`e${episode}_01\` … in scene order; speaker + text in casual spoken
+      Malay (run \`casual ${episode}\` before TTS; ttsText only for pronunciation, e.g. numbers).
 - [ ] \`scenes\`: heading, set, shotList (>= ${config.format.minShotList ?? 3} angles), cast, push/drift;
       optional \`openingShot\` + \`openingFrames\` on scene 1, \`bed: "night"\` for a mood change.
 - [ ] \`statusStrip\`: optional \`{ cells: [{ label, value }] }\` override; derived from the
@@ -252,6 +257,7 @@ JURULATIH
 ## Pipeline
 
 \`\`\`bash
+npm run episode -- casual ${episode}
 npm run episode -- tts ${episode}
 npm run episode -- retime ${episode}
 npm run episode -- check ${episode}

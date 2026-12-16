@@ -28,8 +28,11 @@ with its data in place.
   audio-script.json, audio-script.js}`, `remotion/src/EpisodeN/EpisodeNComposition.jsx`,
   one `<Composition>` in `remotion/src/Root.jsx`, and one record in
   `episodes/story-compliance.json`.
-- `npm run episode -- tts N` — generate missing TTS lines (ilmu.ai, `.env` holds
-  `ILMU_API_KEY`; never echo or commit it). Delete the `eN_NN.mp3` files to re-do lines.
+- `npm run episode -- casual N [--dry-run|--force]` — rewrite `hook.text` + `lines[].text`
+  in `audio-script.json` into casual spoken Malay via `ilmu-mini-v3.3` (chat model; stamps
+  `casualizedWith`). Run before TTS; register rules in `PRODUCTION_RULES.md` Audio.
+- `npm run episode -- tts N` — generate missing TTS lines (`ilmu-tts-v2.1` via ilmu.ai,
+  `.env` holds `ILMU_API_KEY`; never echo or commit it). Delete the `eN_NN.mp3` files to re-do lines.
 - `npm run episode -- retime N` — measure MP3s and write the locked `audio-script.js`.
   Never hand-edit generated files; any `audio-script.json` edit needs a retime.
 - `npm run episode -- check N` — format + art + canon checker; writes
@@ -128,7 +131,7 @@ verification is `npm run check` + the episode checker + stills + render QA.
    chunk at 1–3 words. Checker traps: forbidden terms are scanned as plain regex
    substrings (no word boundaries); avoid CTA substrings (`like`, `share`, `follow`,
    `kongsi`, `langgan`, …) in lines.
-3. `npm run episode -- tts N` then `npm run episode -- retime N`.
+3. `npm run episode -- casual N` (casual-Malay rewrite), then `tts N`, then `retime N`.
 4. Fill `story` + `continuityOpen` in the ledger, then `npm run episode -- check N`.
 5. Add 2–3 full-frame `RevealCard` beats (≤ `format.revealSeconds`) and any other
    episode inserts in `remotion/src/EpisodeN/`.

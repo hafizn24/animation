@@ -2,6 +2,7 @@
 // One command surface for every episode:
 //
 //   npm run episode -- new 1 --title "Episode title"
+//   npm run episode -- casual 1 [--dry-run|--force]
 //   npm run episode -- tts 1
 //   npm run episode -- retime 1
 //   npm run episode -- check 1
@@ -24,7 +25,7 @@ const fail = (message) => {
 
 const argv = process.argv.slice(2);
 const [command, epArg, ...rest] = argv;
-const commands = ['new', 'tts', 'retime', 'check', 'still', 'render'];
+const commands = ['new', 'casual', 'tts', 'retime', 'check', 'still', 'render'];
 
 if (!commands.includes(command)) {
   fail(`usage: npm run episode -- <${commands.join('|')}> <number> [--frame=N]`);
@@ -37,10 +38,12 @@ const episode = Number(epArg);
 if (!Number.isInteger(episode) || episode < 1) fail(`episode must be an integer, got ${epArg ?? 'nothing'}`);
 
 let frame = 0;
+const passthrough = [];
 for (let i = 0; i < rest.length; i++) {
   const arg = rest[i];
   if (arg === '--frame') frame = Number(rest[++i]);
   else if (arg.startsWith('--frame=')) frame = Number(arg.slice('--frame='.length));
+  else if (arg === '--dry-run' || arg === '--force') passthrough.push(arg);
   else fail(`unknown option ${arg}`);
 }
 if (!Number.isInteger(frame) || frame < 0) fail(`--frame must be a non-negative integer, got ${frame}`);
@@ -59,6 +62,9 @@ function run(cmd, args) {
 }
 
 switch (command) {
+  case 'casual':
+    pythonScript('casualize_malay.py', path.join('..', epDir), ...passthrough);
+    break;
   case 'tts':
     pythonScript('generate_tts.py', path.join('..', epDir));
     break;
