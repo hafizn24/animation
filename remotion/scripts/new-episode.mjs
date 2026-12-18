@@ -103,14 +103,21 @@ if (await pathExists(path.join(ROOT, 'remotion/src', `Episode${episode}`))) {
 let matchday = null;
 let fixture = null;
 let fixtures = [];
-if (leagueOn && latest?.matchday != null) {
+if (leagueOn) {
   fixtures = parseCsv(await readFile(path.join(ROOT, config.league.fixtures), 'utf8'));
+  // The episode plan is the authority on which episodes are matchdays: a story
+  // episode can sit between two matchdays (`latest.matchday` is null or stale).
+  const planText = await readFile(path.join(ROOT, 'data/episode-plan.csv'), 'utf8').catch(() => '');
+  const planRow = planText ? parseCsv(planText).find((r) => Number(r.episode) === episode) : null;
+  const planMatchday = planRow?.matchday ? Number(planRow.matchday) : null;
   if (matchdayArg != null) {
-    if (matchdayArg !== latest.matchday + 1) {
-      fail(`expected matchday ${latest.matchday + 1}, got ${matchdayArg}`);
+    if (planMatchday != null && planMatchday !== matchdayArg) {
+      fail(`episode-plan.csv says matchday ${planMatchday}, got ${matchdayArg}`);
     }
     matchday = matchdayArg;
-  } else if (latest.matchday < config.league.matches) {
+  } else if (planRow) {
+    matchday = planMatchday;
+  } else if (latest?.matchday != null && latest.matchday < config.league.matches) {
     matchday = latest.matchday + 1;
   }
 }

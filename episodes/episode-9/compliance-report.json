@@ -1,0 +1,199 @@
+{
+  "episode": 9,
+  "title": "Ejen",
+  "phase": "post-season",
+  "checkedAt": "2026-12-18T16:33:02.698Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 80-95s",
+      "ok": true,
+      "detail": "88.73s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "78.5% narration / 21.5% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, coach, owner, mazlan"
+    },
+    {
+      "name": "speaker voices assigned",
+      "ok": true,
+      "detail": "narrator, coach, owner, mazlan"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guest dialogue capped",
+      "ok": true,
+      "detail": "2/2: e9_12, e9_14"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Ejen"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "24"
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"EJEN DATANG MEMERHATI\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "3 words"
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.4s"
+    },
+    {
+      "name": "cut per line <= 8s",
+      "ok": true,
+      "detail": "e9_14 4.33s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "training_ground, training_ground, training_ground, training_ground, training_ground"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene headings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "set contract exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast marks/positions valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast clips valid",
+      "ok": true,
+      "detail": "idle, point"
+    },
+    {
+      "name": "cameras and shots resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles (shotList >= 3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cut cadence <= 2.5s",
+      "ok": true,
+      "detail": "47 cuts, avg 1.89s"
+    },
+    {
+      "name": "caption chunks <= 3 words",
+      "ok": true,
+      "detail": "87 chunks"
+    },
+    {
+      "name": "status strip cells present",
+      "ok": true,
+      "detail": "EPISOD:9 | LIGA:DIV 4"
+    },
+    {
+      "name": "forbidden line terms absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2590/2662"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "3 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "2 open threads"
+    }
+  ]
+}

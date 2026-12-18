@@ -117,6 +117,29 @@ export const SHOT_PRESETS = {
   'away_stadium.wide': { position: [-11, 4.2, 8.5], target: [8, 1.3, 20.5], fov: 50 },
   'away_stadium.touchline': { position: [4.2, 1.75, 18.6], target: [9.4, 1.3, 22.6], fov: 46 },
   'away_stadium.goalEnd': { position: [41, 3.2, 0], target: [32, 1.2, 0], fov: 42 },
+  // Away stadium goal beats (goal at +x = 34, same geometry as the home set).
+  'away_stadium.goalSide': { position: [21, 1.5, 9.2], target: [30.5, 1.0, -0.5], fov: 50 },
+  'away_stadium.celebration': { position: [36.8, 2.6, -6.2], target: [27.5, 1.15, 0.4], fov: 46 },
+  'away_stadium.celebrationFar': { position: [33.5, 3.0, 6.8], target: [27.5, 1.05, -0.4], fov: 46 },
+  'away_stadium.farStand': { position: [12, 8.5, -30], target: [4, 1, 12], fov: 48 },
+  'away_stadium.pitchLevel': { position: [15, 1.05, 6], target: [7, 1.15, 10], fov: 42 },
+
+  // ------------------------------------------------------------------ bus
+  'bus.aisleLow': { position: [0, 1.05, 3.6], target: [0, 1.25, -3.2], fov: 44 },
+  'bus.seatRow': { position: [0.95, 1.55, 3.3], target: [-0.25, 1.2, 0.4], fov: 42 },
+  'bus.rearWide': { position: [-0.85, 2.02, 4.8], target: [0.3, 1.1, -2.0], fov: 48 },
+
+  // ---------------------------------------------------------------- mamak
+  'mamak.counter': { position: [-1.4, 1.15, 1.5], target: [1.4, 1.2, -2.8], fov: 46 },
+  'mamak.low': { position: [-1.9, 0.95, 1.2], target: [0.2, 1.2, -0.2], fov: 44 },
+
+  // ----------------------------------------------------------- press_room
+  'press_room.close': { position: [-0.4, 1.5, -0.9], target: [0, 1.3, -2.95], fov: 38 },
+  'press_room.side': { position: [4.2, 1.7, 2.2], target: [0, 1.25, -2.0], fov: 44 },
+
+  // ------------------------------------------------------ training_ground
+  'training_ground.mid': { position: [0.9, 1.6, 3.6], target: [0, 1.3, 0.1], fov: 38 },
+  'training_ground.goal': { position: [1.5, 1.85, -10.8], target: [0, 1.1, 1.0], fov: 44 },
 
   // ----------------------------------------------------------------- office
   'office.overDesk': { position: [0, 2.15, 1.8], target: [0, 1.25, -3.9], fov: 42 },

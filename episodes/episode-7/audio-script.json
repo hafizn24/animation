@@ -1,0 +1,387 @@
+{
+  "episode": 7,
+  "title": "Soalan Yang Tak Selesa",
+  "matchday": null,
+  "opponent": null,
+  "result": null,
+  "status": "authored",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "subtitles": "ms",
+  "format": "fast-cut vertical series: narrator + core cast; guest voices capped by format.maxGuestLines; new camera angle every <= format.cutCadenceSeconds, 1-3 word caption chunks, top status strip, 2-3 full-frame reveal cards, goal beats animate",
+  "cast": {
+    "narrator": {
+      "voice": "voice_1",
+      "speed": 1.15,
+      "label": null,
+      "narration": true
+    },
+    "owner": {
+      "voice": "voice_4",
+      "speed": 1.0,
+      "label": "PEMILIK"
+    },
+    "farid": {
+      "voice": "sage",
+      "speed": 1.02,
+      "label": "FARID"
+    },
+    "coach": {
+      "voice": "voice_2",
+      "speed": 1.08,
+      "label": "JURULATIH"
+    }
+  },
+  "hook": {
+    "text": "SOALAN TAK SELESA",
+    "frames": 45
+  },
+  "canon": {},
+  "lines": [
+    {
+      "id": "e7_01",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Pagi selepas kekalahan dari Menara Gading, pemilik dipanggil ke bilik akhbar kelab."
+    },
+    {
+      "id": "e7_02",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Kerusi penuh. Kamera dan mikrofon dah menunggu sejak awal lagi."
+    },
+    {
+      "id": "e7_03",
+      "scene": 1,
+      "speaker": "owner",
+      "text": "Saya jawab apa saja."
+    },
+    {
+      "id": "e7_04",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Suasana sunyi. Semua orang pandang ke arah seorang wartawan di depan."
+    },
+    {
+      "id": "e7_05",
+      "scene": 2,
+      "speaker": "farid",
+      "text": "Nexus bayar hak nama stadium. Kalau macam ni, berapa lama diorang tunggu?"
+    },
+    {
+      "id": "e7_06",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Soalan tu tajam. Jurulatih pandang pemilik, tapi pemilik angkat tangan sikit."
+    },
+    {
+      "id": "e7_07",
+      "scene": 2,
+      "speaker": "owner",
+      "text": "Nexus nak keputusan di atas padang."
+    },
+    {
+      "id": "e7_08",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Pemilik tak mengelak. Dia pandang wartawan tu tepat sebelum jawab."
+    },
+    {
+      "id": "e7_09",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Dia jawab perlahan. Tak ada ayat berbelit. Wartawan catat setiap patah perkataan."
+    },
+    {
+      "id": "e7_10",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Wartawan lain bangun. Dia tanya pasal nama stadium dan janji musim ni."
+    },
+    {
+      "id": "e7_11",
+      "scene": 3,
+      "speaker": "farid",
+      "text": "Dah jual nama stadium, tapi pasukan masih cari arah. Awak yakin?"
+    },
+    {
+      "id": "e7_12",
+      "scene": 3,
+      "speaker": "owner",
+      "text": "Saya yakin dengan pemain. Kurangnya cuma masa."
+    },
+    {
+      "id": "e7_13",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Dia sebut akademi. Aiman dan Iqbal dilatih untuk main, bukan menunggu."
+    },
+    {
+      "id": "e7_14",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Jawapan tu pendek. Tapi dia sebut nama kedua-dua remaja tu dengan penuh yakin."
+    },
+    {
+      "id": "e7_15",
+      "scene": 3,
+      "speaker": "coach",
+      "text": "Beri satu musim. Diorang bayar dengan keringat."
+    },
+    {
+      "id": "e7_16",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Farid tak berhenti. Dia tanya sama ada pemilik sanggup tukar jurulatih."
+    },
+    {
+      "id": "e7_17",
+      "scene": 4,
+      "speaker": "owner",
+      "text": "Saya pegang jurulatih saya."
+    },
+    {
+      "id": "e7_18",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Jurulatih angguk sekali. Dia tak pandang wartawan, cuma pandang pemilik."
+    },
+    {
+      "id": "e7_19",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Jurulatih duduk tegak. Dia tahu soalan seterusnya mungkin pasal dia."
+    },
+    {
+      "id": "e7_20",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Pemilik tarik napas. Dia tak lari dari soalan itu, dan memang tak pandai berdalih."
+    },
+    {
+      "id": "e7_21",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Bilik akhbar mula bising. Kamera terus rakam tanpa henti, lampu kilat sana sini."
+    },
+    {
+      "id": "e7_22",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Pemilik turun dari podium. Jurulatih ikut rapat di belakang."
+    },
+    {
+      "id": "e7_23",
+      "scene": 5,
+      "speaker": "owner",
+      "text": "Nexus tunggu keputusan di padang."
+    },
+    {
+      "id": "e7_24",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Musim belum tamat. Setiap jawapan hari ni akan diulang di akhbar esok."
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "BILIK AKHBAR, PAGI",
+      "set": "press_room",
+      "shotList": [
+        "press_room.wide",
+        "press_room.speaker",
+        "press_room.side",
+        "press_room.reverse",
+        "press_room.close"
+      ],
+      "openingShot": "press_room.wide",
+      "openingFrames": 42,
+      "push": 0.07,
+      "drift": 0.25,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle",
+          "prop": "mic"
+        },
+        {
+          "kind": "coach",
+          "mark": 2,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "farid",
+          "mark": 3,
+          "clip": "idle",
+          "prop": "mic"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 2,
+      "heading": "SOALAN PERTAMA",
+      "set": "press_room",
+      "sceneTitle": {
+        "kicker": "BILIK AKHBAR · PAGI",
+        "title": "SOALAN PERTAMA",
+        "frames": 42
+      },
+      "shotList": [
+        "press_room.reverse",
+        "press_room.speaker",
+        "press_room.side",
+        "press_room.close",
+        "press_room.wide"
+      ],
+      "push": 0.06,
+      "drift": -0.2,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle",
+          "prop": "mic"
+        },
+        {
+          "kind": "coach",
+          "mark": 2,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "farid",
+          "mark": 3,
+          "clip": "idle",
+          "prop": "mic"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 3,
+      "heading": "SOALAN KEDUA",
+      "set": "press_room",
+      "sceneTitle": {
+        "kicker": "BILIK AKHBAR · PAGI",
+        "title": "TEKANAN NEXUS SPORTS",
+        "frames": 42
+      },
+      "shotList": [
+        "press_room.speaker",
+        "press_room.wide",
+        "press_room.side",
+        "press_room.close",
+        "press_room.reverse"
+      ],
+      "push": 0.06,
+      "drift": 0.22,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle",
+          "prop": "mic"
+        },
+        {
+          "kind": "coach",
+          "mark": 2,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "farid",
+          "mark": 3,
+          "clip": "idle",
+          "prop": "mic"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 4,
+      "heading": "SOALAN SETERUSNYA",
+      "set": "press_room",
+      "sceneTitle": {
+        "kicker": "BILIK AKHBAR · PAGI",
+        "title": "JAWAPAN JUJUR",
+        "frames": 42
+      },
+      "shotList": [
+        "press_room.close",
+        "press_room.reverse",
+        "press_room.speaker",
+        "press_room.side"
+      ],
+      "push": 0.05,
+      "drift": -0.16,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle",
+          "prop": "mic"
+        },
+        {
+          "kind": "coach",
+          "mark": 2,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "farid",
+          "mark": 3,
+          "clip": "idle",
+          "prop": "mic"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 5,
+      "heading": "TURUN DARI PODIUM",
+      "set": "press_room",
+      "sceneTitle": {
+        "kicker": "BILIK AKHBAR · PAGI",
+        "title": "TEKANAN SEBENAR",
+        "frames": 42
+      },
+      "shotList": [
+        "press_room.wide",
+        "press_room.speaker",
+        "press_room.reverse",
+        "press_room.side"
+      ],
+      "push": 0.05,
+      "drift": 0.2,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle",
+          "prop": "mic"
+        },
+        {
+          "kind": "coach",
+          "mark": 2,
+          "clip": "idle"
+        },
+        {
+          "kind": "exec",
+          "id": "farid",
+          "mark": 3,
+          "clip": "idle",
+          "prop": "mic"
+        }
+      ],
+      "hud": {}
+    }
+  ],
+  "scoreEvents": [],
+  "clubKits": {}
+}

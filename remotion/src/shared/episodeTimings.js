@@ -212,7 +212,7 @@ export const buildEpisodeTimings = (script) => {
     if (MATCHDAY != null) cells.push({ label: 'MATCHDAY', value: String(MATCHDAY) });
     if (snap?.pos != null) cells.push({ label: 'KEDUDUKAN', value: `#${snap.pos}` });
     cells.push({ label: 'LIGA', value: `DIV ${seasonConfig.league?.division ?? '-'}` });
-    return cells.slice(0, 3);
+    return cells.slice(0, 4);
   })();
   const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM;
 
@@ -290,7 +290,7 @@ export const buildEpisodeTimings = (script) => {
   const lastGoalIsBuluhs = lastGoal && !lastGoal.cast?.[lastGoal.goal.scorer]?.club;
   const winningGoal = Boolean(lastGoalIsBuluhs) && Boolean(finalScore)
     && finalScore.home > finalScore.away;
-  const lastStadium = SCENES.filter((s) => s.set === 'stadium').at(-1);
+  const lastStadium = SCENES.filter((s) => s.set === 'stadium' || s.set === 'away_stadium').at(-1);
   // The whistle belongs to the full-time scene, not the last stadium scene: an
   // episode can keep playing post-match beats on the same set.
   const whistleScene = SCENES.find((s) => s.whistle) ?? lastStadium;
@@ -329,14 +329,21 @@ export const buildEpisodeTimings = (script) => {
     else acc.push({ bed, from: scene.fromFrame, to: scene.toFrame });
     return acc;
   }, []);
-  const BED_FILE = { office: 'office', dressing: 'locker-room', stadium: 'match', night: 'tense' };
+  // Every set maps to a real bed file (previously boardroom/mamak/press/bus/
+  // training/away all fell back to 'office').
+  const BED_FILE = {
+    office: 'office', dressing: 'locker-room', stadium: 'match', away_stadium: 'match',
+    night: 'tense', boardroom: 'tense', training_ground: 'warm', mamak: 'warm',
+    press_room: 'tension-pulse', bus: 'tension-pulse',
+  };
+  const MATCH_BEDS = ['stadium', 'away_stadium'];
   const BEDS = Object.fromEntries(runs.map((run, i) => [
     `${run.bed}${i}`,
     { from: run.from, to: i === runs.length - 1 ? EPISODE_FRAMES : run.to,
       file: BED_FILE[run.bed] ?? 'office',
-      volume: run.bed === 'stadium' ? 0.42 : run.bed === 'night' ? 0.26 : 0.3 },
+      volume: MATCH_BEDS.includes(run.bed) ? 0.42 : run.bed === 'night' ? 0.26 : 0.3 },
   ]));
-  const lastStadiumRun = [...runs].reverse().find((run) => run.bed === 'stadium');
+  const lastStadiumRun = [...runs].reverse().find((run) => MATCH_BEDS.includes(run.bed));
   if (lastGoal && lastStadiumRun) {
     BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.4 };
   }
@@ -348,11 +355,22 @@ export const buildEpisodeTimings = (script) => {
     BEDS.outro = { from: lastLine.toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.3 };
   }
 
+  // Optional per-scene location cards (reference-style kicker + title at the
+  // top). Skipped on scene 1 (hook owns the top), goal scenes and HUD scenes.
+  const HOOK_FRAMES = script.hook?.frames ?? 45;
+  const SCENE_TITLES = SCENES
+    .filter((s) => s.sceneTitle?.title && s.fromFrame >= HOOK_FRAMES
+      && !s.goal && !s.hud?.scorebug && !s.hud?.standings)
+    .map((s) => ({
+      sceneN: s.n, kicker: s.sceneTitle.kicker ?? null, title: s.sceneTitle.title,
+      from: s.fromFrame, durationInFrames: s.sceneTitle.frames ?? 42,
+    }));
+
   return {
     ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUTS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
-    DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: script.hook?.frames ?? 45,
+    DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: HOOK_FRAMES,
     debtValueAt,
-    HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENES, SCORE_EVENTS, SEGMENTS,
+    HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENE_TITLES, SCENES, SCORE_EVENTS, SEGMENTS,
     SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, STATUS_CELLS, STATUS_STRIP,
     SUBTITLE_LINES, TAIL,

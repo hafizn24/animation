@@ -103,15 +103,45 @@
       "speed": 1.08,
       "label": "JURULATIH"
     },
+    "aiman": {
+      "voice": "echo",
+      "speed": 1.05,
+      "label": "AIMAN"
+    },
     "azam": {
       "voice": "voice_3",
       "speed": 1.05,
       "label": "AZAM"
     },
+    "zul": {
+      "voice": "onyx",
+      "speed": 1.02,
+      "label": "ZUL"
+    },
+    "iqbal": {
+      "voice": "nova",
+      "speed": 1.05,
+      "label": "IQBAL"
+    },
     "daniel": {
       "voice": "voice_5",
       "speed": 1.0,
       "label": "DANIEL"
+    },
+    "rahmat": {
+      "voice": "ash",
+      "speed": 1.0,
+      "label": "RAHMAT"
+    },
+    "farid": {
+      "voice": "sage",
+      "speed": 1.02,
+      "label": "FARID"
+    },
+    "mazlan": {
+      "voice": "cedar",
+      "speed": 1.0,
+      "label": "MAZLAN"
     }
   },
   "features": {

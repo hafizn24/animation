@@ -9,6 +9,7 @@ import { Scorebug } from './Scorebug.jsx';
 import { StandingsCard } from './StandingsCard.jsx';
 import { DebtTicker } from './DebtTicker.jsx';
 import { StatusStrip } from './StatusStrip.jsx';
+import { SceneTitle } from './SceneTitle.jsx';
 import { CutFlash } from './CutFlash.jsx';
 import { Bed, MASTER_GAIN, VoiceLine } from './audioKit.jsx';
 import seasonConfig from '../../../season.config.json';
@@ -22,7 +23,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
   const frame = useCurrentFrame();
   const {
     ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES,
-    ENDCARD_FROM, HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SEGMENTS, SFX_CUES,
+    ENDCARD_FROM, HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENE_TITLES = [], SEGMENTS, SFX_CUES,
     STANDINGS_DUR, STANDINGS_FROM, STATUS_CELLS, STATUS_STRIP, SUBTITLE_LINES, TAIL,
     debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt, statusStripVisibleAt,
   } = timings;
@@ -43,6 +44,12 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
       <Sequence from={0} durationInFrames={HOOK_FRAMES}>
         <HookTitle text={HOOK_TEXT} />
       </Sequence>
+
+      {SCENE_TITLES.map((t) => (
+        <Sequence key={`title-${t.sceneN}`} from={t.from} durationInFrames={t.durationInFrames}>
+          <SceneTitle kicker={t.kicker} title={t.title} durationInFrames={t.durationInFrames} />
+        </Sequence>
+      ))}
 
       {inserts.map((insert) => (
         <Sequence key={insert.key} from={insert.from} durationInFrames={insert.durationInFrames}>

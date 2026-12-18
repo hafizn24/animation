@@ -1,0 +1,384 @@
+{
+  "episode": 8,
+  "title": "Balas Dendam",
+  "phase": "matchday",
+  "checkedAt": "2026-12-18T16:33:02.469Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 80-95s",
+      "ok": true,
+      "detail": "92.63s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "75.2% narration / 24.8% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, owner, coach, zul"
+    },
+    {
+      "name": "speaker voices assigned",
+      "ok": true,
+      "detail": "narrator, owner, coach, zul"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guest dialogue capped",
+      "ok": true,
+      "detail": "1/2: e8_10"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Balas Dendam"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"BALAS DENDAM DI GEMILANG\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "4 words"
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.4s"
+    },
+    {
+      "name": "cut per line <= 8s",
+      "ok": true,
+      "detail": "e8_01 5.37s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "away_stadium, away_stadium, away_stadium, away_stadium, away_stadium, away_stadium, away_stadium, away_stadium"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene headings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "set contract exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast marks/positions valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast clips valid",
+      "ok": true,
+      "detail": "idle, dejected, celebrate"
+    },
+    {
+      "name": "cameras and shots resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles (shotList >= 3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cut cadence <= 2.5s",
+      "ok": true,
+      "detail": "45 cuts, avg 2.06s"
+    },
+    {
+      "name": "caption chunks <= 3 words",
+      "ok": true,
+      "detail": "88 chunks"
+    },
+    {
+      "name": "status strip cells present",
+      "ok": true,
+      "detail": "EPISOD:8 | MATCHDAY:4 | KEDUDUKAN:#5 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S3 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S3 ball under bar",
+      "ok": true,
+      "detail": "y=0.55"
+    },
+    {
+      "name": "S3 ball inside posts",
+      "ok": true,
+      "detail": "z=0.3"
+    },
+    {
+      "name": "S3 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S3 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S3 goal beat in line",
+      "ok": true,
+      "detail": "+16f"
+    },
+    {
+      "name": "S6 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S6 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S6 ball under bar",
+      "ok": true,
+      "detail": "y=0.62"
+    },
+    {
+      "name": "S6 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.3"
+    },
+    {
+      "name": "S6 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S6 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S6 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S6 goal beat in line",
+      "ok": true,
+      "detail": "+16f"
+    },
+    {
+      "name": "goal scenes = result goals",
+      "ok": true,
+      "detail": "2 scenes / 2-0"
+    },
+    {
+      "name": "Buluh FC goal scenes = home",
+      "ok": true,
+      "detail": "2 / 2"
+    },
+    {
+      "name": "opponent goal scenes = away",
+      "ok": true,
+      "detail": "0 / 0"
+    },
+    {
+      "name": "score starts 0-0",
+      "ok": true,
+      "detail": "0-0"
+    },
+    {
+      "name": "score increments one goal",
+      "ok": true,
+      "detail": "1-0 1-0"
+    },
+    {
+      "name": "one score event per goal scene",
+      "ok": true,
+      "detail": "2 events / 2 scenes"
+    },
+    {
+      "name": "score events reference lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "score events follow goal lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "final score matches story",
+      "ok": true,
+      "detail": "2-0"
+    },
+    {
+      "name": "score never goes backwards",
+      "ok": true,
+      "detail": "0/1/2 - 0/0/0"
+    },
+    {
+      "name": "matchday matches ledger",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "opponent matches ledger",
+      "ok": true,
+      "detail": "Gemilang FC"
+    },
+    {
+      "name": "script result matches ledger",
+      "ok": true,
+      "detail": "2-0 / 2-0"
+    },
+    {
+      "name": "fixture present",
+      "ok": true,
+      "detail": "MD4"
+    },
+    {
+      "name": "fixture opponent matches ledger",
+      "ok": true,
+      "detail": "Gemilang FC / Gemilang FC"
+    },
+    {
+      "name": "fixture result matches ledger",
+      "ok": true,
+      "detail": "2-0 / 2-0"
+    },
+    {
+      "name": "table after matches ledger",
+      "ok": true,
+      "detail": "5. 6pts (4P)"
+    },
+    {
+      "name": "generated standings match ledger",
+      "ok": true,
+      "detail": "5. 6pts"
+    },
+    {
+      "name": "matches left from canon",
+      "ok": true,
+      "detail": "7 left after 4 played"
+    },
+    {
+      "name": "forbidden line terms absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2707/2779"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "3 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "2 open threads"
+    }
+  ]
+}

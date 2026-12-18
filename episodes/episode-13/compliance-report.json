@@ -1,0 +1,429 @@
+{
+  "episode": 13,
+  "title": "Adik Kecil",
+  "phase": "matchday",
+  "checkedAt": "2026-12-18T16:33:03.594Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "audio script locked",
+      "ok": true,
+      "detail": "locked-measured"
+    },
+    {
+      "name": "fps",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "aspect",
+      "ok": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "runtime 80-95s",
+      "ok": true,
+      "detail": "93.70s"
+    },
+    {
+      "name": "narration/dialogue split",
+      "ok": true,
+      "detail": "75.8% narration / 24.2% dialogue"
+    },
+    {
+      "name": "speakers allowed",
+      "ok": true,
+      "detail": "narrator, owner, coach, zul"
+    },
+    {
+      "name": "speaker voices assigned",
+      "ok": true,
+      "detail": "narrator, owner, coach, zul"
+    },
+    {
+      "name": "narrator present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guest dialogue capped",
+      "ok": true,
+      "detail": "1/2: e13_08"
+    },
+    {
+      "name": "subtitle language",
+      "ok": true,
+      "detail": "ms"
+    },
+    {
+      "name": "title present",
+      "ok": true,
+      "detail": "Adik Kecil"
+    },
+    {
+      "name": "scenes present",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "lines present",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "name": "hook <= 2s",
+      "ok": true,
+      "detail": "1.5s \"ADIK KECIL BANGKIT\""
+    },
+    {
+      "name": "hook 3-5 words",
+      "ok": true,
+      "detail": "3 words"
+    },
+    {
+      "name": "opening cut <= 2s",
+      "ok": true,
+      "detail": "1.4s"
+    },
+    {
+      "name": "cut per line <= 8s",
+      "ok": true,
+      "detail": "e13_16 3.93s"
+    },
+    {
+      "name": "known sets",
+      "ok": true,
+      "detail": "stadium, stadium, stadium, stadium, stadium, stadium, stadium, stadium"
+    },
+    {
+      "name": "scene frames ordered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every scene has lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene headings present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scene cast present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast kinds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opponent kits defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "set contract exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast marks/positions valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cast clips valid",
+      "ok": true,
+      "detail": "idle, dejected, celebrate"
+    },
+    {
+      "name": "cameras and shots resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multi-line scenes cut angles (shotList >= 3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cut cadence <= 2.5s",
+      "ok": true,
+      "detail": "48 cuts, avg 1.95s"
+    },
+    {
+      "name": "caption chunks <= 3 words",
+      "ok": true,
+      "detail": "81 chunks"
+    },
+    {
+      "name": "status strip cells present",
+      "ok": true,
+      "detail": "EPISOD:13 | MATCHDAY:7 | KEDUDUKAN:#4 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S3 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S3 ball under bar",
+      "ok": true,
+      "detail": "y=0.62"
+    },
+    {
+      "name": "S3 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.4"
+    },
+    {
+      "name": "S3 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S3 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S3 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S3 goal beat in line",
+      "ok": true,
+      "detail": "+16f"
+    },
+    {
+      "name": "S5 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S5 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S5 ball under bar",
+      "ok": true,
+      "detail": "y=0.58"
+    },
+    {
+      "name": "S5 ball inside posts",
+      "ok": true,
+      "detail": "z=0.5"
+    },
+    {
+      "name": "S5 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S5 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S5 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S5 goal beat in line",
+      "ok": true,
+      "detail": "+16f"
+    },
+    {
+      "name": "S7 ball crosses line",
+      "ok": true,
+      "detail": "ball x=35, line=34, trailing edge=34.89"
+    },
+    {
+      "name": "S7 ball inside net",
+      "ok": true,
+      "detail": "leading edge=35.11, net back=35.75"
+    },
+    {
+      "name": "S7 ball under bar",
+      "ok": true,
+      "detail": "y=0.6"
+    },
+    {
+      "name": "S7 ball inside posts",
+      "ok": true,
+      "detail": "z=-0.4"
+    },
+    {
+      "name": "S7 scorer index",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 scorer in cast",
+      "ok": true,
+      "detail": "#0"
+    },
+    {
+      "name": "S7 second camera",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "S7 ball path",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "S7 goal beat in line",
+      "ok": true,
+      "detail": "+16f"
+    },
+    {
+      "name": "goal scenes = result goals",
+      "ok": true,
+      "detail": "3 scenes / 2-1"
+    },
+    {
+      "name": "Buluh FC goal scenes = home",
+      "ok": true,
+      "detail": "2 / 2"
+    },
+    {
+      "name": "opponent goal scenes = away",
+      "ok": true,
+      "detail": "1 / 1"
+    },
+    {
+      "name": "score starts 0-0",
+      "ok": true,
+      "detail": "0-0"
+    },
+    {
+      "name": "score increments one goal",
+      "ok": true,
+      "detail": "0-1 1-0 1-0"
+    },
+    {
+      "name": "one score event per goal scene",
+      "ok": true,
+      "detail": "3 events / 3 scenes"
+    },
+    {
+      "name": "score events reference lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "score events follow goal lines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "final score matches story",
+      "ok": true,
+      "detail": "2-1"
+    },
+    {
+      "name": "score never goes backwards",
+      "ok": true,
+      "detail": "0/0/1/2 - 0/1/1/1"
+    },
+    {
+      "name": "matchday matches ledger",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "opponent matches ledger",
+      "ok": true,
+      "detail": "Bintang Timur FC"
+    },
+    {
+      "name": "script result matches ledger",
+      "ok": true,
+      "detail": "2-1 / 2-1"
+    },
+    {
+      "name": "fixture present",
+      "ok": true,
+      "detail": "MD7"
+    },
+    {
+      "name": "fixture opponent matches ledger",
+      "ok": true,
+      "detail": "Bintang Timur FC / Bintang Timur FC"
+    },
+    {
+      "name": "fixture result matches ledger",
+      "ok": true,
+      "detail": "2-1 / 2-1"
+    },
+    {
+      "name": "table after matches ledger",
+      "ok": true,
+      "detail": "4. 15pts (7P)"
+    },
+    {
+      "name": "generated standings match ledger",
+      "ok": true,
+      "detail": "4. 15pts"
+    },
+    {
+      "name": "matches left from canon",
+      "ok": true,
+      "detail": "4 left after 7 played"
+    },
+    {
+      "name": "forbidden line terms absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no CTA language",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "end card fits before total",
+      "ok": true,
+      "detail": "@2739/2811"
+    },
+    {
+      "name": "story record present",
+      "ok": true,
+      "detail": "3 facts"
+    },
+    {
+      "name": "continuity handoff present",
+      "ok": true,
+      "detail": "2 open threads"
+    }
+  ]
+}

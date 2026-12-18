@@ -1,0 +1,533 @@
+{
+  "episode": 15,
+  "title": "Pemburu Gol",
+  "matchday": null,
+  "opponent": null,
+  "result": null,
+  "status": "authored",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "subtitles": "ms",
+  "format": "fast-cut vertical series: narrator + core cast; guest voices capped by format.maxGuestLines; new camera angle every <= format.cutCadenceSeconds, 1-3 word caption chunks, top status strip, 2-3 full-frame reveal cards, goal beats animate",
+  "cast": {
+    "narrator": {
+      "voice": "voice_1",
+      "speed": 1.15,
+      "label": null,
+      "narration": true
+    },
+    "azam": {
+      "voice": "voice_3",
+      "speed": 1.05,
+      "label": "AZAM"
+    },
+    "owner": {
+      "voice": "voice_4",
+      "speed": 1.0,
+      "label": "PEMILIK"
+    },
+    "coach": {
+      "voice": "voice_2",
+      "speed": 1.08,
+      "label": "JURULATIH"
+    }
+  },
+  "hook": {
+    "text": "AIMAN PEMBURU GOL",
+    "frames": 45
+  },
+  "canon": {},
+  "lines": [
+    {
+      "id": "e15_01",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Balik dari Lembah Utara, skuad singgah mamak depan pejabat."
+    },
+    {
+      "id": "e15_02",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Meja penuh pinggan. Walaupun seri, diorang tetap makan."
+    },
+    {
+      "id": "e15_03",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "TV di dinding tuang semula gol-gol liga malam ni."
+    },
+    {
+      "id": "e15_04",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Carta penjaring keluar. Nama Rahmat nombor sembilan masih di atas."
+    },
+    {
+      "id": "e15_05",
+      "scene": 1,
+      "speaker": "azam",
+      "text": "Eh, Aiman! Kau dah dekat dengan dia dah."
+    },
+    {
+      "id": "e15_06",
+      "scene": 1,
+      "speaker": "narrator",
+      "text": "Aiman angkat muka, tapi dia tak senyum."
+    },
+    {
+      "id": "e15_07",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Azam tunjuk skrin telefon. Carta penjaring Divisyen Empat."
+    },
+    {
+      "id": "e15_08",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Rahmat di tangga pertama. Aiman menyusul di belakang."
+    },
+    {
+      "id": "e15_09",
+      "scene": 2,
+      "speaker": "azam",
+      "text": "Kalau nak kejar, kau kena skor tiap minggu."
+    },
+    {
+      "id": "e15_10",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Aiman pandang skrin tu lama. Jarinya ketuk meja."
+    },
+    {
+      "id": "e15_11",
+      "scene": 2,
+      "speaker": "owner",
+      "text": "Gol bukan segalanya, Aiman. Tapi ia membantu."
+    },
+    {
+      "id": "e15_12",
+      "scene": 2,
+      "speaker": "narrator",
+      "text": "Aiman letak telefon atas meja tanpa cakap apa-apa."
+    },
+    {
+      "id": "e15_13",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Iqbal usik Aiman, tanya bila dia nak potong rekod Rahmat."
+    },
+    {
+      "id": "e15_14",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Aiman jawab perlahan. Dia nak jadikan Rahmat sasaran."
+    },
+    {
+      "id": "e15_15",
+      "scene": 3,
+      "speaker": "coach",
+      "text": "Bagus. Tapi jangan lupa, pasukan perlu menang dulu."
+    },
+    {
+      "id": "e15_16",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Pemilik dengar dari hujung meja, senyum kecil."
+    },
+    {
+      "id": "e15_17",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Rizal angkat gelas, macam bagi restu."
+    },
+    {
+      "id": "e15_18",
+      "scene": 3,
+      "speaker": "narrator",
+      "text": "Aiman tak angkat suara, tapi semua nampak matanya."
+    },
+    {
+      "id": "e15_19",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Malam makin lewat. Orang lain dah mula pulang."
+    },
+    {
+      "id": "e15_20",
+      "scene": 4,
+      "speaker": "owner",
+      "text": "Aiman, kau nak jadi penjaring terbanyak?"
+    },
+    {
+      "id": "e15_21",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Budak tu angguk sekali, malu-malu."
+    },
+    {
+      "id": "e15_22",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Pemilik tunggu jawapan. Aiman tak terus cakap."
+    },
+    {
+      "id": "e15_23",
+      "scene": 4,
+      "speaker": "owner",
+      "text": "Kalau nak, buktikan atas padang."
+    },
+    {
+      "id": "e15_24",
+      "scene": 4,
+      "speaker": "narrator",
+      "text": "Aiman pegang gelas teh ais. Ada api baru dalam mata dia."
+    },
+    {
+      "id": "e15_25",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Diorang bangun. Aiman jalan paling belakang, masih pandang TV."
+    },
+    {
+      "id": "e15_26",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Tiga perlawanan lagi. Setiap gol kini ada makna sendiri."
+    },
+    {
+      "id": "e15_27",
+      "scene": 5,
+      "speaker": "coach",
+      "text": "Esok pagi latihan macam biasa. Jangan lewat."
+    },
+    {
+      "id": "e15_28",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Di luar, hujan renyai. Lampu jalan berkelip atas kereta."
+    },
+    {
+      "id": "e15_29",
+      "scene": 5,
+      "speaker": "narrator",
+      "text": "Aiman angguk. Dia dah pasang satu misi dalam kepala."
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "MAMAK, MALAM",
+      "set": "mamak",
+      "sceneTitle": {
+        "kicker": "MAMAK · MALAM",
+        "title": "PEMBURU GOL",
+        "frames": 42
+      },
+      "shotList": [
+        "mamak.wide",
+        "mamak.table",
+        "mamak.side",
+        "mamak.counter",
+        "mamak.low"
+      ],
+      "openingShot": "mamak.wide",
+      "openingFrames": 42,
+      "push": 0.07,
+      "drift": 0.28,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 3,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "mark": 1,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "mark": 4,
+          "clip": "idle",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "mark": 0,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.9,
+            0.6
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            0.9,
+            1.9
+          ],
+          "rotationY": 2.7,
+          "clip": "idle",
+          "number": 10
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 2,
+      "heading": "CARTA PENJARING",
+      "set": "mamak",
+      "sceneTitle": {
+        "kicker": "MAMAK · MALAM",
+        "title": "CARTA PENJARING",
+        "frames": 42
+      },
+      "shotList": [
+        "mamak.table",
+        "mamak.side",
+        "mamak.low",
+        "mamak.wide"
+      ],
+      "push": 0.06,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 3,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "mark": 1,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "mark": 4,
+          "clip": "idle",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "mark": 0,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.9,
+            0.6
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            0.9,
+            1.9
+          ],
+          "rotationY": 2.7,
+          "clip": "idle",
+          "number": 10
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 3,
+      "heading": "MISI AIMAN",
+      "set": "mamak",
+      "sceneTitle": {
+        "kicker": "MAMAK · MALAM",
+        "title": "MISI AIMAN",
+        "frames": 42
+      },
+      "shotList": [
+        "mamak.side",
+        "mamak.low",
+        "mamak.wide",
+        "mamak.table"
+      ],
+      "push": 0.06,
+      "drift": -0.2,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 3,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "mark": 1,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "mark": 0,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.9,
+            0.6
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            0.9,
+            1.9
+          ],
+          "rotationY": 2.7,
+          "clip": "idle",
+          "number": 10
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 4,
+      "heading": "JANJI DI MEJA MAKAN",
+      "set": "mamak",
+      "sceneTitle": {
+        "kicker": "MAMAK · MALAM",
+        "title": "BUKTIKAN ATAS PADANG",
+        "frames": 42
+      },
+      "shotList": [
+        "mamak.table",
+        "mamak.wide",
+        "mamak.low",
+        "mamak.side"
+      ],
+      "push": 0.06,
+      "drift": 0.2,
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 3,
+          "clip": "idle"
+        },
+        {
+          "kind": "coach",
+          "mark": 1,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "mark": 0,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.9,
+            0.6
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            0.9,
+            1.9
+          ],
+          "rotationY": 2.7,
+          "clip": "idle",
+          "number": 10
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 5,
+      "heading": "SEBELUM PULANG",
+      "set": "mamak",
+      "sceneTitle": {
+        "kicker": "MAMAK · MALAM",
+        "title": "TIGA PERLAWANAN LAGI",
+        "frames": 42
+      },
+      "shotList": [
+        "mamak.wide",
+        "mamak.counter",
+        "mamak.low",
+        "mamak.side"
+      ],
+      "push": 0.05,
+      "drift": -0.18,
+      "cast": [
+        {
+          "kind": "coach",
+          "mark": 1,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "mark": 0,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.9,
+            0.6
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            0.9,
+            1.9
+          ],
+          "rotationY": 2.7,
+          "clip": "idle",
+          "number": 10
+        }
+      ],
+      "hud": {}
+    }
+  ],
+  "scoreEvents": [],
+  "clubKits": {}
+}

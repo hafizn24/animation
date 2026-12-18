@@ -31,6 +31,444 @@
         "Daniel Tan and Nexus Sports expect results on the pitch this season.",
         "The owner has one season to build a team for Division 3, starting from the academy."
       ]
+    },
+    {
+      "episode": 2,
+      "title": "Naik Dari Akademi",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-2/audio-script.json",
+      "story": [
+        "Coach promotes Aiman #11 and Iqbal #14 from the academy to the first-team squad.",
+        "Aiman's first-team wage is RM10 a week; he accepts it for the chance to play.",
+        "Coach warns that Division 4 will not wait for schoolboys."
+      ],
+      "continuityOpen": [
+        "Division 4 will not wait for schoolboys like Aiman and Iqbal.",
+        "Aiman and Iqbal must prove they belong in the first team."
+      ]
+    },
+    {
+      "episode": 3,
+      "title": "Selamat Datang Divisyen Empat",
+      "matchday": 1,
+      "opponent": "Kota Baja FC",
+      "result": {
+        "home": 1,
+        "away": 3
+      },
+      "tableAfter": {
+        "pos": 10,
+        "p": 1,
+        "pts": 0
+      },
+      "leagueMatchesLeft": 10,
+      "audioScript": "episodes/episode-3/audio-script.json",
+      "story": [
+        "Buluh lose their Division 4 opener 1-3 away at Kota Baja FC.",
+        "Rahmat #9 shows the class gap with two goals for Kota Baja.",
+        "Rizal #10 scores Buluh's only goal; Buluh start the season 10th with 0 points."
+      ],
+      "continuityOpen": [
+        "We must learn fast in Division 4.",
+        "Buluh are 10th after MD1; the gap to the top sides is already visible."
+      ]
+    },
+    {
+      "episode": 4,
+      "title": "Sepuluh Ringgit Seminggu",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-4/audio-script.json",
+      "story": [
+        "After training the owner treats the squad at the mamak; the team jokes about Aiman's RM10-a-week wage.",
+        "A man in a blazer watches Rizal from a back table and leaves without speaking.",
+        "Rizal notices him but does not know who he is."
+      ],
+      "continuityOpen": [
+        "Someone big is watching Rizal.",
+        "The first league match is days away and the squad is still relaxed."
+      ]
+    },
+    {
+      "episode": 5,
+      "title": "Gol Pertama",
+      "matchday": 2,
+      "opponent": "Puncak Perak FC",
+      "result": {
+        "home": 2,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 7,
+        "p": 2,
+        "pts": 3
+      },
+      "leagueMatchesLeft": 9,
+      "audioScript": "episodes/episode-5/audio-script.json",
+      "story": [
+        "Puncak Perak FC lead first at Nexus Arena, but Aiman scores his first league goal to level.",
+        "Rizal #10 scores the late winner for Buluh's first win of the season.",
+        "Buluh climb to 7th with 3 points after two matchdays."
+      ],
+      "continuityOpen": [
+        "The new boys start to believe.",
+        "Aiman has opened his league account; Rizal is still the match-winner."
+      ]
+    },
+    {
+      "episode": 6,
+      "title": "Menara Gading",
+      "matchday": 3,
+      "opponent": "Menara Gading FC",
+      "result": {
+        "home": 0,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 10,
+        "p": 3,
+        "pts": 3
+      },
+      "leagueMatchesLeft": 8,
+      "audioScript": "episodes/episode-6/audio-script.json",
+      "story": [
+        "Old Division 5 rival Menara Gading FC show the standard at Nexus Arena and win 1-0.",
+        "Zul is angry with the defence at half-time, and Azam admits the mistake.",
+        "Buluh drop to 10th with 3 points after three matchdays."
+      ],
+      "continuityOpen": [
+        "Two losses from three games; the step up is real.",
+        "Zul demands a tighter defence before the next away trip."
+      ]
+    },
+    {
+      "episode": 7,
+      "title": "Soalan Yang Tak Selesa",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-7/audio-script.json",
+      "story": [
+        "At the post-match press conference, journalist Farid presses the owner about Nexus Sports and the naming-rights deal.",
+        "The owner answers honestly: Nexus want results on the pitch and he stands by his coach.",
+        "The owner admits two losses in three games is the club's own fault."
+      ],
+      "continuityOpen": [
+        "Nexus Sports are waiting for results on the pitch.",
+        "The owner has publicly backed the coach and the academy players."
+      ]
+    },
+    {
+      "episode": 8,
+      "title": "Balas Dendam",
+      "matchday": 4,
+      "opponent": "Gemilang FC",
+      "result": {
+        "home": 2,
+        "away": 0
+      },
+      "tableAfter": {
+        "pos": 5,
+        "p": 4,
+        "pts": 6
+      },
+      "leagueMatchesLeft": 7,
+      "audioScript": "episodes/episode-8/audio-script.json",
+      "story": [
+        "Buluh FC win away at Gemilang FC 2-0, their first away win of the season.",
+        "Zul keeps a clean sheet; Rizal #10 and Aiman #11 score the goals.",
+        "Buluh climb to 5th with 6 points after four matchdays."
+      ],
+      "continuityOpen": [
+        "First away win: the team can win on the road.",
+        "Zul's clean sheet sets the defensive standard before the next trip."
+      ]
+    },
+    {
+      "episode": 9,
+      "title": "Ejen",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-9/audio-script.json",
+      "story": [
+        "At training, a man in a blazer introduces himself as Mazlan, an agent, and says he has been watching Rizal.",
+        "Mazlan offers Rizal a move to a Division 2 club, with better money and a bigger stage.",
+        "Rizal answers 'Belum' - not yet - and the offer stays open."
+      ],
+      "continuityOpen": [
+        "Mazlan's Division 2 offer for Rizal is still alive.",
+        "Rizal has not said yes and has not said no."
+      ]
+    },
+    {
+      "episode": 10,
+      "title": "Bas Ke Nusa Jaya",
+      "matchday": 5,
+      "opponent": "Nusa Jaya FC",
+      "result": {
+        "home": 3,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 3,
+        "p": 5,
+        "pts": 9
+      },
+      "leagueMatchesLeft": 6,
+      "audioScript": "episodes/episode-10/audio-script.json",
+      "story": [
+        "On the bus to Nusa Jaya, the coach sets out the plan: keep it tight and let the academy pair link up.",
+        "Iqbal opens the scoring from Aiman's pass, Nusa Jaya equalise, then Aiman and Rizal settle it 3-1.",
+        "Buluh climb to 3rd with 9 points after five matchdays."
+      ],
+      "continuityOpen": [
+        "Three wins from five; the academy pair are now match-winners.",
+        "Third place at halfway - the promotion race is real."
+      ]
+    },
+    {
+      "episode": 11,
+      "title": "Separuh Jalan",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-11/audio-script.json",
+      "story": [
+        "At the halfway meeting, the owner reports Buluh are 3rd with 9 points after five games.",
+        "Daniel Tan warns that promotion is the deal: go up, or the terms with Nexus Sports change.",
+        "After Daniel leaves, the owner and coach agree the season starts again now."
+      ],
+      "continuityOpen": [
+        "Daniel has made the stakes clear: go up or the deal changes.",
+        "The pressure starts to bite on the owner and the coach."
+      ]
+    },
+    {
+      "episode": 12,
+      "title": "Satu Gol Cukup",
+      "matchday": 6,
+      "opponent": "Tanjung Permai FC",
+      "result": {
+        "home": 1,
+        "away": 0
+      },
+      "tableAfter": {
+        "pos": 4,
+        "p": 6,
+        "pts": 12
+      },
+      "leagueMatchesLeft": 5,
+      "audioScript": "episodes/episode-12/audio-script.json",
+      "story": [
+        "Tanjung Permai arrive above Buluh in the table and start on the front foot.",
+        "Aiman scores early; Zul and the defence then hold the 1-0 lead for the rest of the night.",
+        "Buluh climb to 4th with 12 points after six matchdays."
+      ],
+      "continuityOpen": [
+        "Three wins in a row; Buluh can win without playing free-flowing football.",
+        "Clean-sheet habit is building before the busy run-in."
+      ]
+    },
+    {
+      "episode": 13,
+      "title": "Adik Kecil",
+      "matchday": 7,
+      "opponent": "Bintang Timur FC",
+      "result": {
+        "home": 2,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 4,
+        "p": 7,
+        "pts": 15
+      },
+      "leagueMatchesLeft": 4,
+      "audioScript": "episodes/episode-13/audio-script.json",
+      "story": [
+        "Bintang Timur lead at Nexus Arena, and Rizal equalises before half-time.",
+        "Iqbal comes off the bench; Aiman sets him up for the late winner.",
+        "Buluh climb to 4th with 15 points after seven matchdays."
+      ],
+      "continuityOpen": [
+        "Iqbal is no longer just Aiman's friend - he is a match-winner too.",
+        "The academy pair are trusted in the tight games."
+      ]
+    },
+    {
+      "episode": 14,
+      "title": "Lembah Utara",
+      "matchday": 8,
+      "opponent": "Lembah Utara FC",
+      "result": {
+        "home": 2,
+        "away": 2
+      },
+      "tableAfter": {
+        "pos": 4,
+        "p": 8,
+        "pts": 16
+      },
+      "leagueMatchesLeft": 3,
+      "audioScript": "episodes/episode-14/audio-script.json",
+      "story": [
+        "Away at Lembah Utara, Buluh lead twice through Rizal and Aiman.",
+        "Lembah Utara pegged them back both times and the match finishes 2-2.",
+        "Buluh stay 4th with 16 points after eight matchdays; two points dropped."
+      ],
+      "continuityOpen": [
+        "Twice ahead, twice pegged back: the team must be sharper in front of goal and in defence.",
+        "Two points dropped on the road."
+      ]
+    },
+    {
+      "episode": 15,
+      "title": "Pemburu Gol",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-15/audio-script.json",
+      "story": [
+        "At the mamak after the Lembah Utara draw, the squad watch the league scoring chart on TV.",
+        "Rahmat #9 still leads the scoring chart; Aiman is chasing him.",
+        "Aiman tells the owner he wants the golden boot, and the owner tells him to prove it on the pitch."
+      ],
+      "continuityOpen": [
+        "Three league games left and Aiman is hunting the top scorer's chart.",
+        "Aiman has one mission for the run-in."
+      ]
+    },
+    {
+      "episode": 16,
+      "title": "Malam Aiman",
+      "matchday": 9,
+      "opponent": "Sri Mutiara FC",
+      "result": {
+        "home": 4,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 2,
+        "p": 9,
+        "pts": 19
+      },
+      "leagueMatchesLeft": 2,
+      "audioScript": "episodes/episode-16/audio-script.json",
+      "story": [
+        "Sri Mutiara shock Nexus Arena by scoring first through a quick counter.",
+        "Aiman scores three in a row - a hat-trick - then turns provider for Rizal to make it 4-1.",
+        "Buluh climb to 2nd with 19 points after nine matchdays."
+      ],
+      "continuityOpen": [
+        "Aiman's hat-trick fires Buluh to second place.",
+        "The climb continues, but the run-in is heavy."
+      ]
+    },
+    {
+      "episode": 17,
+      "title": "Sungai Mas",
+      "matchday": 10,
+      "opponent": "Sungai Mas FC",
+      "result": {
+        "home": 0,
+        "away": 1
+      },
+      "tableAfter": {
+        "pos": 2,
+        "p": 10,
+        "pts": 19
+      },
+      "leagueMatchesLeft": 1,
+      "audioScript": "episodes/episode-17/audio-script.json",
+      "story": [
+        "On the road at Sungai Mas, Buluh are flat and fall behind to a quick counter-attack.",
+        "Buluh push late but cannot equalise; Sungai Mas hold on to win 1-0.",
+        "Buluh stay 2nd with 19 points after ten matchdays, but second place is not safe yet."
+      ],
+      "continuityOpen": [
+        "Second place is not safe: everything comes down to the final day.",
+        "Menara Gading are level on points with Buluh before MD11."
+      ]
+    },
+    {
+      "episode": 18,
+      "title": "Hari Terakhir",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-18/audio-script.json",
+      "story": [
+        "On the eve of the final matchday, the owner faces the press with Buluh 2nd on 19 points.",
+        "Menara Gading are level on points; a win over Padang Emas guarantees promotion.",
+        "Farid asks if the owner is afraid; the owner says: 'Win, and we go up.'"
+      ],
+      "continuityOpen": [
+        "One match left: win against Padang Emas and Buluh go up to Division 3.",
+        "Ninety minutes left in the season."
+      ]
+    },
+    {
+      "episode": 19,
+      "title": "Padang Emas",
+      "matchday": 11,
+      "opponent": "Padang Emas FC",
+      "result": {
+        "home": 3,
+        "away": 2
+      },
+      "tableAfter": {
+        "pos": 2,
+        "p": 11,
+        "pts": 22
+      },
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-19/audio-script.json",
+      "story": [
+        "On the final day at a full Nexus Arena, Rizal gives Buluh an early lead but Padang Emas equalise.",
+        "Aiman restores the lead from Iqbal's pass, Padang Emas level again from a corner.",
+        "Aiman scores a late winner: Buluh win 3-2 and go up to Division 3 as runners-up with 22 points."
+      ],
+      "continuityOpen": [
+        "Buluh FC are promoted to Division 3 as runners-up.",
+        "One season, one promise kept."
+      ]
+    },
+    {
+      "episode": 20,
+      "title": "Campur Tangan",
+      "matchday": null,
+      "opponent": null,
+      "result": null,
+      "tableAfter": null,
+      "leagueMatchesLeft": 0,
+      "audioScript": "episodes/episode-20/audio-script.json",
+      "story": [
+        "The morning after promotion, the boardroom is full of cake and coffee; Daniel Tan brings a new file.",
+        "Mazlan arrives uninvited with a Division 2 contract for Rizal and says the offer is still alive.",
+        "Rizal does not answer; he looks at the owner. Mazlan waits, and the answer is still not given."
+      ],
+      "continuityOpen": [
+        "Mazlan's Division 2 offer for Rizal is still unanswered.",
+        "Daniel Tan and Nexus Sports have not yet said what they want in Division 3."
+      ]
     }
   ]
 }
