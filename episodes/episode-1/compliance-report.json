@@ -2,7 +2,7 @@
   "episode": 1,
   "title": "Nama Yang Dijual",
   "phase": "post-season",
-  "checkedAt": "2026-12-16T23:24:22.339Z",
+  "checkedAt": "2026-12-17T23:09:56.232Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 80-95s",
       "ok": true,
-      "detail": "89.37s"
+      "detail": "87.93s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "76.5% narration / 23.5% dialogue"
+      "detail": "76.3% narration / 23.7% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -63,7 +63,7 @@
     {
       "name": "scenes present",
       "ok": true,
-      "detail": "5"
+      "detail": "6"
     },
     {
       "name": "lines present",
@@ -73,12 +73,12 @@
     {
       "name": "hook <= 2s",
       "ok": true,
-      "detail": "1.5s \"STADIUM KINI NEXUS\""
+      "detail": "1.5s \"STADIUM KINI NEXUS ARENA\""
     },
     {
       "name": "hook 3-5 words",
       "ok": true,
-      "detail": "3 words"
+      "detail": "4 words"
     },
     {
       "name": "opening cut <= 2s",
@@ -93,7 +93,7 @@
     {
       "name": "known sets",
       "ok": true,
-      "detail": "boardroom, boardroom, boardroom, boardroom, boardroom"
+      "detail": "boardroom, boardroom, boardroom, boardroom, boardroom, boardroom"
     },
     {
       "name": "scene frames ordered",
@@ -158,12 +158,12 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "46 cuts, avg 1.94s"
+      "detail": "45 cuts, avg 1.95s"
     },
     {
       "name": "caption chunks <= 3 words",
       "ok": true,
-      "detail": "89 chunks"
+      "detail": "88 chunks"
     },
     {
       "name": "status strip cells present",
@@ -183,7 +183,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2609/2681"
+      "detail": "@2566/2638"
     },
     {
       "name": "story record present",

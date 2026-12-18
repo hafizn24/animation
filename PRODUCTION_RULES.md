@@ -16,9 +16,9 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 - Reference rhythm: hook in the first 2 s, idea → reveal → reaction → consequence.
   Use close/reaction angles as cutaways, not only wides.
 - Full-frame reveal cards: 2–3 per episode (offer, letter, statement, table, news), each
-  ≤ `format.revealSeconds` (3 s), built with the shared `RevealCard`. Center the paper,
-  keep it above the subtitle bar and below the status strip. Amounts come from the
-  script/ledger, never typed in the component.
+  ≤ `format.revealSeconds` (3 s), built with the shared `RevealCard`. Center the paper
+  with the gold/crimson accent bar, keep it above the subtitle bar and below the status
+  strip. Amounts come from the script/ledger, never typed in the component.
 - Persistent top status strip: 2–4 cells (EPISOD | MATCHDAY | KEDUDUKAN | LIGA). Driven
   by `timings.STATUS_CELLS`; override with `script.statusStrip.cells`. No money cell
   while `features.money` is off.
@@ -27,7 +27,11 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 - Keep one scene per goal, conceded included. Add a non-goal stadium scene only when it
   carries a beat.
 - Shots are framed for landscape by default; fix vertical framing in episode camera
-  specs or `shotPresets.js`, never in `scenes/`.
+  specs or `shotPresets.js`, never in `scenes/`. Remember three.js `fov` is vertical:
+  a 9:16 preset needs a closer or wider setup than the landscape one, and a close-up
+  camera must sit on the side the subject faces (check `marks[].rotationY`).
+- Cast may carry `lineClips: { lineId: clip }` to override a speaker/listener pose on
+  one line (e.g. a `point` beat); otherwise speakers talk and listening kinds listen.
 - New rig or set only at 3+ episodes of reuse. A guest voice is cheaper than a guest body.
 - Other insert cards are 2D, fixed to the frame, top-right by convention. Keep them clear
   of the ticker area and the subtitle bar.
@@ -56,12 +60,13 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
   dBTP, one pass only.
 
 ## Text and subtitles
-- Malay-only chunk captions: 1–3 words at a time (`format.captions`), outlined for
-  readability, synced to the audio span. Narration = gold italic serif; dialogue =
-  white bold sans with an uppercase gold speaker label.
-- Subtitles match the spoken line, timed to the audio.
+- Malay-only chunk captions: 1–3 words at a time (`format.captions`), bold white
+  outlined sans on a dark rounded plate, key word (last word and money/numbers) in
+  bright gold, synced to the audio span. Dialogue adds an uppercase gold speaker
+  label chip. Subtitles match the spoken line, timed to the audio.
 - No call-to-action language in any line.
-- Hook: 3–5 words, frames 0–45, one line, readable on frame 0.
+- Hook: 3–5 words, frames 0–45, one line, readable on frame 0. Bold white sans with
+  the key word in bright gold on a dark plate.
 - End card: clean black, club name + `EPISOD N`, no CTA.
 
 ## Continuity

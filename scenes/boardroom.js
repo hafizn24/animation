@@ -13,6 +13,9 @@ export class BoardroomApp {
     this.group = new THREE.Group();
     this.group.name = 'Boardroom';
     this._opts = opts;
+    // `setOptions: { night: true }` dims the room for after-hours beats:
+    // pendants drop to a warm glow and the floodlit window becomes the key light.
+    this._night = Boolean(opts?.night);
     this.ambience = { background: 0x0a0f16, fog: null };
 
     this.shots = [
@@ -62,9 +65,9 @@ export class BoardroomApp {
 
     const windowTex = makeCanvasTexture(1024, 512, (ctx, w, h) => {
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#08111f');
-      g.addColorStop(0.55, '#11243d');
-      g.addColorStop(1, '#0c1826');
+      g.addColorStop(0, '#12263f');
+      g.addColorStop(0.55, '#1d3b5e');
+      g.addColorStop(1, '#172c44');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
 
@@ -85,7 +88,7 @@ export class BoardroomApp {
 
       // Striped floodlit pitch perspective below window
       for (let i = 0; i < 10; i++) {
-        ctx.fillStyle = i % 2 ? '#1e6330' : '#247338';
+        ctx.fillStyle = i % 2 ? '#2b8a45' : '#35a154';
         ctx.fillRect((i * w) / 10, h * 0.68, w / 10, h * 0.32);
       }
       ctx.strokeStyle = 'rgba(244,244,236,0.68)';
@@ -120,6 +123,30 @@ export class BoardroomApp {
       ctx.fillText('MUSIM 2026', w / 2, 276);
     }, 0x10223a);
 
+    // Printed target sheet that rests on the blue dossier: a portrait page with
+    // the season target in big type so the close-up close on the paper reads.
+    const targetTex = makeCanvasTexture(512, 384, (ctx, w, h) => {
+      ctx.fillStyle = '#f4f0e4';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#0d1c33';
+      ctx.fillRect(0, 0, w, 64);
+      ctx.fillStyle = '#f4f1e8';
+      ctx.font = 'bold 28px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SASARAN MUSIM 2026', w / 2, 44);
+      ctx.fillStyle = '#9c1d29';
+      ctx.font = 'bold 86px Georgia, serif';
+      ctx.fillText('DIVISYEN 3', w / 2, 182);
+      ctx.fillStyle = '#d8b26a';
+      ctx.fillRect(56, 212, w - 112, 6);
+      ctx.fillStyle = '#1c1a16';
+      ctx.font = 'bold 34px Arial, sans-serif';
+      ctx.fillText('2 PASUKAN TERATAS NAIK', w / 2, 272);
+      ctx.fillStyle = '#4a4338';
+      ctx.font = '24px Arial, sans-serif';
+      ctx.fillText('11 PERLAWANAN  •  BULUH FC', w / 2, 326);
+    }, 0xf4f0e4);
+
     const wallSlatTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
       ctx.fillStyle = '#221b15';
       ctx.fillRect(0, 0, w, h);
@@ -129,11 +156,11 @@ export class BoardroomApp {
       }
     }, 0x382a1e);
     wallSlatTex.wrapS = wallSlatTex.wrapT = THREE.RepeatWrapping;
-    wallSlatTex.repeat.set(4, 1);
+          wallSlatTex.repeat.set(4, 1);
 
     return {
-      floor: mat(0x1f232c, 0.92),
-      carpet: mat(0x283242, 0.95),
+      floor: mat(0x272c37, 0.92),
+      carpet: mat(0x32415a, 0.95),
       carpetBorder: mat(0xd8b26a, 0.65, 0.25),
       wall: new THREE.MeshStandardMaterial({ map: wallSlatTex, roughness: 0.82 }),
       wallLower: mat(0x181c24, 0.85),
@@ -156,6 +183,7 @@ export class BoardroomApp {
       sponsor: new THREE.MeshStandardMaterial({ map: sponsorTex, roughness: 0.6 }),
       windowView: new THREE.MeshBasicMaterial({ map: windowTex }),
       art: new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.65 }),
+      target: new THREE.MeshStandardMaterial({ map: targetTex, roughness: 0.85 }),
       tube: new THREE.MeshBasicMaterial({ color: 0xfff2d6 }),
       amberGlow: new THREE.MeshBasicMaterial({ color: 0xffd591 }),
     };
@@ -238,8 +266,10 @@ export class BoardroomApp {
       box(g, [0.96, 0.04, 0.54], m.chrome, 0, 0.02, pz);
     }
 
-    // Tabletop Props: Contract Dossiers, Chairman Nameplate, Carafe, Glasses & Conference Mic Pods
+    // Tabletop Props: Contract Dossiers, Printed Target Sheet, Chairman Nameplate, Carafe, Glasses & Conference Mic Pods
     box(g, [0.34, 0.026, 0.25], m.folder, -0.44, 0.83, -2.55, true, [0, 0.10, 0]);
+    box(g, [0.29, 0.008, 0.22], m.paper, -0.42, 0.848, -2.52, false, [0, 0.10, 0]);
+    box(g, [0.27, 0.006, 0.205], m.target, -0.42, 0.855, -2.52, false, [0, 0.10, 0]);
     box(g, [0.32, 0.026, 0.24], m.folderRed, 0.46, 0.83, -1.75, true, [0, -0.08, 0]);
     box(g, [0.30, 0.022, 0.22], m.paper, -0.42, 0.83, -0.25, false, [0, 0.06, 0]);
     box(g, [0.42, 0.075, 0.09], m.gold, 0, 0.85, -3.12, true, [0.2, 0, 0]);
@@ -291,7 +321,7 @@ export class BoardroomApp {
     box(g, [0.23, 0.015, 3.92], m.gold, 0, 3.08, -0.9);
 
     for (const lz of [-2.6, -0.9, 0.8, 3.0]) {
-      const light = new THREE.PointLight(0xffe7c2, 4.8, 9.2, 2);
+      const light = new THREE.PointLight(0xffe7c2, this._night ? 3.4 : 6.6, 11, 2);
       light.position.set(0, 2.92, lz);
       g.add(light);
     }
@@ -299,9 +329,9 @@ export class BoardroomApp {
       box(g, [0.18, 0.02, 1.4], m.tube, lx, 3.59, lz);
     }
 
-    g.add(new THREE.AmbientLight(0xf2e9d8, 0.36));
-    g.add(new THREE.HemisphereLight(0xdce6f2, 0x362e26, 0.64));
-    const key = new THREE.DirectionalLight(0xfff0d8, 1.58);
+    g.add(new THREE.AmbientLight(0xf2e9d8, this._night ? 0.24 : 0.52));
+    g.add(new THREE.HemisphereLight(0xdce6f2, 0x4a4034, this._night ? 0.36 : 0.82));
+    const key = new THREE.DirectionalLight(0xfff0d8, this._night ? 0.8 : 1.75);
     key.position.set(4, 8, 7);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
@@ -315,7 +345,7 @@ export class BoardroomApp {
     key.shadow.normalBias = 0.025;
     g.add(key);
 
-    const windowSpill = new THREE.PointLight(0x9ec4ff, 9.5, 10.5, 2);
+    const windowSpill = new THREE.PointLight(0x9ec4ff, this._night ? 17 : 12, 11, 2);
     windowSpill.position.set(-2.6, 2.2, -3.85);
     g.add(windowSpill);
   }

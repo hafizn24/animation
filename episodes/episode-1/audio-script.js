@@ -35,7 +35,7 @@ export default {
     }
   },
   "hook": {
-    "text": "STADIUM KINI NEXUS",
+    "text": "STADIUM KINI NEXUS ARENA",
     "frames": 45
   },
   "canon": {},
@@ -114,20 +114,20 @@ export default {
       "id": "e1_08",
       "scene": 2,
       "speaker": "owner",
-      "text": "Nama dah ditukar. Jadi apa lagi yang awak nak?",
+      "text": "Nama dah ditukar. Lepas ni apa lagi?",
       "fromFrame": 924,
-      "audioFrames": 82,
-      "toFrame": 1006,
-      "measuredDuration": 2.74
+      "audioFrames": 76,
+      "toFrame": 1000,
+      "measuredDuration": 2.55
     },
     {
       "id": "e1_09",
       "scene": 2,
       "speaker": "narrator",
       "text": "Daniel buka fail kedua. Dia tolak satu helaian kertas ke depan pemilik perlahan-lahan.",
-      "fromFrame": 1020,
+      "fromFrame": 1014,
       "audioFrames": 128,
-      "toFrame": 1148,
+      "toFrame": 1142,
       "measuredDuration": 4.25
     },
     {
@@ -135,9 +135,9 @@ export default {
       "scene": 2,
       "speaker": "narrator",
       "text": "Kertas tu ada sasaran musim. Daniel tak banyak cakap, dia biar pemilik baca sendiri.",
-      "fromFrame": 1162,
+      "fromFrame": 1156,
       "audioFrames": 123,
-      "toFrame": 1285,
+      "toFrame": 1279,
       "measuredDuration": 4.11
     },
     {
@@ -145,9 +145,9 @@ export default {
       "scene": 3,
       "speaker": "daniel",
       "text": "Saya nak awak bawa kelab ni naik ke Divisyen 3 musim ni.",
-      "fromFrame": 1305,
+      "fromFrame": 1299,
       "audioFrames": 93,
-      "toFrame": 1398,
+      "toFrame": 1392,
       "measuredDuration": 3.11
     },
     {
@@ -155,9 +155,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Dia sebut sasaran tu perlahan je, macam satu arahan yang dah ditetapkan, bukan harapan.",
-      "fromFrame": 1412,
+      "fromFrame": 1406,
       "audioFrames": 139,
-      "toFrame": 1551,
+      "toFrame": 1545,
       "measuredDuration": 4.64
     },
     {
@@ -165,79 +165,79 @@ export default {
       "scene": 3,
       "speaker": "owner",
       "text": "Memang tak senang. Banyak kelab yang lebih besar.",
-      "fromFrame": 1565,
+      "fromFrame": 1559,
       "audioFrames": 82,
-      "toFrame": 1647,
+      "toFrame": 1641,
       "measuredDuration": 2.74
     },
     {
       "id": "e1_14",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Daniel pandang dia tajam. Sekejap bilik tu sunyi, tiada siapa berani bergerak atau bersuara.",
-      "fromFrame": 1661,
-      "audioFrames": 140,
-      "toFrame": 1801,
-      "measuredDuration": 4.66
+      "text": "Daniel pandang dia tajam. Sekejap bilik tu sunyi. Takde siapa berani gerak.",
+      "fromFrame": 1655,
+      "audioFrames": 114,
+      "toFrame": 1769,
+      "measuredDuration": 3.8
     },
     {
       "id": "e1_15",
       "scene": 3,
       "speaker": "daniel",
       "text": "Dua pasukan teratas naik. Nexus nak nampak hasil.",
-      "fromFrame": 1815,
+      "fromFrame": 1783,
       "audioFrames": 93,
-      "toFrame": 1908,
+      "toFrame": 1876,
       "measuredDuration": 3.1
     },
     {
       "id": "e1_16",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Daniel bangun, angkat beg, dan tinggalkan fail tu terbuka atas meja mesyuarat.",
-      "fromFrame": 1928,
-      "audioFrames": 114,
-      "toFrame": 2042,
-      "measuredDuration": 3.8
+      "text": "Daniel bangun dan blah dari meja tu. Fail dia biar terbuka.",
+      "fromFrame": 1896,
+      "audioFrames": 97,
+      "toFrame": 1993,
+      "measuredDuration": 3.22
     },
     {
       "id": "e1_17",
-      "scene": 4,
+      "scene": 5,
       "speaker": "narrator",
       "text": "Divisyen 4 memang lebih besar dari kelas Buluh FC sekarang. Semua orang tahu.",
-      "fromFrame": 2056,
+      "fromFrame": 2013,
       "audioFrames": 120,
-      "toFrame": 2176,
+      "toFrame": 2133,
       "measuredDuration": 3.99
     },
     {
       "id": "e1_18",
-      "scene": 4,
+      "scene": 5,
       "speaker": "owner",
       "text": "Bagi saya satu musim. Saya nak bina pasukan dari akademi.",
-      "fromFrame": 2190,
+      "fromFrame": 2147,
       "audioFrames": 109,
-      "toFrame": 2299,
+      "toFrame": 2256,
       "measuredDuration": 3.62
     },
     {
       "id": "e1_19",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
       "text": "Pemilik tu duduk seorang diri dalam bilik tu. Perlawanan pertama belum bermula lagi.",
-      "fromFrame": 2319,
+      "fromFrame": 2276,
       "audioFrames": 120,
-      "toFrame": 2439,
+      "toFrame": 2396,
       "measuredDuration": 4.01
     },
     {
       "id": "e1_20",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
       "text": "Dia pandang ke luar tingkap. Stadium lama tu masih berdiri, cuma namanya dah lain.",
-      "fromFrame": 2453,
+      "fromFrame": 2410,
       "audioFrames": 128,
-      "toFrame": 2581,
+      "toFrame": 2538,
       "measuredDuration": 4.25
     }
   ],
@@ -248,19 +248,20 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
-      "openingShot": "Head of table — close",
+      "openingShot": "boardroom.ownerClose",
       "openingFrames": 40,
       "push": 0.08,
       "lineCameras": {
-        "e1_01": "boardroom.twoShot",
-        "e1_02": "boardroom.twoShot",
+        "e1_01": "boardroom.wide",
+        "e1_02": "boardroom.overShoulderOwner",
         "e1_03": "boardroom.ownerMid",
         "e1_04": "boardroom.danielClose",
-        "e1_05": "boardroom.twoShot"
+        "e1_05": "boardroom.folderClose"
       },
       "cast": [
         {
@@ -285,17 +286,18 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e1_06": "boardroom.danielClose",
+        "e1_06": "boardroom.twoShot",
         "e1_07": "boardroom.twoShot",
         "e1_08": "boardroom.ownerMid",
-        "e1_09": "boardroom.danielClose",
-        "e1_10": "boardroom.twoShot"
+        "e1_09": "boardroom.folderClose",
+        "e1_10": "boardroom.targetSheet"
       },
       "cast": [
         {
@@ -312,7 +314,7 @@ export default {
       ],
       "hud": {},
       "fromFrame": 660,
-      "toFrame": 1305
+      "toFrame": 1299
     },
     {
       "n": 3,
@@ -320,17 +322,18 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e1_11": "boardroom.twoShot",
-        "e1_12": "boardroom.twoShot",
-        "e1_13": "boardroom.ownerMid",
+        "e1_11": "boardroom.danielMid",
+        "e1_12": "boardroom.ownerMid",
+        "e1_13": "boardroom.ownerClose",
         "e1_14": "boardroom.danielClose",
-        "e1_15": "boardroom.twoShot"
+        "e1_15": "boardroom.acrossTable"
       },
       "cast": [
         {
@@ -342,12 +345,15 @@ export default {
           "kind": "exec",
           "id": "daniel",
           "mark": 2,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_15": "point"
+          }
         }
       ],
       "hud": {},
-      "fromFrame": 1305,
-      "toFrame": 1928
+      "fromFrame": 1299,
+      "toFrame": 1896
     },
     {
       "n": 4,
@@ -356,14 +362,12 @@ export default {
       "shot": "Wide — from the door",
       "shotList": [
         "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.folderClose",
+        "boardroom.acrossTable"
       ],
       "push": 0.06,
       "lineCameras": {
-        "e1_16": "boardroom.twoShot",
-        "e1_17": "boardroom.twoShot",
-        "e1_18": "boardroom.ownerMid"
+        "e1_16": "boardroom.twoShot"
       },
       "cast": [
         {
@@ -379,23 +383,53 @@ export default {
         }
       ],
       "hud": {},
-      "fromFrame": 1928,
-      "toFrame": 2319
+      "fromFrame": 1896,
+      "toFrame": 2013
     },
     {
       "n": 5,
-      "heading": "SEORANG DIRI",
+      "heading": "MEJA KOSONG",
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
+        "boardroom.acrossTable",
+        "boardroom.tableLow",
+        "boardroom.ownerMid"
+      ],
+      "push": 0.06,
+      "lineCameras": {
+        "e1_17": "boardroom.acrossTable",
+        "e1_18": "boardroom.ownerClose"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        }
+      ],
+      "hud": {},
+      "fromFrame": 2013,
+      "toFrame": 2276
+    },
+    {
+      "n": 6,
+      "heading": "SEORANG DIRI",
+      "set": "boardroom",
+      "bed": "night",
+      "setOptions": {
+        "night": true
+      },
+      "shot": "Wide — from the door",
+      "shotList": [
         "boardroom.ownerMid",
-        "boardroom.ownerWindow"
+        "boardroom.ownerClose",
+        "boardroom.windowStadium"
       ],
       "push": 0.05,
       "lineCameras": {
-        "e1_19": "boardroom.ownerWindow",
-        "e1_20": "boardroom.headClose"
+        "e1_19": "boardroom.ownerAlone",
+        "e1_20": "boardroom.ownerWindow"
       },
       "cast": [
         {
@@ -405,13 +439,13 @@ export default {
         }
       ],
       "hud": {},
-      "fromFrame": 2319,
-      "toFrame": 2601
+      "fromFrame": 2276,
+      "toFrame": 2558
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
   "casualizedWith": "ilmu-mini-v3.3",
-  "endCardFrame": 2609,
-  "totalFrames": 2681
+  "endCardFrame": 2566,
+  "totalFrames": 2638
 };

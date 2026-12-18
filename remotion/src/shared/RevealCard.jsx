@@ -24,62 +24,68 @@ export const RevealCard = ({
   return (
     <AbsoluteFill style={{
       pointerEvents: 'none', alignItems: 'center', justifyContent: 'center',
-      paddingBottom: 220, backgroundColor: `rgba(2, 4, 10, ${0.42 * fadeOut})`,
+      paddingBottom: 220, backgroundColor: `rgba(2, 4, 10, ${0.45 * fadeOut})`,
     }}>
       <div style={{
-        position: 'relative', width: 800, opacity: enter * fadeOut,
-        transform: `translateY(${(1 - enter) * 40}px) scale(${0.9 + enter * 0.1}) rotate(${(1 - enter) * -2}deg)`,
-        background: '#f4eedd', border: `2px solid ${GOLD}`, borderRadius: 14,
-        padding: '44px 48px 38px', boxShadow: '0 24px 70px rgba(0,0,0,0.75)',
+        position: 'relative', width: 820, opacity: enter * fadeOut,
+        transform: `translateY(${(1 - enter) * 44}px) scale(${0.88 + enter * 0.12}) rotate(${(1 - enter) * -2}deg)`,
+        background: '#f4eedd', border: `2px solid ${GOLD}`, borderRadius: 16,
+        overflow: 'hidden',
+        boxShadow: '0 24px 70px rgba(0,0,0,0.8)',
         fontFamily: 'Georgia, serif', color: INK, textAlign: 'center',
       }}>
-        {kicker && (
-          <div style={{
-            fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 20, fontWeight: 800,
-            letterSpacing: 5, color: CRIMSON, marginBottom: 14,
-          }}>{kicker}</div>
-        )}
-        {title && <div style={{ fontSize: 46, fontWeight: 700, lineHeight: 1.15 }}>{title}</div>}
-        {subtitle && (
-          <div style={{ fontSize: 28, marginTop: 10, color: '#4a4338', fontStyle: 'italic' }}>{subtitle}</div>
-        )}
-        {rows.length > 0 && (
-          <div style={{ marginTop: 22, borderTop: '2px solid rgba(28,26,22,0.2)', paddingTop: 18 }}>
-            {rows.map((row, i) => {
-              const item = typeof row === 'string' ? { label: '', value: row } : row;
-              return (
-                <div key={i} style={{
-                  display: 'flex', justifyContent: 'space-between', gap: 24, fontSize: 26,
-                  padding: '7px 0',
-                  borderBottom: i < rows.length - 1 ? '1px solid rgba(28,26,22,0.12)' : 'none',
-                }}>
-                  <span style={{ color: '#4a4338', textAlign: 'left' }}>{item.label}</span>
-                  <span style={{ fontWeight: 700, textAlign: 'right' }}>{item.value}</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
-        {amount && (
-          <div style={{
-            marginTop: 24, fontFamily: 'Arial, Helvetica, sans-serif',
-            fontSize: 58, fontWeight: 900, letterSpacing: 1,
-          }}>{amount}</div>
-        )}
-        {note && (
-          <div style={{
-            marginTop: 18, fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 22,
-            fontWeight: 700, letterSpacing: 2, color: CRIMSON,
-          }}>{note}</div>
-        )}
-        {stamp && (
-          <div style={{
-            position: 'absolute', right: 30, top: 26, transform: 'rotate(8deg)',
-            border: `3px solid ${CRIMSON}`, borderRadius: 8, color: CRIMSON,
-            fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 900, fontSize: 20,
-            letterSpacing: 2, padding: '6px 12px', opacity: 0.85,
-          }}>{stamp}</div>
-        )}
+        <div style={{
+          height: 10, background: `linear-gradient(90deg, ${GOLD} 0%, ${CRIMSON} 50%, ${GOLD} 100%)`,
+        }} />
+        <div style={{ padding: '34px 46px 36px' }}>
+          {kicker && (
+            <div style={{
+              fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 21, fontWeight: 900,
+              letterSpacing: 5, color: CRIMSON, marginBottom: 12,
+            }}>{kicker}</div>
+          )}
+          {title && <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.12, letterSpacing: 0.5 }}>{title}</div>}
+          {subtitle && (
+            <div style={{ fontSize: 28, marginTop: 10, color: '#4a4338', fontStyle: 'italic' }}>{subtitle}</div>
+          )}
+          {rows.length > 0 && (
+            <div style={{ marginTop: 22, borderTop: '2px solid rgba(28,26,22,0.2)', paddingTop: 16 }}>
+              {rows.map((row, i) => {
+                const item = typeof row === 'string' ? { label: '', value: row } : row;
+                return (
+                  <div key={i} style={{
+                    display: 'flex', justifyContent: 'space-between', gap: 24, fontSize: 28,
+                    padding: '7px 0',
+                    borderBottom: i < rows.length - 1 ? '1px solid rgba(28,26,22,0.12)' : 'none',
+                  }}>
+                    <span style={{ color: '#4a4338', textAlign: 'left' }}>{item.label}</span>
+                    <span style={{ fontWeight: 700, textAlign: 'right' }}>{item.value}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {amount && (
+            <div style={{
+              marginTop: 24, fontFamily: 'Arial, Helvetica, sans-serif',
+              fontSize: 58, fontWeight: 900, letterSpacing: 1,
+            }}>{amount}</div>
+          )}
+          {note && (
+            <div style={{
+              marginTop: 18, fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 23,
+              fontWeight: 800, letterSpacing: 2, color: CRIMSON,
+            }}>{note}</div>
+          )}
+          {stamp && (
+            <div style={{
+              position: 'absolute', right: 30, top: 34, transform: 'rotate(8deg)',
+              border: `3px solid ${CRIMSON}`, borderRadius: 8, color: CRIMSON,
+              fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 900, fontSize: 20,
+              letterSpacing: 2, padding: '6px 12px', opacity: 0.85,
+            }}>{stamp}</div>
+          )}
+        </div>
       </div>
     </AbsoluteFill>
   );

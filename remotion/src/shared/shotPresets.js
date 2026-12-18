@@ -74,14 +74,35 @@ export const SHOT_PRESETS = {
 
   // ------------------------------------------------------------ season 2 sets
   'boardroom.wide': { position: [0, 2.7, 8.4], target: [0, 1.2, -1.4], fov: 48 },
-  'boardroom.headClose': { position: [0.95, 1.55, -1.5], target: [0, 1.27, -3.5], fov: 38 },
+  'boardroom.headClose': { position: [0.42, 1.52, -2.05], target: [-0.02, 1.42, -3.55], fov: 35 },
   'boardroom.acrossTable': { position: [-4.7, 1.75, 3.3], target: [0.5, 1.2, -1.0], fov: 42 },
-  // Vertical (9:16) framing: medium two-shot, close on the owner, close on the
-  // NEXUS rep at the right side, and the owner with the pitch window behind.
-  'boardroom.twoShot': { position: [0.9, 1.75, 2.8], target: [0.95, 1.25, -2.3], fov: 52 },
-  'boardroom.danielClose': { position: [0.3, 1.6, 1.8], target: [1.45, 1.25, -1.1], fov: 38 },
-  'boardroom.ownerMid': { position: [-1.6, 1.55, 0.4], target: [0, 1.25, -3.55], fov: 40 },
-  'boardroom.ownerWindow': { position: [0.65, 1.62, -1.2], target: [0, 1.25, -3.55], fov: 42 },
+  // Vertical (9:16) framing. `fov` is vertical in three.js, so portrait
+  // shots sit closer or use a narrower fov than the old landscape framing.
+  // Marks: owner head of table (0, -3.55) facing +z; NEXUS rep right side
+  // (1.45, -1.1) facing -x — his close-ups must sit in front (x < 1.45).
+  'boardroom.twoShot': { position: [0.97, 1.64, 2.4], target: [0.84, 1.3, -2.3], fov: 44 },
+  'boardroom.danielClose': { position: [-0.45, 1.52, -0.95], target: [1.45, 1.3, -1.1], fov: 38 },
+  'boardroom.danielMid': { position: [-0.8, 1.55, -0.6], target: [1.45, 1.22, -1.1], fov: 42 },
+  'boardroom.ownerMid': { position: [0.7, 1.5, -0.7], target: [-0.02, 1.28, -3.55], fov: 40 },
+  'boardroom.ownerClose': { position: [0.45, 1.55, -1.6], target: [-0.03, 1.32, -3.55], fov: 38 },
+  'boardroom.ownerWindow': { position: [0.9, 1.55, -1.3], target: [-0.2, 1.3, -3.55], fov: 40 },
+  // Owner alone at the head of the table, low over the tabletop so the long
+  // table leads to him and the night window behind.
+  'boardroom.ownerAlone': { position: [0.85, 1.45, 1.9], target: [-0.25, 1.18, -3.5], fov: 40 },
+  'boardroom.overShoulderDaniel': { position: [2.65, 1.68, 0.2], target: [-0.1, 1.32, -3.5], fov: 32 },
+  'boardroom.overShoulderOwner': { position: [-0.55, 1.6, -4.18], target: [1.45, 1.3, -1.1], fov: 36 },
+  'boardroom.tableLow': { position: [0.4, 1.08, 1.1], target: [0.15, 1.32, -3.5], fov: 40 },
+  // File close-up from the left of the table so the speakerphone pod at
+  // (0, 0.83, -2.0) no longer blocks the blue dossier at (-0.44, 0.83, -2.55).
+  // Pulled back just enough to show the whole blue dossier and the printed
+  // target sheet resting on it (0.27 x 0.205 m at y 0.855).
+  'boardroom.folderClose': { position: [-0.95, 1.38, -1.55], target: [-0.42, 0.86, -2.5], fov: 34 },
+  // Tight read of the printed target sheet on the dossier, owner and pod out of frame.
+  'boardroom.targetSheet': { position: [-0.33, 1.1, -1.62], target: [-0.41, 0.85, -2.5], fov: 36 },
+  // Diagonal insert along the night window: two mullions, floodlight pylons,
+  // the covered stand and the striped pitch, owner out of frame. Far enough
+  // back (z 1.35) that the whole window height is visible.
+  'boardroom.windowStadium': { position: [-0.9, 1.55, 1.35], target: [-3.3, 2.0, -4.46], fov: 42 },
   'training_ground.wide': { position: [0, 2.7, 13.4], target: [0, 1.05, 0], fov: 46 },
   'training_ground.low': { position: [4.8, 0.95, 6.8], target: [0.6, 1.0, 0.5], fov: 44 },
   'training_ground.twoShot': { position: [-3.5, 1.6, 4.8], target: [0.7, 1.15, 0.7], fov: 40 },

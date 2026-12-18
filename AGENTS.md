@@ -11,8 +11,9 @@ asset base: `index.html` (single-file Three.js viewer/workbench, no build) and
 - `club`, `season`, `title`, `episodeStart`, `episodesDir`, `ledger`.
 - `format`: fps, aspect, runtimeSeconds, narrationShare, speakers, coreSpeakers,
   maxGuestLines, subtitleLanguage, hookMaxSeconds, firstCutMaxSeconds, maxLineSeconds,
-  noCta, castKinds, sets, goal geometry (ballRadius, goalLineX, netBackX, goalWidth,
-  goalHeight).
+  noCta, castKinds, sets, listeningKinds, goal geometry (ballRadius, goalLineX, netBackX,
+  goalWidth, goalHeight); pacing/HUD keys cutCadenceSeconds, minShotList, cutWhoosh,
+  goalMaxCutSeconds, captions {mode, maxWords}, statusStrip, revealSeconds.
 - `voices`: TTS voice/speed/label per speaker id.
 - `features`: `league` (fixtures + table checks), `money` (debt ledger checks),
   `forbiddenLineTerms` (regex list banned from any line).
@@ -32,13 +33,16 @@ with its data in place.
   in `audio-script.json` into casual spoken Malay via `ilmu-mini-v3.3` (chat model; stamps
   `casualizedWith`). Run before TTS; register rules in `PRODUCTION_RULES.md` Audio.
 - `npm run episode -- tts N` — generate missing TTS lines (`ilmu-tts-v2.1` via ilmu.ai,
-  `.env` holds `ILMU_API_KEY`; never echo or commit it). Delete the `eN_NN.mp3` files to re-do lines.
+  `.env` holds `ILMU_API_KEY`; never echo or commit it). Delete the `eN_NN.mp3` files to re-do
+  lines, then run `tts N` and `retime N` (only the deleted lines are regenerated).
 - `npm run episode -- retime N` — measure MP3s and write the locked `audio-script.js`.
-  Never hand-edit generated files; any `audio-script.json` edit needs a retime.
+  Never hand-edit generated files; any `audio-script.json` edit needs a retime. Every scene
+  needs at least one line and each line's `scene` must equal the scene's `n`, or retime
+  fails (`IndexError`).
 - `npm run episode -- check N` — format + art + canon checker; writes
   `compliance-report.json`.
 - `npm run episode -- still N --frame=N` — one still to `remotion/out/`.
-- `npm run episode -- render N` — check → render → `normalize_audio.py` (~2 min).
+- `npm run episode -- render N` — check → render → `normalize_audio.py` (~3–5 min).
 - `npm run check` — animation/rig invariant check (`node animations/check.mjs`).
 - `npm test` — fast contract tests (`remotion/scripts/test.mjs`): sets, rigs, shot presets,
   viewer (`index.html`) sync, data CSVs, shared timings. Run before stills/render.
@@ -49,6 +53,21 @@ with its data in place.
 
 Use `python`, never `python3` (Windows Store stub). No lint or typecheck exists;
 verification is `npm run check` + the episode checker + stills + render QA.
+
+## Render QA on Windows
+- ffmpeg/ffprobe are not on PATH; use the bundled copies at
+  `remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe` and `ffprobe.exe`.
+- The bundled ffmpeg cannot run `-f null -` ("Automatic encoder selection failed"). Measure
+  loudnorm/blackdetect with `python` + `imageio_ffmpeg` (ffmpeg binary from
+  `python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`) or write to a
+  scratch file.
+- `render N` overwrites `remotion/out/episode-N.mp4`. Keep the previous cut by copying it to
+  `remotion/out/episode-N-v.K.mp4` first (`out/` is gitignored; never commit it).
+- Review with `npm run episode -- still N --frame=F` (writes
+  `remotion/out/episode-N-frame-F.png`). Check frame 0, the opening cut, each reveal card,
+  each scene change, the last line and the end card before a full render. Long lines split
+  into beats, so pick a frame inside the beat you mean to inspect (a line's first beat is
+  its `lineCameras` override; later beats cycle `shotList`).
 
 ## Sources of truth
 - Story, characters, canon, open threads: `files/SOURCE_OF_TRUTH.md` (blank template
@@ -79,6 +98,11 @@ verification is `npm run check` + the episode checker + stills + render QA.
   dressing walls are single-sided inward panels; keep exterior cameras working. Stadium
   nets are `LineSegments` grids. Add a new set only after 3+ episodes of reuse; a new set
   needs the same contract and a `sets` entry in `season.config.json`.
+- `boardroom` props carry Ep1/Ep11/Ep20 story beats: blue dossier with the printed target
+  sheet (`SASARAN MUSIM 2026 / DIVISYEN 3`), red dossier, loose paper, gold nameplate.
+  `setOptions: { night: true }` dims the pendants and lets the floodlit window key a night
+  scene; the window texture is drawn with floodlights, stand and striped pitch, so frame it
+  from ~1–2 m back (`boardroom.windowStadium`), not flush against the glass.
 - Viewer: repeats one-shot clips in preview; exports use `sample()` clamp semantics.
   Keep its clip list derived from `MOVE.CLIPS`.
 - Shared audio: `remotion/public/audio/bgm` and `/sfx` are kept. Episode TTS lives in
@@ -98,12 +122,16 @@ verification is `npm run check` + the episode checker + stills + render QA.
   (kick → net → second camera → optional third), scorebug/standings/debt windows,
   BGM beds. Extend flags here, not by forking per episode.
 - `remotion/src/shared/Subtitles.jsx` — chunk captions (reference style) with legacy
-  full-line plate fallback (`format.captions.mode = 'line'`).
+  full-line plate fallback (`format.captions.mode = 'line'`). The dialogue speaker chip
+  stacks above the caption plate (flex column), never beside it.
 - `remotion/src/shared/StatusStrip.jsx` — top HUD strip of 2–4 cells from timings.
 - `remotion/src/shared/RevealCard.jsx` — shared full-frame paper reveal beat (offer,
   letter, statement, table). Centered document, 2–3 s max, amount passed as a prop.
 - `remotion/src/shared/shotPresets.js` — named camera library. A scene spec accepts a
   name (`'office.wide'`) anywhere a camera goes; unknown names throw. Add new names here.
+  Boardroom presets added for Ep1: `boardroom.ownerAlone`, `boardroom.windowStadium`,
+  `boardroom.targetSheet`, `boardroom.folderClose` (all clear of the speakerphone pod at
+  `(0, 0.83, -2.0)`).
 - Episode wrapper (`remotion/src/EpisodeN/EpisodeNComposition.jsx`) is thin: it only
   wires episode-specific inserts (`INSERTS` with `{key, from, durationInFrames, node}`)
   and any per-line camera overrides live in the script, not the wrapper.
@@ -126,7 +154,10 @@ verification is `npm run check` + the episode checker + stills + render QA.
    optional `push`/`drift`, `hud` flags (`debt`, `scorebug`, `standings`), optional
    `statusStrip.cells`, goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
    `goalShot`, `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`),
-   `scoreEvents` (0-0 first, one per goal), `clubKits`. Budget words before TTS: aim
+   `scoreEvents` (0-0 first, one per goal), `clubKits`, per-scene `setOptions` (e.g.
+   `{night: true}` on boardroom) and `bed` (e.g. `'night'`). Give a departure beat its own
+   scene and drop the leaving actor from the next scene's cast (Ep1 scenes 4–6: Daniel in
+   scene 4, owner only in scenes 5–6). Budget words before TTS: aim
    ~180 spoken words; narrator ≈3.48 w/s, dialogue ≈2.8 w/s. Keep lines short so captions
    chunk at 1–3 words. Checker traps: forbidden terms are scanned as plain regex
    substrings (no word boundaries); avoid CTA substrings (`like`, `share`, `follow`,

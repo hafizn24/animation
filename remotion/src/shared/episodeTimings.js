@@ -42,8 +42,12 @@ const buildSegments = (script, ALL_LINES) => {
     const shotList = scene.shotList?.length ? scene.shotList : [scene.shot ?? 0];
     lines.forEach((line, idx) => {
       const cast = (scene.cast ?? []).map((a) => {
+        // `lineClips: { lineId: clip }` gives an actor a per-line pose override
+        // (e.g. a point or think beat); otherwise the speaker talks and
+        // listening kinds clasp their hands.
         let clip = a.clip;
-        if (line.speaker && line.speaker !== 'narrator') {
+        if (a.lineClips?.[line.id]) clip = a.lineClips[line.id];
+        else if (line.speaker && line.speaker !== 'narrator') {
           if (actorId(a) === line.speaker) clip = 'talk';
           else if (LISTENING_KINDS.includes(a.kind)) clip = 'listen';
         }

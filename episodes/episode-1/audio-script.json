@@ -35,7 +35,7 @@
     }
   },
   "hook": {
-    "text": "STADIUM KINI NEXUS",
+    "text": "STADIUM KINI NEXUS ARENA",
     "frames": 45
   },
   "canon": {},
@@ -86,7 +86,7 @@
       "id": "e1_08",
       "scene": 2,
       "speaker": "owner",
-      "text": "Nama dah ditukar. Jadi apa lagi yang awak nak?"
+      "text": "Nama dah ditukar. Lepas ni apa lagi?"
     },
     {
       "id": "e1_09",
@@ -122,7 +122,7 @@
       "id": "e1_14",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Daniel pandang dia tajam. Sekejap bilik tu sunyi, tiada siapa berani bergerak atau bersuara."
+      "text": "Daniel pandang dia tajam. Sekejap bilik tu sunyi. Takde siapa berani gerak."
     },
     {
       "id": "e1_15",
@@ -134,29 +134,29 @@
       "id": "e1_16",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Daniel bangun, angkat beg, dan tinggalkan fail tu terbuka atas meja mesyuarat."
+      "text": "Daniel bangun dan blah dari meja tu. Fail dia biar terbuka."
     },
     {
       "id": "e1_17",
-      "scene": 4,
+      "scene": 5,
       "speaker": "narrator",
       "text": "Divisyen 4 memang lebih besar dari kelas Buluh FC sekarang. Semua orang tahu."
     },
     {
       "id": "e1_18",
-      "scene": 4,
+      "scene": 5,
       "speaker": "owner",
       "text": "Bagi saya satu musim. Saya nak bina pasukan dari akademi."
     },
     {
       "id": "e1_19",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
       "text": "Pemilik tu duduk seorang diri dalam bilik tu. Perlawanan pertama belum bermula lagi."
     },
     {
       "id": "e1_20",
-      "scene": 5,
+      "scene": 6,
       "speaker": "narrator",
       "text": "Dia pandang ke luar tingkap. Stadium lama tu masih berdiri, cuma namanya dah lain."
     }
@@ -168,19 +168,20 @@
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
-      "openingShot": "Head of table — close",
+      "openingShot": "boardroom.ownerClose",
       "openingFrames": 40,
       "push": 0.08,
       "lineCameras": {
-        "e1_01": "boardroom.twoShot",
-        "e1_02": "boardroom.twoShot",
+        "e1_01": "boardroom.wide",
+        "e1_02": "boardroom.overShoulderOwner",
         "e1_03": "boardroom.ownerMid",
         "e1_04": "boardroom.danielClose",
-        "e1_05": "boardroom.twoShot"
+        "e1_05": "boardroom.folderClose"
       },
       "cast": [
         {
@@ -203,17 +204,18 @@
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e1_06": "boardroom.danielClose",
+        "e1_06": "boardroom.twoShot",
         "e1_07": "boardroom.twoShot",
         "e1_08": "boardroom.ownerMid",
-        "e1_09": "boardroom.danielClose",
-        "e1_10": "boardroom.twoShot"
+        "e1_09": "boardroom.folderClose",
+        "e1_10": "boardroom.targetSheet"
       },
       "cast": [
         {
@@ -236,17 +238,18 @@
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.overShoulderOwner",
+        "boardroom.tableLow",
+        "boardroom.acrossTable",
+        "boardroom.overShoulderDaniel"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e1_11": "boardroom.twoShot",
-        "e1_12": "boardroom.twoShot",
-        "e1_13": "boardroom.ownerMid",
+        "e1_11": "boardroom.danielMid",
+        "e1_12": "boardroom.ownerMid",
+        "e1_13": "boardroom.ownerClose",
         "e1_14": "boardroom.danielClose",
-        "e1_15": "boardroom.twoShot"
+        "e1_15": "boardroom.acrossTable"
       },
       "cast": [
         {
@@ -258,7 +261,10 @@
           "kind": "exec",
           "id": "daniel",
           "mark": 2,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_15": "point"
+          }
         }
       ],
       "hud": {}
@@ -270,14 +276,12 @@
       "shot": "Wide — from the door",
       "shotList": [
         "boardroom.twoShot",
-        "boardroom.ownerMid",
-        "boardroom.danielClose"
+        "boardroom.folderClose",
+        "boardroom.acrossTable"
       ],
       "push": 0.06,
       "lineCameras": {
-        "e1_16": "boardroom.twoShot",
-        "e1_17": "boardroom.twoShot",
-        "e1_18": "boardroom.ownerMid"
+        "e1_16": "boardroom.twoShot"
       },
       "cast": [
         {
@@ -296,18 +300,46 @@
     },
     {
       "n": 5,
-      "heading": "SEORANG DIRI",
+      "heading": "MEJA KOSONG",
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.twoShot",
+        "boardroom.acrossTable",
+        "boardroom.tableLow",
+        "boardroom.ownerMid"
+      ],
+      "push": 0.06,
+      "lineCameras": {
+        "e1_17": "boardroom.acrossTable",
+        "e1_18": "boardroom.ownerClose"
+      },
+      "cast": [
+        {
+          "kind": "owner",
+          "mark": 0,
+          "clip": "idle"
+        }
+      ],
+      "hud": {}
+    },
+    {
+      "n": 6,
+      "heading": "SEORANG DIRI",
+      "set": "boardroom",
+      "bed": "night",
+      "setOptions": {
+        "night": true
+      },
+      "shot": "Wide — from the door",
+      "shotList": [
         "boardroom.ownerMid",
-        "boardroom.ownerWindow"
+        "boardroom.ownerClose",
+        "boardroom.windowStadium"
       ],
       "push": 0.05,
       "lineCameras": {
-        "e1_19": "boardroom.ownerWindow",
-        "e1_20": "boardroom.headClose"
+        "e1_19": "boardroom.ownerAlone",
+        "e1_20": "boardroom.ownerWindow"
       },
       "cast": [
         {
