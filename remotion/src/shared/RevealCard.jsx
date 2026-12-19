@@ -15,10 +15,10 @@ const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
  *  deep shadow, spring pop.
  *
  *  Props: kicker, title, subtitle, rows ([{label, value}] or strings),
- *  amount, note, stamp, durationInFrames (match the insert Sequence). */
+ *  amount, note, stamp, titleSize, durationInFrames (match the insert Sequence). */
 export const RevealCard = ({
   kicker = null, title = null, subtitle = null, rows = [], amount = null,
-  note = null, stamp = null, durationInFrames = 75,
+  note = null, stamp = null, titleSize = 58, durationInFrames = 75,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -49,7 +49,7 @@ export const RevealCard = ({
           )}
           {title && (
             <div style={{
-              fontSize: 58, fontWeight: 900, lineHeight: 1.04, letterSpacing: 0.5,
+              fontSize: titleSize, fontWeight: 900, lineHeight: 1.04, letterSpacing: 0.5,
               textTransform: 'uppercase',
             }}>{title}</div>
           )}

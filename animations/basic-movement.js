@@ -383,6 +383,177 @@ function poseWhistle(t) {
 }
 
 // ---------------------------------------------------------------------------
+// Match beats: diving keeper, side volley, header and a chest-out roar.
+// Root motion (root[0] lateral, root[1] lift) is intentional; TableauDirector
+// applies MOVE.apply directly, so these offsets reach the rig root.
+// ---------------------------------------------------------------------------
+
+/** Full-stretch keeper dive. `side` +1 = keeper's right (+X local), -1 = left. */
+function makeDive(side) {
+  const dir = side >= 0 ? 1 : -1;
+  return (t, opts) => {
+    const duration = opts.duration || 0.95;
+    const x = clamp01(t / duration);
+    const p = stance();
+    const coil = smooth(clamp01(x / 0.12)) * (1 - smooth(clamp01((x - 0.10) / 0.14)));
+    const push = smooth(clamp01((x - 0.10) / 0.26));
+    const stretch = smooth(clamp01((x - 0.12) / 0.28))
+      * (1 - 0.18 * smooth(clamp01((x - 0.68) / 0.32)));
+    const fly = smooth(clamp01(x / 0.62));
+    const tilt = -dir * (0.16 * coil + 1.26 * push);
+
+    // Legs trail the hips; the upper leg splits slightly toward the sky.
+    p.leftLeg = [0.24 * coil + 0.06 * push, 0, -0.05 - 0.20 * stretch];
+    p.rightLeg = [0.22 * coil + 0.04 * push, 0, 0.05 + 0.12 * stretch];
+    p.leftShin = [0.10 + 0.38 * coil + 0.24 * stretch, 0, 0];
+    p.rightShin = [0.08 + 0.38 * coil + 0.10 * stretch, 0, 0];
+    p.leftFoot = [-0.36 * coil - 0.10 * stretch + 0.20, 0, 0];
+    p.rightFoot = [-0.34 * coil - 0.06 * stretch + 0.16, 0, 0];
+
+    p.hips = [0.02 + 0.05 * coil, -dir * 0.05 * stretch, tilt];
+    p.torso = [0.05 * coil + 0.09 * stretch, dir * 0.07 * stretch, -dir * 0.10 * stretch];
+    // Head picks up the ball instead of lying flat with the body.
+    p.head = [-0.10 * stretch, -dir * 0.22 * stretch, dir * 0.22 * stretch];
+
+    if (dir > 0) {
+      p.rightArm = [-0.20 * stretch, 0, 0.06 + 2.76 * stretch];
+      p.rightForearm = [-0.12, 0, 0.10];
+      p.leftArm = [-0.26 * stretch, 0, -0.06 - 0.82 * stretch];
+      p.leftForearm = [-0.36 * stretch, 0, -0.10 - 0.16 * stretch];
+    } else {
+      p.leftArm = [-0.20 * stretch, 0, -0.06 - 2.76 * stretch];
+      p.leftForearm = [-0.12, 0, -0.10];
+      p.rightArm = [-0.26 * stretch, 0, 0.06 + 0.82 * stretch];
+      p.rightForearm = [-0.36 * stretch, 0, 0.10 + 0.16 * stretch];
+    }
+
+    p.root[0] = dir * (0.18 * smooth(clamp01((x - 0.06) / 0.18)) + 0.90 * fly);
+    p.root[1] = -0.055 * coil - 0.295 * push - 0.045 * stretch;
+    p.root[2] = 0.02 * stretch;
+    return p;
+  };
+}
+
+/** Side volley: plant left, swing the right leg across a waist-high ball at
+ *  t ~ 0.267 s (frame 8), then recover to stance. */
+function poseVolley(t, opts) {
+  const duration = opts.duration || 1.0;
+  const x = clamp01(t / duration);
+  const base = plant(stance());
+  const wind = smooth(clamp01(x / 0.16)) * (1 - smooth(clamp01((x - 0.16) / 0.10)));
+  const strike = smooth(clamp01((x - 0.16) / 0.107)) * (1 - smooth(clamp01((x - 0.36) / 0.16)));
+  const follow = smooth(clamp01((x - 0.40) / 0.14)) * (1 - smooth(clamp01((x - 0.66) / 0.20)));
+
+  const windP = stance();
+  windP.leftLeg = [0.10, 0, -0.06]; windP.leftShin = [0.24, 0, 0]; flatFoot(windP, 'left');
+  windP.rightLeg = [0.72, 0.10, 0.06]; windP.rightShin = [1.10, 0, 0]; windP.rightFoot = [0.20, 0, 0];
+  windP.torso = [0.14, 0.26, -0.06]; windP.hips = [0, 0.12, 0]; windP.head = [0.03, -0.04, 0.02];
+  windP.leftArm = [-0.50, 0, -0.62]; windP.leftForearm = [-0.65, 0, -0.10];
+  windP.rightArm = [0.34, 0, 0.48]; windP.rightForearm = [-0.40, 0, 0.08];
+  plant(windP, 'left');
+
+  const hitP = stance();
+  hitP.leftLeg = [0.06, 0, -0.08]; hitP.leftShin = [0.20, 0, 0]; flatFoot(hitP, 'left');
+  hitP.rightLeg = [-1.55, 0.20, 0.18]; hitP.rightShin = [0.14, 0, 0]; hitP.rightFoot = [0.22, 0, 0];
+  hitP.torso = [0.30, 0.14, 0.16]; hitP.hips = [0, -0.12, 0.04]; hitP.head = [-0.08, -0.10, 0.02];
+  hitP.leftArm = [-0.62, 0, -0.92]; hitP.leftForearm = [-0.40, 0, -0.12];
+  hitP.rightArm = [0.55, 0, 0.58]; hitP.rightForearm = [-0.38, 0, 0.06];
+  plant(hitP, 'left');
+
+  const followP = stance();
+  followP.leftLeg = [0.02, 0, -0.05]; followP.leftShin = [0.14, 0, 0]; flatFoot(followP, 'left');
+  followP.rightLeg = [-0.72, 0.10, 0.10]; followP.rightShin = [0.55, 0, 0]; followP.rightFoot = [0.10, 0, 0];
+  followP.torso = [0.14, -0.20, 0.06]; followP.hips = [0, -0.04, 0]; followP.head = [-0.02, 0.08, 0];
+  followP.leftArm = [-0.30, 0, -0.45]; followP.leftForearm = [-0.40, 0, -0.06];
+  followP.rightArm = [-0.15, 0, 0.35]; followP.rightForearm = [-0.55, 0, 0.06];
+  plant(followP, 'left');
+
+  let p = blend(base, windP, wind);
+  p = blend(p, hitP, strike);
+  p = blend(p, followP, follow);
+  return p;
+}
+
+/** Jumping header: crouch, leap, snap the head through the ball at
+ *  t ~ 0.267 s (frame 8), land and recover. */
+function poseHeader(t, opts) {
+  const duration = opts.duration || 1.05;
+  const x = clamp01(t / duration);
+  const base = plant(stance());
+  const crouch = smooth(clamp01(x / 0.10)) * (1 - smooth(clamp01((x - 0.12) / 0.10)));
+  const air = smooth(clamp01((x - 0.12) / 0.15)) * (1 - smooth(clamp01((x - 0.34) / 0.18)));
+  const hit = smooth(clamp01((x - 0.18) / 0.087)) * (1 - smooth(clamp01((x - 0.32) / 0.16)));
+  const land = smooth(clamp01((x - 0.48) / 0.12)) * (1 - smooth(clamp01((x - 0.64) / 0.26)));
+  const jump = 0.36 * smooth(clamp01((x - 0.10) / 0.17)) * (1 - smooth(clamp01((x - 0.40) / 0.20)));
+
+  const crouchP = stance();
+  crouchP.leftLeg = [-0.45, 0, -0.10]; crouchP.rightLeg = [-0.45, 0, 0.10];
+  crouchP.leftShin = [0.95, 0, 0]; crouchP.rightShin = [0.95, 0, 0];
+  flatFoot(crouchP, 'left'); flatFoot(crouchP, 'right');
+  crouchP.torso = [0.35, 0, 0]; crouchP.head = [0.18, 0, 0]; crouchP.hips = [0.06, 0, 0];
+  crouchP.leftArm = [0.42, 0, -0.26]; crouchP.rightArm = [0.42, 0, 0.26];
+  crouchP.leftForearm = [-0.25, 0, -0.04]; crouchP.rightForearm = [-0.25, 0, 0.04];
+  plant(crouchP);
+
+  const airP = stance();
+  airP.leftLeg = [0.16, 0, -0.04]; airP.rightLeg = [0.10, 0, 0.04];
+  airP.leftShin = [0.30, 0, 0]; airP.rightShin = [0.22, 0, 0];
+  airP.leftFoot = [0.35, 0, 0]; airP.rightFoot = [0.30, 0, 0];
+  airP.torso = [-0.24, 0, 0]; airP.head = [0.24, 0, 0]; airP.hips = [0.04, 0, 0];
+  airP.leftArm = [-0.28, 0, -0.86]; airP.rightArm = [-0.28, 0, 0.86];
+  airP.leftForearm = [-0.46, 0, -0.10]; airP.rightForearm = [-0.46, 0, 0.10];
+  plant(airP);
+
+  const hitP = stance();
+  hitP.leftLeg = [-0.22, 0, -0.05]; hitP.rightLeg = [-0.18, 0, 0.05];
+  hitP.leftShin = [0.46, 0, 0]; hitP.rightShin = [0.40, 0, 0];
+  hitP.leftFoot = [0.10, 0, 0]; hitP.rightFoot = [0.10, 0, 0];
+  hitP.torso = [0.32, 0, 0]; hitP.head = [-0.55, 0, 0]; hitP.hips = [0.10, 0, 0];
+  hitP.leftArm = [0.30, 0, -0.58]; hitP.rightArm = [0.30, 0, 0.58];
+  hitP.leftForearm = [-0.24, 0, -0.05]; hitP.rightForearm = [-0.24, 0, 0.05];
+  plant(hitP);
+
+  const landP = stance();
+  landP.leftLeg = [-0.52, 0, -0.12]; landP.rightLeg = [-0.52, 0, 0.12];
+  landP.leftShin = [1.06, 0, 0]; landP.rightShin = [1.06, 0, 0];
+  flatFoot(landP, 'left'); flatFoot(landP, 'right');
+  landP.torso = [0.34, 0, 0]; landP.head = [0.06, 0, 0]; landP.hips = [0.05, 0, 0];
+  landP.leftArm = [-0.46, 0, -0.36]; landP.rightArm = [-0.46, 0, 0.36];
+  landP.leftForearm = [-0.56, 0, -0.08]; landP.rightForearm = [-0.56, 0, 0.08];
+  plant(landP);
+
+  let p = blend(base, crouchP, crouch);
+  p = blend(p, airP, air);
+  p = blend(p, hitP, hit);
+  p = blend(p, landP, land);
+  p.root[1] += jump - 0.05 * land;
+  p.root[2] += 0.10 * hit;
+  return p;
+}
+
+/** Chest-out roar: twin flexed arms pump overhead, wide stance, looping. */
+function poseRoar(t) {
+  const p = stance();
+  const phase = t * TAU / 1.6;
+  const pump = Math.sin(phase * 2);
+  const sway = Math.sin(phase);
+  const hop = Math.max(0, Math.sin(phase * 2 - 0.3)) * 0.035;
+  p.leftArm = [-2.35 - 0.15 * pump, 0, -0.62 - 0.18 * sway];
+  p.rightArm = [-2.35 - 0.15 * pump, 0, 0.62 + 0.18 * sway];
+  p.leftForearm = [-1.10 + 0.35 * pump, 0, -0.35];
+  p.rightForearm = [-1.10 + 0.35 * pump, 0, 0.35];
+  p.torso = [-0.12 + 0.04 * pump, 0.08 * sway, 0.03 * sway];
+  p.head = [-0.32 + 0.05 * pump, 0.10 * sway, 0.03 * sway];
+  p.hips = [0, 0.05 * sway, 0];
+  p.leftLeg = [0.05, 0, -0.14]; p.rightLeg = [0.05, 0, 0.14];
+  p.leftShin = [0.16, 0, 0]; p.rightShin = [0.16, 0, 0];
+  flatFoot(p, 'left'); flatFoot(p, 'right');
+  plant(p, null, hop);
+  p.root[0] = 0.02 * sway;
+  return p;
+}
+
+// ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
 
@@ -404,6 +575,11 @@ export const CLIPS = {
   kick:      { label: 'Kick', loop: false, duration: 1.1, fn: poseKick },
   pass:      { label: 'Pass', loop: false, duration: 1.2, fn: posePass },
   tackle:    { label: 'Tackle', loop: false, duration: 1.4, fn: poseTackle },
+  diveLeft:  { label: 'Goalkeeper dive — left', loop: false, duration: 0.95, fn: makeDive(-1) },
+  diveRight: { label: 'Goalkeeper dive — right', loop: false, duration: 0.95, fn: makeDive(1) },
+  volley:    { label: 'Side volley', loop: false, duration: 1.0, fn: poseVolley },
+  header:    { label: 'Jumping header', loop: false, duration: 1.05, fn: poseHeader },
+  roar:      { label: 'Roar — fists pumping', loop: true, duration: 1.6, fn: poseRoar },
   whistle:   { label: 'Whistle', loop: true,  duration: 2.5, fn: poseWhistle },
 };
 

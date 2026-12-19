@@ -2,7 +2,7 @@
   "episode": 6,
   "title": "Menara Gading",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:02.055Z",
+  "checkedAt": "2026-12-19T19:48:56.190Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 80-95s",
       "ok": true,
-      "detail": "93.37s"
+      "detail": "93.90s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "71.3% narration / 28.7% dialogue"
+      "detail": "70.8% narration / 29.2% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -88,7 +88,7 @@
     {
       "name": "cut per line <= 8s",
       "ok": true,
-      "detail": "e6_06 5.57s"
+      "detail": "e6_06 5.73s"
     },
     {
       "name": "known sets",
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -143,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, dejected"
+      "detail": "idle, run, dejected, celebrate"
     },
     {
       "name": "cameras and shots resolve",
@@ -158,37 +163,52 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "49 cuts, avg 1.91s"
+      "detail": "50 cuts, avg 1.88s"
+    },
+    {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "50 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
     },
     {
       "name": "caption chunks <= 3 words",
       "ok": true,
-      "detail": "86 chunks"
+      "detail": "85 chunks"
     },
     {
       "name": "status strip cells present",
       "ok": true,
-      "detail": "EPISOD:6 | MATCHDAY:3 | KEDUDUKAN:#10 | LIGA:DIV 4"
+      "detail": "EPISOD:6 | MATCHDAY:3 | KEDUDUKAN:#7 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalMenaraSideLow, stadium.goalMenaraFloor"
     },
     {
       "name": "S3 ball crosses line",
       "ok": true,
-      "detail": "ball x=35, line=34, trailing edge=34.89"
+      "detail": "ball x=34.92, line=34, trailing edge=34.81"
     },
     {
       "name": "S3 ball inside net",
       "ok": true,
-      "detail": "leading edge=35.11, net back=35.75"
+      "detail": "leading edge=35.03, net back=35.75"
     },
     {
       "name": "S3 ball under bar",
       "ok": true,
-      "detail": "y=0.66"
+      "detail": "y=0.62"
     },
     {
       "name": "S3 ball inside posts",
       "ok": true,
-      "detail": "z=0.6"
+      "detail": "z=2.7"
     },
     {
       "name": "S3 scorer index",
@@ -214,6 +234,31 @@
       "name": "S3 goal beat in line",
       "ok": true,
       "detail": "+18f"
+    },
+    {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "scorerClip=kick, celebrateClip=celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "arc=0.45, bend=0.55, spin=1.25"
+    },
+    {
+      "name": "S3 keeper index",
+      "ok": true,
+      "detail": "#1"
+    },
+    {
+      "name": "S3 keeper is player",
+      "ok": true,
+      "detail": "player"
+    },
+    {
+      "name": "S3 keeper dive side",
+      "ok": true,
+      "detail": "right"
     },
     {
       "name": "goal scenes = result goals",
@@ -323,7 +368,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2729/2801"
+      "detail": "@2745/2817"
     },
     {
       "name": "story record present",

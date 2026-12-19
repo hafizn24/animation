@@ -15,8 +15,8 @@ const snap = script.canon['Buluh FCAfterMd2'];
 const INSERTS = [
   {
     key: 'reveal-first-goal',
-    from: line('e5_13').fromFrame + 70,
-    durationInFrames: 66,
+    from: line('e5_13').fromFrame + 66,
+    durationInFrames: 52,
     node: (
       <RevealCard
                 kicker="GOL PERTAMA LIGA"
@@ -27,7 +27,7 @@ const INSERTS = [
                   { label: 'Dari', value: 'Akademi' },
                 ]}
                 note="PECAH TELUR"
-                durationInFrames={66}
+                durationInFrames={52}
               />
     ),
   },

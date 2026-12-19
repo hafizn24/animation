@@ -26,7 +26,15 @@ const cutCadenceFrames = (fps) => Math.max(15, Math.round((FMT.cutCadenceSeconds
 const buildSegments = (script, ALL_LINES) => {
   const FPS = script.fps ?? 30;
   const CADENCE = cutCadenceFrames(FPS);
-  const cameraFor = (scene, line) => resolveCamera(scene.set, scene.lineCameras?.[line.id])
+  // `lineCameras[lineId]` is a preset name or an array with one camera per
+  // beat, so a multi-beat line can stay on its speaker while still cutting
+  // angles on cadence.
+  const lineCameraRefs = (scene, line) => {
+    const raw = scene.lineCameras?.[line.id];
+    if (raw == null) return null;
+    return Array.isArray(raw) ? raw : [raw];
+  };
+  const cameraFor = (scene, line) => resolveCamera(scene.set, lineCameraRefs(scene, line)?.[0])
     ?? resolveCamera(scene.set, scene.camera)
     ?? null;
   // A shotList entry can be a set shot name or a camera preset name (`set.name`).
@@ -125,24 +133,31 @@ const buildSegments = (script, ALL_LINES) => {
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
         if (closeFrames > 0) {
           emit({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
-            toFrame: endFrame, shot: scene.shot, camera: closeCamera, timeOffset: celebrationTo });
+            toFrame: endFrame, shot: scene.shot, camera: closeCamera,
+            goal: { ...scene.goal, frameOffset: celebrationTo - scene.fromFrame },
+            timeOffset: celebrationTo });
         }
         return;
       }
 
       /** Split [fromFrame, toFrame) into equal beats <= CADENCE, cycling shots.
-       *  Beat 0 may reuse the line/scene camera override; later beats vary the
-       *  angle via shotList so a static `camera` never freezes the whole line. */
-      const pushBeats = (fromFrame, toFrame, keyPrefix, isFirstBeatOfLine) => {
+       *  An array `lineCameras[lineId]` provides one camera per beat (each beat
+       *  falls back to the shotList if its camera repeats the previous angle);
+       *  a single camera only overrides the line's first beat so a static
+       *  `camera` never freezes a long line. */
+      const pushBeats = (fromFrame, toFrame, keyPrefix) => {
         const span = toFrame - fromFrame;
         if (span <= 0) return;
         const beats = Math.max(1, Math.ceil(span / CADENCE));
+        const rawCamera = scene.lineCameras?.[line.id];
+        const refs = lineCameraRefs(scene, line);
         for (let b = 0; b < beats; b++) {
           const bFrom = fromFrame + Math.round((span * b) / beats);
           const bTo = fromFrame + Math.round((span * (b + 1)) / beats);
           if (bTo <= bFrom) continue;
           const len = shotList.length;
-          const useOverride = isFirstBeatOfLine && b === 0 && lineCamera;
+          const ref = Array.isArray(rawCamera) ? refs[b] : b === 0 ? refs?.[0] : null;
+          const beatCam = ref != null ? resolveCamera(scene.set, ref) : null;
           let chosen = null;
           const consider = (entry) => {
             if (!chosen) chosen = entry;
@@ -152,11 +167,11 @@ const buildSegments = (script, ALL_LINES) => {
           let found = false;
           for (let off = 0; off <= len && !found; off++) {
             const beat = shotRef(scene, shotList[(idx + b + off) % len]);
-            // Try the authored lineCamera first; if it repeats the previous
+            // Try the authored beat camera first; if it repeats the previous
             // angle, fall back to the beat's own shotList shot before
             // advancing to the next shotList entry.
-            if (useOverride && off === 0) {
-              found = consider({ shot: beat.shot, camera: lineCamera ?? beat.camera });
+            if (beatCam && off === 0) {
+              found = consider({ shot: beat.shot, camera: beatCam });
               if (found) break;
             }
             found = consider({ shot: beat.shot, camera: beat.camera });
@@ -280,23 +295,27 @@ export const buildEpisodeTimings = (script) => {
     cells.push({ label: 'LIGA', value: `DIV ${seasonConfig.league?.division ?? '-'}` });
     return cells.slice(0, 4);
   })();
-  // Match/league beats are the only place the top strip earns its space:
-  // clean story shots keep the full frame (reference has no permanent HUD).
-  // The strip rides the same continuous window as the scorebug (first to
-  // last flagged match scene) plus any standings scene, so the two HUD
-  // elements never appear out of sync mid-match.
-  const stripMatchScenes = SCENES.filter((s) => s.hud?.scorebug).length
-    ? SCENES.filter((s) => s.hud?.scorebug) : SCENES.filter((s) => s.set === 'stadium');
-  const stripWindows = [];
-  if (stripMatchScenes.length) {
-    stripWindows.push({
-      from: stripMatchScenes[0].fromFrame,
-      to: Math.min(stripMatchScenes.at(-1).toFrame, ENDCARD_FROM),
-    });
-  }
-  for (const s of SCENES.filter((x) => x.hud?.standings)) {
-    stripWindows.push({ from: s.fromFrame, to: Math.min(s.toFrame, ENDCARD_FROM) });
-  }
+  // HUD windows come from contiguous runs of flagged scenes: a story scene
+  // that drops both scorebug and strip (e.g. a half-time dressing-room beat)
+  // stays clean while the HUD returns for the next flagged run.
+  const mergeSceneWindows = (scenes) => {
+    const windows = [];
+    for (const s of [...scenes].sort((a, b) => a.fromFrame - b.fromFrame)) {
+      const from = s.fromFrame;
+      const to = Math.min(s.toFrame, ENDCARD_FROM);
+      if (to <= from) continue;
+      const last = windows.at(-1);
+      if (last && from <= last.to) last.to = Math.max(last.to, to);
+      else windows.push({ from, to });
+    }
+    return windows;
+  };
+  const stripFlagged = SCENES.filter((s) => s.hud?.scorebug);
+  const stripScenes = [
+    ...(stripFlagged.length ? stripFlagged : SCENES.filter((s) => s.set === 'stadium')),
+    ...SCENES.filter((s) => s.hud?.standings),
+  ];
+  const stripWindows = mergeSceneWindows(stripScenes);
   const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM
     && stripWindows.some((w) => frame >= w.from && frame < w.to);
   const statusStripOpacityAt = (frame) => {
@@ -340,14 +359,13 @@ export const buildEpisodeTimings = (script) => {
     return ev && AWAY ? { ...ev, home: ev.away, away: ev.home } : ev;
   };
 
-  /** Show the scorebug only across the flagged match scenes. */
+  /** Show the scorebug only across the flagged match scenes (merged runs). */
   const scorebugFlagged = SCENES.filter((s) => s.hud?.scorebug);
   const scorebugWindow = scorebugFlagged.length
-    ? scorebugFlagged : SCENES.filter((s) => s.set === 'stadium');
-  const SCOREBUG_FROM = scorebugWindow[0]?.fromFrame ?? -1;
-  const SCOREBUG_TO = scorebugWindow.at(-1)?.toFrame ?? -1;
+    ? scorebugFlagged : SCENES.filter((s) => s.set === 'stadium' || s.set === 'away_stadium');
+  const SCOREBUG_WINDOWS = mergeSceneWindows(scorebugWindow);
   const showScorebugAt = (frame) =>
-    SCOREBUG_FROM >= 0 && frame >= SCOREBUG_FROM && frame < SCOREBUG_TO;
+    SCOREBUG_WINDOWS.some((w) => frame >= w.from && frame < w.to);
 
   const STANDINGS_MD = MATCHDAY == null ? [] : (standingsData[String(MATCHDAY)] ?? []);
   const standingsScene = SCENES.find((s) => s.hud?.standings);
@@ -394,8 +412,8 @@ export const buildEpisodeTimings = (script) => {
   // or a last goal that is merely a consolation must not sound like a win.
   const finalScore = (script.scoreEvents ?? []).at(-1);
   const lastGoalIsBuluhs = lastGoal && !lastGoal.cast?.[lastGoal.goal.scorer]?.club;
-  const winningGoal = Boolean(lastGoalIsBuluhs) && Boolean(finalScore)
-    && finalScore.home > finalScore.away;
+  const buluhWon = Boolean(finalScore) && finalScore.home > finalScore.away;
+  const winningGoal = Boolean(lastGoalIsBuluhs) && buluhWon;
   const lastStadium = SCENES.filter((s) => s.set === 'stadium' || s.set === 'away_stadium').at(-1);
   // The whistle belongs to the full-time scene, not the last stadium scene: an
   // episode can keep playing post-match beats on the same set.
@@ -450,14 +468,15 @@ export const buildEpisodeTimings = (script) => {
       volume: MATCH_BEDS.includes(run.bed) ? 0.52 : run.bed === 'night' ? 0.34 : 0.4 },
   ]));
   const lastStadiumRun = [...runs].reverse().find((run) => MATCH_BEDS.includes(run.bed));
-  if (lastGoal && lastStadiumRun) {
+  // A triumph swell only scores a Buluh win — a loss or draw keeps its match bed.
+  if (buluhWon && lastGoal && lastStadiumRun) {
     BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.5 };
   }
-  // Swell under the last beat and the end card — the dressing-room bed alone reads as silence.
-  // An explicit closing bed (`bed: 'night'`) already carries the ending: do not
-  // lay the triumph swell over a quiet debt/hand-off beat.
+  // Swell under the last beat and the end card on a win — the dressing-room bed
+  // alone would read as silence. An explicit closing bed (`bed: 'night'`)
+  // already carries the ending: never lay a triumph swell over it.
   const lastLine = ALL_LINES.at(-1);
-  if (lastLine && !SCENES.at(-1)?.bed) {
+  if (buluhWon && lastLine && !SCENES.at(-1)?.bed) {
     BEDS.outro = { from: lastLine.toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.38 };
   }
 

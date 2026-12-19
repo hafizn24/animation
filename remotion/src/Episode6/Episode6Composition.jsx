@@ -40,8 +40,8 @@ const INSERTS = [
                 kicker="CARA MENARA GADING MEMBUKA SKOR"
                 title="SATU-DUA BELAH PERTAHANAN"
                 nodes={[
-                  { id: 'm8', x: 300, y: 180, label: '8', name: 'MENARA' },
-                  { id: 'm10', x: 560, y: 250, label: '10', name: 'MENARA' },
+                  { id: 'm8', x: 300, y: 180, label: '8', name: 'MENARA', team: 'opp' },
+                  { id: 'm10', x: 560, y: 250, label: '10', name: 'MENARA', team: 'opp' },
                   { id: 'az', x: 360, y: 320, label: '7', name: 'AZAM' },
                   { id: 'gol', x: 678, y: 230, label: 'G', team: 'opp' },
                 ]}
@@ -63,10 +63,11 @@ const INSERTS = [
       <RevealCard
                 kicker="KEPUTUSAN PENUH"
                 title="BULUH 0 - 1 MENARA GADING"
+                titleSize={40}
                 rows={[
                   { label: 'Kedudukan', value: `#${snap.pos}` },
                   { label: 'Mata', value: `${snap.pts}` },
-                  { label: 'Perlawanan', value: `${snap.p}` },
+                  { label: 'Main', value: `${snap.p}` },
                 ]}
                 note="DUA KEKALAHAN TIGA LAGA"
                 durationInFrames={78}

@@ -143,6 +143,20 @@ check('cast kinds valid', badKinds.length === 0,
 const badNumbers = allCast.filter((a) => a.kind === 'player' && !Number.isInteger(a.number));
 check('player numbers valid', badNumbers.length === 0,
   badNumbers.map((a) => `#${a.number}`).join(', '));
+// A full squad sheet: within one scene, no two players on the same team may
+// wear the same number (opponent teams use their club, Buluh uses no club).
+const duplicateNumbers = script.scenes.flatMap((s) => {
+  const seen = new Map();
+  for (const a of s.cast ?? []) {
+    if (a.kind !== 'player') continue;
+    const team = a.club ?? club;
+    const key = `${team}#${a.number}`;
+    if (seen.has(key)) seen.set(key, seen.get(key) + 1);
+    else seen.set(key, 1);
+  }
+  return [...seen.entries()].filter(([, n]) => n > 1).map(([key]) => `S${s.n} ${key}`);
+});
+check('squad numbers unique per team', duplicateNumbers.length === 0, duplicateNumbers.join(', '));
 const clubsUsed = [...new Set(allCast.filter((a) => a.club).map((a) => a.club))];
 const missingKits = clubsUsed.filter((c) => c !== club && !script.clubKits?.[c]);
 check('opponent kits defined', missingKits.length === 0, missingKits.join(', '));
@@ -189,7 +203,12 @@ for (const s of script.scenes) {
   const named = [
     ['camera', s.camera], ['openingCamera', s.openingCamera], ['goalShot', s.goalShot],
     ['goalSecondCamera', s.goalSecondCamera], ['goalCloseCamera', s.goalCloseCamera],
-    ...Object.entries(s.lineCameras ?? {}).map(([id, cam]) => [`lineCamera:${id}`, cam]),
+    // A line camera may be one preset or an array with one camera per beat.
+    ...Object.entries(s.lineCameras ?? {}).flatMap(([id, cam]) => (
+      (Array.isArray(cam) ? cam : [cam]).map((c, i) => (
+        [`lineCamera:${id}${Array.isArray(cam) ? `[${i}]` : ''}`, c]
+      ))
+    )),
   ];
   for (const [slot, value] of named) {
     if (typeof value !== 'string') continue;
@@ -308,6 +327,31 @@ goalScenes.forEach((scene) => {
     `${goal.ballFrom?.length ?? 0} -> ${goal.ballTo?.length ?? 0}`);
   check(`S${scene.n} goal beat in line`, goal.atLocalFrame >= 0
     && goal.atLocalFrame + 48 < scene.toFrame - scene.fromFrame, `+${goal.atLocalFrame}f`);
+  const goalClips = ['scorerClip', 'celebrateClip'].filter((k) => goal[k] != null);
+  check(`S${scene.n} goal clips valid`, goalClips.every((k) => MOVE.CLIPS[goal[k]]),
+    goalClips.length ? goalClips.map((k) => `${k}=${goal[k]}`).join(', ') : 'kick/celebrate');
+  const goalNumbers = ['arc', 'bend', 'spin', 'approachFrames', 'approachArc', 'keeperLead']
+    .filter((k) => goal[k] != null);
+  check(`S${scene.n} goal numbers finite`, goalNumbers.every((k) => Number.isFinite(goal[k])),
+    goalNumbers.map((k) => `${k}=${goal[k]}`).join(', ') || 'defaults');
+  const hasKeeper = goal.keeper != null || goal.keeperDive != null;
+  if (hasKeeper) {
+    const keeper = scene.cast?.[goal.keeper];
+    check(`S${scene.n} keeper index`, Number.isInteger(goal.keeper)
+      && goal.keeper >= 0 && goal.keeper < scene.cast.length && goal.keeper !== goal.scorer,
+      `#${goal.keeper}`);
+    check(`S${scene.n} keeper is player`, keeper?.kind === 'player', keeper?.kind ?? 'missing');
+    check(`S${scene.n} keeper dive side`, goal.keeperDive === 'left' || goal.keeperDive === 'right',
+      String(goal.keeperDive));
+  }
+  if (goal.ballStart != null) {
+    check(`S${scene.n} approach ball path`, Array.isArray(goal.ballStart)
+      && goal.ballStart.length === 3 && goal.ballStart.every(Number.isFinite),
+      `${goal.ballStart?.length ?? 0} coords`);
+    check(`S${scene.n} approach starts before launch`, goal.atLocalFrame + 8
+      - (goal.approachFrames ?? 14) >= 0,
+      `${goal.atLocalFrame + 8 - (goal.approachFrames ?? 14)}f`);
+  }
 });
 
 // Goal scenes must match the episode result when the ledger records one.

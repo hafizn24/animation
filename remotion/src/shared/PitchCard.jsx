@@ -115,7 +115,7 @@ export const PitchCard = ({
               <line x1="188" y1="452" x2="226" y2="452" stroke={GOLD} strokeWidth="4" strokeDasharray="10 9" />
               <text x="234" y="457" fill={GOLD}>GERAK</text>
               <line x1="322" y1="452" x2="360" y2="452" stroke="#ff6b57" strokeWidth="4" strokeDasharray="4 8" />
-              <text x="368" y="457" fill="#ff6b57">REMAH</text>
+              <text x="368" y="457" fill="#ff6b57">REMBAT</text>
             </g>
           </svg>
           {note && (

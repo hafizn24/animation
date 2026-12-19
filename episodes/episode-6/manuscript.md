@@ -8,15 +8,15 @@ Matchday 3 · Menara Gading FC · result 0-1 (Buluh-opponent) Target runtime 80�
 
 ## SCENE 1 — NEXUS ARENA, PETANG
 
-VISUAL: set `stadium` · angles: stadium.tunnelMouthWide, stadium.techAreaWide, stadium.ownerClose, stadium.coachClose, stadium.ownerThreeQuarter · opening `stadium.tunnelMouthWide` (42f)
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip
+VISUAL: set `stadium` · shotList: stadium.tunnelMouthWide, stadium.techAreaWide, stadium.ownerClose, stadium.coachClose, stadium.ownerThreeQuarter · opening `stadium.tunnelMouthWide` (42f) · lineCameras e6_02 techAreaWide/tunnelMouth · e6_03 ownerClose/ownerThreeQuarter
+HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip (EPISOD 6 · MATCHDAY 3 · KEDUDUKAN #7 · LIGA DIV 4)
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 
 NARATOR (V.O.)
-Tiga hari selepas kemenangan pertama, Buluh FC berdepan nama lama: Menara Gading.
+Tiga hari lepas menang pertama, Buluh FC jumpa balik nama lama: Menara Gading.
 
 NARATOR (V.O.)
-Mereka pernah jadi saingan Buluh di Divisyen Lima. Kini skuad diorang lebih matang.
+Dulu diorang pernah jadi saingan Buluh di Divisyen Lima. Sekarang skuad diorang lagi matang.
 
 PEMILIK
 Diorang dah lain macam. Kita kena hormat.
@@ -26,70 +26,68 @@ Rapat, jangan bagi ruang tengah.
 
 ## SCENE 2 — MENARA GADING MENGUASAI
 
-VISUAL: set `stadium` · angles: stadium.goalLow, stadium.goalSidelineLow, stadium.goalHigh, stadium.techAreaWide
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · scorebug · location card "NEXUS ARENA · PETANG / MENARA GADING MENGUASAI"
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `stadium` · shotList: stadium.goalLow, stadium.goalSidelineLow, stadium.goalHigh, stadium.celebrationFar · lineCameras e6_07 coachClose/techAreaWide
+HUD: status strip · scorebug
+INSERT: `pitch-menara` (tactical card, 78f)
 
 NARATOR (V.O.)
 Wisel mula, Menara Gading terus memegang bola. Hantaran diorang pendek dan pantas.
 
 NARATOR (V.O.)
-Benteng Buluh terpaksa berlari tanpa henti, setiap ruang ditutup lambat sikit. Menara Gading tak bagi bola lama.
+Benteng Buluh terpaksa berlari tanpa henti. Ruang selalu ditutup lambat sikit. Menara Gading pula tak lepaskan bola.
 
 JURULATIH
 Rapat! Diorang main satu-dua!
 
 ## SCENE 3 — GOL MENARA GADING
 
-VISUAL: set `stadium` · angles: stadium.goalLow
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · scorebug
-GOAL: scorer cast#0 · atLocalFrame 18 · ball [28.6, 0.11, -1.2] -> [35.0, 0.66, 0.6] · stadium.goalLow / stadium.celebrationSide
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `stadium` · goalShot `stadium.goalBehindNet` · goalSecondCamera `stadium.celebrationTerraceLow`
+HUD: status strip · scorebug
+GOAL: scorer cast#0 · atLocalFrame 18 · ball [28.6, 0.11, -1.2] -> [35.0, 0.66, 0.6] · stadium.goalBehindNet / stadium.celebrationTerraceLow
 
 NARATOR (V.O.)
-Satu hantaran cantik belah pertahanan, dan nombor sepuluh Menara Gading tenang selesaikan.
+Satu hantaran cantik belah pertahanan, dan nombor sepuluh Menara Gading tenang je jaringkan gol.
 
 ## SCENE 4 — WAKTU REHAT, BILIK PERSALINAN
 
-VISUAL: set `dressing` · angles: dressing.benchLow, dressing.roomHigh, dressing.lockerRow, dressing.coachThreeQuarter, dressing.wide
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · location card "BILIK PERSALINAN · REHAT / ZUL MARAH"
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `dressing` · shotList: dressing.zulMid, dressing.zulClose, dressing.azamMid, dressing.coachThreeQuarter, dressing.coachClose, dressing.ownerThreeQuarter, dressing.roomHigh, dressing.wide · lineCameras e6_09 zulMid/roomHigh/zulClose · e6_10 zulMid/zulClose · e6_11 azamMid/coachThreeQuarter · e6_12 coachClose/zulMid · e6_13 azamMid/zulMid
+HUD: clean (no strip, no scorebug) · location card "BILIK PERSALINAN · REHAT / ZUL MARAH"
+FULL-FRAME REVEAL: `reveal-rival` (Saingan Lama card, 78f, over e6_02)
+SFX/BGM: whoosh on scene cuts · locker-room bed
 
 NARATOR (V.O.)
-Waktu rehat, bilik persalinan sunyi. Zul berdiri depan rakan-rakan, muka dia merah.
+Waktu rehat, bilik persalinan sunyi. Zul berdiri depan rakan-rakan, tangan dia menunjuk.
 
 ZUL
 Main macam tak kenal lawan! Tutup ruang!
 
 NARATOR (V.O.)
-Azam angkat tangan, mengaku silap. Jurulatih tak banyak cakap.
+Azam angkat tangan, akui silap. Jurulatih tak banyak cakap.
 
 JURULATIH
-Dengar Zul. Bagi ruang lagi, kita kena.
+Dengar Zul. Jangan bagi ruang lagi.
 
 AZAM
-Kami betulkan, bos. Masa kedua kita balas.
+Kami betulkan, bos. Lepas rehat, kami balas.
 
 ## SCENE 5 — MASA KEDUA
 
-VISUAL: set `stadium` · angles: stadium.goalSidelineLow, stadium.goalHigh, stadium.goalLow, stadium.celebrationFar
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · scorebug · location card "NEXUS ARENA · PETANG / MASA KEDUA"
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `stadium` · shotList: stadium.goalSidelineLow, stadium.goalHigh, stadium.goalLow, stadium.celebrationFar · lineCameras e6_15 goalHigh/celebrationFar · e6_16 ownerClose
+HUD: status strip · scorebug
 
 NARATOR (V.O.)
-Sepatuh masa kedua, Buluh bangkit. Rizal dan Aiman mula dapat bola di kawasan bahaya. Penyokong mula bangun.
+Separuh masa kedua, Buluh bangkit. Rizal dan Aiman mula dapat bola di kawasan bahaya. Penyokong mula bangun.
 
 NARATOR (V.O.)
-Tapi benteng Menara Gading tetap tenang. Setiap rembatan bulat tepat ke arah mereka.
+Tapi benteng Menara Gading tetap tenang. Setiap rembatan Buluh terus disekat.
 
 PEMILIK
 Teruskan! Satu gol cukup.
 
 ## SCENE 6 — PELUANG TERAKHIR
 
-VISUAL: set `stadium` · angles: stadium.goalHigh, stadium.goalLow, stadium.goalSidelineLow, stadium.goalReverse
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · scorebug · location card "NEXUS ARENA · PETANG / PELUANG TERAKHIR"
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `stadium` · shotList: stadium.goalHigh, stadium.goalLow, stadium.goalSidelineLow, stadium.goalReverse · lineCameras e6_18 coachClose/goalHigh · e6_19 goalLow/zulClose · whistle: true
+HUD: status strip · scorebug
 
 NARATOR (V.O.)
 Masa makin suntuk. Zul pun naik ke depan setiap kali Buluh dapat sepakan penjuru.
@@ -98,19 +96,19 @@ JURULATIH
 Lambung tinggi! Cari kepala Zul!
 
 NARATOR (V.O.)
-Satu rembatan Aiman menggegar tiang gol, tapi bola memantul keluar. Zul pegang kepala.
+Satu rembatan Aiman kena tiang gol, bola memantul keluar. Zul tunduk, kecewa.
 
 ## SCENE 7 — WISEL AKHIR
 
-VISUAL: set `stadium` · angles: stadium.fullTimeWide, stadium.ownBenchStill, stadium.techAreaWide, stadium.tunnelMouth
-HUD: hook "MENARA GADING DATANG" (0–1.5s) · status strip · scorebug · standings card
-SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
+VISUAL: set `stadium` · bed `night` · shotList: stadium.celebrationSide, stadium.goalHigh, stadium.tunnelMouthWide, stadium.techAreaWide · lineCameras e6_20 goalHigh/techAreaWide/tunnelMouthWide · e6_21 coachClose/ownerThreeQuarter · e6_22 ownerClose/techAreaWide · e6_23 celebrationSide/tunnelMouth
+HUD: status strip (KEDUDUKAN #7 -> #10 after e6_23) · scorebug · standings card
+FULL-FRAME REVEAL: `reveal-loss` (Keputusan Penuh card, 78f, over e6_23)
 
 NARATOR (V.O.)
 Wisel akhir. Buluh kalah nipis di rumah sendiri, dan Zul berjalan seorang diri ke terowong.
 
 JURULATIH
-Dua kalah dalam tiga laga. Belum cukup.
+Dua kalah dalam tiga perlawanan. Itu belum cukup.
 
 PEMILIK
 Kita kena bangkit cepat. Tak banyak masa.
@@ -118,8 +116,8 @@ Kita kena bangkit cepat. Tak banyak masa.
 NARATOR (V.O.)
 Menara Gading tunjuk standard. Buluh turun ke tangga kesepuluh dengan tiga mata.
 
-## Reveal / insert beats (EpisodeComposition)
+## Reveal / insert beats (Episode6Composition)
 
-- `reveal-rival` at scene 1 line 1, 78f
-- `pitch-menara` at scene 2 line 1, 78f
-- `reveal-loss` at scene 7 line 3, 78f
+- `reveal-rival` at scene 1 line e6_02, 78f
+- `pitch-menara` at scene 2 line e6_06, 78f
+- `reveal-loss` at scene 7 line e6_23, 78f

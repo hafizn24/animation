@@ -21,7 +21,7 @@ export default {
     },
     "owner": {
       "voice": "voice_4",
-      "speed": 1.0,
+      "speed": 1,
       "label": "PEMILIK"
     },
     "coach": {
@@ -56,21 +56,21 @@ export default {
       "id": "e6_01",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Tiga hari selepas kemenangan pertama, Buluh FC berdepan nama lama: Menara Gading.",
+      "text": "Tiga hari lepas menang pertama, Buluh FC jumpa balik nama lama: Menara Gading.",
       "fromFrame": 0,
-      "audioFrames": 124,
-      "toFrame": 124,
-      "measuredDuration": 4.13
+      "audioFrames": 110,
+      "toFrame": 110,
+      "measuredDuration": 3.67
     },
     {
       "id": "e6_02",
       "scene": 1,
       "speaker": "narrator",
-      "text": "Mereka pernah jadi saingan Buluh di Divisyen Lima. Kini skuad diorang lebih matang.",
-      "fromFrame": 138,
-      "audioFrames": 113,
+      "text": "Dulu diorang pernah jadi saingan Buluh di Divisyen Lima. Sekarang skuad diorang lagi matang.",
+      "fromFrame": 124,
+      "audioFrames": 127,
       "toFrame": 251,
-      "measuredDuration": 3.78
+      "measuredDuration": 4.23
     },
     {
       "id": "e6_03",
@@ -106,110 +106,110 @@ export default {
       "id": "e6_06",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Benteng Buluh terpaksa berlari tanpa henti, setiap ruang ditutup lambat sikit. Menara Gading tak bagi bola lama.",
+      "text": "Benteng Buluh terpaksa berlari tanpa henti. Ruang selalu ditutup lambat sikit. Menara Gading pula tak lepaskan bola.",
       "fromFrame": 572,
-      "audioFrames": 167,
-      "toFrame": 739,
-      "measuredDuration": 5.57
+      "audioFrames": 172,
+      "toFrame": 744,
+      "measuredDuration": 5.73
     },
     {
       "id": "e6_07",
       "scene": 2,
       "speaker": "coach",
       "text": "Rapat! Diorang main satu-dua!",
-      "fromFrame": 753,
+      "fromFrame": 758,
       "audioFrames": 64,
-      "toFrame": 817,
+      "toFrame": 822,
       "measuredDuration": 2.12
     },
     {
       "id": "e6_08",
       "scene": 3,
       "speaker": "narrator",
-      "text": "Satu hantaran cantik belah pertahanan, dan nombor sepuluh Menara Gading tenang selesaikan.",
-      "fromFrame": 837,
-      "audioFrames": 121,
-      "toFrame": 958,
-      "measuredDuration": 4.03
+      "text": "Satu hantaran cantik belah pertahanan, dan nombor sepuluh Menara Gading tenang je jaringkan gol.",
+      "fromFrame": 842,
+      "audioFrames": 128,
+      "toFrame": 970,
+      "measuredDuration": 4.26
     },
     {
       "id": "e6_09",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Waktu rehat, bilik persalinan sunyi. Zul berdiri depan rakan-rakan, muka dia merah.",
-      "fromFrame": 978,
-      "audioFrames": 130,
-      "toFrame": 1108,
-      "measuredDuration": 4.34
+      "text": "Waktu rehat, bilik persalinan sunyi. Zul berdiri depan rakan-rakan, tangan dia menunjuk.",
+      "fromFrame": 990,
+      "audioFrames": 138,
+      "toFrame": 1128,
+      "measuredDuration": 4.6
     },
     {
       "id": "e6_10",
       "scene": 4,
       "speaker": "zul",
       "text": "Main macam tak kenal lawan! Tutup ruang!",
-      "fromFrame": 1122,
+      "fromFrame": 1142,
       "audioFrames": 68,
-      "toFrame": 1190,
+      "toFrame": 1210,
       "measuredDuration": 2.27
     },
     {
       "id": "e6_11",
       "scene": 4,
       "speaker": "narrator",
-      "text": "Azam angkat tangan, mengaku silap. Jurulatih tak banyak cakap.",
-      "fromFrame": 1204,
-      "audioFrames": 94,
-      "toFrame": 1298,
-      "measuredDuration": 3.14
+      "text": "Azam angkat tangan, akui silap. Jurulatih tak banyak cakap.",
+      "fromFrame": 1224,
+      "audioFrames": 93,
+      "toFrame": 1317,
+      "measuredDuration": 3.11
     },
     {
       "id": "e6_12",
       "scene": 4,
       "speaker": "coach",
-      "text": "Dengar Zul. Bagi ruang lagi, kita kena.",
-      "fromFrame": 1312,
-      "audioFrames": 72,
-      "toFrame": 1384,
-      "measuredDuration": 2.4
+      "text": "Dengar Zul. Jangan bagi ruang lagi.",
+      "fromFrame": 1331,
+      "audioFrames": 67,
+      "toFrame": 1398,
+      "measuredDuration": 2.24
     },
     {
       "id": "e6_13",
       "scene": 4,
       "speaker": "azam",
-      "text": "Kami betulkan, bos. Masa kedua kita balas.",
-      "fromFrame": 1398,
-      "audioFrames": 88,
-      "toFrame": 1486,
-      "measuredDuration": 2.95
+      "text": "Kami betulkan, bos. Lepas rehat, kami balas.",
+      "fromFrame": 1412,
+      "audioFrames": 93,
+      "toFrame": 1505,
+      "measuredDuration": 3.1
     },
     {
       "id": "e6_14",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Sepatuh masa kedua, Buluh bangkit. Rizal dan Aiman mula dapat bola di kawasan bahaya. Penyokong mula bangun.",
-      "fromFrame": 1506,
-      "audioFrames": 158,
-      "toFrame": 1664,
-      "measuredDuration": 5.28
+      "text": "Separuh masa kedua, Buluh bangkit. Rizal dan Aiman mula dapat bola di kawasan bahaya. Penyokong mula bangun.",
+      "fromFrame": 1525,
+      "audioFrames": 162,
+      "toFrame": 1687,
+      "measuredDuration": 5.4
     },
     {
       "id": "e6_15",
       "scene": 5,
       "speaker": "narrator",
-      "text": "Tapi benteng Menara Gading tetap tenang. Setiap rembatan bulat tepat ke arah mereka.",
-      "fromFrame": 1678,
-      "audioFrames": 124,
-      "toFrame": 1802,
-      "measuredDuration": 4.12
+      "text": "Tapi benteng Menara Gading tetap tenang. Setiap rembatan Buluh terus disekat.",
+      "fromFrame": 1701,
+      "audioFrames": 110,
+      "toFrame": 1811,
+      "measuredDuration": 3.68
     },
     {
       "id": "e6_16",
       "scene": 5,
       "speaker": "owner",
       "text": "Teruskan! Satu gol cukup.",
-      "fromFrame": 1816,
+      "fromFrame": 1825,
       "audioFrames": 50,
-      "toFrame": 1866,
+      "toFrame": 1875,
       "measuredDuration": 1.65
     },
     {
@@ -217,9 +217,9 @@ export default {
       "scene": 6,
       "speaker": "narrator",
       "text": "Masa makin suntuk. Zul pun naik ke depan setiap kali Buluh dapat sepakan penjuru.",
-      "fromFrame": 1886,
+      "fromFrame": 1895,
       "audioFrames": 126,
-      "toFrame": 2012,
+      "toFrame": 2021,
       "measuredDuration": 4.21
     },
     {
@@ -227,49 +227,49 @@ export default {
       "scene": 6,
       "speaker": "coach",
       "text": "Lambung tinggi! Cari kepala Zul!",
-      "fromFrame": 2026,
+      "fromFrame": 2035,
       "audioFrames": 64,
-      "toFrame": 2090,
+      "toFrame": 2099,
       "measuredDuration": 2.14
     },
     {
       "id": "e6_19",
       "scene": 6,
       "speaker": "narrator",
-      "text": "Satu rembatan Aiman menggegar tiang gol, tapi bola memantul keluar. Zul pegang kepala.",
-      "fromFrame": 2104,
-      "audioFrames": 137,
-      "toFrame": 2241,
-      "measuredDuration": 4.58
+      "text": "Satu rembatan Aiman kena tiang gol, bola memantul keluar. Zul tunduk, kecewa.",
+      "fromFrame": 2113,
+      "audioFrames": 129,
+      "toFrame": 2242,
+      "measuredDuration": 4.31
     },
     {
       "id": "e6_20",
       "scene": 7,
       "speaker": "narrator",
       "text": "Wisel akhir. Buluh kalah nipis di rumah sendiri, dan Zul berjalan seorang diri ke terowong.",
-      "fromFrame": 2261,
+      "fromFrame": 2262,
       "audioFrames": 138,
-      "toFrame": 2399,
+      "toFrame": 2400,
       "measuredDuration": 4.6
     },
     {
       "id": "e6_21",
       "scene": 7,
       "speaker": "coach",
-      "text": "Dua kalah dalam tiga laga. Belum cukup.",
-      "fromFrame": 2413,
-      "audioFrames": 71,
-      "toFrame": 2484,
-      "measuredDuration": 2.37
+      "text": "Dua kalah dalam tiga perlawanan. Itu belum cukup.",
+      "fromFrame": 2414,
+      "audioFrames": 86,
+      "toFrame": 2500,
+      "measuredDuration": 2.86
     },
     {
       "id": "e6_22",
       "scene": 7,
       "speaker": "owner",
       "text": "Kita kena bangkit cepat. Tak banyak masa.",
-      "fromFrame": 2498,
+      "fromFrame": 2514,
       "audioFrames": 73,
-      "toFrame": 2571,
+      "toFrame": 2587,
       "measuredDuration": 2.43
     },
     {
@@ -277,9 +277,9 @@ export default {
       "scene": 7,
       "speaker": "narrator",
       "text": "Menara Gading tunjuk standard. Buluh turun ke tangga kesepuluh dengan tiga mata.",
-      "fromFrame": 2585,
+      "fromFrame": 2601,
       "audioFrames": 116,
-      "toFrame": 2701,
+      "toFrame": 2717,
       "measuredDuration": 3.86
     }
   ],
@@ -312,7 +312,7 @@ export default {
         {
           "kind": "coach",
           "position": [
-            5.0,
+            5,
             24.3
           ],
           "rotationY": 3.32,
@@ -323,7 +323,7 @@ export default {
           "id": "azam",
           "position": [
             1.9,
-            24.0
+            24
           ],
           "rotationY": 3.1,
           "clip": "idle",
@@ -350,9 +350,222 @@ export default {
           "rotationY": 3.1,
           "clip": "idle",
           "number": 10
+        },
+        {
+          "kind": "player",
+          "position": [
+            -1,
+            24.6
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            -2,
+            24.3
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            -3,
+            24.8
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 4
+        },
+        {
+          "kind": "player",
+          "position": [
+            -4,
+            24.4
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            -0.4,
+            25.1
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            -1.2,
+            25.6
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            1,
+            25.4
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -2.4,
+            25.5
+          ],
+          "rotationY": 3,
+          "clip": "idle",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "position": [
+            8.2,
+            13.8
+          ],
+          "rotationY": 0.6,
+          "clip": "idle",
+          "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            9.2,
+            15
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            10.2,
+            13.8
+          ],
+          "rotationY": 0.6,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            11.2,
+            15.2
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 4,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            12.2,
+            14.2
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 5,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            8.8,
+            16.6
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 6,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            10,
+            17.6
+          ],
+          "rotationY": 0.6,
+          "clip": "idle",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            11.2,
+            17
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 8,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            12.4,
+            17.8
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            7.6,
+            17.8
+          ],
+          "rotationY": 0.6,
+          "clip": "idle",
+          "number": 10,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            13.2,
+            16.2
+          ],
+          "rotationY": 0.6,
+          "clip": "run",
+          "number": 11,
+          "club": "Menara Gading FC"
         }
       ],
       "hud": {},
+      "lineCameras": {
+        "e6_02": [
+          "stadium.techAreaWide",
+          "stadium.tunnelMouth"
+        ],
+        "e6_03": [
+          "stadium.ownerClose",
+          "stadium.ownerThreeQuarter"
+        ]
+      },
       "fromFrame": 0,
       "toFrame": 426
     },
@@ -369,7 +582,7 @@ export default {
         "stadium.goalLow",
         "stadium.goalSidelineLow",
         "stadium.goalHigh",
-        "stadium.techAreaWide"
+        "stadium.celebrationFar"
       ],
       "push": 0.05,
       "cast": [
@@ -377,7 +590,7 @@ export default {
           "kind": "player",
           "id": "zul",
           "position": [
-            33.0,
+            33,
             -0.8
           ],
           "rotationY": -1.57,
@@ -398,7 +611,7 @@ export default {
         {
           "kind": "player",
           "position": [
-            30.0,
+            30,
             -1.2
           ],
           "rotationY": -1.3,
@@ -408,8 +621,8 @@ export default {
         {
           "kind": "player",
           "position": [
-            29.0,
-            2.0
+            29,
+            2
           ],
           "rotationY": -1.6,
           "clip": "idle",
@@ -418,7 +631,7 @@ export default {
         {
           "kind": "player",
           "position": [
-            26.0,
+            26,
             1.2
           ],
           "rotationY": 1.57,
@@ -429,8 +642,8 @@ export default {
         {
           "kind": "player",
           "position": [
-            24.0,
-            2.0
+            24,
+            2
           ],
           "rotationY": 1.4,
           "clip": "idle",
@@ -440,20 +653,196 @@ export default {
         {
           "kind": "player",
           "position": [
-            25.0,
+            25,
             -1.4
           ],
           "rotationY": 1.4,
           "clip": "idle",
           "number": 6,
           "club": "Menara Gading FC"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            5,
+            24.3
+          ],
+          "rotationY": 3.32,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.6,
+            -4.2
+          ],
+          "rotationY": -1.4,
+          "clip": "idle",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            31,
+            -2.6
+          ],
+          "rotationY": -1.5,
+          "clip": "idle",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.2,
+            -3
+          ],
+          "rotationY": 1.3,
+          "clip": "run",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            25,
+            -0.2
+          ],
+          "rotationY": 1.4,
+          "clip": "run",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            23.6,
+            -1.8
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 10
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            22,
+            1.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            22.8,
+            -3.8
+          ],
+          "rotationY": 1.3,
+          "clip": "run",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "position": [
+            -14.5,
+            0.5
+          ],
+          "rotationY": 1.57,
+          "clip": "idle",
+          "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            15,
+            -3.6
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            15.8,
+            -1
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            14.6,
+            1.8
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 4,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            13.8,
+            4
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 5,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            21,
+            -0.4
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            27.6,
+            2.8
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            20.4,
+            3
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 11,
+          "club": "Menara Gading FC"
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "lineCameras": {
+        "e6_07": [
+          "stadium.coachClose",
+          "stadium.techAreaWide"
+        ]
+      },
       "fromFrame": 426,
-      "toFrame": 837
+      "toFrame": 842
     },
     {
       "n": 3,
@@ -463,27 +852,34 @@ export default {
         "stadium.goalLow"
       ],
       "push": 0.04,
-      "goalShot": "stadium.goalLow",
-      "goalSecondCamera": "stadium.celebrationSide",
+      "goalShot": "stadium.goalMenaraSideLow",
+      "goalSecondCamera": "stadium.goalMenaraFloor",
       "goal": {
         "scorer": 0,
+        "keeper": 1,
+        "keeperDive": "right",
         "atLocalFrame": 18,
+        "scorerClip": "kick",
+        "celebrateClip": "celebrate",
         "ballFrom": [
-          28.6,
+          28.9,
           0.11,
-          -1.2
+          -1.1
         ],
         "ballTo": [
-          35.0,
-          0.66,
-          0.6
-        ]
+          34.92,
+          0.62,
+          2.7
+        ],
+        "arc": 0.45,
+        "bend": 0.55,
+        "spin": 1.25
       },
       "cast": [
         {
           "kind": "player",
           "position": [
-            28.5,
+            28.6,
             -1.2
           ],
           "rotationY": 1.57,
@@ -496,7 +892,7 @@ export default {
           "id": "zul",
           "position": [
             33.2,
-            1.2
+            -0.2
           ],
           "rotationY": -1.57,
           "clip": "dejected",
@@ -505,10 +901,10 @@ export default {
         {
           "kind": "player",
           "position": [
-            30.6,
-            -2.2
+            31,
+            3.6
           ],
-          "rotationY": -1.2,
+          "rotationY": -1.3,
           "clip": "dejected",
           "number": 4
         },
@@ -533,13 +929,197 @@ export default {
           "rotationY": 1.5,
           "clip": "dejected",
           "number": 10
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.2,
+            -4.4
+          ],
+          "rotationY": -1.2,
+          "clip": "dejected",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.4,
+            -4.4
+          ],
+          "rotationY": -1.4,
+          "clip": "dejected",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.4,
+            3
+          ],
+          "rotationY": -1.2,
+          "clip": "dejected",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            25.2,
+            -2.8
+          ],
+          "rotationY": 1.2,
+          "clip": "dejected",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            26,
+            -0.8
+          ],
+          "rotationY": 1.2,
+          "clip": "dejected",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            25.2,
+            2.6
+          ],
+          "rotationY": 1.4,
+          "clip": "dejected",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            23.6,
+            0.9
+          ],
+          "rotationY": 1.4,
+          "clip": "dejected",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "position": [
+            -14.5,
+            0.5
+          ],
+          "rotationY": 1.57,
+          "clip": "idle",
+          "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            17.8,
+            -3.8
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            18.6,
+            -1
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            18.2,
+            2
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 4,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            17.4,
+            4.2
+          ],
+          "rotationY": 1.4,
+          "clip": "idle",
+          "number": 5,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            22.6,
+            -2.8
+          ],
+          "rotationY": 1.4,
+          "clip": "run",
+          "number": 6,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            22.2,
+            0.8
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            27,
+            0.3
+          ],
+          "rotationY": 2.2,
+          "clip": "celebrate",
+          "number": 8,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            27,
+            -2.4
+          ],
+          "rotationY": 0.85,
+          "clip": "celebrate",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            23.8,
+            3.4
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 11,
+          "club": "Menara Gading FC"
         }
       ],
       "hud": {
         "scorebug": true
       },
-      "fromFrame": 837,
-      "toFrame": 978
+      "goalCloseCamera": "stadium.menaraClose",
+      "goalCloseFrames": 30,
+      "fromFrame": 842,
+      "toFrame": 990
     },
     {
       "n": 4,
@@ -551,10 +1131,13 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "dressing.benchLow",
-        "dressing.roomHigh",
-        "dressing.lockerRow",
+        "dressing.zulMid",
+        "dressing.zulClose",
+        "dressing.azamMid",
         "dressing.coachThreeQuarter",
+        "dressing.coachClose",
+        "dressing.ownerThreeQuarter",
+        "dressing.roomHigh",
         "dressing.wide"
       ],
       "push": 0.06,
@@ -566,7 +1149,7 @@ export default {
             0.4,
             -0.5
           ],
-          "rotationY": 0.0,
+          "rotationY": 0,
           "clip": "idle"
         },
         {
@@ -587,18 +1170,25 @@ export default {
           ],
           "rotationY": 0.4,
           "clip": "idle",
-          "number": 1
+          "number": 1,
+          "lineClips": {
+            "e6_09": "point",
+            "e6_13": "nod"
+          }
         },
         {
           "kind": "player",
           "id": "azam",
           "position": [
             -3.5,
-            -1.4
+            0
           ],
-          "rotationY": 0.9,
+          "rotationY": 0.5,
           "clip": "idle",
-          "number": 7
+          "number": 7,
+          "lineClips": {
+            "e6_11": "wave"
+          }
         },
         {
           "kind": "player",
@@ -610,11 +1200,116 @@ export default {
           "rotationY": 1.6,
           "clip": "idle",
           "number": 10
+        },
+        {
+          "kind": "player",
+          "position": [
+            -4.6,
+            -2.8
+          ],
+          "rotationY": 0.3,
+          "clip": "idle",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            -5.6,
+            2.9
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            -5,
+            1.5
+          ],
+          "rotationY": 1.2,
+          "clip": "idle",
+          "number": 4
+        },
+        {
+          "kind": "player",
+          "position": [
+            5.3,
+            -0.8
+          ],
+          "rotationY": -0.3,
+          "clip": "idle",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            -5.2,
+            -0.6
+          ],
+          "rotationY": 0.25,
+          "clip": "idle",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            4.7,
+            1.9
+          ],
+          "rotationY": -0.3,
+          "clip": "idle",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            4.8,
+            -2.6
+          ],
+          "rotationY": 1.2,
+          "clip": "idle",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            4.9,
+            0.5
+          ],
+          "rotationY": -0.3,
+          "clip": "idle",
+          "number": 14
         }
       ],
       "hud": {},
-      "fromFrame": 978,
-      "toFrame": 1506
+      "lineCameras": {
+        "e6_09": [
+          "dressing.zulMid",
+          "dressing.roomHigh",
+          "dressing.zulClose"
+        ],
+        "e6_10": [
+          "dressing.zulMid",
+          "dressing.zulClose"
+        ],
+        "e6_11": [
+          "dressing.azamMid",
+          "dressing.coachThreeQuarter"
+        ],
+        "e6_12": [
+          "dressing.coachClose",
+          "dressing.zulMid"
+        ],
+        "e6_13": [
+          "dressing.azamMid",
+          "dressing.zulMid"
+        ]
+      },
+      "fromFrame": 990,
+      "toFrame": 1525
     },
     {
       "n": 5,
@@ -638,7 +1333,7 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            25.0,
+            25,
             -1.6
           ],
           "rotationY": 1.57,
@@ -649,7 +1344,7 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            27.0,
+            27,
             1.8
           ],
           "rotationY": 1.5,
@@ -660,7 +1355,7 @@ export default {
           "kind": "player",
           "id": "azam",
           "position": [
-            24.0,
+            24,
             0.4
           ],
           "rotationY": 1.5,
@@ -671,7 +1366,7 @@ export default {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            22.0,
+            22,
             2.4
           ],
           "rotationY": 1.4,
@@ -692,8 +1387,8 @@ export default {
         {
           "kind": "player",
           "position": [
-            29.0,
-            1.0
+            29,
+            1
           ],
           "rotationY": 1.6,
           "clip": "idle",
@@ -703,24 +1398,200 @@ export default {
         {
           "kind": "player",
           "position": [
-            33.0,
-            0.0
+            33,
+            0
           ],
           "rotationY": -1.57,
           "clip": "idle",
           "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "owner",
+          "position": [
+            3.4,
+            24.2
+          ],
+          "rotationY": 2.96,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            -14.5,
+            0.5
+          ],
+          "rotationY": 1.57,
+          "clip": "idle",
+          "number": 1
+        },
+        {
+          "kind": "player",
+          "position": [
+            18,
+            -3
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            19,
+            -0.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            18.6,
+            1.8
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 4
+        },
+        {
+          "kind": "player",
+          "position": [
+            17.8,
+            4
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            21.8,
+            -3.2
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            20.6,
+            -0.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.8,
+            -4
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.8,
+            2.8
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.4,
+            -3.2
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 6,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.8,
+            3.8
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            26,
+            -0.2
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 8,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.2,
+            3.4
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            29.8,
+            -1.6
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 10,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.2,
+            3.6
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 11,
           "club": "Menara Gading FC"
         }
       ],
       "hud": {
         "scorebug": true
       },
-      "fromFrame": 1506,
-      "toFrame": 1886
+      "lineCameras": {
+        "e6_15": [
+          "stadium.goalHigh",
+          "stadium.celebrationFar"
+        ],
+        "e6_16": "stadium.ownerClose"
+      },
+      "fromFrame": 1525,
+      "toFrame": 1895
     },
     {
       "n": 6,
       "heading": "PELUANG TERAKHIR",
+      "whistle": true,
       "set": "stadium",
       "sceneTitle": {
         "kicker": "NEXUS ARENA · PETANG",
@@ -740,7 +1611,7 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            26.0,
+            26,
             -1.2
           ],
           "rotationY": 1.57,
@@ -778,13 +1649,16 @@ export default {
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 1
+          "number": 1,
+          "lineClips": {
+            "e6_19": "dejected"
+          }
         },
         {
           "kind": "player",
           "position": [
-            29.0,
-            -0.4
+            29,
+            -1
           ],
           "rotationY": 1.57,
           "clip": "idle",
@@ -795,29 +1669,219 @@ export default {
           "kind": "player",
           "position": [
             30.4,
-            -2.0
+            -2
           ],
           "rotationY": -1.3,
           "clip": "idle",
           "number": 4,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            5,
+            24.3
+          ],
+          "rotationY": 3.32,
+          "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "position": [
+            18,
+            -3
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            19,
+            -0.6
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            18.6,
+            1.8
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 4
+        },
+        {
+          "kind": "player",
+          "position": [
+            17.8,
+            4
+          ],
+          "rotationY": 1.5,
+          "clip": "idle",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            22.2,
+            -2.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            25,
+            2.9
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            21.8,
+            0.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "position": [
+            33.1,
+            0.2
+          ],
+          "rotationY": -1.57,
+          "clip": "idle",
+          "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.8,
+            -4
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            31,
+            3.6
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.4,
+            -3.2
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 6,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.8,
+            3.6
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            25.6,
+            1.6
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 8,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.6,
+            2.2
+          ],
+          "rotationY": -1.3,
+          "clip": "idle",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.4,
+            -3.8
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 10,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.4,
+            -2.2
+          ],
+          "rotationY": -1.2,
+          "clip": "idle",
+          "number": 11,
           "club": "Menara Gading FC"
         }
       ],
       "hud": {
         "scorebug": true
       },
-      "fromFrame": 1886,
-      "toFrame": 2261
+      "lineCameras": {
+        "e6_18": [
+          "stadium.coachClose",
+          "stadium.goalHigh"
+        ],
+        "e6_19": [
+          "stadium.goalLow",
+          "stadium.zulClose"
+        ]
+      },
+      "fromFrame": 1895,
+      "toFrame": 2262
     },
     {
       "n": 7,
       "heading": "WISEL AKHIR",
       "set": "stadium",
+      "bed": "night",
       "shotList": [
-        "stadium.fullTimeWide",
-        "stadium.ownBenchStill",
-        "stadium.techAreaWide",
-        "stadium.tunnelMouth"
+        "stadium.celebrationSide",
+        "stadium.goalHigh",
+        "stadium.tunnelMouthWide",
+        "stadium.techAreaWide"
       ],
       "push": 0.05,
       "drift": 0.2,
@@ -834,7 +1898,7 @@ export default {
         {
           "kind": "coach",
           "position": [
-            5.0,
+            5,
             24.3
           ],
           "rotationY": 3.32,
@@ -845,17 +1909,20 @@ export default {
           "id": "zul",
           "position": [
             0.4,
-            24.0
+            24
           ],
-          "rotationY": 3.0,
+          "rotationY": 0.05,
           "clip": "dejected",
-          "number": 1
+          "number": 1,
+          "lineClips": {
+            "e6_20": "walk"
+          }
         },
         {
           "kind": "player",
           "id": "azam",
           "position": [
-            27.0,
+            27,
             1.4
           ],
           "rotationY": 1.5,
@@ -883,14 +1950,225 @@ export default {
           "rotationY": 1.2,
           "clip": "dejected",
           "number": 11
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.5,
+            -1.2
+          ],
+          "rotationY": 1.57,
+          "clip": "celebrate",
+          "number": 10,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.6,
+            -2.2
+          ],
+          "rotationY": -1.2,
+          "clip": "celebrate",
+          "number": 4,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            29,
+            0.5
+          ],
+          "rotationY": 1.5,
+          "clip": "celebrate",
+          "number": 5,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            -1,
+            24.7
+          ],
+          "rotationY": 3,
+          "clip": "dejected",
+          "number": 2
+        },
+        {
+          "kind": "player",
+          "position": [
+            -2,
+            24.4
+          ],
+          "rotationY": 3,
+          "clip": "dejected",
+          "number": 3
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.6,
+            -2.6
+          ],
+          "rotationY": 1.3,
+          "clip": "dejected",
+          "number": 4
+        },
+        {
+          "kind": "player",
+          "position": [
+            -1.6,
+            25.5
+          ],
+          "rotationY": 3,
+          "clip": "dejected",
+          "number": 5
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.6,
+            -1
+          ],
+          "rotationY": 1.3,
+          "clip": "dejected",
+          "number": 6
+        },
+        {
+          "kind": "player",
+          "position": [
+            25,
+            2.8
+          ],
+          "rotationY": 1.3,
+          "clip": "dejected",
+          "number": 8
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            1,
+            24.8
+          ],
+          "rotationY": 3,
+          "clip": "dejected",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "position": [
+            32.4,
+            0.4
+          ],
+          "rotationY": -1.3,
+          "clip": "celebrate",
+          "number": 1,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            23.8,
+            -2.8
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 2,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            23.4,
+            4
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 3,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.6,
+            -0.6
+          ],
+          "rotationY": 1.4,
+          "clip": "celebrate",
+          "number": 6,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            27.2,
+            3.4
+          ],
+          "rotationY": 1.2,
+          "clip": "celebrate",
+          "number": 7,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            22.2,
+            1.4
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 8,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            29.8,
+            3.6
+          ],
+          "rotationY": 1.2,
+          "clip": "idle",
+          "number": 9,
+          "club": "Menara Gading FC"
+        },
+        {
+          "kind": "player",
+          "position": [
+            21,
+            -1.4
+          ],
+          "rotationY": 1.3,
+          "clip": "idle",
+          "number": 11,
+          "club": "Menara Gading FC"
         }
       ],
       "hud": {
         "scorebug": true,
         "standings": true
       },
-      "fromFrame": 2261,
-      "toFrame": 2721
+      "lineCameras": {
+        "e6_20": [
+          "stadium.goalHigh",
+          "stadium.techAreaWide",
+          "stadium.tunnelMouthWide"
+        ],
+        "e6_21": [
+          "stadium.coachClose",
+          "stadium.ownerThreeQuarter"
+        ],
+        "e6_22": [
+          "stadium.ownerClose",
+          "stadium.techAreaWide"
+        ],
+        "e6_23": [
+          "stadium.celebrationSide",
+          "stadium.tunnelMouth"
+        ]
+      },
+      "fromFrame": 2262,
+      "toFrame": 2737
     }
   ],
   "scoreEvents": [
@@ -915,6 +2193,28 @@ export default {
       "crest": 15921906
     }
   },
-  "endCardFrame": 2729,
-  "totalFrames": 2801
+  "statusStrip": {
+    "cells": [
+      {
+        "label": "EPISOD",
+        "value": "6"
+      },
+      {
+        "label": "MATCHDAY",
+        "value": "3"
+      },
+      {
+        "label": "KEDUDUKAN",
+        "value": "#7",
+        "afterLine": "e6_23",
+        "afterValue": "#10"
+      },
+      {
+        "label": "LIGA",
+        "value": "DIV 4"
+      }
+    ]
+  },
+  "endCardFrame": 2745,
+  "totalFrames": 2817
 };

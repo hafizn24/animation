@@ -24,8 +24,8 @@ export const SETS = {
   boardroom: BoardroomApp, training_ground: TrainingGroundApp, bus: TeamBusApp,
   mamak: MamakApp, press_room: PressRoomApp, away_stadium: AwayStadiumApp,
 };
-const KICK_FRAMES = 33; // kick clip duration 1.1s at 30fps
-const KICK_CONTACT = 8; // foot meets ball after the wind-up
+// Strike clips (`kick`, `volley`, `header`) meet the ball at KICK_CONTACT.
+const KICK_CONTACT = 8; // foot/head meets ball after the wind-up (0.267 s)
 const BALL_FRAMES = 40;
 const NET_CONTACT = KICK_CONTACT + BALL_FRAMES; // goal is official when the ball arrives
 export const GOAL_NET_FRAMES = NET_CONTACT;
@@ -156,17 +156,45 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   });
 
   let ball = null;
+  const ballBits = [];
   if (goal) {
     const geo = new THREE.SphereGeometry(0.11, 14, 10);
     const mat = new THREE.MeshStandardMaterial({ color: 0xf5f2e8, roughness: 0.55 });
     ball = new THREE.Mesh(geo, mat);
     ball.castShadow = true;
     ball.position.set(...goal.ballFrom);
+    // Dark panels parented to the ball so spin reads on the held tableau.
+    const patchGeo = new THREE.SphereGeometry(0.048, 8, 6);
+    const patchMat = new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.7 });
+    for (const [dx, dy, dz] of [[0.76, 0.48, 0.44], [-0.70, 0.40, -0.58], [-0.20, -0.92, 0.34],
+      [0.40, -0.52, -0.76], [-0.66, -0.24, 0.71]]) {
+      const patch = new THREE.Mesh(patchGeo, patchMat);
+      patch.position.set(dx * 0.082, dy * 0.082, dz * 0.082);
+      patch.castShadow = false;
+      ball.add(patch);
+    }
+    ballBits.push(geo, mat, patchGeo, patchMat);
     scene.add(ball);
   }
 
   const from = goal ? new THREE.Vector3(...goal.ballFrom) : new THREE.Vector3();
   const to = goal ? new THREE.Vector3(...goal.ballTo) : new THREE.Vector3();
+  const goalOpts = goal ? {
+    scorerClip: MOVE.CLIPS[goal.scorerClip] ? goal.scorerClip : 'kick',
+    celebrateClip: MOVE.CLIPS[goal.celebrateClip] ? goal.celebrateClip : 'celebrate',
+    scorerFrames: Math.max(1, Math.round((MOVE.CLIPS[goal.scorerClip] || MOVE.CLIPS.kick).duration * 30)),
+    keeper: Number.isInteger(goal.keeper) ? goal.keeper : -1,
+    keeperDive: goal.keeperDive === 'left' ? 'diveLeft' : goal.keeperDive === 'right' ? 'diveRight' : null,
+    keeperStart: goal.atLocalFrame + KICK_CONTACT + (goal.keeperLead ?? 5),
+    launch: goal.atLocalFrame + KICK_CONTACT,
+    release: goal.atLocalFrame + NET_CONTACT,
+    arc: goal.arc ?? 0.7,
+    bend: goal.bend ?? 0,
+    spin: goal.spin ?? 1,
+    ballStart: Array.isArray(goal.ballStart) ? new THREE.Vector3(...goal.ballStart) : null,
+    approachFrames: Math.max(1, goal.approachFrames ?? 14),
+    approachArc: goal.approachArc ?? 0.22,
+  } : null;
   // Lateral camera drift (metres over the segment): scene `drift` gives the
   // reference-story move-in feel without moving any actor or mark.
   const camRight = new THREE.Vector3().crossVectors(targetV.clone().sub(posV), new THREE.Vector3(0, 1, 0));
@@ -177,8 +205,8 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     // camera angle changes. Goal state uses the scene-relative frame so the
     // second angle can start after the net without resetting the beat.
     const t = (frame + timeOffset) / 30;
-    const gf = goal ? frame + (goal.frameOffset ?? 0) : frame;
-    const release = goal ? goal.atLocalFrame + NET_CONTACT : 0;
+    const gf = goalOpts ? frame + (goal.frameOffset ?? 0) : frame;
+    const release = goalOpts ? goalOpts.release : 0;
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
     if (drift) cam.position.addScaledVector(camRight, drift * progress);
@@ -193,12 +221,25 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
     actors.forEach((actor, i) => {
       let pose;
-      if (goal && i === goal.scorer) {
+      if (goalOpts && i === goal.scorer) {
         const local = gf - goal.atLocalFrame;
-        if (local < 0 || gf >= release) pose = MOVE.sample(gf >= release ? 'celebrate' : 'idle', t + actor.offset);
-        else if (local < KICK_FRAMES) pose = MOVE.sample('kick', local / 30);
-        else pose = MOVE.sample('idle', t + actor.offset);
-      } else if (goal && gf < release) {
+        if (local < 0 || gf >= release) {
+          const endClip = gf >= release ? goalOpts.celebrateClip : 'idle';
+          pose = MOVE.sample(endClip, t + actor.offset);
+        } else if (local < goalOpts.scorerFrames) {
+          pose = MOVE.sample(goalOpts.scorerClip, local / 30);
+        } else {
+          pose = MOVE.sample('idle', t + actor.offset);
+        }
+      } else if (goalOpts && i === goalOpts.keeper && goalOpts.keeperDive) {
+        // Keeper commits a fraction after the striker's contact and then
+        // holds the diving pose in the net; later angles keep that state.
+        if (gf >= goalOpts.keeperStart) {
+          pose = MOVE.sample(goalOpts.keeperDive, (gf - goalOpts.keeperStart) / 30);
+        } else {
+          pose = MOVE.sample(gf < release ? 'idle' : actor.clip, t + actor.offset);
+        }
+      } else if (goalOpts && gf < release) {
         // Everyone else holds idle until the ball actually crosses the line.
         pose = MOVE.sample('idle', t + actor.offset);
       } else {
@@ -208,13 +249,24 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     });
 
     if (ball) {
-      const launch = goal.atLocalFrame + KICK_CONTACT;
-      const p = smooth((gf - launch) / BALL_FRAMES);
-      ball.position.lerpVectors(from, to, p);
-      ball.position.y += Math.sin(p * Math.PI) * 0.7;
-      const settle = gf - (launch + BALL_FRAMES);
-      if (settle > 0) ball.position.y = Math.max(0.11, ball.position.y - settle * 0.045);
-      ball.visible = true;
+      const launch = goalOpts.launch;
+      const approachStart = launch - goalOpts.approachFrames;
+      if (goalOpts.ballStart && gf < launch) {
+        const a = clamp01((gf - approachStart) / goalOpts.approachFrames);
+        ball.visible = gf >= approachStart;
+        ball.position.lerpVectors(goalOpts.ballStart, from, a);
+        ball.position.y += Math.sin(Math.PI * a) * goalOpts.approachArc;
+      } else {
+        ball.visible = !goalOpts.ballStart || gf >= approachStart;
+        const p = smooth((gf - launch) / BALL_FRAMES);
+        ball.position.lerpVectors(from, to, p);
+        const bulge = Math.sin(p * Math.PI);
+        ball.position.y += bulge * goalOpts.arc;
+        ball.position.z += bulge * goalOpts.bend;
+        const settle = gf - (launch + BALL_FRAMES);
+        if (settle > 0) ball.position.y = Math.max(0.11, ball.position.y - settle * 0.045);
+      }
+      ball.rotation.set(0.09 * gf * goalOpts.spin, 0.04 * gf * goalOpts.spin, 0.16 * gf * goalOpts.spin);
     }
     renderer.render(scene, cam);
   };
@@ -222,7 +274,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   const dispose = () => {
     actors.forEach((a) => a.app.dispose());
     set.dispose();
-    if (ball) { ball.geometry.dispose(); ball.material.dispose(); }
+    ballBits.forEach((bit) => bit.dispose());
   };
 
   return { render, dispose, scene, camera: cam, actors };

@@ -34,6 +34,28 @@ export const SHOT_PRESETS = {
   'stadium.goalSidelineLow': { position: [24, 1, 12.5], target: [31, 1.15, 0.2], fov: 50 },
   // From outside the net: the ball flies at the camera and hits the mesh.
   'stadium.goalBehindNet': { position: [37.8, 1.9, 3.6], target: [29.5, 1.1, -1.8], fov: 52 },
+  // Zul at the goal mouth (30.6, 0.4, facing the goal): tight from inside the
+  // goalmouth on his reaction after Aiman's shot hits the woodwork.
+  'stadium.zulClose': { position: [32.9, 1.25, 0.95], target: [30.6, 1.38, 0.4], fov: 36 },
+  // Season 2 goal beats (Ep5/Ep6): one fresh first angle per goal, a second
+  // celebration/cluster angle, and a tight third look from in front of goal.
+  // Home goal at +x = 34; keeper at 33.2 faces -x, so his right is +z.
+  'stadium.goalPuncakHighFar': { position: [29.4, 3.6, 7.2], target: [33.2, 0.7, -2.0], fov: 46 },
+  'stadium.goalAimanStandHigh': { position: [25.5, 7.2, 13.2], target: [31.2, 1.05, 0.75], fov: 56 },
+  'stadium.goalRizalOverShoulder': { position: [22.8, 1.45, 2.6], target: [30.0, 1.1, -0.5], fov: 48 },
+  'stadium.goalMenaraSideLow': { position: [28.2, 1.15, -11.6], target: [31.2, 1.05, 0.4], fov: 54 },
+  'stadium.goalPuncakLowCorner': { position: [33.2, 1.1, 6.6], target: [28.8, 1.16, 1.4], fov: 42 },
+  'stadium.goalAimanCelebrate': { position: [36.4, 2.55, 5.0], target: [27.5, 1.15, -0.3], fov: 45 },
+  'stadium.goalRizalWinnerBack': { position: [32.8, 2.4, 6.6], target: [26.8, 1.15, 1.2], fov: 44 },
+  'stadium.goalMenaraFloor': { position: [34.4, 1.05, 4.4], target: [28.0, 1.15, -1.0], fov: 44 },
+  'stadium.puncakScorerClose': { position: [31.75, 1.62, 1.76], target: [28.6, 1.36, 1.2], fov: 32 },
+  'stadium.aimanClose': { position: [31.6, 1.55, -1.5], target: [28.1, 1.1, -1.55], fov: 36 },
+  'stadium.rizalWinnerClose': { position: [29.6, 1.62, 0.4], target: [26.4, 1.36, 0.4], fov: 32 },
+  'stadium.menaraClose': { position: [31.8, 1.62, -1.2], target: [28.6, 1.36, -1.2], fov: 32 },
+  // Full-squad match play (portrait-safe wide/mid/reverse angles).
+  'stadium.matchMidWide': { position: [15.0, 2.6, 7.4], target: [24.6, 1.15, 0.5], fov: 48 },
+  'stadium.matchReverseLow': { position: [32.2, 1.2, -4.6], target: [25.0, 1.18, 0.5], fov: 46 },
+  'stadium.matchHigh': { position: [12.5, 5.8, 11.0], target: [24.5, 1.05, 0.5], fov: 50 },
   'stadium.celebrationSide': { position: [35, 3, -6.8], target: [28.5, 1.1, -1.6], fov: 46 },
   'stadium.celebrationFar': { position: [34.5, 3.2, 6.4], target: [28.5, 1.05, 1], fov: 46 },
   // Down from the main stand: the away team alone on Buluh's pitch.
@@ -65,6 +87,13 @@ export const SHOT_PRESETS = {
   'dressing.wide': { position: [0, 2.9, 8.6], target: [0, 1.2, -1], fov: 55 },
   'dressing.ownerThreeQuarter': { position: [-3.9, 1.75, 3.4], target: [0.4, 1.2, -0.8], fov: 40 },
   'dressing.coachThreeQuarter': { position: [-0.4, 1.62, 3.4], target: [2.5, 1.2, -0.7], fov: 40 },
+  // Half-time huddle speakers. Zul fronts the group at (-1.6, 0.4) facing
+  // 0.4 rad: full-figure then waist-up from his front. Azam (#7) answers from
+  // the left at (-3.5, 0.0) facing 0.5 rad; the coach stands at (2.5, -0.6).
+  'dressing.zulMid': { position: [-0.35, 1.48, 3.75], target: [-1.6, 1.05, 0.4], fov: 36 },
+  'dressing.zulClose': { position: [-0.37, 1.5, 3.05], target: [-1.6, 1.25, 0.4], fov: 36 },
+  'dressing.azamMid': { position: [-1.25, 1.48, 3.35], target: [-3.5, 1.1, 0.0], fov: 36 },
+  'dressing.coachClose': { position: [3.25, 1.5, 2.55], target: [2.5, 1.15, -0.5], fov: 36 },
   'dressing.lockerRow': { position: [0, 1.7, 0.4], target: [0, 1.5, -4.3], fov: 55 },
   'dressing.roomHigh': { position: [0, 3.5, 8.2], target: [0, 1, -1.5], fov: 52 },
   'dressing.benchLow': { position: [-3.4, 1.4, 1.8], target: [0, 0.7, -1.9], fov: 48 },
@@ -134,6 +163,24 @@ export const SHOT_PRESETS = {
   'away_stadium.attackClose': { position: [25.4, 1.5, 4.2], target: [27.8, 1.3, 1], fov: 36 },
   'away_stadium.closeLeft': { position: [21.6, 1.5, 4.2], target: [24.4, 1.3, 0.6], fov: 36 },
   'away_stadium.defenceLow': { position: [32, 1.35, 4.6], target: [25.6, 1.2, -0.3], fov: 44 },
+  // Ep3 goal beats (Kota Baja's +x goal at 34, keeper facing -x).
+  'away_stadium.goalNearPostLow': { position: [21.8, 0.9, -8.8], target: [31.0, 1.0, 0.5], fov: 54 },
+  'away_stadium.goalSweepHigh': { position: [16.5, 6.4, 9.4], target: [30.6, 0.9, -0.3], fov: 52 },
+  'away_stadium.goalBehindCornerLow': { position: [38.4, 1.2, 6.2], target: [31.0, 1.15, -0.3], fov: 50 },
+  'away_stadium.goalHeaderHigh': { position: [14.8, 5.6, -10.2], target: [31.0, 1.15, 0.9], fov: 54 },
+  'away_stadium.goalNearPostRoar': { position: [31.6, 2.9, 6.6], target: [27.9, 1.15, 1.1], fov: 46 },
+  'away_stadium.goalRizalLowCorner': { position: [35.4, 1.3, 4.0], target: [27.4, 1.15, -1.2], fov: 46 },
+  'away_stadium.goalNetRoar': { position: [36.9, 1.35, -4.4], target: [29.0, 1.16, 0.9], fov: 46 },
+  'away_stadium.goalHeaderHighNeg': { position: [32.8, 3.6, -6.4], target: [28.4, 1.1, 0.6], fov: 46 },
+  'away_stadium.rahmatNearPostClose': { position: [31.4, 1.62, 2.6], target: [28.6, 1.36, 1.0], fov: 32 },
+  'away_stadium.rizalLowClose': { position: [30.7, 1.62, -0.88], target: [28.0, 1.36, -1.6], fov: 32 },
+  'away_stadium.rahmatSecondClose': { position: [31.3, 1.62, 2.6], target: [28.7, 1.36, 0.8], fov: 32 },
+  'away_stadium.rahmatThirdClose': { position: [31.8, 1.62, -0.7], target: [28.8, 1.36, 0.4], fov: 32 },
+  // Both owner and coach at the away bench; full-squad play angles.
+  'away_stadium.benchTwo': { position: [3.6, 1.7, 17.8], target: [8.0, 1.3, 22.25], fov: 42 },
+  'away_stadium.squadWide': { position: [11.5, 2.9, 7.2], target: [23.5, 1.15, 0.6], fov: 48 },
+  'away_stadium.squadHigh': { position: [8.0, 6.0, 11.5], target: [21.5, 1.05, 0.5], fov: 50 },
+  'away_stadium.squadReverse': { position: [31.8, 1.25, -4.8], target: [24.4, 1.18, 0.6], fov: 46 },
 
   // ------------------------------------------------------------------ bus
   'bus.aisleLow': { position: [0, 1.05, 3.6], target: [0, 1.25, -3.2], fov: 44 },

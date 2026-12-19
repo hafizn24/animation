@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T04:00:39.405Z",
+  "checkedAt": "2026-12-19T19:44:45.912Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -143,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, dejected, celebrate"
+      "detail": "idle, run, dejected, celebrate, roar, walk"
     },
     {
       "name": "cameras and shots resolve",
@@ -158,12 +163,12 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "45 cuts, avg 1.98s"
+      "detail": "48 cuts, avg 1.86s"
     },
     {
       "name": "no repeated adjacent angle",
       "ok": true,
-      "detail": "45 segments"
+      "detail": "48 segments"
     },
     {
       "name": "first angle cut <= 2s",
@@ -183,47 +188,47 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalLow, stadium.celebrationSide"
+      "detail": "stadium.goalPuncakHighFar, stadium.goalPuncakLowCorner"
     },
     {
       "name": "S5 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalSidelineLow, stadium.celebrationFar"
+      "detail": "stadium.goalAimanStandHigh, stadium.goalAimanCelebrate"
     },
     {
       "name": "S5 goal angles fresh vs S3",
       "ok": true,
-      "detail": "stadium.goalSidelineLow, stadium.celebrationFar"
+      "detail": "stadium.goalAimanStandHigh, stadium.goalAimanCelebrate"
     },
     {
       "name": "S7 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalReverse, stadium.celebrationCorner"
+      "detail": "stadium.goalRizalOverShoulder, stadium.goalRizalWinnerBack"
     },
     {
       "name": "S7 goal angles fresh vs S5",
       "ok": true,
-      "detail": "stadium.goalReverse, stadium.celebrationCorner"
+      "detail": "stadium.goalRizalOverShoulder, stadium.goalRizalWinnerBack"
     },
     {
       "name": "S3 ball crosses line",
       "ok": true,
-      "detail": "ball x=35, line=34, trailing edge=34.89"
+      "detail": "ball x=34.91, line=34, trailing edge=34.80"
     },
     {
       "name": "S3 ball inside net",
       "ok": true,
-      "detail": "leading edge=35.11, net back=35.75"
+      "detail": "leading edge=35.02, net back=35.75"
     },
     {
       "name": "S3 ball under bar",
       "ok": true,
-      "detail": "y=0.62"
+      "detail": "y=0.5"
     },
     {
       "name": "S3 ball inside posts",
       "ok": true,
-      "detail": "z=-0.5"
+      "detail": "z=-2.55"
     },
     {
       "name": "S3 scorer index",
@@ -251,24 +256,49 @@
       "detail": "+18f"
     },
     {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "scorerClip=kick, celebrateClip=celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "arc=0.35, bend=-0.45, spin=1.2"
+    },
+    {
+      "name": "S3 keeper index",
+      "ok": true,
+      "detail": "#1"
+    },
+    {
+      "name": "S3 keeper is player",
+      "ok": true,
+      "detail": "player"
+    },
+    {
+      "name": "S3 keeper dive side",
+      "ok": true,
+      "detail": "left"
+    },
+    {
       "name": "S5 ball crosses line",
       "ok": true,
-      "detail": "ball x=35, line=34, trailing edge=34.89"
+      "detail": "ball x=34.92, line=34, trailing edge=34.81"
     },
     {
       "name": "S5 ball inside net",
       "ok": true,
-      "detail": "leading edge=35.11, net back=35.75"
+      "detail": "leading edge=35.03, net back=35.75"
     },
     {
       "name": "S5 ball under bar",
       "ok": true,
-      "detail": "y=0.55"
+      "detail": "y=0.46"
     },
     {
       "name": "S5 ball inside posts",
       "ok": true,
-      "detail": "z=0.3"
+      "detail": "z=2.55"
     },
     {
       "name": "S5 scorer index",
@@ -296,24 +326,49 @@
       "detail": "+16f"
     },
     {
+      "name": "S5 goal clips valid",
+      "ok": true,
+      "detail": "scorerClip=kick, celebrateClip=roar"
+    },
+    {
+      "name": "S5 goal numbers finite",
+      "ok": true,
+      "detail": "arc=0.42, bend=0.5, spin=1"
+    },
+    {
+      "name": "S5 keeper index",
+      "ok": true,
+      "detail": "#3"
+    },
+    {
+      "name": "S5 keeper is player",
+      "ok": true,
+      "detail": "player"
+    },
+    {
+      "name": "S5 keeper dive side",
+      "ok": true,
+      "detail": "right"
+    },
+    {
       "name": "S7 ball crosses line",
       "ok": true,
-      "detail": "ball x=35, line=34, trailing edge=34.89"
+      "detail": "ball x=34.9, line=34, trailing edge=34.79"
     },
     {
       "name": "S7 ball inside net",
       "ok": true,
-      "detail": "leading edge=35.11, net back=35.75"
+      "detail": "leading edge=35.01, net back=35.75"
     },
     {
       "name": "S7 ball under bar",
       "ok": true,
-      "detail": "y=0.6"
+      "detail": "y=0.9"
     },
     {
       "name": "S7 ball inside posts",
       "ok": true,
-      "detail": "z=-0.4"
+      "detail": "z=-2.75"
     },
     {
       "name": "S7 scorer index",
@@ -339,6 +394,41 @@
       "name": "S7 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S7 goal clips valid",
+      "ok": true,
+      "detail": "scorerClip=volley, celebrateClip=roar"
+    },
+    {
+      "name": "S7 goal numbers finite",
+      "ok": true,
+      "detail": "arc=0.38, bend=-0.55, spin=1.3, approachFrames=14, approachArc=0.16"
+    },
+    {
+      "name": "S7 keeper index",
+      "ok": true,
+      "detail": "#3"
+    },
+    {
+      "name": "S7 keeper is player",
+      "ok": true,
+      "detail": "player"
+    },
+    {
+      "name": "S7 keeper dive side",
+      "ok": true,
+      "detail": "left"
+    },
+    {
+      "name": "S7 approach ball path",
+      "ok": true,
+      "detail": "3 coords"
+    },
+    {
+      "name": "S7 approach starts before launch",
+      "ok": true,
+      "detail": "10f"
     },
     {
       "name": "goal scenes = result goals",
