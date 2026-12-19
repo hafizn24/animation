@@ -2,7 +2,7 @@
   "episode": 6,
   "title": "Menara Gading",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T19:48:56.190Z",
+  "checkedAt": "2026-12-19T23:40:16.087Z",
   "ok": true,
   "checks": [
     {
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, run, dejected, celebrate"
+      "detail": "idle, run, celebrate, dejected, roar"
     },
     {
       "name": "cameras and shots resolve",
@@ -188,7 +188,7 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalMenaraSideLow, stadium.goalMenaraFloor"
+      "detail": "stadium.tvGantry, stadium.tvReverseLow"
     },
     {
       "name": "S3 ball crosses line",
@@ -243,7 +243,7 @@
     {
       "name": "S3 goal numbers finite",
       "ok": true,
-      "detail": "arc=0.45, bend=0.55, spin=1.25"
+      "detail": "arc=0.45, bend=0.55, spin=1.25, approachFrames=16, approachArc=0.12"
     },
     {
       "name": "S3 keeper index",
@@ -259,6 +259,16 @@
       "name": "S3 keeper dive side",
       "ok": true,
       "detail": "right"
+    },
+    {
+      "name": "S3 approach ball path",
+      "ok": true,
+      "detail": "3 coords"
+    },
+    {
+      "name": "S3 approach starts before launch",
+      "ok": true,
+      "detail": "10f"
     },
     {
       "name": "goal scenes = result goals",

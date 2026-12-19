@@ -75,7 +75,11 @@ const buildSegments = (script, ALL_LINES) => {
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };
       });
       const common = { sceneN: scene.n, set: scene.set, setOptions: scene.setOptions,
-        push: scene.push, drift: scene.drift, cast };
+        push: scene.push, drift: scene.drift, cast,
+        // Scene-local clock for live match play: actors can run between marks
+        // and a match ball can follow a keyed path, identical from every angle.
+        sceneFromFrame: scene.fromFrame, sceneFrames: scene.toFrame - scene.fromFrame,
+        ball: scene.ball ?? null };
       const endFrame = idx === lines.length - 1 ? scene.toFrame : lines[idx + 1].fromFrame;
       const lineCamera = cameraFor(scene, line);
 

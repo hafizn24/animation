@@ -52,6 +52,28 @@ export const SHOT_PRESETS = {
   'stadium.aimanClose': { position: [31.6, 1.55, -1.5], target: [28.1, 1.1, -1.55], fov: 36 },
   'stadium.rizalWinnerClose': { position: [29.6, 1.62, 0.4], target: [26.4, 1.36, 0.4], fov: 32 },
   'stadium.menaraClose': { position: [31.8, 1.62, -1.2], target: [28.6, 1.36, -1.2], fov: 32 },
+  // Broadcast match-play and goal cameras (Season 2 redesign). Framed like a
+  // televised match: the main gantry high in the +z stand, a high goal camera,
+  // a low pitch-side reverse, a touchline low and a corner high. Every preset
+  // clears the main-stand roof, front poles and the 7 m ball-stop net.
+  // `tvWide` is the wide main-stand view (attacking third + far stand).
+  'stadium.tvWide': { position: [17.0, 5.3, 31.5], target: [27.0, 1.0, -0.5], fov: 52 },
+  // Side-on main camera: shooter left, goal and keeper right.
+  'stadium.tvGantry': { position: [24.5, 6.2, 30.8], target: [28.6, 1.0, 0.0], fov: 42 },
+  // Midfield main-stand camera for possession spells around the centre.
+  'stadium.tvMidfield': { position: [1.0, 6.0, 30.5], target: [8.0, 1.0, 0.0], fov: 50 },
+  // Reverse angle from above the cowshed roof on the -z side.
+  'stadium.tvReverse': { position: [24.5, 4.3, -28.0], target: [28.6, 1.0, 0.0], fov: 42 },
+  // Low pitch-side reverse under the cowshed roof.
+  'stadium.tvReverseLow': { position: [23.0, 1.55, -25.8], target: [28.4, 1.05, 0.0], fov: 40 },
+  // High behind the +x goal (clears the 7 m ball-stop net at x 42.8).
+  'stadium.tvBehindGoalHigh': { position: [47.5, 10.2, 0.8], target: [29.5, 0.9, 0.0], fov: 40 },
+  // Low behind the goal net: the ball flies at the lens.
+  'stadium.tvBehindNetLow': { position: [38.6, 1.35, 4.6], target: [29.0, 1.15, -1.2], fov: 50 },
+  // Low near the +z touchline, diagonal look at the box.
+  'stadium.tvTouchlineLow': { position: [16.5, 1.35, 23.0], target: [29.0, 1.1, -0.6], fov: 40 },
+  // High from the corner-flag side above the touchline.
+  'stadium.tvCornerHigh': { position: [37.6, 6.4, 19.5], target: [28.0, 0.95, -0.2], fov: 46 },
   // Full-squad match play (portrait-safe wide/mid/reverse angles).
   'stadium.matchMidWide': { position: [15.0, 2.6, 7.4], target: [24.6, 1.15, 0.5], fov: 48 },
   'stadium.matchReverseLow': { position: [32.2, 1.2, -4.6], target: [25.0, 1.18, 0.5], fov: 46 },
@@ -163,6 +185,18 @@ export const SHOT_PRESETS = {
   'away_stadium.attackClose': { position: [25.4, 1.5, 4.2], target: [27.8, 1.3, 1], fov: 36 },
   'away_stadium.closeLeft': { position: [21.6, 1.5, 4.2], target: [24.4, 1.3, 0.6], fov: 36 },
   'away_stadium.defenceLow': { position: [32, 1.35, 4.6], target: [25.6, 1.2, -0.3], fov: 44 },
+  // Broadcast match-play and goal cameras for Kota Baja (Season 2 redesign).
+  // Same televised vocabulary as the home ground: main-stand gantry, high
+  // behind-goal, low behind-net, low reverse, touchline low and corner high.
+  'away_stadium.tvWide': { position: [17.0, 7.6, 33.5], target: [27.0, 1.0, -0.5], fov: 52 },
+  'away_stadium.tvGantry': { position: [24.5, 8.6, 32.8], target: [28.6, 1.0, 0.0], fov: 42 },
+  'away_stadium.tvMidfield': { position: [1.0, 7.0, 32.5], target: [8.0, 1.0, 0.0], fov: 50 },
+  'away_stadium.tvReverse': { position: [24.5, 6.4, -31.5], target: [28.6, 1.0, 0.0], fov: 42 },
+  'away_stadium.tvReverseLow': { position: [23.5, 1.65, -25.3], target: [28.2, 1.05, 0.0], fov: 40 },
+  'away_stadium.tvBehindGoalHigh': { position: [46.0, 9.0, 0.6], target: [29.5, 0.9, 0.0], fov: 42 },
+  'away_stadium.tvBehindNetLow': { position: [39.0, 1.4, 4.8], target: [29.2, 1.15, -1.0], fov: 48 },
+  'away_stadium.tvTouchlineLow': { position: [16.5, 1.35, 23.2], target: [29.0, 1.1, -0.6], fov: 40 },
+  'away_stadium.tvCornerHigh': { position: [37.8, 6.6, 19.5], target: [28.0, 0.95, -0.2], fov: 46 },
   // Ep3 goal beats (Kota Baja's +x goal at 34, keeper facing -x).
   'away_stadium.goalNearPostLow': { position: [21.8, 0.9, -8.8], target: [31.0, 1.0, 0.5], fov: 54 },
   'away_stadium.goalSweepHigh': { position: [16.5, 6.4, 9.4], target: [30.6, 0.9, -0.3], fov: 52 },

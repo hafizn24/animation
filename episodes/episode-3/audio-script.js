@@ -570,28 +570,29 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.attackWide",
-        "away_stadium.defenceLow",
-        "away_stadium.attackClose",
-        "away_stadium.attackMid"
+        "away_stadium.tvWide",
+        "away_stadium.tvGantry",
+        "away_stadium.tvTouchlineLow",
+        "away_stadium.tvBehindGoalHigh"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e3_06": "away_stadium.attackWide",
-        "e3_07": "away_stadium.defenceLow",
-        "e3_08": "away_stadium.attackClose"
+        "e3_06": "away_stadium.tvWide",
+        "e3_07": "away_stadium.tvBehindGoalHigh",
+        "e3_08": "away_stadium.tvTouchlineLow"
       },
       "cast": [
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            33,
-            -0.8
+            33.15,
+            0.3
           ],
           "rotationY": -1.57,
           "clip": "idle",
           "number": 1,
+          "faceBall": true,
           "lineClips": {
             "e3_07": "point"
           }
@@ -600,232 +601,309 @@ export default {
           "kind": "player",
           "id": "azam",
           "position": [
-            27.5,
-            0.6
+            26.4,
+            2.8
           ],
           "rotationY": 1.5,
-          "clip": "idle",
+          "clip": "run",
           "number": 7,
-          "lineClips": {
-            "e3_08": "listen"
-          }
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            24,
-            -1
+            21.6,
+            2.2
           ],
           "rotationY": 1.4,
-          "clip": "idle",
-          "number": 10
+          "clip": "run",
+          "number": 10,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            28,
-            1.4
+            28.2,
+            1.2
           ],
           "rotationY": 1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            25,
-            2.4
+            23.4,
+            -0.4
           ],
           "rotationY": 1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 8,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.6,
-            -4.4
+            30.4,
+            -6.8
           ],
           "rotationY": -1.4,
-          "clip": "idle",
-          "number": 2
+          "clip": "run",
+          "number": 2,
+          "moveTo": [
+            30,
+            -5.6
+          ],
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            31.1,
+            -2.6
+          ],
+          "rotationY": -1.5,
+          "clip": "run",
+          "number": 3,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             31,
-            -2.5
+            2.6
           ],
           "rotationY": -1.5,
-          "clip": "idle",
-          "number": 3
+          "clip": "run",
+          "number": 4,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.3,
-            1.2
-          ],
-          "rotationY": -1.5,
-          "clip": "idle",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.4,
-            3.4
+            30.2,
+            6.6
           ],
           "rotationY": -1.4,
-          "clip": "idle",
-          "number": 5
+          "clip": "run",
+          "number": 5,
+          "moveTo": [
+            29.8,
+            5.8
+          ],
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             26.6,
-            -2.8
+            -5.2
           ],
           "rotationY": 1.2,
           "clip": "run",
-          "number": 6
+          "number": 6,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            25,
-            -0.2
+            26.2,
+            -0.8
           ],
           "rotationY": 1.4,
           "clip": "run",
-          "number": 8
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            22.6,
-            1.8
+            20.6,
+            -3.4
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 11
+          "number": 11,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            23.2,
-            -3.6
+            25.8,
+            6.6
           ],
           "rotationY": 1.2,
           "clip": "run",
-          "number": 14
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0
           ],
           "rotationY": 1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 1,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            14.2,
-            -3.8
+            10,
+            -12
           ],
           "rotationY": 1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 2,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            15,
-            -1.2
+            5,
+            -4
           ],
           "rotationY": 1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 3,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            14.6,
-            1.6
+            6,
+            3
           ],
           "rotationY": 1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 4,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            13.8,
-            4
+            11,
+            11
           ],
           "rotationY": 1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 5,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            19.8,
-            -2.8
+            16,
+            -6
           ],
           "rotationY": 1.5,
           "clip": "run",
           "number": 6,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            21.2,
-            0.2
+          "club": "Kota Baja FC",
+          "moveTo": [
+            18.6,
+            -5.2
           ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 7,
-          "club": "Kota Baja FC"
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            23,
-            -0.6
+            18.6,
+            2.4
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 10,
-          "club": "Kota Baja FC"
+          "number": 7,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             22.4,
-            3.6
+            5.4
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 10,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            21.8,
+            -8.6
           ],
           "rotationY": 1.45,
           "clip": "run",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {},
+      "ball": {
+        "spin": 1.1,
+        "keys": [
+          [
+            0,
+            16.5,
+            0.11,
+            -6.5
+          ],
+          [
+            48,
+            19,
+            0.11,
+            1.9
+          ],
+          [
+            96,
+            22.9,
+            0.11,
+            5
+          ],
+          [
+            150,
+            23.9,
+            0.11,
+            -0.7
+          ],
+          [
+            210,
+            27.3,
+            0.11,
+            1.8
+          ],
+          [
+            262,
+            28.6,
+            0.11,
+            2.6
+          ],
+          [
+            324,
+            29.6,
+            0.11,
+            1.4
+          ]
+        ]
+      },
       "fromFrame": 646,
       "toFrame": 970
     },
@@ -834,11 +912,13 @@ export default {
       "heading": "GOL KOTA BAJA",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.wide"
+        "away_stadium.tvGantry",
+        "away_stadium.tvBehindNetLow",
+        "away_stadium.tvWide"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalNearPostLow",
-      "goalSecondCamera": "away_stadium.goalNearPostRoar",
+      "goalShot": "away_stadium.tvGantry",
+      "goalSecondCamera": "away_stadium.tvBehindNetLow",
       "goal": {
         "scorer": 0,
         "keeper": 1,
@@ -847,7 +927,7 @@ export default {
         "scorerClip": "kick",
         "celebrateClip": "roar",
         "ballFrom": [
-          28.9,
+          29.05,
           0.11,
           1
         ],
@@ -867,224 +947,245 @@ export default {
             28.6,
             1
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
+          "rotationY": 1.330290239137346,
+          "clip": "celebrate",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            33.2,
-            -0.8
+            33.15,
+            -0.1
           ],
-          "rotationY": -1.57,
+          "rotationY": -1.3086764855294235,
           "clip": "dejected",
-          "number": 1
+          "number": 1,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.2,
-            -1
+            31.4,
+            4
           ],
-          "rotationY": -1.2,
+          "rotationY": -2.4770972544950367,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "azam",
           "position": [
-            25.8,
-            0.2
+            24.2,
+            0
           ],
-          "rotationY": 1.57,
+          "rotationY": 1.367460242766621,
           "clip": "dejected",
-          "number": 7
+          "number": 7,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            24.4,
-            -1.4
+            22.4,
+            -2.6
           ],
-          "rotationY": 1.5,
+          "rotationY": 1.0746158214472916,
           "clip": "dejected",
-          "number": 10
+          "number": 10,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            29.8,
+            -5.2
+          ],
+          "rotationY": -0.12038282080055933,
+          "clip": "dejected",
+          "number": 2,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.4,
+            -1.8
+          ],
+          "rotationY": -0.44926011261187987,
+          "clip": "dejected",
+          "number": 3,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             29.6,
-            -4
+            5.8
           ],
-          "rotationY": -1.2,
+          "rotationY": -3.0275068744216336,
           "clip": "dejected",
-          "number": 2
+          "number": 5,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            31.2,
-            -2.6
+            25.2,
+            3.4
           ],
-          "rotationY": -1.4,
+          "rotationY": 2.128227418370837,
           "clip": "dejected",
-          "number": 3
+          "number": 6,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            28,
-            3.7
+            26,
+            -1.2
           ],
-          "rotationY": -1.2,
+          "rotationY": 0.9459100888793075,
           "clip": "dejected",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.6,
-            -2.8
-          ],
-          "rotationY": 1.2,
-          "clip": "dejected",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.2,
-            -1.9
-          ],
-          "rotationY": 1.2,
-          "clip": "dejected",
-          "number": 8
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            25,
-            2.4
+            23.2,
+            6
           ],
-          "rotationY": 1.4,
+          "rotationY": 2.278013156585958,
           "clip": "dejected",
-          "number": 11
+          "number": 11,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            23.6,
-            0.9
+            21.6,
+            4.6
           ],
-          "rotationY": 1.4,
+          "rotationY": 2.020931244782375,
           "clip": "dejected",
-          "number": 14
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
+          "rotationY": 1.5519484176029041,
+          "clip": "celebrate",
           "number": 1,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            17.8,
-            -3.8
+            13,
+            -11
           ],
-          "rotationY": 1.4,
-          "clip": "idle",
+          "rotationY": 0.9287922228713609,
+          "clip": "celebrate",
           "number": 2,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            18.6,
-            -1
+            8,
+            -4
           ],
-          "rotationY": 1.4,
-          "clip": "idle",
+          "rotationY": 1.3375884204707407,
+          "clip": "celebrate",
           "number": 3,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            18.2,
-            2
+            9,
+            3
           ],
-          "rotationY": 1.4,
-          "clip": "idle",
+          "rotationY": 1.6702180657108296,
+          "clip": "celebrate",
           "number": 4,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            17.4,
+            15,
+            10
+          ],
+          "rotationY": 2.140513354319845,
+          "clip": "celebrate",
+          "number": 5,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            18,
+            0
+          ],
+          "rotationY": 1.480544436307539,
+          "clip": "celebrate",
+          "number": 6,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            20,
+            5
+          ],
+          "rotationY": 1.9869683247251204,
+          "clip": "celebrate",
+          "number": 7,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.6,
             4.2
           ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 5,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.6,
-            -2.8
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 6,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.2,
-            0.8
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 7,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.4,
-            -0.2
-          ],
-          "rotationY": 1.57,
-          "clip": "celebrate",
-          "number": 8,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.9,
-            2.3
-          ],
-          "rotationY": 2.65,
+          "rotationY": 2.4881663124090316,
           "clip": "roar",
+          "number": 8,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.9,
+            -3.6
+          ],
+          "rotationY": 0.7340148612588433,
+          "clip": "celebrate",
           "number": 10,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
@@ -1092,10 +1193,11 @@ export default {
             23.8,
             3.4
           ],
-          "rotationY": 1.5,
-          "clip": "run",
+          "rotationY": 1.9995743542409132,
+          "clip": "celebrate",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {
@@ -1116,18 +1218,18 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.attackWide",
-        "away_stadium.attackMid",
-        "away_stadium.closeLeft",
-        "away_stadium.defenceLow"
+        "away_stadium.tvGantry",
+        "away_stadium.tvTouchlineLow",
+        "away_stadium.tvReverse",
+        "away_stadium.tvBehindGoalHigh"
       ],
       "push": 0.07,
       "drift": 0.25,
       "lineCameras": {
-        "e3_10": "away_stadium.attackWide",
-        "e3_11": "away_stadium.closeLeft",
-        "e3_12": "away_stadium.attackMid",
-        "e3_13": "away_stadium.attackWide"
+        "e3_10": "away_stadium.tvGantry",
+        "e3_11": "away_stadium.tvTouchlineLow",
+        "e3_12": "away_stadium.tvReverse",
+        "e3_13": "away_stadium.tvBehindGoalHigh"
       },
       "cast": [
         {
@@ -1135,11 +1237,12 @@ export default {
           "id": "rizal",
           "position": [
             25,
-            -1.6
+            -1.4
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 10,
+          "faceBall": true,
           "lineClips": {
             "e3_10": "point"
           }
@@ -1149,11 +1252,12 @@ export default {
           "id": "azam",
           "position": [
             24,
-            0.4
+            0.8
           ],
           "rotationY": 1.5,
           "clip": "idle",
           "number": 7,
+          "faceBall": true,
           "lineClips": {
             "e3_11": "wave"
           }
@@ -1162,12 +1266,17 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            27,
-            1.8
+            26.6,
+            2
           ],
           "rotationY": 1.5,
-          "clip": "idle",
+          "clip": "run",
           "number": 11,
+          "moveTo": [
+            29.2,
+            6.4
+          ],
+          "faceBall": true,
           "lineClips": {
             "e3_11": "run"
           }
@@ -1175,208 +1284,274 @@ export default {
         {
           "kind": "player",
           "position": [
-            28,
-            -0.6
+            29,
+            1.2
           ],
           "rotationY": 1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0.2
           ],
           "rotationY": 1.57,
-          "clip": "idle",
-          "number": 1
+          "clip": "run",
+          "number": 1,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            18.2,
-            -2.8
+            8,
+            -12
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 2
+          "number": 2,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            19,
-            -0.4
+            4,
+            -3.6
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 3
+          "number": 3,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            18.8,
-            1.8
-          ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "position": [
-            18,
-            4
+            4.8,
+            3.4
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 5
+          "number": 4,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            22,
-            -3.4
+            8,
+            11
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 6
+          "number": 5,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            20.8,
-            2.8
+            15,
+            -6
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 8
+          "number": 6,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            17,
+            1.5
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            23.4,
-            -0.8
+            16,
+            8
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 14
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            33.1,
-            0.2
+            33.15,
+            0.1
           ],
           "rotationY": -1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 1,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             30.6,
-            -4.1
+            -6.6
           ],
           "rotationY": -1.3,
-          "clip": "idle",
+          "clip": "run",
           "number": 2,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            31.2,
+            -2.4
+          ],
+          "rotationY": -1.4,
+          "clip": "run",
+          "number": 3,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             31,
-            -1.9
+            2.6
           ],
           "rotationY": -1.4,
-          "clip": "idle",
-          "number": 3,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.4,
-            0.6
-          ],
-          "rotationY": -1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 4,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            29.8,
-            3.1
+            31,
+            8
           ],
           "rotationY": -1.3,
-          "clip": "idle",
+          "clip": "run",
           "number": 5,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            28.3,
-            -3
+            27.2,
+            -4.2
           ],
           "rotationY": -1.2,
-          "clip": "idle",
+          "clip": "run",
           "number": 6,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            27,
-            -0.2
+            26.6,
+            0.2
           ],
           "rotationY": -1.2,
-          "clip": "idle",
+          "clip": "run",
           "number": 7,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            28.4,
-            3.4
-          ],
-          "rotationY": -1.3,
-          "clip": "idle",
-          "number": 8,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             30.6,
-            4.6
+            4.4
           ],
-          "rotationY": -1.2,
-          "clip": "idle",
-          "number": 10,
-          "club": "Kota Baja FC"
+          "rotationY": -1.3,
+          "clip": "run",
+          "number": 8,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            26,
-            -4.2
+            23.6,
+            -5.6
+          ],
+          "rotationY": -1.2,
+          "clip": "run",
+          "number": 10,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            22.4,
+            8.2
           ],
           "rotationY": -1.2,
           "clip": "run",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {},
+      "ball": {
+        "spin": 1.2,
+        "keys": [
+          [
+            0,
+            17.6,
+            0.11,
+            1
+          ],
+          [
+            60,
+            24.5,
+            0.11,
+            0.3
+          ],
+          [
+            120,
+            26.9,
+            0.11,
+            3.1
+          ],
+          [
+            190,
+            28.6,
+            0.11,
+            4.9
+          ],
+          [
+            260,
+            28.9,
+            0.11,
+            5.9
+          ],
+          [
+            330,
+            30.2,
+            0.11,
+            6.6
+          ],
+          [
+            371,
+            31,
+            0.11,
+            6.9
+          ]
+        ]
+      },
       "fromFrame": 1111,
       "toFrame": 1482
     },
@@ -1385,11 +1560,13 @@ export default {
       "heading": "GOL BULUH",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.wide"
+        "away_stadium.tvBehindGoalHigh",
+        "away_stadium.tvReverse",
+        "away_stadium.tvWide"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalSweepHigh",
-      "goalSecondCamera": "away_stadium.goalRizalLowCorner",
+      "goalShot": "away_stadium.tvBehindGoalHigh",
+      "goalSecondCamera": "away_stadium.tvReverse",
       "goal": {
         "scorer": 0,
         "keeper": 3,
@@ -1419,234 +1596,256 @@ export default {
             28,
             -1.6
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
-          "number": 10
+          "rotationY": 1.7072267421923049,
+          "clip": "celebrate",
+          "number": 10,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "azam",
           "position": [
-            26.2,
-            -2.4
+            26,
+            -2.8
           ],
-          "rotationY": 1.5,
+          "rotationY": 1.0819439724671491,
           "clip": "celebrate",
-          "number": 7
+          "number": 7,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            27.2,
+            26.6,
             0.2
           ],
-          "rotationY": 1.5,
+          "rotationY": 2.356194490192345,
           "clip": "celebrate",
-          "number": 11
+          "number": 11,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            33.2,
-            -0.9
+            33.15,
+            -0.3
           ],
-          "rotationY": -1.57,
+          "rotationY": -1.8255546292307916,
           "clip": "dejected",
           "number": 1,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.2,
-            2.8
+            28.6,
+            4.6
           ],
-          "rotationY": -1.3,
+          "rotationY": -3.10096461590842,
           "clip": "dejected",
           "number": 5,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
-          "number": 1
+          "rotationY": 1.600396084164748,
+          "clip": "celebrate",
+          "number": 1,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            17.8,
-            -3
+            8,
+            -12
           ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 2
+          "rotationY": 1.0963964440029894,
+          "clip": "celebrate",
+          "number": 2,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            19,
-            -0.6
+            4,
+            -4
           ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 3
+          "rotationY": 1.4705177943224281,
+          "clip": "celebrate",
+          "number": 3,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            18.6,
-            1.8
+            5,
+            3
           ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 4
+          "rotationY": 1.7632455131355456,
+          "clip": "celebrate",
+          "number": 4,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            17.8,
-            4
+            9,
+            12
           ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 5
+          "rotationY": 2.1816956915638483,
+          "clip": "celebrate",
+          "number": 5,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            22.2,
-            -2.6
+            20,
+            -4.2
           ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 6
+          "rotationY": 1.2634852020010203,
+          "clip": "celebrate",
+          "number": 6,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            23,
-            2.8
+            18,
+            1.6
           ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 8
+          "rotationY": 1.8662371639386166,
+          "clip": "roar",
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            23.2,
-            0.8
+            21.5,
+            4.5
           ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 14
+          "rotationY": 2.2942583056415407,
+          "clip": "celebrate",
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.4,
-            -4.4
+            29.4,
+            2.6
           ],
-          "rotationY": -1.3,
+          "rotationY": -2.893781136851092,
           "clip": "dejected",
           "number": 2,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            31.2,
-            -2.6
+            30.2,
+            -4.4
           ],
-          "rotationY": -1.4,
+          "rotationY": -0.5757583175232353,
           "clip": "dejected",
           "number": 3,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.4,
-            0.8
+            31.6,
+            1.4
           ],
-          "rotationY": -1.3,
+          "rotationY": -2.307845103540442,
           "clip": "dejected",
           "number": 4,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.8,
-            -3.8
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 6,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             25.6,
-            1.6
+            -4.6
           ],
-          "rotationY": -1.3,
+          "rotationY": 0.7337200789150183,
+          "clip": "dejected",
+          "number": 6,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.4,
+            0.6
+          ],
+          "rotationY": 2.0692557372615754,
           "clip": "dejected",
           "number": 7,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            24.8,
-            -2.8
+            23,
+            -3.8
           ],
-          "rotationY": -1.2,
+          "rotationY": 1.1726917666035248,
           "clip": "dejected",
           "number": 8,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            27.8,
-            2.2
+            26.4,
+            3.4
           ],
-          "rotationY": -1.3,
+          "rotationY": 2.7663218307338355,
           "clip": "dejected",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            26.6,
-            4.1
+            21.8,
+            -0.8
           ],
-          "rotationY": -1.2,
+          "rotationY": 1.684803619188239,
           "clip": "dejected",
           "number": 10,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            23.2,
-            4.4
+            20.4,
+            6.2
           ],
-          "rotationY": -1.3,
+          "rotationY": 2.3434563257022805,
           "clip": "dejected",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {
@@ -1662,11 +1861,13 @@ export default {
       "heading": "GOL KEDUA KOTA BAJA",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.wide"
+        "away_stadium.tvWide",
+        "away_stadium.tvTouchlineLow",
+        "away_stadium.tvGantry"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalBehindCornerLow",
-      "goalSecondCamera": "away_stadium.goalNetRoar",
+      "goalShot": "away_stadium.tvWide",
+      "goalSecondCamera": "away_stadium.tvTouchlineLow",
       "goal": {
         "scorer": 0,
         "keeper": 1,
@@ -1675,12 +1876,12 @@ export default {
         "scorerClip": "volley",
         "celebrateClip": "roar",
         "ballStart": [
-          25.4,
-          0.11,
-          -1.6
+          28,
+          0.8,
+          -5.2
         ],
         "approachFrames": 14,
-        "approachArc": 0.18,
+        "approachArc": 0.35,
         "ballFrom": [
           29,
           0.52,
@@ -1702,235 +1903,257 @@ export default {
             28.7,
             0.8
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
+          "rotationY": 1.273431181570973,
+          "clip": "celebrate",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            33.2,
-            -0.2
+            33.15,
+            -0.4
           ],
-          "rotationY": -1.57,
+          "rotationY": -1.2893170282668538,
           "clip": "dejected",
-          "number": 1
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.2,
-            -1
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "id": "azam",
-          "position": [
-            25.8,
-            0.2
-          ],
-          "rotationY": 1.57,
-          "clip": "dejected",
-          "number": 7
-        },
-        {
-          "kind": "player",
-          "id": "rizal",
-          "position": [
-            24.4,
-            -1.4
-          ],
-          "rotationY": 1.5,
-          "clip": "dejected",
-          "number": 10
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.8,
-            -3.8
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 2
+          "number": 1,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             31.4,
-            -2.6
-          ],
-          "rotationY": -1.4,
-          "clip": "dejected",
-          "number": 3
-        },
-        {
-          "kind": "player",
-          "position": [
-            28,
-            3.9
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.6,
-            -2.6
-          ],
-          "rotationY": 1.2,
-          "clip": "dejected",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.2,
             -1.8
           ],
-          "rotationY": 1.2,
+          "rotationY": -0.7454194762741579,
           "clip": "dejected",
-          "number": 8
+          "number": 4,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "position": [
+            24.8,
+            1.6
+          ],
+          "rotationY": 1.7590178320996674,
+          "clip": "dejected",
+          "number": 7,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "id": "rizal",
+          "position": [
+            22.8,
+            -2.4
+          ],
+          "rotationY": 1.09432890732119,
+          "clip": "dejected",
+          "number": 10,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            29.8,
+            -5
+          ],
+          "rotationY": -0.13706617431018778,
+          "clip": "dejected",
+          "number": 2,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.4,
+            3.6
+          ],
+          "rotationY": -2.6779450445889874,
+          "clip": "dejected",
+          "number": 3,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.4,
+            4.8
+          ],
+          "rotationY": 2.9927027059802955,
+          "clip": "dejected",
+          "number": 5,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            25.6,
+            -3.4
+          ],
+          "rotationY": 0.6805212246672142,
+          "clip": "dejected",
+          "number": 6,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            26,
+            -0.8
+          ],
+          "rotationY": 1.0808390005411683,
+          "clip": "dejected",
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            25.2,
-            2.4
+            23.6,
+            3.4
           ],
-          "rotationY": 1.4,
+          "rotationY": 2.019519670805618,
           "clip": "dejected",
-          "number": 11
+          "number": 11,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            23.6,
-            0.9
+            21.8,
+            5.8
           ],
-          "rotationY": 1.4,
+          "rotationY": 2.177783990841305,
           "clip": "dejected",
-          "number": 14
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
-          "number": 1,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            17.8,
-            -3.8
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 2,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.6,
-            -1
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 3,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.2,
-            2
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 4,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            17.4,
-            4.2
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 5,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.6,
-            -2.8
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 6,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.2,
-            0.8
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 7,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.6,
-            -0.2
-          ],
-          "rotationY": 1.57,
+          "rotationY": 1.5557031333757636,
           "clip": "celebrate",
-          "number": 8,
-          "club": "Kota Baja FC"
+          "number": 1,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            27.9,
-            2.2
+            8,
+            -12
           ],
-          "rotationY": 2.62,
+          "rotationY": 1.023403438863441,
+          "clip": "celebrate",
+          "number": 2,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            4,
+            -4
+          ],
+          "rotationY": 1.381104774772516,
+          "clip": "celebrate",
+          "number": 3,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            5,
+            3
+          ],
+          "rotationY": 1.6622075286551776,
+          "clip": "celebrate",
+          "number": 4,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            9,
+            12
+          ],
+          "rotationY": 2.0812846487116725,
+          "clip": "celebrate",
+          "number": 5,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            15,
+            -6
+          ],
+          "rotationY": 1.118642464509121,
+          "clip": "celebrate",
+          "number": 6,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            16,
+            3
+          ],
+          "rotationY": 1.7384387646261124,
+          "clip": "celebrate",
+          "number": 7,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.9,
+            -2.2
+          ],
+          "rotationY": 0.610725964389209,
           "clip": "roar",
-          "number": 10,
-          "club": "Kota Baja FC"
+          "number": 8,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            23.8,
-            3.4
+            27.2,
+            3.2
           ],
-          "rotationY": 1.5,
-          "clip": "run",
+          "rotationY": 2.498091544796509,
+          "clip": "celebrate",
+          "number": 10,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.6,
+            5
+          ],
+          "rotationY": 2.332942867381882,
+          "clip": "celebrate",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {
@@ -1951,28 +2174,29 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.attackWide",
-        "away_stadium.attackClose",
-        "away_stadium.attackMid",
-        "away_stadium.closeLeft"
+        "away_stadium.tvGantry",
+        "away_stadium.tvWide",
+        "away_stadium.tvTouchlineLow",
+        "away_stadium.tvBehindGoalHigh"
       ],
       "push": 0.06,
       "lineCameras": {
-        "e3_16": "away_stadium.attackWide",
-        "e3_17": "away_stadium.attackMid",
-        "e3_18": "away_stadium.attackClose"
+        "e3_16": "away_stadium.tvGantry",
+        "e3_17": "away_stadium.benchTwo",
+        "e3_18": "away_stadium.tvGantry"
       },
       "cast": [
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            26,
-            -1.2
+            25.2,
+            -1.4
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 10,
+          "faceBall": true,
           "lineClips": {
             "e3_16": "point"
           }
@@ -1981,15 +2205,14 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            27.4,
-            1.4
+            27.5,
+            1.2
           ],
           "rotationY": 1.5,
           "clip": "idle",
           "number": 11,
+          "faceBall": true,
           "lineClips": {
-            "e3_16": "run",
-            "e3_17": "listen",
             "e3_18": "kick"
           }
         },
@@ -1997,12 +2220,13 @@ export default {
           "kind": "player",
           "id": "azam",
           "position": [
-            23.8,
-            0.6
+            24.6,
+            0.4
           ],
           "rotationY": 1.5,
           "clip": "idle",
           "number": 7,
+          "faceBall": true,
           "lineClips": {
             "e3_16": "listen"
           }
@@ -2011,207 +2235,285 @@ export default {
           "kind": "player",
           "position": [
             29,
-            -0.4
+            -0.6
           ],
           "rotationY": 1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            30.4,
-            -2
+            30.2,
+            6.6
           ],
           "rotationY": -1.3,
-          "clip": "idle",
+          "clip": "run",
           "number": 5,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            -14.5,
-            0.5
+            -24,
+            0.2
           ],
           "rotationY": 1.57,
-          "clip": "idle",
-          "number": 1
+          "clip": "run",
+          "number": 1,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            7,
+            -11
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 2,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            4,
+            -3.6
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 3,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            4.8,
+            3.4
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 4,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            8,
+            11
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 5,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            16,
+            -5
+          ],
+          "rotationY": 1.5,
+          "clip": "run",
+          "number": 6,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             18,
-            -3
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 2
-        },
-        {
-          "kind": "player",
-          "position": [
-            19,
-            -0.5
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 3
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.4,
-            1.8
-          ],
-          "rotationY": 1.5,
-          "clip": "idle",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "position": [
-            17.8,
-            4
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            21.8,
-            -3.2
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            21.4,
             2.4
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 8
+          "number": 8,
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            24.2,
-            -3
+            17,
+            6.4
           ],
           "rotationY": 1.5,
           "clip": "run",
-          "number": 14
+          "number": 14,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            33.1,
-            0.2
+            33.15,
+            0.1
           ],
           "rotationY": -1.57,
-          "clip": "idle",
+          "clip": "run",
           "number": 1,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            30.6,
+            -6.2
+          ],
+          "rotationY": -1.3,
+          "clip": "run",
+          "number": 2,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            31.2,
+            -2.2
+          ],
+          "rotationY": -1.2,
+          "clip": "run",
+          "number": 3,
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             31,
-            -4.2
-          ],
-          "rotationY": -1.3,
-          "clip": "idle",
-          "number": 2,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.6,
-            -3.2
-          ],
-          "rotationY": -1.2,
-          "clip": "idle",
-          "number": 3,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.4,
-            0.9
+            2.8
           ],
           "rotationY": -1.4,
-          "clip": "idle",
+          "clip": "run",
           "number": 4,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.6,
-            -3.9
-          ],
-          "rotationY": -1.2,
-          "clip": "idle",
-          "number": 6,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             27.8,
+            -3.4
+          ],
+          "rotationY": -1.2,
+          "clip": "run",
+          "number": 6,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.4,
             -0.2
           ],
           "rotationY": -1.2,
           "clip": "run",
           "number": 7,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            27.2,
-            3
+            28,
+            4.4
           ],
           "rotationY": -1.3,
-          "clip": "idle",
+          "clip": "run",
           "number": 8,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            28.9,
-            4
+            22.6,
+            -5.2
           ],
           "rotationY": -1.2,
-          "clip": "idle",
+          "clip": "run",
           "number": 10,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            25,
-            2
+            21.8,
+            7.2
           ],
           "rotationY": 1.4,
           "clip": "run",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {},
+      "ball": {
+        "spin": 1.2,
+        "keys": [
+          [
+            0,
+            16.5,
+            0.11,
+            -5.8
+          ],
+          [
+            50,
+            18.6,
+            0.11,
+            1.8
+          ],
+          [
+            100,
+            24.9,
+            0.11,
+            0
+          ],
+          [
+            160,
+            26.4,
+            0.11,
+            1.9
+          ],
+          [
+            241,
+            27,
+            0.11,
+            1.5
+          ],
+          [
+            252,
+            30.2,
+            0.9,
+            1.1
+          ],
+          [
+            270,
+            34.2,
+            3.4,
+            0.6
+          ],
+          [
+            300,
+            39.5,
+            5.2,
+            0.2
+          ],
+          [
+            340,
+            44.5,
+            4.4,
+            0
+          ]
+        ]
+      },
       "fromFrame": 1763,
       "toFrame": 2103
     },
@@ -2220,11 +2522,13 @@ export default {
       "heading": "GOL KETIGA KOTA BAJA",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.wide"
+        "away_stadium.tvReverseLow",
+        "away_stadium.tvCornerHigh",
+        "away_stadium.tvBehindGoalHigh"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalHeaderHigh",
-      "goalSecondCamera": "away_stadium.goalHeaderHighNeg",
+      "goalShot": "away_stadium.tvReverseLow",
+      "goalSecondCamera": "away_stadium.tvCornerHigh",
       "goal": {
         "scorer": 0,
         "keeper": 1,
@@ -2233,12 +2537,12 @@ export default {
         "scorerClip": "header",
         "celebrateClip": "roar",
         "ballStart": [
-          25.8,
-          0.11,
-          -2.8
+          30.6,
+          0.55,
+          5.6
         ],
         "approachFrames": 16,
-        "approachArc": 0.28,
+        "approachArc": 0.4,
         "ballFrom": [
           29.12,
           1.72,
@@ -2260,235 +2564,257 @@ export default {
             28.8,
             0.4
           ],
-          "rotationY": 1.57,
-          "clip": "idle",
+          "rotationY": 1.2246603632255357,
+          "clip": "celebrate",
           "number": 9,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         },
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            33.2,
-            0.8
+            33.15,
+            0.3
           ],
-          "rotationY": -1.57,
+          "rotationY": -1.5459875220145014,
           "clip": "dejected",
-          "number": 1
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.2,
-            -1.6
-          ],
-          "rotationY": -1.22,
-          "clip": "dejected",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "id": "azam",
-          "position": [
-            25.8,
-            0
-          ],
-          "rotationY": 1.57,
-          "clip": "dejected",
-          "number": 7
-        },
-        {
-          "kind": "player",
-          "id": "rizal",
-          "position": [
-            24.6,
-            -1.6
-          ],
-          "rotationY": 1.5,
-          "clip": "dejected",
-          "number": 10
-        },
-        {
-          "kind": "player",
-          "position": [
-            28.4,
-            -3.8
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 2
+          "number": 1,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             31.4,
-            -3
+            -2
           ],
-          "rotationY": -1.4,
+          "rotationY": -0.7597627548757704,
           "clip": "dejected",
-          "number": 3
-        },
-        {
-          "kind": "player",
-          "position": [
-            28,
-            3.6
-          ],
-          "rotationY": -1.2,
-          "clip": "dejected",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.4,
-            -3
-          ],
-          "rotationY": 1.2,
-          "clip": "dejected",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            27,
-            -1.8
-          ],
-          "rotationY": 1.2,
-          "clip": "dejected",
-          "number": 8
-        },
-        {
-          "kind": "player",
-          "id": "aiman",
-          "position": [
-            25.4,
-            2.4
-          ],
-          "rotationY": 1.4,
-          "clip": "dejected",
-          "number": 11
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            23.6,
-            0.8
-          ],
-          "rotationY": 1.4,
-          "clip": "dejected",
-          "number": 14
-        },
-        {
-          "kind": "player",
-          "position": [
-            -14.5,
-            0.5
-          ],
-          "rotationY": 1.57,
-          "clip": "idle",
-          "number": 1,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            17.8,
-            -3.8
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 2,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.6,
-            -1
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 3,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.2,
-            2
-          ],
-          "rotationY": 1.4,
-          "clip": "idle",
           "number": 4,
-          "club": "Kota Baja FC"
+          "faceBall": true
         },
         {
           "kind": "player",
+          "id": "azam",
           "position": [
-            17.4,
-            4.2
+            24.8,
+            1.8
           ],
-          "rotationY": 1.4,
-          "clip": "idle",
-          "number": 5,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.6,
-            -2.8
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 6,
-          "club": "Kota Baja FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.2,
-            0.8
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
+          "rotationY": 1.8841905297401034,
+          "clip": "dejected",
           "number": 7,
-          "club": "Kota Baja FC"
+          "faceBall": true
         },
         {
           "kind": "player",
+          "id": "rizal",
           "position": [
-            27.7,
-            -0.3
+            22.8,
+            -2.6
           ],
-          "rotationY": 1.4,
-          "clip": "celebrate",
-          "number": 8,
-          "club": "Kota Baja FC"
+          "rotationY": 1.127606221486268,
+          "clip": "dejected",
+          "number": 10,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
             29.6,
-            1.5
+            -5
           ],
-          "rotationY": -2.51,
-          "clip": "roar",
-          "number": 10,
-          "club": "Kota Baja FC"
+          "rotationY": -0.08865588186743754,
+          "clip": "dejected",
+          "number": 2,
+          "faceBall": true
         },
         {
           "kind": "player",
           "position": [
-            23.8,
+            31.9,
+            4
+          ],
+          "rotationY": -2.4840203539481975,
+          "clip": "dejected",
+          "number": 3,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            28.2,
+            4.6
+          ],
+          "rotationY": 2.925950943675323,
+          "clip": "dejected",
+          "number": 5,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.6,
+            -4.4
+          ],
+          "rotationY": 0.7553642787326981,
+          "clip": "dejected",
+          "number": 6,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            26.4,
+            -1.4
+          ],
+          "rotationY": 0.9861950706745708,
+          "clip": "dejected",
+          "number": 8,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            23.4,
+            4
+          ],
+          "rotationY": 2.1325323947114168,
+          "clip": "dejected",
+          "number": 11,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            21.8,
+            6.2
+          ],
+          "rotationY": 2.2408550289880873,
+          "clip": "dejected",
+          "number": 14,
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            -24,
+            0
+          ],
+          "rotationY": 1.5632663486342175,
+          "clip": "celebrate",
+          "number": 1,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            8,
+            -12
+          ],
+          "rotationY": 1.0399003481179254,
+          "clip": "celebrate",
+          "number": 2,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            4,
+            -4
+          ],
+          "rotationY": 1.3973961605368856,
+          "clip": "celebrate",
+          "number": 3,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            5,
+            3
+          ],
+          "rotationY": 1.6781760651667907,
+          "clip": "celebrate",
+          "number": 4,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            9,
+            12
+          ],
+          "rotationY": 2.0937877542824594,
+          "clip": "celebrate",
+          "number": 5,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            15,
+            -6
+          ],
+          "rotationY": 1.1452365249129615,
+          "clip": "celebrate",
+          "number": 6,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            16,
+            3
+          ],
+          "rotationY": 1.7664323576687908,
+          "clip": "celebrate",
+          "number": 7,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            27.2,
+            -3.4
+          ],
+          "rotationY": 0.46784926494767837,
+          "clip": "roar",
+          "number": 8,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            27.4,
             3.4
           ],
-          "rotationY": 1.5,
-          "clip": "run",
+          "rotationY": 2.621011820098133,
+          "clip": "celebrate",
+          "number": 10,
+          "club": "Kota Baja FC",
+          "faceBall": true
+        },
+        {
+          "kind": "player",
+          "position": [
+            24.6,
+            4.8
+          ],
+          "rotationY": 2.3427423868796393,
+          "clip": "celebrate",
           "number": 11,
-          "club": "Kota Baja FC"
+          "club": "Kota Baja FC",
+          "faceBall": true
         }
       ],
       "hud": {

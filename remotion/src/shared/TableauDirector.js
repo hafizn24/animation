@@ -128,7 +128,8 @@ function attachProp(app, prop) {
 }
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
-  cast = [], push = 0.08, drift = 0, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null }) {
+  cast = [], push = 0.08, drift = 0, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null,
+  ball: ballSpec = null, sceneFromFrame = 0, sceneFrames = durationFrames }) {
   const scene = new THREE.Scene();
   const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
@@ -151,18 +152,31 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     const mark = set.marks[spec.mark ?? i] || { position: [0, 0], rotationY: 0 };
     const x = spec.position ? spec.position[0] : mark.position[0];
     const z = spec.position ? spec.position[1] : mark.position[1];
-    app.mount(scene, { position: [x, 0, z], rotationY: spec.rotationY ?? mark.rotationY });
-    return { app, clip: spec.clip || 'idle', offset: spec.offset ?? i * 0.73 };
+    const rotationY = spec.rotationY ?? mark.rotationY;
+    app.mount(scene, { position: [x, 0, z], rotationY });
+    return {
+      app, clip: spec.clip || 'idle', offset: spec.offset ?? i * 0.73,
+      startX: x, startZ: z, rotationY,
+      // Live match play: `moveTo` runs the actor between two marks over the
+      // scene clock; `faceBall` turns the body toward the match ball.
+      move: Array.isArray(spec.moveTo) ? {
+        toX: spec.moveTo[0], toZ: spec.moveTo[1],
+        from: spec.moveStart ?? 0, to: spec.moveEnd ?? sceneFrames,
+        faceMove: Boolean(spec.faceMove),
+      } : null,
+      faceBall: Boolean(spec.faceBall),
+    };
   });
 
   let ball = null;
   const ballBits = [];
-  if (goal) {
+  const liveBall = !goal && Array.isArray(ballSpec?.keys) && ballSpec.keys.length > 0;
+  if (goal || liveBall) {
     const geo = new THREE.SphereGeometry(0.11, 14, 10);
     const mat = new THREE.MeshStandardMaterial({ color: 0xf5f2e8, roughness: 0.55 });
     ball = new THREE.Mesh(geo, mat);
     ball.castShadow = true;
-    ball.position.set(...goal.ballFrom);
+    ball.position.set(...(goal ? goal.ballFrom : ballSpec.keys[0].slice(1, 4)));
     // Dark panels parented to the ball so spin reads on the held tableau.
     const patchGeo = new THREE.SphereGeometry(0.048, 8, 6);
     const patchMat = new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.7 });
@@ -179,6 +193,21 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
   const from = goal ? new THREE.Vector3(...goal.ballFrom) : new THREE.Vector3();
   const to = goal ? new THREE.Vector3(...goal.ballTo) : new THREE.Vector3();
+  // Keyed match-ball path: keys are [sceneFrame, x, y, z], eased between keys
+  // so a pass settles at the receiver's feet before the next touch.
+  const liveBallAt = (f) => {
+    if (!liveBall) return null;
+    const keys = ballSpec.keys;
+    if (f <= keys[0][0]) return keys[0].slice(1, 4);
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i], b = keys[i + 1];
+      if (f <= b[0]) {
+        const p = smooth((f - a[0]) / Math.max(1, b[0] - a[0]));
+        return [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * p);
+      }
+    }
+    return keys[keys.length - 1].slice(1, 4);
+  };
   const goalOpts = goal ? {
     scorerClip: MOVE.CLIPS[goal.scorerClip] ? goal.scorerClip : 'kick',
     celebrateClip: MOVE.CLIPS[goal.celebrateClip] ? goal.celebrateClip : 'celebrate',
@@ -206,6 +235,9 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     // second angle can start after the net without resetting the beat.
     const t = (frame + timeOffset) / 30;
     const gf = goalOpts ? frame + (goal.frameOffset ?? 0) : frame;
+    // Scene-local frame: identical world state from every camera angle.
+    const sFrame = frame + timeOffset - sceneFromFrame;
+    const liveBallPos = liveBallAt(sFrame);
     const release = goalOpts ? goalOpts.release : 0;
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
@@ -220,6 +252,22 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     }
 
     actors.forEach((actor, i) => {
+      if (actor.move) {
+        const p = smooth(clamp01((sFrame - actor.move.from)
+          / Math.max(1, actor.move.to - actor.move.from)));
+        actor.app.group.position.x = actor.startX + (actor.move.toX - actor.startX) * p;
+        actor.app.group.position.z = actor.startZ + (actor.move.toZ - actor.startZ) * p;
+      }
+      if (actor.faceBall && liveBallPos) {
+        actor.app.group.rotation.y = Math.atan2(
+          liveBallPos[0] - actor.app.group.position.x,
+          liveBallPos[2] - actor.app.group.position.z);
+      } else if (actor.move?.faceMove) {
+        actor.app.group.rotation.y = Math.atan2(
+          actor.move.toX - actor.startX, actor.move.toZ - actor.startZ);
+      } else {
+        actor.app.group.rotation.y = actor.rotationY;
+      }
       let pose;
       if (goalOpts && i === goal.scorer) {
         const local = gf - goal.atLocalFrame;
@@ -248,7 +296,12 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
       MOVE.apply(actor.app.parts, pose);
     });
 
-    if (ball) {
+    if (ball && liveBallPos) {
+      ball.visible = true;
+      ball.position.set(liveBallPos[0], liveBallPos[1], liveBallPos[2]);
+      const spin = ballSpec.spin ?? 1;
+      ball.rotation.set(0.05 * sFrame * spin, 0.03 * sFrame * spin, -0.22 * sFrame * spin);
+    } else if (ball) {
       const launch = goalOpts.launch;
       const approachStart = launch - goalOpts.approachFrames;
       if (goalOpts.ballStart && gf < launch) {

@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T19:44:45.912Z",
+  "checkedAt": "2026-12-19T23:40:14.640Z",
   "ok": true,
   "checks": [
     {
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, run, dejected, celebrate, roar, walk"
+      "detail": "idle, run, celebrate, dejected, roar, walk"
     },
     {
       "name": "cameras and shots resolve",
@@ -188,27 +188,27 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalPuncakHighFar, stadium.goalPuncakLowCorner"
+      "detail": "stadium.tvGantry, stadium.tvBehindNetLow"
     },
     {
       "name": "S5 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalAimanStandHigh, stadium.goalAimanCelebrate"
+      "detail": "stadium.tvBehindGoalHigh, stadium.tvReverseLow"
     },
     {
       "name": "S5 goal angles fresh vs S3",
       "ok": true,
-      "detail": "stadium.goalAimanStandHigh, stadium.goalAimanCelebrate"
+      "detail": "stadium.tvBehindGoalHigh, stadium.tvReverseLow"
     },
     {
       "name": "S7 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.goalRizalOverShoulder, stadium.goalRizalWinnerBack"
+      "detail": "stadium.tvTouchlineLow, stadium.tvCornerHigh"
     },
     {
       "name": "S7 goal angles fresh vs S5",
       "ok": true,
-      "detail": "stadium.goalRizalOverShoulder, stadium.goalRizalWinnerBack"
+      "detail": "stadium.tvTouchlineLow, stadium.tvCornerHigh"
     },
     {
       "name": "S3 ball crosses line",
@@ -258,7 +258,7 @@
     {
       "name": "S3 goal clips valid",
       "ok": true,
-      "detail": "scorerClip=kick, celebrateClip=celebrate"
+      "detail": "scorerClip=kick, celebrateClip=roar"
     },
     {
       "name": "S3 goal numbers finite",
