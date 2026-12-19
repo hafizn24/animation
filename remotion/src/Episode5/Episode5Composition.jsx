@@ -76,5 +76,5 @@ const INSERTS = [
 ];
 
 export const Episode5Composition = () => (
-  <EpisodeComposition episode=5 timings={timings} inserts={INSERTS} />
+  <EpisodeComposition episode={5} timings={timings} inserts={INSERTS} />
 );
