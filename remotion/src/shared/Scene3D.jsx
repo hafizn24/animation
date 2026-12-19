@@ -28,6 +28,9 @@ export const Scene3D = ({ director }) => {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // Filmic grade: richer contrast and highlight roll-off on every set.
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.88;
 
     engineRef.current = director(renderer, { width, height });
     continueRender(bootHandle);

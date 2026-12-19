@@ -209,9 +209,18 @@ check('timing: caption chunks span the line audio',
   && t01Chunks.every((c, i) => i === 0 || c.start === t01Chunks[i - 1].end),
   `${t01Chunks.length} chunks -> ${t01Chunks.at(-1)?.end}f`);
 check('timing: status strip cells derived',
-  timings.STATUS_CELLS.length >= 2 && timings.STATUS_CELLS.some((c) => c.label === 'EPISOD')
-  && timings.statusStripVisibleAt(0) && !timings.statusStripVisibleAt(timings.ENDCARD_FROM),
+  timings.STATUS_CELLS.length >= 2 && timings.STATUS_CELLS.some((c) => c.label === 'EPISOD'),
   timings.STATUS_CELLS.map((c) => `${c.label}:${c.value}`).join(' | '));
+const matchTimings = buildEpisodeTimings({
+  ...fakeScript,
+  scenes: [{ ...fakeScript.scenes[0], hud: { scorebug: true } }],
+});
+check('timing: status strip shows only on match/league scenes',
+  !timings.statusStripVisibleAt(0) && timings.statusStripOpacityAt(0) === 0
+  && matchTimings.statusStripVisibleAt(0) && matchTimings.statusStripVisibleAt(150)
+  && matchTimings.statusStripOpacityAt(150) > 0
+  && !matchTimings.statusStripVisibleAt(matchTimings.ENDCARD_FROM),
+  `story=${timings.statusStripVisibleAt(0)} match=${matchTimings.statusStripVisibleAt(150)}`);
 
 console.log(`\n${failed === 0 ? 'PASS' : 'FAIL'}  ${failed === 0 ? 'all contract tests passed' : `${failed} failed`}`);
 process.exitCode = failed === 0 ? 0 : 1;

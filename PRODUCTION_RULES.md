@@ -7,6 +7,9 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
 - Faceless block characters; body language carries emotion. Hair = top cap + back piece;
   blank face front. Metre scale, never `group.scale`.
 - Palette: gold `#d8b26a`, near-black, warm white. Keep one palette across a season.
+- Cinematic relight: every set gets a warm key (front-left), cool rim (behind) and
+  low bounce fill from `TableauDirector`; renderer uses ACES filmic tone mapping.
+  Every camera is tightened for 9:16 (closer + narrower fov).
 - Fast-cut vertical story format (reference style): a new camera angle every ~2–2.5 s,
   never longer than `format.cutCadenceSeconds` (2.5 s). Long lines split into equal beats
   that cycle the scene's `shotList`; give every scene at least `format.minShotList` (3)
@@ -19,9 +22,10 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
   ≤ `format.revealSeconds` (3 s), built with the shared `RevealCard`. Center the paper
   with the gold/crimson accent bar, keep it above the subtitle bar and below the status
   strip. Amounts come from the script/ledger, never typed in the component.
-- Persistent top status strip: 2–4 cells (EPISOD | MATCHDAY | KEDUDUKAN | LIGA). Driven
-  by `timings.STATUS_CELLS`; override with `script.statusStrip.cells`. No money cell
-  while `features.money` is off.
+- Top status strip: compact, 2–4 cells (EPISOD | MATCHDAY | KEDUDUKAN | LIGA). Shown
+  only on scenes flagged `hud.scorebug` or `hud.standings` (match/league beats), with a
+  6-frame fade; story scenes stay clean. Driven by `timings.STATUS_CELLS`; override with
+  `script.statusStrip.cells`. No money cell while `features.money` is off.
 - Goal beats: two angles minimum (`goalShot` → net → `goalSecondCamera`); optional third
   short cut after the celebration. Never reuse the same goal angle in consecutive goals.
 - Keep one scene per goal, conceded included. Add a non-goal stadium scene only when it
@@ -52,7 +56,8 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
   second formal version of the line.
 - Beds: office, dressing (locker-room), stadium (match/night). A scene may set
   `bed: 'night'` when the same set changes mood.
-- Cuts get a soft `whoosh` (scene cuts louder than angle cuts); derived in
+- Cuts get a soft `whoosh` (every cut; scene cuts louder than angle cuts; set by
+  `format.cutWhoosh: "all"`), beds and SFX sit hotter in the mix; derived in
   `episodeTimings.js`. Do not add per-episode cut SFX by hand.
 - TTS per speaker voice from `season.config.json`, spoken by `ilmu-tts-v2.1`
   (`TTS_MODEL` env overrides). Re-run only the lines you changed.
@@ -60,13 +65,16 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
   dBTP, one pass only.
 
 ## Text and subtitles
-- Malay-only chunk captions: 1–3 words at a time (`format.captions`), bold white
-  outlined sans on a dark rounded plate, key word (last word and money/numbers) in
-  bright gold, synced to the audio span. Dialogue adds an uppercase gold speaker
-  label chip. Subtitles match the spoken line, timed to the audio.
+- Malay-only chunk captions: 1–3 words at a time (`format.captions`), huge bold
+  UPPERCASE white sans with a thick black outline, key word (last word and
+  money/numbers) in bright yellow, no plate, centred low in the frame, pop-in per
+  chunk, synced to the audio span. Dialogue adds an uppercase yellow speaker label
+  above the caption (outlined, no chip). Subtitles match the spoken line, timed to
+  the audio.
 - No call-to-action language in any line.
-- Hook: 3–5 words, frames 0–45, one line, readable on frame 0. Bold white sans with
-  the key word in bright gold on a dark plate.
+- Hook: 3–5 words, frames 0–45, one line, readable on frame 0. Huge bold UPPERCASE
+  white outlined text with the key word in yellow and a yellow underline bar, no plate.
+  Scene location cards use the same big outlined title style.
 - End card: clean black, club name + `EPISOD N`, no CTA.
 
 ## Continuity

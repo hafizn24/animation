@@ -81,6 +81,7 @@ export class TrainingGroundApp {
 
     this._m = this._createMaterials();
     this._build();
+    if (opts.morning) this._applyMorning();
     if (scene) this.mount(scene);
   }
 
@@ -315,9 +316,10 @@ export class TrainingGroundApp {
     }
 
     // Crisp tropical morning sunlight + sky fill
-    g.add(new THREE.HemisphereLight(0xd9eeff, 0x486936, 1.05));
-    g.add(new THREE.AmbientLight(0xffffff, 0.26));
-    const sun = new THREE.DirectionalLight(0xfff2d8, 2.45);
+    this._hemi = new THREE.HemisphereLight(0xd9eeff, 0x486936, 1.05);
+    this._ambient = new THREE.AmbientLight(0xffffff, 0.26);
+    const sun = this._sun = new THREE.DirectionalLight(0xfff2d8, 2.45);
+    g.add(this._hemi, this._ambient, this._sun);
     sun.position.set(-15, 19, 11);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -330,6 +332,68 @@ export class TrainingGroundApp {
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
     g.add(sun);
+  }
+
+  // `setOptions: { morning: true }` — golden-hour grade for the dawn training
+  // scenes: low warm sun, long shadows, and a painted sky dome (blue overhead
+  // fading to a warm horizon with a sun glow and soft clouds).
+  _applyMorning() {
+    const g = this.group;
+    this.ambience = { background: 0xf1d3ad, fog: [0xf2d9b8, 62, 170] };
+    const skyTex = makeCanvasTexture(1024, 512, (ctx, w, h) => {
+      // Dome mapping: zenith at y = 0, horizon at y = 0.5h, ground below.
+      // The cameras look toward -z (u ~ 0.76; frame-left = larger u), and the
+      // visible sky band for these portrait angles is y 0.40h..0.50h, so the
+      // blue has to live there and turn warm only in the last few degrees.
+      const horizon = h * 0.5;
+      ctx.fillStyle = '#f6e0bd';
+      ctx.fillRect(0, horizon, w, h - horizon);
+      const grad = ctx.createLinearGradient(0, 0, 0, horizon);
+      // Stops are fractions of the gradient span (0 .. horizon = 0.5h), so
+      // canvas-y fraction f maps to stop 2*f: blue holds to 0.475h (elev 4.5deg).
+      grad.addColorStop(0, '#1b58a2');
+      grad.addColorStop(0.5, '#3a7cc6');
+      grad.addColorStop(0.76, '#5f9bd6');
+      grad.addColorStop(0.88, '#78aee0');
+      grad.addColorStop(0.95, '#a9cbe8');
+      grad.addColorStop(0.98, '#e8c8a8');
+      grad.addColorStop(1, '#ffd9a8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, horizon);
+      // Compact low sun glow front-left, on the horizon (u ~ 0.81)
+      ctx.save();
+      ctx.translate(w * 0.81, horizon);
+      ctx.scale(0.35, 1);
+      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 62);
+      glow.addColorStop(0, 'rgba(255,248,220,0.9)');
+      glow.addColorStop(0.35, 'rgba(255,224,164,0.4)');
+      glow.addColorStop(1, 'rgba(255,210,140,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(-80, -80, 160, 90);
+      ctx.restore();
+      // Soft cloud banks low in the visible front sky
+      ctx.fillStyle = 'rgba(255,250,242,0.62)';
+      for (const [cx, cy, rx, ry] of [
+        [0.725, 0.452, 30, 5], [0.748, 0.438, 20, 4], [0.778, 0.448, 28, 5],
+        [0.80, 0.432, 22, 4], [0.86, 0.442, 36, 6], [0.60, 0.44, 55, 8],
+      ]) {
+        ctx.beginPath();
+        ctx.ellipse(cx * w, cy * h, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }, 0x9cc3e6);
+    const sky = new THREE.Mesh(
+      new THREE.SphereGeometry(170, 32, 18),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+    );
+    g.add(sky);
+    this._sun.color.set(0xffc98e);
+    this._sun.intensity = 3.15;
+    this._sun.position.set(-26, 10.5, 16);
+    this._hemi.color.set(0xbcd8ff);
+    this._hemi.groundColor.set(0x3d572d);
+    this._hemi.intensity = 0.8;
+    this._ambient.intensity = 0.15;
   }
 
   mount(scene, opts = {}) {

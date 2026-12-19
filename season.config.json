@@ -44,7 +44,7 @@
     "maxLineSeconds": 8,
     "cutCadenceSeconds": 2.5,
     "goalMaxCutSeconds": 4.2,
-    "cutWhoosh": "scene",
+    "cutWhoosh": "all",
     "minShotList": 3,
     "captions": {
       "mode": "chunk",

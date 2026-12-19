@@ -20,7 +20,7 @@ export default {
     },
     "owner": {
       "voice": "voice_4",
-      "speed": 1.0,
+      "speed": 1,
       "label": "PEMILIK"
     },
     "coach": {
@@ -30,7 +30,7 @@ export default {
     },
     "daniel": {
       "voice": "voice_5",
-      "speed": 1.0,
+      "speed": 1,
       "label": "DANIEL"
     }
   },
@@ -249,9 +249,9 @@ export default {
       "shot": "Wide — from the door",
       "shotList": [
         "boardroom.overShoulderOwner",
-        "boardroom.tableLow",
-        "boardroom.acrossTable",
-        "boardroom.overShoulderDaniel"
+        "boardroom.ownerMid",
+        "boardroom.danielMid",
+        "boardroom.acrossTable"
       ],
       "openingShot": "boardroom.ownerClose",
       "openingFrames": 40,
@@ -267,13 +267,20 @@ export default {
         {
           "kind": "owner",
           "mark": 0,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_04": "think",
+            "e1_05": "think"
+          }
         },
         {
           "kind": "exec",
           "id": "daniel",
           "mark": 2,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_04": "point"
+          }
         }
       ],
       "hud": {},
@@ -286,10 +293,10 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.overShoulderOwner",
+        "boardroom.twoShot",
+        "boardroom.overShoulderDaniel",
         "boardroom.tableLow",
-        "boardroom.acrossTable",
-        "boardroom.overShoulderDaniel"
+        "boardroom.danielMid"
       ],
       "push": 0.07,
       "lineCameras": {
@@ -303,13 +310,19 @@ export default {
         {
           "kind": "owner",
           "mark": 0,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_08": "shrug"
+          }
         },
         {
           "kind": "exec",
           "id": "daniel",
           "mark": 2,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_09": "point"
+          }
         }
       ],
       "hud": {},
@@ -322,10 +335,10 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.overShoulderOwner",
-        "boardroom.tableLow",
+        "boardroom.danielMid",
+        "boardroom.ownerClose",
         "boardroom.acrossTable",
-        "boardroom.overShoulderDaniel"
+        "boardroom.overShoulderOwner"
       ],
       "push": 0.07,
       "lineCameras": {
@@ -339,7 +352,10 @@ export default {
         {
           "kind": "owner",
           "mark": 0,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_13": "think"
+          }
         },
         {
           "kind": "exec",
@@ -347,6 +363,7 @@ export default {
           "mark": 2,
           "clip": "idle",
           "lineClips": {
+            "e1_14": "point",
             "e1_15": "point"
           }
         }
@@ -362,7 +379,7 @@ export default {
       "shot": "Wide — from the door",
       "shotList": [
         "boardroom.twoShot",
-        "boardroom.folderClose",
+        "boardroom.ownerMid",
         "boardroom.acrossTable"
       ],
       "push": 0.06,
@@ -373,7 +390,10 @@ export default {
         {
           "kind": "owner",
           "mark": 0,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_16": "think"
+          }
         },
         {
           "kind": "exec",
@@ -392,9 +412,10 @@ export default {
       "set": "boardroom",
       "shot": "Wide — from the door",
       "shotList": [
-        "boardroom.acrossTable",
         "boardroom.tableLow",
-        "boardroom.ownerMid"
+        "boardroom.ownerAlone",
+        "boardroom.ownerMid",
+        "boardroom.acrossTable"
       ],
       "push": 0.06,
       "lineCameras": {
@@ -405,7 +426,10 @@ export default {
         {
           "kind": "owner",
           "mark": 0,
-          "clip": "idle"
+          "clip": "idle",
+          "lineClips": {
+            "e1_17": "dejected"
+          }
         }
       ],
       "hud": {},

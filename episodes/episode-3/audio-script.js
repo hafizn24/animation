@@ -21,7 +21,7 @@ export default {
     },
     "owner": {
       "voice": "voice_4",
-      "speed": 1.0,
+      "speed": 1,
       "label": "PEMILIK"
     },
     "coach": {
@@ -356,28 +356,31 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.wide",
-        "away_stadium.touchline",
-        "away_stadium.pitchLevel",
-        "away_stadium.farStand"
+        "away_stadium.attackWide",
+        "away_stadium.defenceLow",
+        "away_stadium.attackClose",
+        "away_stadium.attackMid"
       ],
       "push": 0.07,
       "lineCameras": {
-        "e3_06": "away_stadium.wide",
-        "e3_07": "away_stadium.touchline",
-        "e3_08": "away_stadium.pitchLevel"
+        "e3_06": "away_stadium.attackWide",
+        "e3_07": "away_stadium.defenceLow",
+        "e3_08": "away_stadium.attackClose"
       },
       "cast": [
         {
           "kind": "player",
           "id": "zul",
           "position": [
-            33.0,
+            33,
             -0.8
           ],
           "rotationY": -1.57,
           "clip": "idle",
-          "number": 1
+          "number": 1,
+          "lineClips": {
+            "e3_07": "point"
+          }
         },
         {
           "kind": "player",
@@ -388,14 +391,17 @@ export default {
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 7
+          "number": 7,
+          "lineClips": {
+            "e3_08": "listen"
+          }
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            24.0,
-            -1.0
+            24,
+            -1
           ],
           "rotationY": 1.4,
           "clip": "idle",
@@ -404,7 +410,7 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.0,
+            28,
             1.4
           ],
           "rotationY": 1.57,
@@ -415,7 +421,7 @@ export default {
         {
           "kind": "player",
           "position": [
-            25.0,
+            25,
             2.4
           ],
           "rotationY": 1.4,
@@ -447,7 +453,7 @@ export default {
           1.2
         ],
         "ballTo": [
-          35.0,
+          35,
           0.65,
           0.5
         ]
@@ -479,7 +485,7 @@ export default {
           "kind": "player",
           "position": [
             30.2,
-            -1.0
+            -1
           ],
           "rotationY": -1.2,
           "clip": "dejected",
@@ -524,57 +530,66 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.pitchLevel",
-        "away_stadium.touchline",
-        "away_stadium.wide",
-        "away_stadium.farStand"
+        "away_stadium.attackWide",
+        "away_stadium.attackMid",
+        "away_stadium.closeLeft",
+        "away_stadium.defenceLow"
       ],
       "push": 0.07,
       "drift": 0.25,
       "lineCameras": {
-        "e3_10": "away_stadium.pitchLevel",
-        "e3_11": "away_stadium.touchline",
-        "e3_12": "away_stadium.wide",
-        "e3_13": "away_stadium.pitchLevel"
+        "e3_10": "away_stadium.attackWide",
+        "e3_11": "away_stadium.closeLeft",
+        "e3_12": "away_stadium.attackMid",
+        "e3_13": "away_stadium.attackWide"
       },
       "cast": [
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            25.0,
+            25,
             -1.6
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "lineClips": {
+            "e3_10": "point"
+          }
         },
         {
           "kind": "player",
           "id": "azam",
           "position": [
-            24.0,
+            24,
             0.4
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 7
+          "number": 7,
+          "lineClips": {
+            "e3_11": "wave"
+          }
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            27.0,
+            27,
             1.8
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "lineClips": {
+            "e3_11": "run"
+          }
         },
         {
           "kind": "player",
           "position": [
-            28.0,
+            28,
             -0.6
           ],
           "rotationY": 1.57,
@@ -606,7 +621,7 @@ export default {
           -1.8
         ],
         "ballTo": [
-          35.0,
+          35,
           0.55,
           0.3
         ]
@@ -616,7 +631,7 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            28.0,
+            28,
             -1.8
           ],
           "rotationY": 1.57,
@@ -693,7 +708,7 @@ export default {
           1.2
         ],
         "ballTo": [
-          35.0,
+          35,
           0.75,
           -0.6
         ]
@@ -725,7 +740,7 @@ export default {
           "kind": "player",
           "position": [
             30.2,
-            -1.0
+            -1
           ],
           "rotationY": -1.2,
           "clip": "dejected",
@@ -770,28 +785,31 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.touchline",
-        "away_stadium.pitchLevel",
-        "away_stadium.wide",
-        "away_stadium.farStand"
+        "away_stadium.attackWide",
+        "away_stadium.attackClose",
+        "away_stadium.attackMid",
+        "away_stadium.closeLeft"
       ],
       "push": 0.06,
       "lineCameras": {
-        "e3_16": "away_stadium.touchline",
-        "e3_17": "away_stadium.pitchLevel",
-        "e3_18": "away_stadium.wide"
+        "e3_16": "away_stadium.attackWide",
+        "e3_17": "away_stadium.attackMid",
+        "e3_18": "away_stadium.attackClose"
       },
       "cast": [
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            26.0,
+            26,
             -1.2
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "lineClips": {
+            "e3_16": "point"
+          }
         },
         {
           "kind": "player",
@@ -802,7 +820,12 @@ export default {
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "lineClips": {
+            "e3_16": "run",
+            "e3_17": "listen",
+            "e3_18": "kick"
+          }
         },
         {
           "kind": "player",
@@ -813,12 +836,15 @@ export default {
           ],
           "rotationY": 1.5,
           "clip": "idle",
-          "number": 7
+          "number": 7,
+          "lineClips": {
+            "e3_16": "listen"
+          }
         },
         {
           "kind": "player",
           "position": [
-            29.0,
+            29,
             -0.4
           ],
           "rotationY": 1.57,
@@ -830,7 +856,7 @@ export default {
           "kind": "player",
           "position": [
             30.4,
-            -2.0
+            -2
           ],
           "rotationY": -1.3,
           "clip": "idle",
@@ -861,16 +887,16 @@ export default {
           0.4
         ],
         "ballTo": [
-          35.0,
+          35,
           0.6,
-          -1.0
+          -1
         ]
       },
       "cast": [
         {
           "kind": "player",
           "position": [
-            28.0,
+            28,
             0.4
           ],
           "rotationY": 1.57,
@@ -904,7 +930,7 @@ export default {
           "id": "azam",
           "position": [
             25.8,
-            0.0
+            0
           ],
           "rotationY": 1.57,
           "clip": "dejected",
@@ -987,7 +1013,7 @@ export default {
           "id": "azam",
           "position": [
             -1.4,
-            1.0
+            1
           ],
           "rotationY": 1.5,
           "clip": "idle",

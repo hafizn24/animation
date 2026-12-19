@@ -127,6 +127,13 @@ export const SHOT_PRESETS = {
   'away_stadium.centreLow': { position: [2.6, 1.15, 7.4], target: [0, 1.15, 0.2], fov: 52 },
   'away_stadium.centreSide': { position: [-7.4, 1.85, 3.0], target: [0.2, 1.1, 0.3], fov: 44 },
   'away_stadium.centreHigh': { position: [-3.0, 3.6, 10.2], target: [0.2, 1.05, 0.6], fov: 48 },
+  // Goal-end action cluster (players at x 24-30, z -2..2.6 near the +x goal):
+  // wide group, mid pair, close-ups and a reverse from the goal line.
+  'away_stadium.attackWide': { position: [19.5, 2.5, 8.4], target: [26, 1.1, 0.4], fov: 46 },
+  'away_stadium.attackMid': { position: [23.8, 1.7, 5.4], target: [27, 1.25, 0.9], fov: 44 },
+  'away_stadium.attackClose': { position: [25.4, 1.5, 4.2], target: [27.8, 1.3, 1], fov: 36 },
+  'away_stadium.closeLeft': { position: [21.6, 1.5, 4.2], target: [24.4, 1.3, 0.6], fov: 36 },
+  'away_stadium.defenceLow': { position: [32, 1.35, 4.6], target: [25.6, 1.2, -0.3], fov: 44 },
 
   // ------------------------------------------------------------------ bus
   'bus.aisleLow': { position: [0, 1.05, 3.6], target: [0, 1.25, -3.2], fov: 44 },
@@ -153,6 +160,20 @@ export const SHOT_PRESETS = {
   // ------------------------------------------------------ training_ground
   'training_ground.mid': { position: [0.9, 1.6, 3.6], target: [0, 1.3, 0.1], fov: 38 },
   'training_ground.goal': { position: [1.5, 1.85, -10.8], target: [0, 1.1, 1.0], fov: 44 },
+  // Portrait-safe front angles for the academy cast (owner [-2.75,1.9], coach
+  // [-1.75,2.9], Aiman [-0.7,0.25], Iqbal [0.9,0.55]). Unlike the old mid /
+  // low / twoShot presets, every camera sits in front of its subject, so no
+  // back or shoulder blocks the lens.
+  'training_ground.groupWide': { position: [-0.4, 2.55, 11.2], target: [-0.4, 1.15, 0.4], fov: 52 },
+  'training_ground.runWide': { position: [-0.25, 2.05, 10.2], target: [-0.3, 1.1, 0.8], fov: 48 },
+  'training_ground.highDrill': { position: [3.2, 4.2, 8.6], target: [-0.5, 1.0, 1.0], fov: 46 },
+  'training_ground.kidsTwo': { position: [0.1, 1.45, 8.2], target: [0.1, 1.22, 0.4], fov: 38 },
+  'training_ground.aimanClose': { position: [-0.15, 1.5, 4.2], target: [-0.7, 1.28, 0.25], fov: 32 },
+  'training_ground.iqbalClose': { position: [1.75, 1.5, 4.2], target: [0.9, 1.28, 0.55], fov: 32 },
+  'training_ground.lowHero': { position: [0.45, 0.72, 6.9], target: [0.1, 1.18, 0.4], fov: 42 },
+  'training_ground.bossesTwo': { position: [-0.45, 1.55, 7.8], target: [-2.1, 1.18, 2.4], fov: 36 },
+  'training_ground.ownerMid': { position: [-1.75, 1.5, 6.6], target: [-2.55, 1.18, 1.95], fov: 35 },
+  'training_ground.coachMid': { position: [-0.2, 1.52, 7.6], target: [-1.65, 1.2, 2.9], fov: 36 },
 
   // ----------------------------------------------------------------- office
   'office.overDesk': { position: [0, 2.15, 1.8], target: [0, 1.25, -3.9], fov: 42 },

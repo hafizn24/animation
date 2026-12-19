@@ -2,7 +2,7 @@
   "episode": 1,
   "title": "Nama Yang Dijual",
   "phase": "post-season",
-  "checkedAt": "2026-12-17T23:09:56.232Z",
+  "checkedAt": "2026-12-19T04:21:49.294Z",
   "ok": true,
   "checks": [
     {
@@ -159,6 +159,16 @@
       "name": "cut cadence <= 2.5s",
       "ok": true,
       "detail": "45 cuts, avg 1.95s"
+    },
+    {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "45 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.33s"
     },
     {
       "name": "caption chunks <= 3 words",

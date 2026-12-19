@@ -9,7 +9,7 @@ import seasonConfig from '../../../season.config.json' with { type: 'json' };
 import { GOAL_NET_FRAMES } from './TableauDirector.js';
 import { resolveCamera, resolveShot } from './shotPresets.js';
 
-export const TAIL = 10;
+export const TAIL = 6;
 const FMT = seasonConfig.format ?? {};
 const LISTENING_KINDS = FMT.listeningKinds ?? ['owner', 'coach'];
 
@@ -280,7 +280,35 @@ export const buildEpisodeTimings = (script) => {
     cells.push({ label: 'LIGA', value: `DIV ${seasonConfig.league?.division ?? '-'}` });
     return cells.slice(0, 4);
   })();
-  const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM;
+  // Match/league beats are the only place the top strip earns its space:
+  // clean story shots keep the full frame (reference has no permanent HUD).
+  // The strip rides the same continuous window as the scorebug (first to
+  // last flagged match scene) plus any standings scene, so the two HUD
+  // elements never appear out of sync mid-match.
+  const stripMatchScenes = SCENES.filter((s) => s.hud?.scorebug).length
+    ? SCENES.filter((s) => s.hud?.scorebug) : SCENES.filter((s) => s.set === 'stadium');
+  const stripWindows = [];
+  if (stripMatchScenes.length) {
+    stripWindows.push({
+      from: stripMatchScenes[0].fromFrame,
+      to: Math.min(stripMatchScenes.at(-1).toFrame, ENDCARD_FROM),
+    });
+  }
+  for (const s of SCENES.filter((x) => x.hud?.standings)) {
+    stripWindows.push({ from: s.fromFrame, to: Math.min(s.toFrame, ENDCARD_FROM) });
+  }
+  const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM
+    && stripWindows.some((w) => frame >= w.from && frame < w.to);
+  const statusStripOpacityAt = (frame) => {
+    let opacity = 0;
+    for (const w of stripWindows) {
+      if (frame < w.from || frame >= w.to) continue;
+      const fadeIn = Math.max(0, Math.min(1, (frame - w.from + 1) / 6));
+      const fadeOut = Math.max(0, Math.min(1, (w.to - frame) / 6));
+      opacity = Math.max(opacity, Math.min(fadeIn, fadeOut));
+    }
+    return opacity;
+  };
   // A cell may switch its value on a story line (e.g. KEDUDUKAN shows the
   // pre-match slot until the full-time result line reveals the new rank) so
   // the top HUD never spoils the ending from frame 0.
@@ -379,16 +407,16 @@ export const buildEpisodeTimings = (script) => {
   const whooshCuts = CUT_WHOOSH === 'none' ? []
     : CUTS.filter((c) => CUT_WHOOSH === 'all' || c.kind === 'scene');
   const SFX_CUES = [
-    { frame: 0, file: 'paper', volume: 0.6 },
-    // Scene cuts get a soft whoosh; angle cuts stay silent by default so fast-cut
-    // scenes are not crowded with effects.
-    ...whooshCuts.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.34 : 0.2 })),
+    { frame: 0, file: 'paper', volume: 0.7 },
+    // Every cut gets a whoosh (scene cuts louder than angle cuts) so the
+    // fast-cut rhythm is heard as well as seen.
+    ...whooshCuts.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.42 : 0.26 })),
     ...goalScenes.flatMap((s) => [
-      { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 0.9 },
-      { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.5 },
+      { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 1.0 },
+      { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.65 },
     ]),
-    ...(winningGoal ? [{ frame: lastGoalNet, file: 'crowd-big', volume: 0.7 }] : []),
-    ...(whistleScene ? [{ frame: whistleScene.toFrame - 15, file: 'whistle', volume: 0.7 }] : []),
+    ...(winningGoal ? [{ frame: lastGoalNet, file: 'crowd-big', volume: 0.8 }] : []),
+    ...(whistleScene ? [{ frame: whistleScene.toFrame - 15, file: 'whistle', volume: 0.8 }] : []),
   ];
 
   const CUT_FLASHES = [
@@ -419,18 +447,18 @@ export const buildEpisodeTimings = (script) => {
     `${run.bed}${i}`,
     { from: run.from, to: i === runs.length - 1 ? EPISODE_FRAMES : run.to,
       file: BED_FILE[run.bed] ?? 'office',
-      volume: MATCH_BEDS.includes(run.bed) ? 0.42 : run.bed === 'night' ? 0.26 : 0.3 },
+      volume: MATCH_BEDS.includes(run.bed) ? 0.52 : run.bed === 'night' ? 0.34 : 0.4 },
   ]));
   const lastStadiumRun = [...runs].reverse().find((run) => MATCH_BEDS.includes(run.bed));
   if (lastGoal && lastStadiumRun) {
-    BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.4 };
+    BEDS.triumph = { from: lastGoal.fromFrame, to: lastStadiumRun.to, file: 'triumph', volume: 0.5 };
   }
   // Swell under the last beat and the end card — the dressing-room bed alone reads as silence.
   // An explicit closing bed (`bed: 'night'`) already carries the ending: do not
   // lay the triumph swell over a quiet debt/hand-off beat.
   const lastLine = ALL_LINES.at(-1);
   if (lastLine && !SCENES.at(-1)?.bed) {
-    BEDS.outro = { from: lastLine.toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.3 };
+    BEDS.outro = { from: lastLine.toFrame, to: EPISODE_FRAMES, file: 'triumph', volume: 0.38 };
   }
 
   // Optional per-scene location cards (reference-style kicker + title at the
@@ -452,6 +480,6 @@ export const buildEpisodeTimings = (script) => {
     SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, STATUS_CELLS, STATUS_STRIP,
     SUBTITLE_LINES, TAIL,
-    debtVisibleAt, scorebugAt, showScorebugAt, statusCellsAt, statusStripVisibleAt,
+    debtVisibleAt, scorebugAt, showScorebugAt, statusCellsAt, statusStripVisibleAt, statusStripOpacityAt,
   };
 };

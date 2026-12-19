@@ -4,12 +4,15 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 const GOLD = '#d8b26a';
 const INK = '#1c1a16';
 const CRIMSON = '#9c1d29';
+const FONT = '"Arial Black", "Arial Bold", Arial, Helvetica, sans-serif';
 const clampOpts = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 
 /** Full-frame paper reveal beat (letter, offer, statement, table, news).
  *  Centered document card over a dimmed scene, 2-3 s max (format.revealSeconds).
  *  Keep it above the subtitle bar (paddingBottom) and below the status strip.
  *  Pass every amount from the script/ledger — never type money in a component.
+ *  Reference restyle: bold uppercase sans title, heavy gold/crimson accent,
+ *  deep shadow, spring pop.
  *
  *  Props: kicker, title, subtitle, rows ([{label, value}] or strings),
  *  amount, note, stamp, durationInFrames (match the insert Sequence). */
@@ -19,47 +22,56 @@ export const RevealCard = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 200, stiffness: 180 } });
+  const enter = spring({ frame, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } });
   const fadeOut = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], clampOpts);
   return (
     <AbsoluteFill style={{
       pointerEvents: 'none', alignItems: 'center', justifyContent: 'center',
-      paddingBottom: 220, backgroundColor: `rgba(2, 4, 10, ${0.45 * fadeOut})`,
+      paddingBottom: 230, backgroundColor: `rgba(2, 4, 10, ${0.5 * fadeOut})`,
     }}>
       <div style={{
-        position: 'relative', width: 820, opacity: enter * fadeOut,
-        transform: `translateY(${(1 - enter) * 44}px) scale(${0.88 + enter * 0.12}) rotate(${(1 - enter) * -2}deg)`,
-        background: '#f4eedd', border: `2px solid ${GOLD}`, borderRadius: 16,
-        overflow: 'hidden',
-        boxShadow: '0 24px 70px rgba(0,0,0,0.8)',
-        fontFamily: 'Georgia, serif', color: INK, textAlign: 'center',
+        position: 'relative', width: 840, opacity: fadeOut,
+        transform: `translateY(${(1 - enter) * 54}px) scale(${0.8 + enter * 0.2}) rotate(${(1 - enter) * -2.5}deg)`,
+        background: 'linear-gradient(180deg, #fbf6e8 0%, #f1e9d4 100%)',
+        border: `4px solid ${GOLD}`, borderRadius: 20, overflow: 'hidden',
+        boxShadow: '0 30px 90px rgba(0,0,0,0.85), 0 0 0 2px rgba(0,0,0,0.4)',
+        fontFamily: FONT, color: INK, textAlign: 'center',
       }}>
         <div style={{
-          height: 10, background: `linear-gradient(90deg, ${GOLD} 0%, ${CRIMSON} 50%, ${GOLD} 100%)`,
+          height: 14, background: `linear-gradient(90deg, ${GOLD} 0%, ${CRIMSON} 50%, ${GOLD} 100%)`,
         }} />
-        <div style={{ padding: '34px 46px 36px' }}>
+        <div style={{ padding: '34px 46px 38px' }}>
           {kicker && (
             <div style={{
-              fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 21, fontWeight: 900,
-              letterSpacing: 5, color: CRIMSON, marginBottom: 12,
-            }}>{kicker}</div>
+              fontSize: 24, fontWeight: 900, letterSpacing: 6, color: CRIMSON,
+              marginBottom: 12, textTransform: 'uppercase',
+            }}>{kicker.toUpperCase()}</div>
           )}
-          {title && <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.12, letterSpacing: 0.5 }}>{title}</div>}
+          {title && (
+            <div style={{
+              fontSize: 58, fontWeight: 900, lineHeight: 1.04, letterSpacing: 0.5,
+              textTransform: 'uppercase',
+            }}>{title}</div>
+          )}
           {subtitle && (
-            <div style={{ fontSize: 28, marginTop: 10, color: '#4a4338', fontStyle: 'italic' }}>{subtitle}</div>
+            <div style={{
+              fontSize: 28, fontWeight: 700, marginTop: 10, color: '#4a4338',
+              fontFamily: 'Arial, Helvetica, sans-serif',
+            }}>{subtitle}</div>
           )}
           {rows.length > 0 && (
-            <div style={{ marginTop: 22, borderTop: '2px solid rgba(28,26,22,0.2)', paddingTop: 16 }}>
+            <div style={{ marginTop: 24, borderTop: '3px solid rgba(28,26,22,0.25)', paddingTop: 16 }}>
               {rows.map((row, i) => {
                 const item = typeof row === 'string' ? { label: '', value: row } : row;
                 return (
                   <div key={i} style={{
-                    display: 'flex', justifyContent: 'space-between', gap: 24, fontSize: 28,
-                    padding: '7px 0',
-                    borderBottom: i < rows.length - 1 ? '1px solid rgba(28,26,22,0.12)' : 'none',
+                    display: 'flex', justifyContent: 'space-between', gap: 24,
+                    fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 30, fontWeight: 700,
+                    padding: '8px 0',
+                    borderBottom: i < rows.length - 1 ? '1px solid rgba(28,26,22,0.14)' : 'none',
                   }}>
-                    <span style={{ color: '#4a4338', textAlign: 'left' }}>{item.label}</span>
-                    <span style={{ fontWeight: 700, textAlign: 'right' }}>{item.value}</span>
+                    <span style={{ color: '#4a4338', textAlign: 'left', fontWeight: 600 }}>{item.label}</span>
+                    <span style={{ fontWeight: 900, textAlign: 'right' }}>{item.value}</span>
                   </div>
                 );
               })}
@@ -67,22 +79,21 @@ export const RevealCard = ({
           )}
           {amount && (
             <div style={{
-              marginTop: 24, fontFamily: 'Arial, Helvetica, sans-serif',
-              fontSize: 58, fontWeight: 900, letterSpacing: 1,
+              marginTop: 26, fontSize: 68, fontWeight: 900, letterSpacing: 1, color: CRIMSON,
             }}>{amount}</div>
           )}
           {note && (
             <div style={{
-              marginTop: 18, fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 23,
-              fontWeight: 800, letterSpacing: 2, color: CRIMSON,
+              marginTop: 18, fontSize: 25, fontWeight: 900, letterSpacing: 2,
+              color: CRIMSON, textTransform: 'uppercase',
             }}>{note}</div>
           )}
           {stamp && (
             <div style={{
-              position: 'absolute', right: 30, top: 34, transform: 'rotate(8deg)',
-              border: `3px solid ${CRIMSON}`, borderRadius: 8, color: CRIMSON,
-              fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: 900, fontSize: 20,
-              letterSpacing: 2, padding: '6px 12px', opacity: 0.85,
+              position: 'absolute', right: 30, top: 40, transform: 'rotate(8deg)',
+              border: `4px solid ${CRIMSON}`, borderRadius: 8, color: CRIMSON,
+              fontWeight: 900, fontSize: 21, letterSpacing: 2, padding: '6px 14px',
+              opacity: 0.88,
             }}>{stamp}</div>
           )}
         </div>

@@ -33,6 +33,47 @@ export const GOAL_NET_FRAMES = NET_CONTACT;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
 
+// Cinematic relight layered over each set's practical lights: warm key from
+// front-left, cool rim from behind, and a low bounce fill. Reads as studio
+// lighting on the block characters without changing the sets themselves.
+const RELIGHT_TINT = {
+  boardroom: { key: 0xffe0b5, rim: 0x8fb8ff },
+  office: { key: 0xffdcae, rim: 0x94bcff },
+  dressing: { key: 0xffe3c2, rim: 0x98c0ff },
+  stadium: { key: 0xffe2b8, rim: 0x8fb8ff },
+  away_stadium: { key: 0xffe2b8, rim: 0x8fb8ff },
+  training_ground: { key: 0xffe4bc, rim: 0x9ec6ff },
+  bus: { key: 0xffe0b0, rim: 0x9cc4ff },
+  mamak: { key: 0xffd9a0, rim: 0x9cc4ff },
+  press_room: { key: 0xffe6c4, rim: 0x9cc4ff },
+  default: { key: 0xffe2b8, rim: 0x9cc4ff },
+};
+
+function addRelight(scene, setKey) {
+  const tint = RELIGHT_TINT[setKey] ?? RELIGHT_TINT.default;
+  const key = new THREE.DirectionalLight(tint.key, 0.6);
+  key.position.set(-3.5, 6, 7);
+  key.target.position.set(0, 1, 0);
+  const rim = new THREE.DirectionalLight(tint.rim, 1.0);
+  rim.position.set(4.5, 5, -7);
+  rim.target.position.set(0, 1.1, 0);
+  scene.add(key, key.target, rim, rim.target);
+}
+
+// 9:16 framing: pull every resolved camera a little closer and narrow the
+// vertical fov so the subject fills the portrait frame. Landscape unaffected.
+function tightenForPortrait(def, width, height) {
+  if (height <= width) return def;
+  const k = 0.045;
+  const [px, py, pz] = def.position;
+  const [tx, ty, tz] = def.target;
+  return {
+    ...def,
+    position: [px + (tx - px) * k, py + (ty - py) * k, pz + (tz - pz) * k],
+    fov: (def.fov || 45) * 0.965,
+  };
+}
+
 // Rig factory per cast kind. A new kind needs an entry here, in
 // season.config.json `format.castKinds` and in index.html `CHARS`.
 export const RIGS = {
@@ -91,6 +132,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   const scene = new THREE.Scene();
   const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
+  addRelight(scene, setKey);
   const amb = set.ambience || {};
   scene.background = new THREE.Color(amb.background ?? 0x11151b);
   scene.fog = amb.fog ? new THREE.Fog(amb.fog[0], amb.fog[1], amb.fog[2]) : null;
@@ -98,7 +140,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   // Shots may be given as a numeric index or a named shot from set.shots.
   const shotByName = typeof shot === 'string'
     ? set.shots.find((sh) => sh.name === shot) : null;
-  const shotDef = camera || shotByName || set.shots[shot] || set.shots[0];
+  const shotDef = tightenForPortrait(camera || shotByName || set.shots[shot] || set.shots[0], width, height);
   const targetV = new THREE.Vector3(...shotDef.target);
   const posV = new THREE.Vector3(...shotDef.position);
   const cam = new THREE.PerspectiveCamera(shotDef.fov || 45, width / height, 0.1, 500);
@@ -140,6 +182,9 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
     if (drift) cam.position.addScaledVector(camRight, drift * progress);
+    // Subtle handheld breathing so held shots never feel frozen.
+    cam.position.x += Math.sin(t * 0.63) * 0.012 + Math.sin(t * 1.31 + 1.7) * 0.004;
+    cam.position.y += Math.sin(t * 0.47 + 0.8) * 0.008;
     cam.lookAt(targetV);
     if (Math.abs(cam.fov - (shotDef.fov || 45)) > 0.01) {
       cam.fov = shotDef.fov || 45;

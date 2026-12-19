@@ -175,43 +175,55 @@
       "n": 1,
       "heading": "PADANG LATIHAN, PAGI",
       "set": "training_ground",
+      "setOptions": {
+        "morning": true
+      },
       "sceneTitle": {
         "kicker": "PADANG LATIHAN · PAGI",
         "title": "DUA REMAJA AKADEMI",
         "frames": 42
       },
       "shotList": [
-        "training_ground.mid",
-        "training_ground.twoShot",
-        "training_ground.wide",
-        "training_ground.goal"
+        "training_ground.groupWide",
+        "training_ground.bossesTwo",
+        "training_ground.kidsTwo",
+        "training_ground.ownerMid",
+        "training_ground.coachMid",
+        "training_ground.highDrill"
       ],
-      "openingShot": "training_ground.low",
+      "openingShot": "training_ground.lowHero",
       "openingFrames": 42,
       "push": 0.08,
-      "drift": 0.35,
+      "drift": 0.3,
       "lineCameras": {
-        "e2_01": "training_ground.wide",
-        "e2_02": "training_ground.mid",
-        "e2_03": "training_ground.twoShot",
-        "e2_04": "training_ground.wide",
-        "e2_05": "training_ground.low",
-        "e2_06": "training_ground.mid",
-        "e2_07": "training_ground.wide"
+        "e2_01": "training_ground.groupWide",
+        "e2_02": "training_ground.kidsTwo",
+        "e2_03": "training_ground.lowHero",
+        "e2_04": "training_ground.highDrill",
+        "e2_05": "training_ground.coachMid",
+        "e2_06": "training_ground.kidsTwo",
+        "e2_07": "training_ground.ownerMid"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            -2.6,
-            2.0
+            -2.55,
+            1.9
           ],
-          "rotationY": 0.25,
-          "clip": "idle"
+          "rotationY": 0.3,
+          "clip": "idle",
+          "lineClips": {
+            "e2_06": "idle"
+          }
         },
         {
           "kind": "coach",
-          "mark": 2,
+          "position": [
+            -1.65,
+            2.9
+          ],
+          "rotationY": 0.35,
           "clip": "idle"
         },
         {
@@ -219,22 +231,36 @@
           "id": "aiman",
           "position": [
             -0.7,
-            0.2
+            0.25
           ],
-          "rotationY": 0.05,
+          "rotationY": 0.08,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "lineClips": {
+            "e2_03": "run",
+            "e2_04": "run",
+            "e2_05": "listen",
+            "e2_06": "listen",
+            "e2_07": "listen"
+          }
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
             0.9,
-            0.5
+            0.55
           ],
-          "rotationY": -0.15,
+          "rotationY": -0.12,
           "clip": "idle",
-          "number": 14
+          "number": 14,
+          "lineClips": {
+            "e2_03": "run",
+            "e2_04": "run",
+            "e2_05": "listen",
+            "e2_06": "listen",
+            "e2_07": "listen"
+          }
         }
       ],
       "hud": {}
@@ -243,41 +269,51 @@
       "n": 2,
       "heading": "JERSI MERAH PUTIH",
       "set": "training_ground",
+      "setOptions": {
+        "morning": true
+      },
       "sceneTitle": {
         "kicker": "TEPI KON · PAGI",
         "title": "JERSI MERAH PUTIH",
         "frames": 42
       },
       "shotList": [
-        "training_ground.mid",
-        "training_ground.twoShot",
-        "training_ground.wide",
-        "training_ground.goal"
+        "training_ground.kidsTwo",
+        "training_ground.aimanClose",
+        "training_ground.iqbalClose",
+        "training_ground.bossesTwo",
+        "training_ground.ownerMid",
+        "training_ground.coachMid",
+        "training_ground.lowHero"
       ],
       "push": 0.07,
       "drift": -0.25,
       "lineCameras": {
-        "e2_08": "training_ground.wide",
-        "e2_09": "training_ground.mid",
-        "e2_10": "training_ground.twoShot",
-        "e2_11": "training_ground.wide",
-        "e2_12": "training_ground.mid",
-        "e2_13": "training_ground.low",
-        "e2_14": "training_ground.twoShot"
+        "e2_08": "training_ground.kidsTwo",
+        "e2_09": "training_ground.bossesTwo",
+        "e2_10": "training_ground.ownerMid",
+        "e2_11": "training_ground.aimanClose",
+        "e2_12": "training_ground.lowHero",
+        "e2_13": "training_ground.aimanClose",
+        "e2_14": "training_ground.kidsTwo"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            -2.6,
-            2.0
+            -2.55,
+            1.9
           ],
-          "rotationY": 0.25,
+          "rotationY": 0.3,
           "clip": "idle"
         },
         {
           "kind": "coach",
-          "mark": 2,
+          "position": [
+            -1.65,
+            2.9
+          ],
+          "rotationY": 0.35,
           "clip": "idle"
         },
         {
@@ -285,22 +321,35 @@
           "id": "aiman",
           "position": [
             -0.7,
-            0.2
+            0.25
           ],
-          "rotationY": 0.05,
+          "rotationY": 0.08,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "lineClips": {
+            "e2_09": "listen",
+            "e2_10": "listen",
+            "e2_12": "listen",
+            "e2_14": "listen"
+          }
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
             0.9,
-            0.5
+            0.55
           ],
-          "rotationY": -0.15,
+          "rotationY": -0.12,
           "clip": "idle",
-          "number": 14
+          "number": 14,
+          "lineClips": {
+            "e2_10": "listen",
+            "e2_11": "listen",
+            "e2_12": "listen",
+            "e2_13": "listen",
+            "e2_14": "talk"
+          }
         }
       ],
       "hud": {}
@@ -309,36 +358,48 @@
       "n": 3,
       "heading": "ARAHAN JURULATIH",
       "set": "training_ground",
+      "setOptions": {
+        "morning": true
+      },
       "sceneTitle": {
         "kicker": "PADANG LATIHAN · PAGI",
         "title": "DIVISYEN EMPAT TAK TUNGGU",
         "frames": 42
       },
       "shotList": [
-        "training_ground.goal",
-        "training_ground.twoShot",
-        "training_ground.mid",
-        "training_ground.wide"
+        "training_ground.bossesTwo",
+        "training_ground.coachMid",
+        "training_ground.ownerMid",
+        "training_ground.kidsTwo",
+        "training_ground.highDrill",
+        "training_ground.lowHero"
       ],
       "push": 0.06,
       "lineCameras": {
-        "e2_15": "training_ground.mid",
-        "e2_16": "training_ground.twoShot",
-        "e2_17": "training_ground.wide"
+        "e2_15": "training_ground.coachMid",
+        "e2_16": "training_ground.ownerMid",
+        "e2_17": "training_ground.bossesTwo"
       },
       "cast": [
         {
           "kind": "owner",
           "position": [
-            -2.6,
-            2.0
+            -2.55,
+            1.9
           ],
-          "rotationY": 0.25,
-          "clip": "idle"
+          "rotationY": 0.3,
+          "clip": "idle",
+          "lineClips": {
+            "e2_16": "nod"
+          }
         },
         {
           "kind": "coach",
-          "mark": 2,
+          "position": [
+            -1.65,
+            2.9
+          ],
+          "rotationY": 0.35,
           "clip": "idle"
         },
         {
@@ -346,22 +407,32 @@
           "id": "aiman",
           "position": [
             -0.7,
-            0.2
+            0.25
           ],
-          "rotationY": 0.05,
+          "rotationY": 0.08,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "lineClips": {
+            "e2_15": "listen",
+            "e2_16": "listen",
+            "e2_17": "listen"
+          }
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
             0.9,
-            0.5
+            0.55
           ],
-          "rotationY": -0.15,
+          "rotationY": -0.12,
           "clip": "idle",
-          "number": 14
+          "number": 14,
+          "lineClips": {
+            "e2_15": "listen",
+            "e2_16": "listen",
+            "e2_17": "listen"
+          }
         }
       ],
       "hud": {}
@@ -370,40 +441,51 @@
       "n": 4,
       "heading": "LATIHAN BERMULA",
       "set": "training_ground",
+      "setOptions": {
+        "morning": true
+      },
       "sceneTitle": {
         "kicker": "PADANG LATIHAN · PAGI",
         "title": "LATIHAN BERMULA",
         "frames": 42
       },
       "shotList": [
-        "training_ground.wide",
-        "training_ground.low",
-        "training_ground.mid",
-        "training_ground.twoShot"
+        "training_ground.highDrill",
+        "training_ground.lowHero",
+        "training_ground.runWide",
+        "training_ground.kidsTwo",
+        "training_ground.coachMid"
       ],
       "push": 0.07,
       "drift": 0.25,
       "lineCameras": {
-        "e2_18": "training_ground.wide",
-        "e2_19": "training_ground.low",
-        "e2_20": "training_ground.mid",
-        "e2_21": "training_ground.twoShot"
+        "e2_18": "training_ground.coachMid",
+        "e2_19": "training_ground.lowHero",
+        "e2_20": "training_ground.kidsTwo",
+        "e2_21": "training_ground.runWide"
       },
       "cast": [
         {
           "kind": "coach",
-          "mark": 2,
-          "clip": "point"
+          "position": [
+            -1.65,
+            2.9
+          ],
+          "rotationY": 0.35,
+          "clip": "point",
+          "lineClips": {
+            "e2_18": "whistle"
+          }
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
             -0.7,
-            0.2
+            0.25
           ],
-          "rotationY": 0.05,
-          "clip": "idle",
+          "rotationY": 0.08,
+          "clip": "run",
           "number": 11
         },
         {
@@ -411,10 +493,10 @@
           "id": "iqbal",
           "position": [
             0.9,
-            0.5
+            0.55
           ],
-          "rotationY": -0.15,
-          "clip": "idle",
+          "rotationY": -0.12,
+          "clip": "run",
           "number": 14
         }
       ],
