@@ -280,10 +280,8 @@ export default {
       "set": "mamak",
       "shotList": [
         "mamak.wide",
-        "mamak.table",
         "mamak.side",
-        "mamak.counter",
-        "mamak.low"
+        "mamak.counter"
       ],
       "openingShot": "mamak.wide",
       "openingFrames": 42,
@@ -351,10 +349,9 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "mamak.table",
         "mamak.side",
-        "mamak.low",
-        "mamak.wide"
+        "mamak.wide",
+        "mamak.counter"
       ],
       "push": 0.06,
       "cast": [
@@ -420,9 +417,8 @@ export default {
       },
       "shotList": [
         "mamak.wide",
-        "mamak.counter",
-        "mamak.low",
-        "mamak.side"
+        "mamak.side",
+        "mamak.backTable"
       ],
       "push": 0.06,
       "drift": -0.22,
@@ -487,10 +483,9 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "mamak.counter",
+        "mamak.backTable",
         "mamak.side",
-        "mamak.wide",
-        "mamak.table"
+        "mamak.wide"
       ],
       "push": 0.05,
       "cast": [
@@ -536,9 +531,8 @@ export default {
       },
       "shotList": [
         "mamak.wide",
-        "mamak.table",
-        "mamak.low",
-        "mamak.side"
+        "mamak.side",
+        "mamak.counter"
       ],
       "push": 0.06,
       "drift": 0.2,
@@ -573,6 +567,9 @@ export default {
         }
       ],
       "hud": {},
+      "lineCameras": {
+        "e4_22": "mamak.frontRight"
+      },
       "fromFrame": 2176,
       "toFrame": 2661
     }

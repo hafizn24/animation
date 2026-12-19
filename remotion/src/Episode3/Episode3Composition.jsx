@@ -32,8 +32,8 @@ const INSERTS = [
   },
   {
     key: 'reveal-lesson',
-    from: line('e3_19').fromFrame,
-    durationInFrames: 76,
+    from: line('e3_22').fromFrame,
+    durationInFrames: 72,
     node: (
       <RevealCard
                 kicker="DIVISYEN 4"
@@ -44,7 +44,7 @@ const INSERTS = [
                   { label: 'Rizal #10', value: '1 gol' },
                 ]}
                 note="KENA BELAJAR CEPAT"
-                durationInFrames={76}
+                durationInFrames={72}
               />
     ),
   },

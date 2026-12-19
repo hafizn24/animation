@@ -2,7 +2,7 @@
   "episode": 2,
   "title": "Naik Dari Akademi",
   "phase": "post-season",
-  "checkedAt": "2026-12-19T00:25:46.837Z",
+  "checkedAt": "2026-12-19T01:47:05.762Z",
   "ok": true,
   "checks": [
     {
@@ -159,6 +159,16 @@
       "name": "cut cadence <= 2.5s",
       "ok": true,
       "detail": "43 cuts, avg 1.92s"
+    },
+    {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "43 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
     },
     {
       "name": "caption chunks <= 3 words",

@@ -2,7 +2,7 @@
   "episode": 4,
   "title": "Sepuluh Ringgit Seminggu",
   "phase": "post-season",
-  "checkedAt": "2026-12-19T00:31:45.760Z",
+  "checkedAt": "2026-12-19T01:53:19.468Z",
   "ok": true,
   "checks": [
     {
@@ -159,6 +159,16 @@
       "name": "cut cadence <= 2.5s",
       "ok": true,
       "detail": "46 cuts, avg 1.99s"
+    },
+    {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "46 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
     },
     {
       "name": "caption chunks <= 3 words",

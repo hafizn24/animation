@@ -336,10 +336,10 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "stadium.goalLow",
         "stadium.goalSidelineLow",
         "stadium.techAreaWide",
-        "stadium.goalHigh"
+        "stadium.goalHigh",
+        "stadium.goalReverse"
       ],
       "push": 0.05,
       "cast": [
@@ -510,10 +510,10 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "stadium.goalSidelineLow",
         "stadium.goalHigh",
         "stadium.celebrationFar",
-        "stadium.goalLow"
+        "stadium.goalLow",
+        "stadium.techAreaWide"
       ],
       "push": 0.06,
       "drift": 0.25,
@@ -596,18 +596,18 @@ export default {
       "heading": "GOL PERTAMA AIMAN",
       "set": "stadium",
       "shotList": [
-        "stadium.goalLow"
+        "stadium.goalSidelineLow"
       ],
       "push": 0.04,
-      "goalShot": "stadium.goalLow",
+      "goalShot": "stadium.goalSidelineLow",
       "goalSecondCamera": "stadium.celebrationFar",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
         "ballFrom": [
-          28.5,
+          27.8,
           0.11,
-          -1.8
+          -1.5
         ],
         "ballTo": [
           35.0,
@@ -774,18 +774,18 @@ export default {
       "heading": "GOL KEDUA RIZAL",
       "set": "stadium",
       "shotList": [
-        "stadium.goalLow"
+        "stadium.goalReverse"
       ],
       "push": 0.04,
-      "goalShot": "stadium.goalLow",
-      "goalSecondCamera": "stadium.celebrationSide",
+      "goalShot": "stadium.goalReverse",
+      "goalSecondCamera": "stadium.celebrationCorner",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
         "ballFrom": [
-          28.5,
+          28.35,
           0.11,
-          -1.8
+          -1.9
         ],
         "ballTo": [
           35.0,
@@ -861,9 +861,10 @@ export default {
       "heading": "WISEL AKHIR",
       "set": "stadium",
       "shotList": [
-        "stadium.championLow",
-        "stadium.fullTimeWide",
+        "stadium.celebrationSide",
+        "stadium.celebrationFar",
         "stadium.techAreaWide",
+        "stadium.celebrationStand",
         "stadium.celebrationTerraceLow"
       ],
       "push": 0.05,
@@ -936,6 +937,12 @@ export default {
         "scorebug": true,
         "standings": true
       },
+      "lineCameras": {
+        "e5_18": "stadium.celebrationSide",
+        "e5_19": "stadium.coachClose",
+        "e5_20": "stadium.ownerThreeQuarter",
+        "e5_21": "stadium.celebrationFar"
+      },
       "fromFrame": 2032,
       "toFrame": 2597
     }
@@ -971,6 +978,28 @@ export default {
       "hoops": 14870768,
       "crest": 14870768
     }
+  },
+  "statusStrip": {
+    "cells": [
+      {
+        "label": "EPISOD",
+        "value": "5"
+      },
+      {
+        "label": "MATCHDAY",
+        "value": "2"
+      },
+      {
+        "label": "KEDUDUKAN",
+        "value": "#10",
+        "afterLine": "e5_21",
+        "afterValue": "#7"
+      },
+      {
+        "label": "LIGA",
+        "value": "DIV 4"
+      }
+    ]
   },
   "endCardFrame": 2605,
   "totalFrames": 2677

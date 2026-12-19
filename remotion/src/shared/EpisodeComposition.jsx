@@ -25,9 +25,10 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
     ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES,
     ENDCARD_FROM, HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENE_TITLES = [], SEGMENTS, SFX_CUES,
     STANDINGS_DUR, STANDINGS_FROM, STATUS_CELLS, STATUS_STRIP, SUBTITLE_LINES, TAIL,
-    debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt, statusStripVisibleAt,
+    debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt, statusCellsAt, statusStripVisibleAt,
   } = timings;
   const standingsRows = timings.STANDINGS_MD ?? [];
+  const statusCells = statusCellsAt ? statusCellsAt(frame) : STATUS_CELLS;
   const score = scorebugAt(frame);
   const showScorebug = score
     && (!timings.showScorebugAt || timings.showScorebugAt(frame))
@@ -57,8 +58,8 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
         </Sequence>
       ))}
 
-      {STATUS_STRIP && STATUS_CELLS?.length > 0 && (!statusStripVisibleAt || statusStripVisibleAt(frame)) && (
-        <StatusStrip cells={STATUS_CELLS} />
+      {STATUS_STRIP && statusCells?.length > 0 && (!statusStripVisibleAt || statusStripVisibleAt(frame)) && (
+        <StatusStrip cells={statusCells} />
       )}
 
       {showScorebug && (

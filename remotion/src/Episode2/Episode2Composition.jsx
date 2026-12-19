@@ -13,7 +13,7 @@ const line = (id) => timings.ALL_LINES.find((l) => l.id === id);
 const INSERTS = [
   {
     key: 'reveal-aiman',
-    from: line('e2_08').fromFrame,
+    from: line('e2_10').fromFrame,
     durationInFrames: 78,
     node: (
       <RevealCard

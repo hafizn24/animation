@@ -2,7 +2,7 @@
   "episode": 3,
   "title": "Selamat Datang Divisyen Empat",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T00:28:36.455Z",
+  "checkedAt": "2026-12-19T01:49:56.833Z",
   "ok": true,
   "checks": [
     {
@@ -73,7 +73,7 @@
     {
       "name": "hook <= 2s",
       "ok": true,
-      "detail": "1.5s \"SELAMAT DATANG DIV 4\""
+      "detail": "1.5s \"DIV 4 KITA MULA\""
     },
     {
       "name": "hook 3-5 words",
@@ -161,6 +161,16 @@
       "detail": "46 cuts, avg 2.03s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "46 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "91 chunks"
@@ -168,7 +178,42 @@
     {
       "name": "status strip cells present",
       "ok": true,
-      "detail": "EPISOD:3 | MATCHDAY:1 | KEDUDUKAN:#10 | LIGA:DIV 4"
+      "detail": "EPISOD:3 | MATCHDAY:1 | KEDUDUKAN:— | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
+    },
+    {
+      "name": "S5 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalEnd, away_stadium.celebrationFar"
+    },
+    {
+      "name": "S5 goal angles fresh vs S3",
+      "ok": true,
+      "detail": "away_stadium.goalEnd, away_stadium.celebrationFar"
+    },
+    {
+      "name": "S6 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
+    },
+    {
+      "name": "S6 goal angles fresh vs S5",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
+    },
+    {
+      "name": "S8 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalEnd, away_stadium.celebrationFar"
+    },
+    {
+      "name": "S8 goal angles fresh vs S6",
+      "ok": true,
+      "detail": "away_stadium.goalEnd, away_stadium.celebrationFar"
     },
     {
       "name": "S3 ball crosses line",

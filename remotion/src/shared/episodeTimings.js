@@ -36,6 +36,19 @@ const buildSegments = (script, ALL_LINES) => {
   // A cast entry can carry a voice id (`azam`) distinct from its rig kind (`player`).
   const actorId = (a) => a.id ?? a.kind;
   const segments = [];
+  // Adjacent segments must never reuse the same angle: a lineCamera that
+  // repeats the previous beat, or a shotList[0] equal to the opening shot,
+  // advances to the next distinct shotList entry instead.
+  const cameraKey = (camera) => (camera
+    ? `cam:${(camera.position ?? []).join(',')}|${(camera.target ?? []).join(',')}|${camera.fov ?? ''}`
+    : null);
+  const angleKey = (camera, shot) => cameraKey(camera) ?? `shot:${shot}`;
+  let lastAngle = null;
+  const emit = (seg) => {
+    segments.push(seg);
+    lastAngle = angleKey(seg.camera, seg.shot);
+  };
+  const repeatsLast = (camera, shot) => angleKey(camera, shot) === lastAngle;
 
   for (const scene of script.scenes ?? []) {
     const lines = ALL_LINES.filter((l) => l.scene === scene.n);
@@ -64,20 +77,54 @@ const buildSegments = (script, ALL_LINES) => {
         // Goal beats always run two angles: `goalShot` (first look) then
         // `goalSecondCamera` after the net. An optional short third cut
         // (`goalCloseCamera`) trims the celebration for a close-up.
-        const angle = resolveShot(scene.set, scene.goalShot, scene.shotList?.[0] ?? scene.shot);
-        segments.push({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
-          toFrame: split, shot: angle.shot, camera: angle.camera ?? lineCamera,
+        // Pick the first candidate that differs from the previous segment;
+        // candidates are the authored angle then the scene's shotList.
+        const pick = (primary, entries) => {
+          let firstChoice = null;
+          for (const entry of entries) {
+            if (!entry) continue;
+            if (!firstChoice) firstChoice = entry;
+            if (!repeatsLast(entry.camera, entry.shot)) return entry;
+          }
+          return firstChoice ?? { shot: scene.shot ?? 0, camera: lineCamera };
+        };
+        const asEntry = (ref, shotFallback) => {
+          if (typeof ref === 'number') return { shot: ref, camera: null };
+          if (typeof ref !== 'string') return null;
+          if (ref.includes('.')) {
+            return { shot: shotFallback, camera: resolveCamera(scene.set, ref) };
+          }
+          return { shot: ref, camera: null };
+        };
+        const goalFallback = scene.shotList?.[0] ?? scene.shot;
+        const angle = pick(scene.goalShot, [
+          asEntry(scene.goalShot, goalFallback) && {
+            ...asEntry(scene.goalShot, goalFallback),
+            camera: asEntry(scene.goalShot, goalFallback).camera ?? lineCamera,
+          },
+          ...(scene.shotList ?? []).map((ref) => asEntry(ref, goalFallback)),
+        ]);
+        emit({ ...common, key: `${line.id}a`, fromFrame: line.fromFrame,
+          toFrame: split, shot: angle.shot, camera: angle.camera,
           goal: scene.goal, timeOffset: line.fromFrame });
         const closeCamera = resolveCamera(scene.set, scene.goalCloseCamera);
         const closeFrames = closeCamera
           ? Math.min(scene.goalCloseFrames ?? 30, Math.max(0, endFrame - split - 20)) : 0;
         const celebrationTo = endFrame - closeFrames;
-        segments.push({ ...common, key: `${line.id}b`, fromFrame: split,
-          toFrame: celebrationTo, shot: scene.shot,
-          camera: resolveCamera(scene.set, scene.goalSecondCamera) || lineCamera,
+        const secondPrimary = asEntry(scene.goalSecondCamera, scene.shot);
+        const second = pick(scene.goalSecondCamera, [
+          secondPrimary && { ...secondPrimary, camera: secondPrimary.camera ?? lineCamera },
+          ...(scene.shotList ?? []).map((ref) => {
+            const entry = asEntry(ref, scene.shot);
+            return entry && { ...entry, camera: entry.camera ?? lineCamera };
+          }),
+        ]);
+        emit({ ...common, key: `${line.id}b`, fromFrame: split,
+          toFrame: celebrationTo, shot: second.shot,
+          camera: second.camera,
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
         if (closeFrames > 0) {
-          segments.push({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
+          emit({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
             toFrame: endFrame, shot: scene.shot, camera: closeCamera, timeOffset: celebrationTo });
         }
         return;
@@ -94,13 +141,32 @@ const buildSegments = (script, ALL_LINES) => {
           const bFrom = fromFrame + Math.round((span * b) / beats);
           const bTo = fromFrame + Math.round((span * (b + 1)) / beats);
           if (bTo <= bFrom) continue;
-          const beat = shotRef(scene, shotList[(idx + b) % shotList.length]);
-          segments.push({
+          const len = shotList.length;
+          const useOverride = isFirstBeatOfLine && b === 0 && lineCamera;
+          let chosen = null;
+          const consider = (entry) => {
+            if (!chosen) chosen = entry;
+            if (!repeatsLast(entry.camera, entry.shot)) { chosen = entry; return true; }
+            return false;
+          };
+          let found = false;
+          for (let off = 0; off <= len && !found; off++) {
+            const beat = shotRef(scene, shotList[(idx + b + off) % len]);
+            // Try the authored lineCamera first; if it repeats the previous
+            // angle, fall back to the beat's own shotList shot before
+            // advancing to the next shotList entry.
+            if (useOverride && off === 0) {
+              found = consider({ shot: beat.shot, camera: lineCamera ?? beat.camera });
+              if (found) break;
+            }
+            found = consider({ shot: beat.shot, camera: beat.camera });
+          }
+          emit({
             ...common,
             key: beats === 1 ? keyPrefix : `${keyPrefix}_${b + 1}`,
             fromFrame: bFrom, toFrame: bTo,
-            shot: beat.shot,
-            camera: isFirstBeatOfLine && b === 0 ? (lineCamera ?? beat.camera) : beat.camera,
+            shot: chosen.shot,
+            camera: chosen.camera,
             timeOffset: bFrom,
           });
         }
@@ -110,7 +176,7 @@ const buildSegments = (script, ALL_LINES) => {
       if (scene.openingShot !== undefined && idx === 0) {
         const cut = Math.min(line.fromFrame + (scene.openingFrames ?? 45), endFrame - 1);
         const open = shotRef(scene, scene.openingShot);
-        segments.push({ ...common, key: `${line.id}_open`, fromFrame: line.fromFrame,
+        emit({ ...common, key: `${line.id}_open`, fromFrame: line.fromFrame,
           toFrame: cut, shot: open.shot,
           camera: resolveCamera(scene.set, scene.openingCamera) ?? open.camera,
           timeOffset: line.fromFrame });
@@ -215,6 +281,18 @@ export const buildEpisodeTimings = (script) => {
     return cells.slice(0, 4);
   })();
   const statusStripVisibleAt = (frame) => STATUS_STRIP && frame < ENDCARD_FROM;
+  // A cell may switch its value on a story line (e.g. KEDUDUKAN shows the
+  // pre-match slot until the full-time result line reveals the new rank) so
+  // the top HUD never spoils the ending from frame 0.
+  const STATUS_CELLS_AT = STATUS_CELLS.map((cell) => {
+    if (cell.afterLine == null || cell.afterValue == null) return { ...cell };
+    const at = lineById(cell.afterLine)?.fromFrame;
+    return at == null ? { ...cell } : { ...cell, switchFrom: at };
+  });
+  const statusCellsAt = (frame) => STATUS_CELLS_AT.map((cell) => (
+    cell.switchFrom != null && frame >= cell.switchFrom
+      ? { ...cell, value: cell.afterValue } : { ...cell }
+  ));
 
   /** Score becomes official when the ball hits the net in a goal scene.
    *  Narration usually names the goal as the ball leaves the boot, so a script
@@ -374,6 +452,6 @@ export const buildEpisodeTimings = (script) => {
     SCOREBUG_HOME, SCOREBUG_AWAY,
     SFX_CUES, STANDINGS_DUR, STANDINGS_FROM, STANDINGS_MD, STATUS_CELLS, STATUS_STRIP,
     SUBTITLE_LINES, TAIL,
-    debtVisibleAt, scorebugAt, showScorebugAt, statusStripVisibleAt,
+    debtVisibleAt, scorebugAt, showScorebugAt, statusCellsAt, statusStripVisibleAt,
   };
 };

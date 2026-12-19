@@ -123,6 +123,10 @@ export const SHOT_PRESETS = {
   'away_stadium.celebrationFar': { position: [33.5, 3.0, 6.8], target: [27.5, 1.05, -0.4], fov: 46 },
   'away_stadium.farStand': { position: [12, 8.5, -30], target: [4, 1, 12], fov: 48 },
   'away_stadium.pitchLevel': { position: [15, 1.05, 6], target: [7, 1.15, 10], fov: 42 },
+  // Post-match centre-circle beats (players standing at the centre spot).
+  'away_stadium.centreLow': { position: [2.6, 1.15, 7.4], target: [0, 1.15, 0.2], fov: 52 },
+  'away_stadium.centreSide': { position: [-7.4, 1.85, 3.0], target: [0.2, 1.1, 0.3], fov: 44 },
+  'away_stadium.centreHigh': { position: [-3.0, 3.6, 10.2], target: [0.2, 1.05, 0.6], fov: 48 },
 
   // ------------------------------------------------------------------ bus
   'bus.aisleLow': { position: [0, 1.05, 3.6], target: [0, 1.25, -3.2], fov: 44 },
@@ -132,6 +136,15 @@ export const SHOT_PRESETS = {
   // ---------------------------------------------------------------- mamak
   'mamak.counter': { position: [-1.4, 1.15, 1.5], target: [1.4, 1.2, -2.8], fov: 46 },
   'mamak.low': { position: [-1.9, 0.95, 1.2], target: [0.2, 1.2, -0.2], fov: 44 },
+  // Portrait-safe angles clear of Table front / Table left marks: the old
+  // `mamak.table` / `mamak.low` sit directly behind those cast positions.
+  'mamak.overTable': { position: [-1.55, 1.8, 3.9], target: [0.1, 1.02, 0.35], fov: 44 },
+  'mamak.frontLow': { position: [-2.4, 1.05, 3.0], target: [0.2, 0.95, 0.35], fov: 40 },
+  // The watcher's back table (Mazlan at [-3.6, -1.5]) clear of the hero table.
+  'mamak.backTable': { position: [-0.8, 1.6, 3.0], target: [-3.4, 1.15, -1.35], fov: 42 },
+  // Front-right two-shot: Rizal #10 at (0.9, 1.9) full in frame with the
+  // owner/coach behind the table, clear of the old side preset's edge crop.
+  'mamak.frontRight': { position: [1.6, 1.7, 5.4], target: [0.6, 1.15, -0.2], fov: 44 },
 
   // ----------------------------------------------------------- press_room
   'press_room.close': { position: [-0.4, 1.5, -0.9], target: [0, 1.3, -2.95], fov: 38 },

@@ -31,7 +31,7 @@ export default {
     }
   },
   "hook": {
-    "text": "SELAMAT DATANG DIV 4",
+    "text": "DIV 4 KITA MULA",
     "frames": 45
   },
   "canon": {
@@ -682,7 +682,7 @@ export default {
         "away_stadium.wide"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalEnd",
+      "goalShot": "away_stadium.goalSide",
       "goalSecondCamera": "away_stadium.celebration",
       "goal": {
         "scorer": 0,
@@ -850,7 +850,7 @@ export default {
         "away_stadium.wide"
       ],
       "push": 0.05,
-      "goalShot": "away_stadium.goalSide",
+      "goalShot": "away_stadium.goalEnd",
       "goalSecondCamera": "away_stadium.celebrationFar",
       "goal": {
         "scorer": 0,
@@ -875,7 +875,7 @@ export default {
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10,
+          "number": 9,
           "club": "Kota Baja FC"
         },
         {
@@ -938,18 +938,19 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "away_stadium.pitchLevel",
+        "away_stadium.centreHigh",
+        "away_stadium.centreLow",
         "away_stadium.touchline",
-        "away_stadium.wide",
-        "away_stadium.farStand"
+        "away_stadium.pitchLevel",
+        "away_stadium.centreSide"
       ],
       "push": 0.06,
       "drift": -0.2,
       "lineCameras": {
-        "e3_20": "away_stadium.touchline",
-        "e3_21": "away_stadium.pitchLevel",
-        "e3_22": "away_stadium.wide",
-        "e3_23": "away_stadium.touchline"
+        "e3_20": "away_stadium.centreSide",
+        "e3_21": "away_stadium.touchline",
+        "e3_22": "away_stadium.pitchLevel",
+        "e3_23": "away_stadium.centreHigh"
       },
       "cast": [
         {
@@ -974,10 +975,10 @@ export default {
           "kind": "player",
           "id": "zul",
           "position": [
-            32.0,
-            0.4
+            1.6,
+            -1.6
           ],
-          "rotationY": -1.4,
+          "rotationY": -1.57,
           "clip": "dejected",
           "number": 1
         },
@@ -985,8 +986,8 @@ export default {
           "kind": "player",
           "id": "azam",
           "position": [
-            27.2,
-            0.8
+            -1.4,
+            1.0
           ],
           "rotationY": 1.5,
           "clip": "idle",
@@ -996,8 +997,8 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            25.6,
-            -0.8
+            0.6,
+            1.8
           ],
           "rotationY": 1.4,
           "clip": "idle",
@@ -1048,6 +1049,28 @@ export default {
       "hoops": 14263361,
       "crest": 14263361
     }
+  },
+  "statusStrip": {
+    "cells": [
+      {
+        "label": "EPISOD",
+        "value": "3"
+      },
+      {
+        "label": "MATCHDAY",
+        "value": "1"
+      },
+      {
+        "label": "KEDUDUKAN",
+        "value": "—",
+        "afterLine": "e3_23",
+        "afterValue": "#10"
+      },
+      {
+        "label": "LIGA",
+        "value": "DIV 4"
+      }
+    ]
   },
   "endCardFrame": 2734,
   "totalFrames": 2806

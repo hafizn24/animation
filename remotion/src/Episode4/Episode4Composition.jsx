@@ -17,33 +17,33 @@ const INSERTS = [
     durationInFrames: 78,
     node: (
       <RevealCard
-                kicker="GAJI PERTAMA"
-                title={`RM${script.canon.aimanWageRm} / MINGGU`}
-                subtitle="Aiman #11"
+                kicker="GURAUAN SATU MEJA"
+                title="AZAM #7"
+                subtitle="Gaji aku dulu kopi pun tak dapat"
                 rows={[
-                  { label: 'Klub', value: 'Buluh FC' },
-                  { label: 'Asal', value: 'Akademi' },
+                  { label: 'Aiman #11', value: `RM${script.canon.aimanWageRm} / minggu` },
+                  { label: 'Satu meja', value: 'Ketawa' },
                 ]}
-                note="CUKUP UNTUK MAIN"
+                note="GURAUAN MEJA"
                 durationInFrames={78}
               />
     ),
   },
   {
     key: 'reveal-watcher',
-    from: line('e4_16').fromFrame,
-    durationInFrames: 78,
+    from: line('e4_23').fromFrame,
+    durationInFrames: 72,
     node: (
       <RevealCard
                 kicker="MEJA BELAKANG"
-                title="ADA ORANG TENGAH AWASI"
+                title="ADA ORANG MENGAWASI"
                 subtitle="Rizal #10"
                 rows={[
                   { label: 'Lelaki', value: 'Berbaju kot' },
                   { label: 'Aksi', value: 'Tak makan, cuma memerhati' },
                 ]}
                 note="BUKAN KEBETULAN"
-                durationInFrames={78}
+                durationInFrames={72}
               />
     ),
   },

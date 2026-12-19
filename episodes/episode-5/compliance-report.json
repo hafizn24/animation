@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T00:34:45.392Z",
+  "checkedAt": "2026-12-19T01:56:33.134Z",
   "ok": true,
   "checks": [
     {
@@ -161,6 +161,16 @@
       "detail": "45 cuts, avg 1.98s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "45 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "81 chunks"
@@ -168,7 +178,32 @@
     {
       "name": "status strip cells present",
       "ok": true,
-      "detail": "EPISOD:5 | MATCHDAY:2 | KEDUDUKAN:#7 | LIGA:DIV 4"
+      "detail": "EPISOD:5 | MATCHDAY:2 | KEDUDUKAN:#10 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalLow, stadium.celebrationSide"
+    },
+    {
+      "name": "S5 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalSidelineLow, stadium.celebrationFar"
+    },
+    {
+      "name": "S5 goal angles fresh vs S3",
+      "ok": true,
+      "detail": "stadium.goalSidelineLow, stadium.celebrationFar"
+    },
+    {
+      "name": "S7 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationCorner"
+    },
+    {
+      "name": "S7 goal angles fresh vs S5",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationCorner"
     },
     {
       "name": "S3 ball crosses line",

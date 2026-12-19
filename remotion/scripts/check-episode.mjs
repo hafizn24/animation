@@ -241,6 +241,22 @@ try {
     tooLong.length
       ? tooLong.map((s) => `${s.key} ${secs(s.toFrame - s.fromFrame).toFixed(2)}s`).join(', ')
       : `${cutSegments.length} cuts, avg ${(secs(script.totalFrames) / cutSegments.length).toFixed(2)}s`);
+  const angleOf = (seg) => (seg.camera
+    ? `cam:${(seg.camera.position ?? []).join(',')}|${(seg.camera.target ?? []).join(',')}|${seg.camera.fov ?? ''}`
+    : `shot:${seg.shot}`);
+  const repeated = cutSegments.filter((seg, i) => i > 0
+    && angleOf(seg) === angleOf(cutSegments[i - 1]));
+  check('no repeated adjacent angle', repeated.length === 0,
+    repeated.length
+      ? repeated.map((s) => `${s.key}@${secs(s.fromFrame).toFixed(2)}s`).join(', ')
+      : `${cutSegments.length} segments`);
+  const firstSeg = cutSegments[0];
+  const firstCutSeg = firstSeg
+    ? cutSegments.find((seg) => angleOf(seg) !== angleOf(firstSeg)) : null;
+  const firstAngleCut = firstCutSeg ? secs(firstCutSeg.fromFrame) : Infinity;
+  check(`first angle cut <= ${fmt.firstCutMaxSeconds}s`,
+    firstAngleCut <= fmt.firstCutMaxSeconds + 1e-6,
+    Number.isFinite(firstAngleCut) ? `${firstAngleCut.toFixed(2)}s` : 'never cuts');
   const chunks = timings.CAPTION_CHUNKS ?? [];
   const maxWords = fmt.captions?.maxWords ?? 3;
   const badChunks = chunks.filter((c) => !c.text?.trim() || c.end <= c.start
@@ -258,6 +274,19 @@ try {
 // ---------------------------------------------------------------- goals
 const ballR = fmt.ballRadius;
 const goalScenes = script.scenes.filter((s) => s.goal);
+const goalAngles = (scene) => new Set([scene.goalShot, scene.goalSecondCamera]
+  .filter((v) => v != null).map(String));
+goalScenes.forEach((scene, i) => {
+  const angles = goalAngles(scene);
+  check(`S${scene.n} two distinct goal angles`, angles.size >= 2, [...angles].join(', '));
+  const prev = goalScenes[i - 1];
+  if (prev) {
+    const prevAngles = goalAngles(prev);
+    const reused = [...angles].filter((a) => prevAngles.has(a));
+    check(`S${scene.n} goal angles fresh vs S${prev.n}`, reused.length === 0,
+      reused.length ? `reused ${reused.join(', ')}` : [...angles].join(', '));
+  }
+});
 const scorerClub = (scene) => scene.cast?.[scene.goal.scorer]?.club ?? null;
 goalScenes.forEach((scene) => {
   const { goal } = scene;
