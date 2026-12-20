@@ -505,7 +505,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
       const pos = posAt(actor, sFrame);
       actor.app.group.position.x = pos[0];
       actor.app.group.position.z = pos[1];
-      if (actor.faceBall && ballPos) {
+      if (actor.faceBall && ballPos && speedAt(actor, sFrame) < 1.5) {
         actor.app.group.rotation.y = Math.atan2(ballPos[0] - pos[0], ballPos[2] - pos[1]);
       } else if (speedAt(actor, sFrame) >= 0.25 && actor.posArr) {
         const back = posAt(actor, sFrame - 3);

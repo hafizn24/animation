@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-20T01:38:58.911Z",
+  "checkedAt": "2026-12-20T09:01:38.740Z",
   "ok": true,
   "checks": [
     {
@@ -23,12 +23,12 @@
     {
       "name": "runtime 80-95s",
       "ok": true,
-      "detail": "89.23s"
+      "detail": "89.70s"
     },
     {
       "name": "narration/dialogue split",
       "ok": true,
-      "detail": "74.8% narration / 25.2% dialogue"
+      "detail": "74.3% narration / 25.7% dialogue"
     },
     {
       "name": "speakers allowed",
@@ -163,12 +163,12 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "48 cuts, avg 1.86s"
+      "detail": "49 cuts, avg 1.83s"
     },
     {
       "name": "no repeated adjacent angle",
       "ok": true,
-      "detail": "48 segments"
+      "detail": "49 segments"
     },
     {
       "name": "first angle cut <= 2s",
@@ -193,12 +193,12 @@
     {
       "name": "S5 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvBehindGoalHigh, stadium.tvReverseLow"
+      "detail": "stadium.tvCornerHigh, stadium.tvBehindGoalHigh"
     },
     {
       "name": "S5 goal angles fresh vs S3",
       "ok": true,
-      "detail": "stadium.tvBehindGoalHigh, stadium.tvReverseLow"
+      "detail": "stadium.tvCornerHigh, stadium.tvBehindGoalHigh"
     },
     {
       "name": "S7 two distinct goal angles",
@@ -538,7 +538,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2605/2677"
+      "detail": "@2619/2691"
     },
     {
       "name": "story record present",

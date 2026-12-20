@@ -3,7 +3,6 @@ import React from 'react';
 import { EpisodeComposition } from '../shared/EpisodeComposition.jsx';
 import { buildEpisodeTimings } from '../shared/episodeTimings.js';
 import { RevealCard } from '../shared/RevealCard.jsx';
-import { PitchCard } from '../shared/PitchCard.jsx';
 import script from '../../../episodes/episode-5/audio-script.js';
 
 export const EPISODE_5_FRAMES = script.totalFrames;
@@ -26,7 +25,7 @@ const INSERTS = [
                   { label: 'Klub', value: 'Buluh FC' },
                   { label: 'Dari', value: 'Akademi' },
                 ]}
-                note="PECAH TELUR"
+                note="MULA MENJARING"
                 durationInFrames={52}
               />
     ),
@@ -46,30 +45,6 @@ const INSERTS = [
                 ]}
                 note="KEMENANGAN PERTAMA"
                 durationInFrames={80}
-              />
-    ),
-  },
-  {
-    key: 'pitch-winner',
-    from: line('e5_16').fromFrame,
-    durationInFrames: 78,
-    node: (
-      <PitchCard
-                kicker="SERANGAN TERAKHIR"
-                title="RIZAL DARI TEPI KOTAK"
-                nodes={[
-                  { id: 'azam', x: 250, y: 300, label: '7', name: 'AZAM' },
-                  { id: 'rizal', x: 520, y: 210, label: '10', name: 'RIZAL' },
-                  { id: 'aiman', x: 590, y: 350, label: '11', name: 'AIMAN' },
-                  { id: 'gol', x: 678, y: 230, label: 'G', team: 'opp' },
-                ]}
-                paths={[
-                  { from: 'azam', to: 'rizal', kind: 'pass', bend: 40 },
-                  { from: 'rizal', to: 'gol', kind: 'shot', bend: -30 },
-                  { from: 'aiman', to: 'rizal', kind: 'run', bend: 20 },
-                ]}
-                note="SATU SENTUHAN, SATU GOL"
-                durationInFrames={78}
               />
     ),
   },

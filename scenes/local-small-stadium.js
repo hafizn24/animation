@@ -754,9 +754,11 @@ export class LocalSmallStadiumApp {
     instanced(g, new THREE.CylinderGeometry(0.055, 0.08, 8, 6), m.bambooStem, bambooStems, true);
     instanced(g, new THREE.DodecahedronGeometry(1.05, 0), m.bambooLeaf, bambooLeaves, true);
 
-    // Match balls on pitch & touchline
-    for (const [x, z] of [[4.2, 5.4], [-6.8, -4.2], [10.4, 23.2]]) {
-      putBall(g, m, x, z);
+    // Match balls on pitch & touchline (hidden when a scene plays its own ball)
+    if (!this._opts.hideStaticBalls) {
+      for (const [x, z] of [[4.2, 5.4], [-6.8, -4.2], [10.4, 23.2]]) {
+        putBall(g, m, x, z);
+      }
     }
 
     // -------------------- 14b. Seizure Gate (club entrance, west boundary)

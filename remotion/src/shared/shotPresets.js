@@ -58,6 +58,14 @@ export const SHOT_PRESETS = {
   // clears the main-stand roof, front poles and the 7 m ball-stop net.
   // `tvWide` is the wide main-stand view (attacking third + far stand).
   'stadium.tvWide': { position: [17.0, 5.3, 31.5], target: [27.0, 1.0, -0.5], fov: 52 },
+  // Mirror of tvWide for the far (-x) end: keeper distribution / counterattack start.
+  'stadium.tvKeeperWide': { position: [-8.0, 4.0, 26.0], target: [-24.0, 1.0, 0.0], fov: 58 },
+  // West-midfield wide for keeper-to-box journeys (ball in the x -20..0 zone).
+  'stadium.tvWestWide': { position: [-24.0, 5.0, 28.0], target: [-10.0, 1.0, 0.0], fov: 55 },
+  // Bird's-eye establishing over the far stand across the pitch to the bench (Ep5 opening).
+  'stadium.birdWide': { position: [0.0, 24.0, -38.0], target: [2.0, 0.0, 10.0], fov: 52 },
+  // Zul shouting instructions from the goalmouth (Ep5 S2 beat).
+  'stadium.zulShout': { position: [29.8, 1.6, -2.8], target: [33.15, 1.25, 0.3], fov: 42, trackBall: 0 },
   // Side-on main camera: shooter left, goal and keeper right.
   'stadium.tvGantry': { position: [24.5, 6.2, 30.8], target: [28.6, 1.0, 0.0], fov: 42 },
   // Midfield main-stand camera for possession spells around the centre.
@@ -278,7 +286,9 @@ export const resolveCamera = (setKey, value) => {
   if (!preset) {
     throw new Error(`unknown camera preset "${key}" (see shared/shotPresets.js)`);
   }
-  return { position: [...preset.position], target: [...preset.target], fov: preset.fov };
+  const cam = { position: [...preset.position], target: [...preset.target], fov: preset.fov };
+  if (preset.trackBall !== undefined) cam.trackBall = preset.trackBall;
+  return cam;
 };
 
 /** A goal scene's first angle: a shot index or a camera preset. */
