@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-20T09:01:38.740Z",
+  "checkedAt": "2026-12-20T10:09:18.591Z",
   "ok": true,
   "checks": [
     {
@@ -188,7 +188,7 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvGantry, stadium.tvBehindNetLow"
+      "detail": "stadium.tvGantry, stadium.goalPuncakHighFar"
     },
     {
       "name": "S5 two distinct goal angles",
@@ -203,12 +203,12 @@
     {
       "name": "S7 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvTouchlineLow, stadium.tvWide"
+      "detail": "stadium.tvTouchlineLow, stadium.goalRizalWinnerBack"
     },
     {
       "name": "S7 goal angles fresh vs S5",
       "ok": true,
-      "detail": "stadium.tvTouchlineLow, stadium.tvWide"
+      "detail": "stadium.tvTouchlineLow, stadium.goalRizalWinnerBack"
     },
     {
       "name": "S3 ball crosses line",

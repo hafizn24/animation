@@ -15,6 +15,7 @@ import { SETS, RIGS, createTableau, KICK_CONTACT, goalNetFrames } from '../src/s
 import { bakeMatchSim, computeShotFrames, mulberry32 } from '../src/shared/matchSim.js';
 import { SHOT_PRESETS, resolveCamera } from '../src/shared/shotPresets.js';
 import { buildEpisodeTimings } from '../src/shared/episodeTimings.js';
+import { sampleScenePositions } from '../src/shared/pitchSample.js';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const text = (rel) => readFile(path.join(ROOT, rel), 'utf8');
@@ -369,10 +370,67 @@ check('timing: segments carry matchSim/trackBall/ball build-up',
           formatDamage.push(`${dir} S${s.n}: ${err.message}`);
         }
       }
+      // Goal cameras in the home stadium must clear the goal net box
+      // (x 34.2..40.8, |z| < 3.8) and the 7 m ball-stop fence at x = +-42.8
+      // (spans |z| < 13.2), or net mesh lines cross the whole frame.
+      if (s.goal && s.set === 'stadium') {
+        for (const key of ['goalShot', 'goalSecondCamera', 'goalCloseCamera']) {
+          const ref = s[key];
+          if (!ref) continue;
+          try {
+            const [px, py, pz] = resolveCamera('stadium', ref).position;
+            const ax = Math.abs(px);
+            const inNet = ax > 34.2 && ax < 40.8 && Math.abs(pz) < 3.8;
+            const behindFence = ax > 42.8 && ax < 60 && Math.abs(pz) < 13.2 && py < 7.4;
+            if (inNet || behindFence) {
+              formatDamage.push(`${dir} S${s.n}: ${key} ${ref} sits in the ${inNet ? 'goal net' : 'ball-stop fence'}`);
+            }
+          } catch (err) {
+            formatDamage.push(`${dir} S${s.n}: ${key} ${err.message}`);
+          }
+        }
+      }
     }
   }
   check('episode format: cast caps + close-camera distance',
     formatDamage.length === 0, formatDamage.slice(0, 4).join('; '));
+}
+
+// ------------------------------------------- analysis overlays + goal banners
+// Scenes that declare `analysis` must yield a non-empty radar window inside
+// the scene, and the pure pitch sampler must return finite positions/ball.
+{
+  const damage = [];
+  // Use the locked script (.js) — it carries the measured fromFrame/toFrame.
+  const ep5 = (await import('../../episodes/episode-5/audio-script.js')).default;
+  const timings = buildEpisodeTimings(ep5);
+  const goalScenes = ep5.scenes.filter((s) => s.goal);
+  if (timings.GOALS.length !== goalScenes.length) {
+    damage.push(`goals ${timings.GOALS.length} != scenes ${goalScenes.length}`);
+  }
+  for (const g of timings.GOALS) {
+    if (!g.label || !Number.isFinite(g.frame)) damage.push(`goal payload invalid S${g.sceneN}`);
+  }
+  const analysisScenes = ep5.scenes.filter((s) => s.analysis);
+  if (timings.ANALYSES.length !== analysisScenes.length) {
+    damage.push(`analyses ${timings.ANALYSES.length} != scenes ${analysisScenes.length}`);
+  }
+  for (const a of timings.ANALYSES) {
+    if (a.durationInFrames < 15) damage.push(`${a.key} too short (${a.durationInFrames}f)`);
+    if (a.fromFrame < a.scene.fromFrame || a.fromFrame + a.durationInFrames > a.scene.toFrame) {
+      damage.push(`${a.key} escapes scene bounds`);
+    }
+    for (const lf of [0, Math.floor((a.durationInFrames) / 2), a.durationInFrames]) {
+      const local = a.fromFrame - a.scene.fromFrame + lf;
+      const { cast, ball } = sampleScenePositions(a.scene, local);
+      if (!cast.every((c) => Number.isFinite(c.x) && Number.isFinite(c.z))) {
+        damage.push(`${a.key} non-finite cast at local ${local}`);
+      }
+      if (ball && !ball.every(Number.isFinite)) damage.push(`${a.key} non-finite ball at local ${local}`);
+    }
+  }
+  check('analysis overlays: radar windows + goal banner payloads derived',
+    damage.length === 0, damage.slice(0, 4).join('; '));
 }
 
 console.log(`\n${failed === 0 ? 'PASS' : 'FAIL'}  ${failed === 0 ? 'all contract tests passed' : `${failed} failed`}`);

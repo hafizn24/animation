@@ -76,17 +76,26 @@ export const SHOT_PRESETS = {
   'stadium.tvReverseLow': { position: [23.0, 1.55, -25.8], target: [28.4, 1.05, 0.0], fov: 40 },
   // High behind the +x goal (clears the 7 m ball-stop net at x 42.8).
   'stadium.tvBehindGoalHigh': { position: [47.5, 10.2, 0.8], target: [29.5, 0.9, 0.0], fov: 40 },
-  // Low behind the goal net: the ball flies at the lens.
-  'stadium.tvBehindNetLow': { position: [38.6, 1.35, 4.6], target: [29.0, 1.15, -1.2], fov: 50 },
+  // Low behind the goal-line to the SIDE of the goal net (x > 40.8, |z| > 3.8):
+  // looks past the net at the scorer instead of shooting through its mesh.
+  'stadium.tvBehindNetLow': { position: [41.4, 1.45, 5.4], target: [29.0, 1.15, -1.2], fov: 48 },
   // Low near the +z touchline, diagonal look at the box.
   'stadium.tvTouchlineLow': { position: [16.5, 1.35, 23.0], target: [29.0, 1.1, -0.6], fov: 40 },
   // High from the corner-flag side above the touchline.
   'stadium.tvCornerHigh': { position: [37.6, 6.4, 19.5], target: [28.0, 0.95, -0.2], fov: 46 },
+  // Tighter match-play cameras around the attacking third / centre so portrait
+  // frames stay full of players instead of empty turf.
+  'stadium.pitchCentreMid': { position: [-1.5, 3.6, 19.5], target: [5.0, 1.0, 1.5], fov: 44 },
+  'stadium.attackBoxMid': { position: [19.5, 2.3, 10.5], target: [27.0, 1.15, 2.0], fov: 42 },
+  'stadium.attackBoxLow': { position: [21.0, 1.2, 8.8], target: [29.0, 1.25, 0.8], fov: 40 },
+  // Puncak Perak goal reaction: keeper, scorer and defending line in one frame,
+  // clear of the net (no mesh lines across the lens).
+  'stadium.goalPuncakReaction': { position: [25.5, 2.0, 6.0], target: [29.5, 1.2, 0.2], fov: 40 },
   // Full-squad match play (portrait-safe wide/mid/reverse angles).
   'stadium.matchMidWide': { position: [15.0, 2.6, 7.4], target: [24.6, 1.15, 0.5], fov: 48 },
   'stadium.matchReverseLow': { position: [32.2, 1.2, -4.6], target: [25.0, 1.18, 0.5], fov: 46 },
   'stadium.matchHigh': { position: [12.5, 5.8, 11.0], target: [24.5, 1.05, 0.5], fov: 50 },
-  'stadium.celebrationSide': { position: [35, 3, -6.8], target: [28.5, 1.1, -1.6], fov: 46 },
+  'stadium.celebrationSide': { position: [37.4, 3.9, -9.0], target: [27.6, 1.08, 0.9], fov: 42 },
   'stadium.celebrationFar': { position: [34.5, 3.2, 6.4], target: [28.5, 1.05, 1], fov: 46 },
   // Down from the main stand: the away team alone on Buluh's pitch.
   'stadium.celebrationStand': { position: [23, 5.2, 12], target: [28.5, 1.05, 1.2], fov: 46 },

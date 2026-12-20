@@ -7,7 +7,7 @@ function grassrootsGoalNet(parent, side, material) {
   const halfW = GOAL_W / 2;
   const pts = [];
 
-  const bCols = 22, bRows = 9;
+  const bCols = 40, bRows = 13;
   for (let i = 0; i <= bCols; i++) {
     const z = -halfW + (i / bCols) * GOAL_W;
     pts.push(xFront + side * botD, 0, z, xFront + side * topD, GOAL_H, z);
@@ -113,7 +113,7 @@ export class LocalSmallStadiumApp {
     this.group = new THREE.Group();
     this.group.name = 'LocalSmallStadium';
     this._opts = opts;
-    this.ambience = { background: 0x151e29, fog: [0x151e29, 82, 225] };
+    this.ambience = { background: 0x101827, fog: [0x18243a, 70, 210] };
 
     this.shots = [
       { name: 'Touchline — eye level', position: [0, 1.75, 6.4], target: [0, 1.05, 0], fov: 40 },
@@ -138,7 +138,7 @@ export class LocalSmallStadiumApp {
 
     this._m = this._createMaterials();
     this._netMat = new THREE.LineBasicMaterial({
-      color: 0xe6e6e2, transparent: true, opacity: 0.30,
+      color: 0xe6e6e2, transparent: true, opacity: 0.22,
     });
     this._ballStopMat = new THREE.LineBasicMaterial({
       color: 0x8a949a, transparent: true, opacity: 0.16,
@@ -248,10 +248,41 @@ export class LocalSmallStadiumApp {
     zincTex.repeat.set(8, 2);
 
     return {
-      grassA: mat(0x366f37, 0.94),
-      grassB: mat(0x2f6330, 0.95),
+      grassA: mat(0x3a7839, 0.94),
+      grassB: mat(0x306a31, 0.95),
       grassBank: mat(0x2a5629, 0.96),
-      mud: mat(0x5c4a35, 0.98),
+      // Radial-alpha mud decal: an irregular worn patch with soft edges, not a
+      // flat brown ellipse floating on the grass.
+      mud: new THREE.MeshStandardMaterial({
+        map: makeCanvasTexture(256, 256, (ctx, w, h) => {
+          ctx.clearRect(0, 0, w, h);
+          const cx = w / 2, cy = h / 2;
+          const blob = (r, alpha, ox, oy, sx, sy) => {
+            const gr = ctx.createRadialGradient(cx + ox, cy + oy, r * 0.15, cx + ox, cy + oy, r);
+            gr.addColorStop(0, `rgba(74,58,40,${alpha})`);
+            gr.addColorStop(0.55, `rgba(86,66,45,${alpha * 0.85})`);
+            gr.addColorStop(1, 'rgba(80,62,42,0)');
+            ctx.save(); ctx.translate(cx + ox, cy + oy); ctx.scale(sx, sy); ctx.translate(-(cx + ox), -(cy + oy));
+            ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx + ox, cy + oy, r, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          };
+          blob(116, 0.92, 0, 0, 1, 0.86);
+          blob(70, 0.55, -44, 22, 1.2, 0.9);
+          blob(60, 0.55, 48, -28, 1.0, 1.15);
+          // Scuffed straw/dry-grass flecks around the rim
+          ctx.globalAlpha = 0.35;
+          for (let i = 0; i < 70; i++) {
+            const a = (i / 70) * Math.PI * 2 * 3.1;
+            const rr = 0.35 + ((i * 37) % 60) / 100;
+            const x = cx + Math.cos(a) * 118 * rr, y = cy + Math.sin(a) * 102 * rr;
+            ctx.fillStyle = i % 3 === 0 ? '#6f6a3a' : '#4c3a28';
+            ctx.fillRect(x, y, 3, 2);
+          }
+          ctx.globalAlpha = 1;
+        }, 0x4f3d2a),
+        transparent: true, roughness: 0.98, metalness: 0, depthWrite: false,
+        polygonOffset: true, polygonOffsetFactor: -2,
+      }),
       cinder: mat(0x58534a, 0.97),
       ground: mat(0x363a32, 0.98),
       line: mat(0xecebe0, 0.85),
@@ -323,24 +354,21 @@ export class LocalSmallStadiumApp {
       );
     }
 
-    // Worn muddy patches in both goalmouths, penalty spots, and centre circle!
+    // Worn muddy patches in both goalmouths, penalty spots, and centre circle.
+    // Soft-edged decal planes (never a hard flat disc).
+    const addMudPatch = (radius, x, z, sx, sz) => {
+      const m2 = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), m.mud);
+      m2.rotation.x = -Math.PI / 2;
+      m2.scale.set(sx, sz, 1);
+      m2.position.set(x, 0.004, z);
+      m2.renderOrder = 2;
+      g.add(m2);
+    };
     for (const side of [-1, 1]) {
-      const mudGoal = new THREE.Mesh(new THREE.CircleGeometry(2.8, 18), m.mud);
-      mudGoal.rotation.x = -Math.PI / 2;
-      mudGoal.scale.set(0.62, 1.35, 1);
-      mudGoal.position.set(side * (HALF_L - 1.6), 0.002, 0);
-      g.add(mudGoal);
-
-      const mudSpot = new THREE.Mesh(new THREE.CircleGeometry(0.65, 12), m.mud);
-      mudSpot.rotation.x = -Math.PI / 2;
-      mudSpot.position.set(side * (HALF_L - 11), 0.002, 0);
-      g.add(mudSpot);
+      addMudPatch(2.4, side * (HALF_L - 2.0), 0.2, 0.62, 1.12);
+      addMudPatch(0.55, side * (HALF_L - 11), 0, 1, 1);
     }
-    const mudCentre = new THREE.Mesh(new THREE.CircleGeometry(1.35, 16), m.mud);
-    mudCentre.rotation.x = -Math.PI / 2;
-    mudCentre.scale.set(1.2, 0.85, 1);
-    mudCentre.position.set(0, 0.002, 0);
-    g.add(mudCentre);
+    addMudPatch(1.15, 0, 0.1, 1.25, 0.8);
 
     // --------------------------------------------------- 2. Pitch Markings
     const lineY = 0.006;
@@ -680,6 +708,43 @@ export class LocalSmallStadiumApp {
       }
     }
 
+    // Floodlight bloom halos + faint haze cones (atmospheric depth at night).
+    {
+      const glowTex = makeCanvasTexture(128, 128, (ctx, w, h) => {
+        const gr = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+        gr.addColorStop(0, 'rgba(255,244,220,1)');
+        gr.addColorStop(0.18, 'rgba(255,228,176,0.75)');
+        gr.addColorStop(0.45, 'rgba(255,206,140,0.22)');
+        gr.addColorStop(1, 'rgba(255,200,130,0)');
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      }, 0xffe6bf);
+      const beamMat = new THREE.MeshBasicMaterial({
+        color: 0xffe6c0, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending,
+        depthWrite: false, side: THREE.DoubleSide, fog: false,
+      });
+      for (const x of [-40, 40]) {
+        for (const z of [-29, 29]) {
+          const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: glowTex, color: 0xfff0d6, transparent: true, opacity: 0.9,
+            blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
+          }));
+          halo.position.set(x, 19.8, z);
+          halo.scale.set(10, 10, 1);
+          g.add(halo);
+
+          const tx = x * 0.18, tz = z * 0.18;
+          const from = new THREE.Vector3(x, 19.2, z);
+          const to = new THREE.Vector3(tx, 0, tz);
+          const len = from.distanceTo(to);
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(6.5, len, 20, 1, true), beamMat);
+          cone.position.copy(from).lerp(to, 0.5);
+          cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), from.clone().sub(to).normalize());
+          cone.renderOrder = 1;
+          g.add(cone);
+        }
+      }
+    }
+
     // --------- 12. Single-Storey Community Clubhouse, Burger Tent & Ticket Hut
     const clubZ = -36.8;
     box(g, [20, 1.1, 7.6], m.clubPlinth, 0, 0.55, clubZ, true);
@@ -845,6 +910,41 @@ export class LocalSmallStadiumApp {
     }
 
     // -------------------- 15. Evening Floodlit Ambience
+    // Dusk sky dome: deep navy zenith, warm sodium haze on the horizon, stars.
+    {
+      const skyTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
+        const gr = ctx.createLinearGradient(0, 0, 0, h);
+        gr.addColorStop(0, '#050a16');
+        gr.addColorStop(0.34, '#0c1830');
+        gr.addColorStop(0.50, '#1b2c48');
+        gr.addColorStop(0.60, '#3a3c50');
+        gr.addColorStop(0.68, '#5a4636');
+        gr.addColorStop(0.76, '#1b1c22');
+        gr.addColorStop(1, '#0a0d12');
+        ctx.fillStyle = gr;
+        ctx.fillRect(0, 0, w, h);
+        // Deterministic stars in the upper sky band
+        for (let i = 0; i < 220; i++) {
+          const sx = ((i * 197.3) % 1) * w;
+          const sy = (((i * 91.7) % 1) ** 1.6) * h * 0.46;
+          const r = 0.5 + ((i * 13) % 10) / 10;
+          ctx.fillStyle = `rgba(220,232,255,${0.25 + ((i * 7) % 10) / 16})`;
+          ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        }
+        // Soft floodlight wash behind the stands
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.6, 10, w * 0.5, h * 0.6, w * 0.42);
+        glow.addColorStop(0, 'rgba(255,205,140,0.20)');
+        glow.addColorStop(1, 'rgba(255,205,140,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+      }, 0x0b1424);
+      const sky = new THREE.Mesh(
+        new THREE.SphereGeometry(228, 32, 18),
+        new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }),
+      );
+      sky.renderOrder = -10;
+      g.add(sky);
+    }
+
     g.add(new THREE.HemisphereLight(0x8ba7cc, 0x263022, 0.70));
 
     const key = new THREE.DirectionalLight(0xffe0b5, 1.95);

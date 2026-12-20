@@ -7,6 +7,7 @@
 //   npm run episode -- retime 1
 //   npm run episode -- check 1
 //   npm run episode -- still 1 --frame=90
+//   npm run episode -- sheet 1
 //   npm run episode -- render 1
 //
 // Commands run from remotion/ because the TTS/retime/normalize scripts and the
@@ -25,7 +26,7 @@ const fail = (message) => {
 
 const argv = process.argv.slice(2);
 const [command, epArg, ...rest] = argv;
-const commands = ['new', 'casual', 'tts', 'retime', 'check', 'still', 'render'];
+const commands = ['new', 'casual', 'tts', 'retime', 'check', 'still', 'sheet', 'render'];
 
 if (!commands.includes(command)) {
   fail(`usage: npm run episode -- <${commands.join('|')}> <number> [--frame=N]`);
@@ -77,6 +78,9 @@ switch (command) {
   case 'still':
     remotion('still', 'src/index.js', composition, `${outName}-frame-${frame}.png`,
       `--frame=${frame}`, '--gl=angle');
+    break;
+  case 'sheet':
+    run('python', [path.join('scripts', 'sheet.py'), `${outName}.mp4`, `${outName}-sheet.jpg`]);
     break;
   case 'render':
     run(process.execPath, [path.join('scripts', 'check-episode.mjs'), epDir]);

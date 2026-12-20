@@ -14,7 +14,8 @@ const snap = script.canon['Buluh FCAfterMd2'];
 const INSERTS = [
   {
     key: 'reveal-first-goal',
-    from: line('e5_13').fromFrame + 66,
+    // Start the card after the goal banner clears (banner runs from net-3 for 46f).
+    from: line('e5_13').fromFrame + 84,
     durationInFrames: 52,
     node: (
       <RevealCard

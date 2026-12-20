@@ -418,6 +418,7 @@ export const buildEpisodeTimings = (script) => {
     return win?.rm ?? script.canon?.debtRm ?? null;
   };
 
+  // Goal scenes: kick → net, banner payload, and the pre-goal density dip.
   const goalScenes = SCENES.filter((s) => s.goal);
   const lastGoal = goalScenes.at(-1);
   const lastGoalNet = lastGoal
@@ -432,6 +433,31 @@ export const buildEpisodeTimings = (script) => {
   // The whistle belongs to the full-time scene, not the last stadium scene: an
   // episode can keep playing post-match beats on the same set.
   const whistleScene = SCENES.find((s) => s.whistle) ?? lastStadium;
+
+  /** Goal graphic payloads (one per goal scene): net frame + scorer label. */
+  const GOALS = goalScenes.map((s) => {
+    const scorer = s.cast?.[s.goal.scorer] ?? {};
+    const isBuluh = !scorer.club;
+    const name = scorer.id
+      ? `${String(scorer.id).toUpperCase()}`
+      : (scorer.club ? String(scorer.club).toUpperCase() : 'BULUH FC');
+    const label = scorer.number != null ? `${name} · #${scorer.number}` : name;
+    const netFrame = s.fromFrame + s.goal.atLocalFrame + goalNetFrames(s.goal);
+    const launchFrame = s.fromFrame + s.goal.atLocalFrame + KICK_CONTACT;
+    return { sceneN: s.n, frame: netFrame, launchFrame, label, isBuluh };
+  });
+
+  /** Tactical radar windows declared by scenes (`analysis: {fromLine,toLine,label,shape}`). */
+  const ANALYSES = SCENES.filter((s) => s.analysis).map((s) => {
+    const from = lineById(s.analysis.fromLine)?.fromFrame ?? s.fromFrame;
+    const to = lineById(s.analysis.toLine)?.toFrame ?? s.toFrame;
+    const fromFrame = Math.max(s.fromFrame, from);
+    const toFrame = Math.min(s.toFrame, to);
+    return {
+      key: `radar-s${s.n}`, scene: s, analysis: s.analysis, fromFrame, toFrame,
+      durationInFrames: Math.max(15, toFrame - fromFrame),
+    };
+  }).filter((a) => a.toFrame > a.fromFrame);
 
   // Whoosh policy from season.config.json `format.cutWhoosh`:
   // 'scene' (default) = scene cuts only, 'all' = every cut, 'none' = no whoosh.
@@ -451,6 +477,10 @@ export const buildEpisodeTimings = (script) => {
       { frame: s.fromFrame + s.matchSim.finish.atLocalFrame + KICK_CONTACT, file: 'kick', volume: 1.0 },
     ]),
     ...(winningGoal ? [{ frame: lastGoalNet, file: 'crowd-big', volume: 0.8 }] : []),
+    // Every goal gets a crowd pop (home louder than conceding), not just the winner.
+    ...GOALS.map((g) => ({ frame: g.frame, file: 'crowd-big', volume: g.isBuluh ? 0.5 : 0.22 })),
+    // Pulse before each goal: tension riser (bass hit) on the build-up.
+    ...GOALS.map((g) => ({ frame: Math.max(0, g.launchFrame - 10), file: 'bass-hit', volume: g.isBuluh ? 0.35 : 0.18 })),
     ...(whistleScene ? [{ frame: whistleScene.toFrame - 15, file: 'whistle', volume: 0.8 }] : []),
     ...SCENES.filter((s) => s.kickoffWhistle).map((s) => ({ frame: s.fromFrame, file: 'whistle', volume: 0.8 })),
     ...SCENES.filter((s) => s.crowdPulse).map((s) => ({
@@ -512,9 +542,16 @@ export const buildEpisodeTimings = (script) => {
       from: s.fromFrame, durationInFrames: s.sceneTitle.frames ?? 42,
     }));
 
+  // Pre-winner silence: the bed/crowd drops out for the beat before the
+  // winning strike so the net sound and crowd explosion hit harder.
+  const SILENCE_WINDOWS = (winningGoal && lastGoal)
+    ? [{ from: lastGoal.fromFrame + lastGoal.goal.atLocalFrame, to: lastGoalNet + 2 }]
+    : [];
+
   return {
     ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUTS, CUT_FLASHES, DEBT_RM: script.canon?.debtRm ?? null,
-    DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, HOOK_FRAMES: HOOK_FRAMES,
+    DEBT_WINDOWS, ENDCARD_FRAMES, ENDCARD_FROM, EPISODE_FRAMES, FPS, GOALS, ANALYSES, SILENCE_WINDOWS,
+    HOOK_FRAMES: HOOK_FRAMES,
     debtValueAt,
     HOOK_TEXT: script.hook?.text ?? '', MATCHDAY, OPPONENT, SCENE_TITLES, SCENES, SCORE_EVENTS, SEGMENTS,
     SCOREBUG_HOME, SCOREBUG_AWAY,

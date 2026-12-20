@@ -229,7 +229,9 @@ export class BuluhPlayerApp {
     this.parts.torso = torso;
 
     // Roblox torso block, 0.56 x 0.58 x 0.28, with geometric vertical stripes.
-    const TW = 0.56, TH = 0.58, TD = 0.28, STRIPES = 12;
+    // Four wide white stripes (not six thin ones): thin sub-0.05 m strips
+    // alias into moiré at distance, wide stripes hold up on a moving player.
+    const TW = 0.56, TH = 0.58, TD = 0.28, STRIPES = 8;
     put(new THREE.BoxGeometry(TW, TH, TD), m.jersey, torso, 0, TH / 2, 0);
     for (let i = 1; i < STRIPES; i += 2) {
       const x = -TW / 2 + (i + 0.5) * (TW / STRIPES);
@@ -244,10 +246,19 @@ export class BuluhPlayerApp {
       put(new THREE.BoxGeometry(0.065, 0.016, 0.014), m.stripe, torso, -0.13, 0.405, TD / 2 + 0.009);
       put(new THREE.BoxGeometry(0.30, 0.32, 0.008), m.stripe, torso, 0, 0.34, -TD / 2 - 0.006);
       const digits = new THREE.Group();
-      digits.position.set(0, 0.34, -TD / 2 - 0.016);
+      // Sit 0.01 m proud of the white back panel so the digits never z-fight it.
+      digits.position.set(0, 0.34, -TD / 2 - 0.024);
       digits.rotation.y = Math.PI;
       torso.add(digits);
       drawNumber(digits, number, m.ink, 0, 0, 0, 0.26);
+
+      // Front shirt number on a small white chest plate, so players read as
+      // individuals from the front broadcast angles too.
+      put(new THREE.BoxGeometry(0.22, 0.22, 0.008), m.stripe, torso, 0.04, 0.40, TD / 2 + 0.010);
+      const frontDigits = new THREE.Group();
+      frontDigits.position.set(0.04, 0.40, TD / 2 + 0.026);
+      torso.add(frontDigits);
+      drawNumber(frontDigits, number, m.ink, 0, 0, 0, 0.17);
     }
 
     const head = joint(torso, 0, TH, 0);

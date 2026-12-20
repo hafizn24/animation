@@ -847,6 +847,12 @@ export default {
         ],
         "hideStaticBalls": true
       },
+      "analysis": {
+        "fromLine": "e5_05",
+        "toLine": "e5_07",
+        "shape": "4-3-3",
+        "label": "PUNCAK PERAK MENEKAN AWAL"
+      },
       "fromFrame": 424,
       "toFrame": 753
     },
@@ -861,7 +867,7 @@ export default {
       ],
       "push": 0.04,
       "goalShot": "stadium.tvGantry",
-      "goalSecondCamera": "stadium.tvBehindNetLow",
+      "goalSecondCamera": "stadium.goalPuncakHighFar",
       "goal": {
         "scorer": 0,
         "keeper": 1,
@@ -1043,6 +1049,7 @@ export default {
       "shotList": [
         "stadium.tvWestWide",
         "stadium.tvMidfield",
+        "stadium.attackBoxMid",
         "stadium.tvGantry"
       ],
       "push": 0.06,
@@ -1333,11 +1340,11 @@ export default {
         ],
         "e5_10": [
           "stadium.tvMidfield",
-          "stadium.tvWestWide",
+          "stadium.pitchCentreMid",
           "stadium.tvGantry"
         ],
         "e5_11": "stadium.tvGantry",
-        "e5_12": "stadium.tvTouchlineLow"
+        "e5_12": "stadium.attackBoxMid"
       },
       "ball": {
         "spin": 1.2,
@@ -1447,6 +1454,12 @@ export default {
           1
         ],
         "hideStaticBalls": true
+      },
+      "analysis": {
+        "fromLine": "e5_09",
+        "toLine": "e5_12",
+        "shape": "4-4-2",
+        "label": "BULUH BANGKIT · SERANGAN SAYAP"
       },
       "fromFrame": 890,
       "toFrame": 1364
@@ -1649,6 +1662,7 @@ export default {
       "shotList": [
         "stadium.tvWestWide",
         "stadium.tvMidfield",
+        "stadium.attackBoxLow",
         "stadium.tvTouchlineLow"
       ],
       "push": 0.06,
@@ -1914,11 +1928,11 @@ export default {
           "stadium.tvMidfield"
         ],
         "e5_15": [
-          "stadium.tvMidfield",
+          "stadium.pitchCentreMid",
           "stadium.tvWestWide"
         ],
         "e5_16": [
-          "stadium.tvTouchlineLow",
+          "stadium.attackBoxLow",
           "stadium.tvGantry"
         ]
       },
@@ -2013,6 +2027,12 @@ export default {
         ],
         "hideStaticBalls": true
       },
+      "analysis": {
+        "fromLine": "e5_14",
+        "toLine": "e5_16",
+        "shape": "4-4-2",
+        "label": "BULUH MENGEJAR KEMENANGAN"
+      },
       "fromFrame": 1512,
       "toFrame": 1876
     },
@@ -2027,7 +2047,7 @@ export default {
       ],
       "push": 0.04,
       "goalShot": "stadium.tvTouchlineLow",
-      "goalSecondCamera": "stadium.tvWide",
+      "goalSecondCamera": "stadium.goalRizalWinnerBack",
       "goal": {
         "scorer": 0,
         "keeper": 3,

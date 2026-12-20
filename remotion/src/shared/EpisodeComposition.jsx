@@ -11,6 +11,8 @@ import { DebtTicker } from './DebtTicker.jsx';
 import { StatusStrip } from './StatusStrip.jsx';
 import { SceneTitle } from './SceneTitle.jsx';
 import { CutFlash } from './CutFlash.jsx';
+import { GoalBanner } from './GoalBanner.jsx';
+import { PitchOverlay } from './PitchOverlay.jsx';
 import { Bed, MASTER_GAIN, VoiceLine } from './audioKit.jsx';
 import seasonConfig from '../../../season.config.json';
 
@@ -24,6 +26,7 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
   const {
     ALL_LINES, BEDS, CAPTION_CHUNKS, CAPTIONS_MODE, CUT_FLASHES, DEBT_RM, ENDCARD_FRAMES,
     ENDCARD_FROM, HOOK_FRAMES, HOOK_TEXT, MATCHDAY, OPPONENT, SCENE_TITLES = [], SEGMENTS, SFX_CUES,
+    GOALS = [], ANALYSES = [], SILENCE_WINDOWS = [],
     STANDINGS_DUR, STANDINGS_FROM, STATUS_CELLS, STATUS_STRIP, SUBTITLE_LINES, TAIL,
     debtValueAt, debtVisibleAt, scorebugAt, showScorebugAt, statusCellsAt, statusStripVisibleAt,
     statusStripOpacityAt,
@@ -56,6 +59,19 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
       {inserts.map((insert) => (
         <Sequence key={insert.key} from={insert.from} durationInFrames={insert.durationInFrames}>
           {insert.node}
+        </Sequence>
+      ))}
+
+      {GOALS.map((g, i) => (
+        <Sequence key={`goal-banner-${g.sceneN}-${i}`} from={Math.max(0, g.frame - 3)} durationInFrames={46}>
+          <GoalBanner goal={g} />
+        </Sequence>
+      ))}
+
+      {ANALYSES.map((a) => (
+        <Sequence key={a.key} from={a.fromFrame} durationInFrames={a.durationInFrames}>
+          <PitchOverlay scene={a.scene} analysis={a.analysis}
+            fromFrame={a.fromFrame} durationInFrames={a.durationInFrames} />
         </Sequence>
       ))}
 
@@ -98,7 +114,8 @@ export const EpisodeComposition = ({ episode, timings, inserts = [] }) => {
 
       {Object.values(BEDS).map((bed) => (
         <Bed key={bed.file + bed.from} src={staticFile(`audio/bgm/${bed.file}.wav`)}
-          from={bed.from} to={bed.to} baseVolume={bed.volume} lines={ALL_LINES} />
+          from={bed.from} to={bed.to} baseVolume={bed.volume} lines={ALL_LINES}
+          silences={SILENCE_WINDOWS} />
       ))}
     </AbsoluteFill>
   );

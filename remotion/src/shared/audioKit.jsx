@@ -12,13 +12,16 @@ export const VoiceLine = ({ src, endFrame }) => {
   return <Audio src={src} volume={volume} />;
 };
 
-/** Looping BGM bed over [from,to) global frames, ducked while narration plays. */
-export const Bed = ({ src, from, to, baseVolume, lines = [], duckTo = 0.45 }) => {
+/** Looping BGM bed over [from,to) global frames, ducked while narration plays
+ *  and pulled almost silent inside `silences` (pre-goal tension drop). */
+export const Bed = ({ src, from, to, baseVolume, lines = [], duckTo = 0.45, silences = [] }) => {
   const frame = useCurrentFrame();
   if (frame < from || frame >= to) return null;
   const talking = lines.some((l) => frame >= l.fromFrame && frame < l.toFrame);
+  const silent = silences.some((s) => frame >= s.from && frame < s.to);
   const rampIn = interpolate(frame, [from, from + 15], [0, 1], clampOpts);
   const rampOut = interpolate(frame, [to - 15, to], [1, 0], clampOpts);
-  const volume = baseVolume * rampIn * rampOut * (talking ? duckTo : 1) * MASTER_GAIN;
+  const volume = baseVolume * rampIn * rampOut * (talking ? duckTo : 1)
+    * (silent ? 0.12 : 1) * MASTER_GAIN;
   return <Audio src={src} volume={volume} loop />;
 };
