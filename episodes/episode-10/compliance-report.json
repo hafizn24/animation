@@ -2,7 +2,7 @@
   "episode": 10,
   "title": "Bas Ke Nusa Jaya",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:02.934Z",
+  "checkedAt": "2026-12-20T01:36:22.626Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "49 cuts, avg 1.93s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "49 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "84 chunks"
@@ -169,6 +184,41 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:10 | MATCHDAY:5 | KEDUDUKAN:#3 | LIGA:DIV 4"
+    },
+    {
+      "name": "S5 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
+    },
+    {
+      "name": "S6 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.tvGantry, away_stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S6 goal angles fresh vs S5",
+      "ok": true,
+      "detail": "away_stadium.tvGantry, away_stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S8 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.tvBehindNetLow, away_stadium.celebrationFar"
+    },
+    {
+      "name": "S8 goal angles fresh vs S6",
+      "ok": true,
+      "detail": "away_stadium.tvBehindNetLow, away_stadium.celebrationFar"
+    },
+    {
+      "name": "S9 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.tvTouchlineLow, away_stadium.tvWide"
+    },
+    {
+      "name": "S9 goal angles fresh vs S8",
+      "ok": true,
+      "detail": "away_stadium.tvTouchlineLow, away_stadium.tvWide"
     },
     {
       "name": "S5 ball crosses line",
@@ -216,6 +266,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S5 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S5 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S6 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -259,6 +319,16 @@
       "name": "S6 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S6 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S6 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "S8 ball crosses line",
@@ -306,6 +376,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S8 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S8 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S9 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -349,6 +429,16 @@
       "name": "S9 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S9 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S9 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",

@@ -2,7 +2,7 @@
   "episode": 17,
   "title": "Sungai Mas",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:04.538Z",
+  "checkedAt": "2026-12-20T01:35:42.373Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "55 cuts, avg 1.70s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "55 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "85 chunks"
@@ -169,6 +184,11 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:17 | MATCHDAY:10 | KEDUDUKAN:#2 | LIGA:DIV 4"
+    },
+    {
+      "name": "S4 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
     },
     {
       "name": "S4 ball crosses line",
@@ -214,6 +234,16 @@
       "name": "S4 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S4 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S4 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",

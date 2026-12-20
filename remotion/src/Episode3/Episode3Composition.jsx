@@ -13,39 +13,40 @@ const snap = script.canon['Buluh FCAfterMd1'];
 
 const INSERTS = [
   {
-    key: 'reveal-result',
-    from: line('e3_23').fromFrame,
-    durationInFrames: 82,
+    key: 'reveal-fixture',
+    from: line('e3_02').fromFrame + 10,
+    durationInFrames: 75,
     node: (
       <RevealCard
-                kicker="KEPUTUSAN PENUH"
-                title="KOTA BAJA 3 - 1 BULUH"
-                rows={[
-                  { label: 'Kedudukan', value: `#${snap.pos}` },
-                  { label: 'Mata', value: `${snap.pts}` },
-                  { label: 'Perlawanan', value: `${snap.p}` },
-                ]}
-                note="MULA DENGAN KEKALAHAN"
-                durationInFrames={82}
-              />
+        kicker="MATCHDAY 1 · DIVISYEN 4"
+        title="KOTA BAJA vs BULUH FC"
+        subtitle="Stadium Kota Baja"
+        rows={[
+          { label: 'Tuan rumah', value: 'Juara Divisyen 4' },
+          { label: 'Pelawat', value: 'Baru naik dari Divisyen 5' },
+        ]}
+        note="MULA DENGAN UJIAN"
+        durationInFrames={75}
+      />
     ),
   },
   {
-    key: 'reveal-lesson',
+    key: 'reveal-result',
     from: line('e3_22').fromFrame,
-    durationInFrames: 72,
+    durationInFrames: 85,
     node: (
       <RevealCard
-                kicker="DIVISYEN 4"
-                title="KELAS BERBEZA"
-                subtitle="Kota Baja 3 - 1 Buluh FC"
-                rows={[
-                  { label: 'Rahmat #9', value: '2 gol' },
-                  { label: 'Rizal #10', value: '1 gol' },
-                ]}
-                note="KENA BELAJAR CEPAT"
-                durationInFrames={72}
-              />
+        kicker="KEPUTUSAN PENUH"
+        title="KOTA BAJA 3 - 1 BULUH"
+        subtitle="Rahmat #9: 2 gol · Rizal #10: 1 gol"
+        rows={[
+          { label: 'Kedudukan', value: `#${snap.pos}` },
+          { label: 'Mata', value: `${snap.pts}` },
+          { label: 'Perlawanan', value: `${snap.p}` },
+        ]}
+        note="KENA BELAJAR CEPAT"
+        durationInFrames={85}
+      />
     ),
   },
 ];

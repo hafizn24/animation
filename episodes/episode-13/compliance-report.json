@@ -2,7 +2,7 @@
   "episode": 13,
   "title": "Adik Kecil",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:03.594Z",
+  "checkedAt": "2026-12-20T01:36:26.074Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "48 cuts, avg 1.95s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "48 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "81 chunks"
@@ -169,6 +184,31 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:13 | MATCHDAY:7 | KEDUDUKAN:#4 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalLow, stadium.celebrationSide"
+    },
+    {
+      "name": "S5 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.tvGantry, stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S5 goal angles fresh vs S3",
+      "ok": true,
+      "detail": "stadium.tvGantry, stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S7 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationFar"
+    },
+    {
+      "name": "S7 goal angles fresh vs S5",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationFar"
     },
     {
       "name": "S3 ball crosses line",
@@ -216,6 +256,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S5 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -261,6 +311,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S5 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S5 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S7 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -304,6 +364,16 @@
       "name": "S7 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S7 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S7 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",

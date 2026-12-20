@@ -64,6 +64,8 @@ function goalNet(parent, xFront, side, material) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   const net = new THREE.LineSegments(geo, material);
+  net.userData.rest = Float32Array.from(pts);
+  net.userData.side = side;
   parent.add(net);
   return net;
 }
@@ -107,7 +109,7 @@ export class AwayStadiumApp {
   _createMaterials() {
     const pitchTex = makeCanvasTexture(512, 512, (ctx, w, h) => {
       for (let i = 0; i < 12; i++) {
-        ctx.fillStyle = i % 2 ? '#2c7532' : '#37873c';
+        ctx.fillStyle = i % 2 ? '#35873c' : '#40a047';
         ctx.fillRect((i / 12) * w, 0, w / 12, h);
       }
       ctx.fillStyle = 'rgba(255,255,255,0.025)';
@@ -171,7 +173,8 @@ export class AwayStadiumApp {
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 74px monospace';
-      ctx.fillText('0 - 0', w / 2, 168);
+      const sc = Array.isArray(this._opts.score) ? this._opts.score : [0, 0];
+      ctx.fillText(`${sc[0] ?? 0} - ${sc[1] ?? 0}`, w / 2, 168);
 
       ctx.fillStyle = '#4ef088';
       ctx.font = 'bold 28px monospace';
@@ -251,8 +254,11 @@ export class AwayStadiumApp {
     }
 
     instanced(g, new THREE.BoxGeometry(0.46, 0.10, 0.40), mat(0xffffff, 0.8), seats);
-    instanced(g, new THREE.BoxGeometry(1, 1, 1), mat(0xffffff, 0.9), bodies, true);
-    instanced(g, new THREE.SphereGeometry(0.5, 8, 6), mat(0xffffff, 0.9), heads);
+    const cb = instanced(g, new THREE.BoxGeometry(1, 1, 1), mat(0xffffff, 0.9), bodies, true);
+    const ch = instanced(g, new THREE.SphereGeometry(0.5, 8, 6), mat(0xffffff, 0.9), heads);
+    for (const mesh of [cb, ch]) {
+      if (mesh) (this._crowd ??= []).push({ mesh, base: Float32Array.from(mesh.instanceMatrix.array) });
+    }
 
     const backZ = zFront + dir * (rows * rowD + 1.1);
     box(g, [width + 0.6, 4.2, 0.5], m.concreteDark, 0, 8.1, backZ, true);
@@ -297,7 +303,8 @@ export class AwayStadiumApp {
 
     // Surrounding ground, dark asphalt technical track & mown pitch
     box(g, [160, 0.2, 140], m.surround, 0, -0.11, 0);
-    box(g, [84, 0.04, 58], m.track, 0, 0.002, 0);
+    // Track top must sit below the pitch panel or the slab buries the turf.
+    box(g, [84, 0.04, 58], m.track, 0, -0.018, 0);
     panel(g, PITCH_L + 2.4, PITCH_W + 2.4, m.pitch, 0, 0.02, 0, -Math.PI / 2, 0);
 
     // Accurate FIFA Pitch Lines, Penalty Boxes, 6-Yard Boxes, Spots, D-Arcs & Corner Flags
@@ -357,7 +364,7 @@ export class AwayStadiumApp {
         cyl(g, 0.032, 0.032, 1.75, m.steel, xFront + side * 0.875, 0.04, gz, 8, false, [0, 0, Math.PI / 2]);
       }
       box(g, [0.12, 0.12, GOAL_W + 0.12], m.post, xFront, GOAL_H, 0, true);
-      goalNet(g, xFront, side, m.net);
+      (this._nets ??= []).push(goalNet(g, xFront, side, m.net));
     }
 
     // Covered South Main Stand (+27) & Open North Stand (-27)
@@ -444,6 +451,45 @@ export class AwayStadiumApp {
     g.add(fill);
     g.add(new THREE.AmbientLight(0xcfd8e6, 0.34));
     g.add(new THREE.HemisphereLight(0xb6cae6, 0x222e1d, 0.62));
+  }
+
+  setNetImpact(impactPos, dtSinceContact, dir) {
+    if (!this._nets?.length || !impactPos) return;
+    const dt = Number(dtSinceContact);
+    for (const net of this._nets) {
+      const attr = net.geometry.getAttribute('position');
+      const rest = net.userData.rest;
+      if (!attr || !rest) continue;
+      if (!(dt >= 0) || dt > 2.5) { attr.array.set(rest); attr.needsUpdate = true; continue; }
+      let dx = dir?.[0] ?? net.userData.side, dy = dir?.[1] ?? 0, dz = dir?.[2] ?? 0;
+      const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
+      const amp = Math.exp(-dt * 4.5) * Math.sin(dt * 28) * 0.35;
+      const [ix, iy, iz] = impactPos;
+      for (let v = 0; v < attr.array.length; v += 3) {
+        const rx = rest[v], ry = rest[v + 1], rz = rest[v + 2];
+        const d2 = (rx - ix) ** 2 + (ry - iy) ** 2 + (rz - iz) ** 2;
+        const fall = Math.exp(-d2 / 1.62) * amp;
+        attr.array[v] = rx + dx * fall; attr.array[v + 1] = ry + dy * fall; attr.array[v + 2] = rz + dz * fall;
+      }
+      attr.needsUpdate = true;
+    }
+  }
+
+  setCrowdExcitement(dtSinceGoal, team) {
+    if (!this._crowd?.length) return;
+    const dt = Number(dtSinceGoal);
+    const active = dt >= 0 && dt <= 3;
+    const amp = active ? (team === 'away' ? 0.25 : 1) * Math.exp(-dt * 2.2) : 0;
+    const m = new THREE.Matrix4();
+    for (const { mesh, base } of this._crowd) {
+      const n = Math.floor(base.length / 16);
+      for (let i = 0; i < n; i++) {
+        m.fromArray(base.subarray(i * 16, i * 16 + 16));
+        if (active) m.elements[13] += Math.abs(Math.sin(dt * 10 + hash(i * 3.1) * 1.7)) * 0.22 * amp * (0.4 + hash(i * 7.7) * 0.6);
+        mesh.setMatrixAt(i, m);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
   }
 
   mount(scene, opts = {}) {

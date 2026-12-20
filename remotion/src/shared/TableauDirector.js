@@ -1,7 +1,10 @@
 // Held-tableau 3D director for the owner-perspective format.
 // Pure function of frame (t = frame/30): one static set shot, slow push-in,
-// actors held in looped clips via MOVE.sample, plus an optional short goal
-// beat (scorer: kick clip -> ball flight -> celebrate). No RAF, no state.
+// actors in looped clips via MOVE.sample, optional goal beat and optional
+// pre-baked yuka match simulation (see matchSim.js / ANIMATION_RULES.md).
+// No RAF, no state carried between render() calls: trajectories, gait speed,
+// cumulative stride distance and ball flight are precomputed once here and
+// read back by scene-frame index.
 import * as THREE from 'three';
 import { YoungOwnerApp } from '../../../characters/young-owner.js';
 import { CoachApp } from '../../../characters/coach.js';
@@ -18,20 +21,34 @@ import { MamakApp } from '../../../scenes/mamak.js';
 import { PressRoomApp } from '../../../scenes/press-room.js';
 import { AwayStadiumApp } from '../../../scenes/away-stadium.js';
 import * as MOVE from '../../../animations/basic-movement.js';
+import { bakeMatchSim, mulberry32, KICK_CONTACT, computeShotFrames, goalNetFrames, goalFlightFrames } from './matchSim.js';
+
+export { KICK_CONTACT, computeShotFrames, goalNetFrames, goalFlightFrames };
 
 export const SETS = {
   stadium: LocalSmallStadiumApp, office: YoungOwnerOfficeApp, dressing: DressingRoomApp,
   boardroom: BoardroomApp, training_ground: TrainingGroundApp, bus: TeamBusApp,
   mamak: MamakApp, press_room: PressRoomApp, away_stadium: AwayStadiumApp,
 };
-// Strike clips (`kick`, `volley`, `header`) meet the ball at KICK_CONTACT.
-const KICK_CONTACT = 8; // foot/head meets ball after the wind-up (0.267 s)
-const BALL_FRAMES = 40;
-const NET_CONTACT = KICK_CONTACT + BALL_FRAMES; // goal is official when the ball arrives
-export const GOAL_NET_FRAMES = NET_CONTACT;
+// Legacy constant (old fixed 40-frame flight); prefer goalNetFrames(goal).
+export const GOAL_NET_FRAMES = KICK_CONTACT + 40;
+
+const BLEND_FRAMES = 5;
+const STRIDE = { walk: 0.95, run: 1.5 };
+const ACTION_CLIPS = new Set(['kick', 'volley', 'header', 'pass', 'tackle', 'diveLeft', 'diveRight',
+  'celebrate', 'roar', 'dejected', 'point', 'wave', 'whistle', 'think', 'nod', 'shake', 'shrug', 'handshake']);
+const POST_GOAL_CLIPS = new Set(['celebrate', 'roar', 'dejected']);
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
+const lerp = (a, b, w) => a + (b - a) * w;
+const idx = (f, len) => clamp(Math.round(f), 0, Math.max(0, len - 1));
+
+function staggerFor(i, id) {
+  const seed = 7919 + i * 131 + String(id ?? i).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  return 4 + Math.floor(mulberry32(seed)() * 9); // 4..12 frames
+}
 
 // Cinematic relight layered over each set's practical lights: warm key from
 // front-left, cool rim from behind, and a low bounce fill. Reads as studio
@@ -129,7 +146,9 @@ function attachProp(app, prop) {
 
 export function createTableau(renderer, { width, height, set: setKey, shot = 0, camera = null,
   cast = [], push = 0.08, drift = 0, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null,
-  ball: ballSpec = null, sceneFromFrame = 0, sceneFrames = durationFrames }) {
+  ball: ballSpec = null, sceneFromFrame = 0, sceneFrames = durationFrames,
+  matchSim: matchSimSpec = null, trackBall: trackBallScene = null, shake: shakeScene = null,
+  crowdPulse = null }) {
   const scene = new THREE.Scene();
   const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
@@ -138,46 +157,231 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   scene.background = new THREE.Color(amb.background ?? 0x11151b);
   scene.fog = amb.fog ? new THREE.Fog(amb.fog[0], amb.fog[1], amb.fog[2]) : null;
 
-  // Shots may be given as a numeric index or a named shot from set.shots.
   const shotByName = typeof shot === 'string'
     ? set.shots.find((sh) => sh.name === shot) : null;
   const shotDef = tightenForPortrait(camera || shotByName || set.shots[shot] || set.shots[0], width, height);
   const targetV = new THREE.Vector3(...shotDef.target);
   const posV = new THREE.Vector3(...shotDef.position);
   const cam = new THREE.PerspectiveCamera(shotDef.fov || 45, width / height, 0.1, 500);
+  const trackBallAmt = clamp01(shotDef.trackBall ?? trackBallScene ?? 0);
+  const shakeOn = (shotDef.shake ?? shakeScene ?? true) !== false;
+
+  const maxSceneFrame = Math.max(1, Math.round(sceneFrames));
+  const starts = cast.map((spec, i) => {
+    const mark = set.marks[spec.mark ?? i] || { position: [0, 0], rotationY: 0 };
+    return {
+      x: spec.position ? spec.position[0] : mark.position[0],
+      z: spec.position ? spec.position[1] : mark.position[1],
+      club: spec.club ?? null, number: spec.number,
+    };
+  });
+  const baked = matchSimSpec
+    ? bakeMatchSim(matchSimSpec, starts, maxSceneFrame, { goal }) : null;
 
   const actors = cast.map((spec, i) => {
     const app = makeActor(spec);
     attachProp(app, spec.prop);
     const mark = set.marks[spec.mark ?? i] || { position: [0, 0], rotationY: 0 };
-    const x = spec.position ? spec.position[0] : mark.position[0];
-    const z = spec.position ? spec.position[1] : mark.position[1];
+    const { x, z } = starts[i];
     const rotationY = spec.rotationY ?? mark.rotationY;
     app.mount(scene, { position: [x, 0, z], rotationY });
+    const pathCurve = Array.isArray(spec.path) && spec.path.length >= 2
+      ? new THREE.CatmullRomCurve3(spec.path.map((p) => new THREE.Vector3(p[1], 0, p[2])), false, 'centripetal', 0.5)
+      : null;
     return {
-      app, clip: spec.clip || 'idle', offset: spec.offset ?? i * 0.73,
-      startX: x, startZ: z, rotationY,
-      // Live match play: `moveTo` runs the actor between two marks over the
-      // scene clock; `faceBall` turns the body toward the match ball.
+      app, clip: spec.clip || 'idle', authoredClip: spec.clip || null,
+      kind: spec.kind, id: spec.id ?? spec.kind, club: spec.club ?? null,
+      offset: spec.offset ?? i * 0.73, startX: x, startZ: z, rotationY,
+      stagger: staggerFor(i, spec.id ?? spec.kind),
       move: Array.isArray(spec.moveTo) ? {
         toX: spec.moveTo[0], toZ: spec.moveTo[1],
         from: spec.moveStart ?? 0, to: spec.moveEnd ?? sceneFrames,
         faceMove: Boolean(spec.faceMove),
       } : null,
+      path: Array.isArray(spec.path) && spec.path.length ? spec.path : null,
+      pathCurve,
       faceBall: Boolean(spec.faceBall),
+      hasMotion: Boolean(baked || spec.path?.length || spec.moveTo),
     };
   });
 
+  // ---- Precomputed actor trajectories (scene-frame indexed, closed-form) --
+  const pathPosAt = (actor, f) => {
+    const path = actor.path;
+    if (f <= path[0][0]) return [path[0][1], path[0][2]];
+    if (f >= path[path.length - 1][0]) { const p = path.at(-1); return [p[1], p[2]]; }
+    let i = 0;
+    while (i < path.length - 2 && f > path[i + 1][0]) i++;
+    const p = (f - path[i][0]) / Math.max(1, path[i + 1][0] - path[i][0]);
+    if (actor.pathCurve) {
+      const v = actor.pathCurve.getPoint((i + p) / (path.length - 1));
+      return [v.x, v.z];
+    }
+    return [lerp(path[i][1], path[i + 1][1], p), lerp(path[i][2], path[i + 1][2], p)];
+  };
+  const actorPosAt = (actor, i, f) => {
+    const fi = idx(f, maxSceneFrame + 1);
+    if (baked) { const a = baked.frames[fi].actors[i]; return [a.x, a.z]; }
+    if (actor.path) return pathPosAt(actor, f);
+    if (actor.move) {
+      const p = smooth((f - actor.move.from) / Math.max(1, actor.move.to - actor.move.from));
+      return [lerp(actor.startX, actor.move.toX, p), lerp(actor.startZ, actor.move.toZ, p)];
+    }
+    return [actor.startX, actor.startZ];
+  };
+  actors.forEach((actor, i) => {
+    if (!actor.hasMotion) return;
+    actor.posArr = Array.from({ length: maxSceneFrame + 1 }, (_, f) => actorPosAt(actor, i, f));
+    actor.cumArr = [0];
+    actor.speedArr = new Array(maxSceneFrame + 1).fill(0);
+    for (let f = 1; f <= maxSceneFrame; f++) {
+      actor.cumArr[f] = actor.cumArr[f - 1]
+        + Math.hypot(actor.posArr[f][0] - actor.posArr[f - 1][0], actor.posArr[f][1] - actor.posArr[f - 1][1]);
+    }
+    for (let f = 0; f <= maxSceneFrame; f++) {
+      const a = actor.posArr[Math.max(0, f - 1)], b = actor.posArr[Math.min(maxSceneFrame, f + 1)];
+      actor.speedArr[f] = Math.hypot(b[0] - a[0], b[1] - a[1]) * 30 / Math.max(1, Math.min(maxSceneFrame, f + 1) - Math.max(0, f - 1));
+    }
+  });
+  const speedAt = (actor, f) => actor.speedArr?.[idx(f, actor.speedArr.length)] ?? 0;
+  const cumAt = (actor, f) => actor.cumArr?.[idx(f, actor.cumArr.length)] ?? 0;
+  const posAt = (actor, f) => actor.posArr?.[idx(f, actor.posArr.length)] ?? [actor.startX, actor.startZ];
+
+  // ---- Ball: live keys, goal flight, and/or baked match-sim ball ----------
+  const ballKeys = Array.isArray(ballSpec?.keys) && ballSpec.keys.length ? ballSpec.keys : null;
+  const livePosAt = (f) => {
+    if (f <= ballKeys[0][0]) return ballKeys[0].slice(1, 4);
+    for (let i = 0; i < ballKeys.length - 1; i++) {
+      const a = ballKeys[i], b = ballKeys[i + 1];
+      if (f <= b[0]) {
+        const p = clamp01((f - a[0]) / Math.max(1, b[0] - a[0]));
+        if (a[2] <= 0.25 && b[2] <= 0.25) { // ground pass: decelerating turf roll
+          const e = 1 - Math.pow(1 - p, 2);
+          return [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * e);
+        }
+        const arc = ballSpec.arc ?? Math.max(0.25, Math.hypot(b[1] - a[1], b[3] - a[3]) * 0.07);
+        return [lerp(a[1], b[1], p), lerp(a[2], b[2], p) + 4 * arc * p * (1 - p), lerp(a[3], b[3], p)];
+      }
+    }
+    return ballKeys.at(-1).slice(1, 4);
+  };
+  const liveArr = ballKeys ? Array.from({ length: maxSceneFrame + 1 }, (_, f) => livePosAt(f)) : null;
+  const liveCum = liveArr ? [0] : null;
+  if (liveArr) for (let f = 1; f < liveArr.length; f++) {
+    liveCum[f] = liveCum[f - 1] + Math.hypot(...[0, 1, 2].map((k) => liveArr[f][k] - liveArr[f - 1][k]));
+  }
+
+  const goalOpts = goal ? {
+    scorerClip: MOVE.CLIPS[goal.scorerClip] ? goal.scorerClip : 'kick',
+    celebrateClip: MOVE.CLIPS[goal.celebrateClip] ? goal.celebrateClip : 'celebrate',
+    scorerFrames: Math.max(1, Math.round((MOVE.CLIPS[goal.scorerClip] || MOVE.CLIPS.kick).duration * 30)),
+    keeper: Number.isInteger(goal.keeper) ? goal.keeper : -1,
+    keeperDive: goal.keeperDive === 'left' ? 'diveLeft' : goal.keeperDive === 'right' ? 'diveRight' : null,
+    keeperStart: goal.atLocalFrame + KICK_CONTACT + (goal.keeperLead ?? 5),
+    launch: goal.atLocalFrame + KICK_CONTACT,
+    flight: goalFlightFrames(goal),
+    ballStart: Array.isArray(goal.ballStart) ? goal.ballStart : null,
+    approachFrames: Math.max(1, goal.approachFrames ?? 14),
+    approachArc: goal.approachArc ?? 0.22,
+  } : null;
+  if (goalOpts) {
+    goalOpts.release = goalOpts.launch + goalOpts.flight;
+    goalOpts.arc = goal.arc ?? Math.min(0.7, (9.81 * (goalOpts.flight / 30) ** 2) / 8);
+    goalOpts.bend = goal.bend ?? 0;
+    goalOpts.spin = goal.spin ?? 1;
+  }
+  const contacts = goalOpts ? [goalOpts.launch, goalOpts.release]
+    : baked ? [baked.contactFrame, baked.netFrame] : [];
+
+  // Pre-baked goal ball (flight parabola + damped net rebound / turf bounces).
+  let goalArr = null, goalCum = null, goalVis = null;
+  if (goalOpts) {
+    const from = goal.ballFrom, to = goal.ballTo;
+    const len = goalOpts.release + 180;
+    goalArr = []; goalVis = []; goalCum = [0];
+    let settle = null;
+    const fSec = goalOpts.flight / 30;
+    for (let gf = 0; gf <= len; gf++) {
+      let pos, vis = true;
+      if (gf < goalOpts.launch) {
+        if (ballKeys) pos = livePosAt(gf);
+        else if (baked) { const b = baked.frames[idx(gf, baked.frames.length)].ball; pos = [b.x, b.y, b.z]; }
+        else if (goalOpts.ballStart) {
+          const approachStart = goalOpts.launch - goalOpts.approachFrames;
+          const a = clamp01((gf - approachStart) / goalOpts.approachFrames);
+          pos = [lerp(goalOpts.ballStart[0], from[0], a),
+            lerp(goalOpts.ballStart[1], from[1], a) + Math.sin(Math.PI * a) * goalOpts.approachArc,
+            lerp(goalOpts.ballStart[2], from[2], a)];
+          vis = gf >= approachStart;
+        } else pos = [...from];
+      } else if (gf < goalOpts.release) {
+        const p = (gf - goalOpts.launch) / goalOpts.flight;
+        pos = [lerp(from[0], to[0], p),
+          lerp(from[1], to[1], p) + 4 * goalOpts.arc * p * (1 - p),
+          lerp(from[2], to[2], p) + Math.sin(Math.PI * p) * goalOpts.bend];
+      } else {
+        if (!settle) {
+          const vx = (to[0] - from[0]) / fSec, vz = (to[2] - from[2]) / fSec;
+          const vy = (to[1] - from[1] - 4 * goalOpts.arc) / fSec;
+          settle = { p: [...to], v: [-vx * 0.28, Math.max(0.4, -vy * 0.2), -vz * 0.28] };
+        }
+        const dt = 1 / 30;
+        if (settle.p[1] > 0.11 || Math.abs(settle.v[1]) > 0.3) settle.v[1] -= 9.81 * dt;
+        settle.p[0] += settle.v[0] * dt; settle.p[1] += settle.v[1] * dt; settle.p[2] += settle.v[2] * dt;
+        const fr = settle.p[1] <= 0.111 ? 0.94 : 0.995;
+        settle.v[0] *= fr; settle.v[2] *= fr;
+        if (settle.p[1] < 0.11) {
+          settle.p[1] = 0.11;
+          settle.v[1] = Math.abs(settle.v[1]) > 0.8 ? -settle.v[1] * 0.45 : 0; // turf bounce
+        }
+        pos = [...settle.p];
+      }
+      goalArr.push(pos); goalVis.push(vis);
+      if (gf > 0) goalCum[gf] = goalCum[gf - 1]
+        + Math.hypot(pos[0] - goalArr[gf - 1][0], pos[1] - goalArr[gf - 1][1], pos[2] - goalArr[gf - 1][2]);
+    }
+  }
+
+  const ballStateAt = (sFrame, gf) => {
+    if (baked && !goalOpts && !ballKeys) { // authored ball.keys win over the sim ball
+      const b = baked.frames[idx(sFrame, baked.frames.length)].ball;
+      return { pos: [b.x, b.y, b.z], rot: [b.rx, b.ry, b.rz], visible: true };
+    }
+    if (goalOpts) {
+      if (gf < goalOpts.launch && ballKeys) {
+        const f = idx(sFrame, liveArr.length);
+        const a = (liveCum[f] ?? 0) * 1.2 * (ballSpec.spin ?? 1);
+        return { pos: liveArr[f], rot: [a * 0.8, a * 0.3, a * 0.5], visible: true };
+      }
+      if (gf < goalOpts.launch && baked) {
+        const b = baked.frames[idx(sFrame, baked.frames.length)].ball;
+        return { pos: [b.x, b.y, b.z], rot: [b.rx, b.ry, b.rz], visible: true };
+      }
+      const f = idx(gf, goalArr.length);
+      const a = (goalCum[f] ?? 0) * 1.2 * goalOpts.spin;
+      return { pos: goalArr[f], rot: [a * 0.8, a * 0.3, a * 0.5], visible: goalVis[f] };
+    }
+    if (ballKeys) {
+      const f = idx(sFrame, liveArr.length);
+      const a = (liveCum[f] ?? 0) * 1.2 * (ballSpec.spin ?? 1);
+      return { pos: liveArr[f], rot: [a * 0.8, a * 0.3, a * 0.5], visible: true };
+    }
+    if (baked) {
+      const b = baked.frames[idx(sFrame, baked.frames.length)].ball;
+      return { pos: [b.x, b.y, b.z], rot: [b.rx, b.ry, b.rz], visible: true };
+    }
+    return null;
+  };
+
   let ball = null;
   const ballBits = [];
-  const liveBall = !goal && Array.isArray(ballSpec?.keys) && ballSpec.keys.length > 0;
-  if (goal || liveBall) {
+  if (goalOpts || ballKeys || baked) {
     const geo = new THREE.SphereGeometry(0.11, 14, 10);
     const mat = new THREE.MeshStandardMaterial({ color: 0xf5f2e8, roughness: 0.55 });
     ball = new THREE.Mesh(geo, mat);
     ball.castShadow = true;
-    ball.position.set(...(goal ? goal.ballFrom : ballSpec.keys[0].slice(1, 4)));
-    // Dark panels parented to the ball so spin reads on the held tableau.
+    const st = ballStateAt(0, 0);
+    if (st) ball.position.set(...st.pos);
     const patchGeo = new THREE.SphereGeometry(0.048, 8, 6);
     const patchMat = new THREE.MeshStandardMaterial({ color: 0x1a1c20, roughness: 0.7 });
     for (const [dx, dy, dz] of [[0.76, 0.48, 0.44], [-0.70, 0.40, -0.58], [-0.20, -0.92, 0.34],
@@ -191,136 +395,154 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     scene.add(ball);
   }
 
-  const from = goal ? new THREE.Vector3(...goal.ballFrom) : new THREE.Vector3();
-  const to = goal ? new THREE.Vector3(...goal.ballTo) : new THREE.Vector3();
-  // Keyed match-ball path: keys are [sceneFrame, x, y, z], eased between keys
-  // so a pass settles at the receiver's feet before the next touch.
-  const liveBallAt = (f) => {
-    if (!liveBall) return null;
-    const keys = ballSpec.keys;
-    if (f <= keys[0][0]) return keys[0].slice(1, 4);
-    for (let i = 0; i < keys.length - 1; i++) {
-      const a = keys[i], b = keys[i + 1];
-      if (f <= b[0]) {
-        const p = smooth((f - a[0]) / Math.max(1, b[0] - a[0]));
-        return [1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * p);
+  // ---- Pose selection (pure) + 4-6 frame cross-fades -----------------------
+  const gaitAt = (actor, f) => {
+    const v = speedAt(actor, f);
+    return v < 0.25 ? 'idle' : v < 2.4 ? 'walk' : 'run';
+  };
+  const reactionClip = (actor, i) => {
+    if (actor.kind !== 'player') return actor.clip;
+    const authored = actor.authoredClip ?? actor.clip;
+    if (POST_GOAL_CLIPS.has(authored)) return authored;
+    const scorerTeam = actors[goal.scorer]?.club ?? null;
+    return (actor.club ?? null) === scorerTeam ? 'celebrate' : 'dejected';
+  };
+  const clipAt = (actor, i, gf, sFrame) => {
+    const gait = gaitAt(actor, sFrame);
+    if (goalOpts) {
+      if (i === goal.scorer) {
+        const local = gf - goal.atLocalFrame;
+        if (local < 0) return speedAt(actor, sFrame) >= 0.25 ? gait : 'idle';
+        if (local < goalOpts.scorerFrames) return goalOpts.scorerClip;
+        if (gf >= goalOpts.release + actor.stagger) return goalOpts.celebrateClip;
+        return actor.hasMotion ? gait : 'idle';
+      }
+      if (i === goalOpts.keeper && goalOpts.keeperDive) {
+        return gf >= goalOpts.keeperStart ? goalOpts.keeperDive
+          : (speedAt(actor, sFrame) >= 0.25 ? gait : 'idle');
+      }
+      if (gf >= goalOpts.release + actor.stagger) return reactionClip(actor, i);
+      // Live play continues through the shot: gait from real movement, else
+      // the authored clip (post-goal clips must not show before the goal).
+      if (actor.hasMotion && speedAt(actor, sFrame) >= 0.25) return gait;
+      if (POST_GOAL_CLIPS.has(actor.clip)) return actor.hasMotion ? gait : 'idle';
+      return actor.clip;
+    }
+    if (actor.hasMotion && speedAt(actor, sFrame) >= 0.25 && !ACTION_CLIPS.has(actor.clip)) return gait;
+    return actor.clip;
+  };
+  const poseForClip = (actor, i, clipName, ctx) => {
+    if (clipName === 'walk') {
+      return MOVE.sample('walk', (cumAt(actor, ctx.sFrame) / STRIDE.walk) * MOVE.CLIPS.walk.duration);
+    }
+    if (clipName === 'run') {
+      return MOVE.sample('run', (cumAt(actor, ctx.sFrame) / STRIDE.run) * MOVE.CLIPS.run.duration / 2);
+    }
+    if (goalOpts && i === goal.scorer && clipName === goalOpts.scorerClip) {
+      return MOVE.sample(clipName, Math.max(0, ctx.gf - goal.atLocalFrame) / 30);
+    }
+    if (goalOpts && i === goalOpts.keeper && clipName === goalOpts.keeperDive) {
+      return MOVE.sample(clipName, Math.max(0, ctx.gf - goalOpts.keeperStart) / 30);
+    }
+    return MOVE.sample(clipName, ctx.t + actor.offset);
+  };
+  const poseAt = (actor, i, ctx) => {
+    const curName = clipAt(actor, i, ctx.gf, ctx.sFrame);
+    const curPose = poseForClip(actor, i, curName, ctx);
+    for (let d = 1; d <= BLEND_FRAMES; d++) {
+      const prevName = clipAt(actor, i, ctx.gf - d, ctx.sFrame - d);
+      if (prevName !== curName) {
+        const w = smooth((d) / BLEND_FRAMES); // age = d-1 frames since transition
+        return MOVE.blend(poseForClip(actor, i, prevName, ctx), curPose, w);
       }
     }
-    return keys[keys.length - 1].slice(1, 4);
+    return curPose;
   };
-  const goalOpts = goal ? {
-    scorerClip: MOVE.CLIPS[goal.scorerClip] ? goal.scorerClip : 'kick',
-    celebrateClip: MOVE.CLIPS[goal.celebrateClip] ? goal.celebrateClip : 'celebrate',
-    scorerFrames: Math.max(1, Math.round((MOVE.CLIPS[goal.scorerClip] || MOVE.CLIPS.kick).duration * 30)),
-    keeper: Number.isInteger(goal.keeper) ? goal.keeper : -1,
-    keeperDive: goal.keeperDive === 'left' ? 'diveLeft' : goal.keeperDive === 'right' ? 'diveRight' : null,
-    keeperStart: goal.atLocalFrame + KICK_CONTACT + (goal.keeperLead ?? 5),
-    launch: goal.atLocalFrame + KICK_CONTACT,
-    release: goal.atLocalFrame + NET_CONTACT,
-    arc: goal.arc ?? 0.7,
-    bend: goal.bend ?? 0,
-    spin: goal.spin ?? 1,
-    ballStart: Array.isArray(goal.ballStart) ? new THREE.Vector3(...goal.ballStart) : null,
-    approachFrames: Math.max(1, goal.approachFrames ?? 14),
-    approachArc: goal.approachArc ?? 0.22,
-  } : null;
-  // Lateral camera drift (metres over the segment): scene `drift` gives the
-  // reference-story move-in feel without moving any actor or mark.
+
   const camRight = new THREE.Vector3().crossVectors(targetV.clone().sub(posV), new THREE.Vector3(0, 1, 0));
   if (camRight.lengthSq() > 1e-6) camRight.normalize();
 
   const render = (frame) => {
-    // Clip phase is global across line cuts so looped clips don't pop when the
-    // camera angle changes. Goal state uses the scene-relative frame so the
-    // second angle can start after the net without resetting the beat.
     const t = (frame + timeOffset) / 30;
     const gf = goalOpts ? frame + (goal.frameOffset ?? 0) : frame;
-    // Scene-local frame: identical world state from every camera angle.
     const sFrame = frame + timeOffset - sceneFromFrame;
-    const liveBallPos = liveBallAt(sFrame);
-    const release = goalOpts ? goalOpts.release : 0;
+    const ballSt = ball ? ballStateAt(sFrame, gf) : null;
+    const ballPos = ballSt?.visible ? ballSt.pos : null;
     const progress = clamp01(frame / Math.max(1, durationFrames));
     cam.position.lerpVectors(posV, targetV, push * progress);
     if (drift) cam.position.addScaledVector(camRight, drift * progress);
-    // Subtle handheld breathing so held shots never feel frozen.
     cam.position.x += Math.sin(t * 0.63) * 0.012 + Math.sin(t * 1.31 + 1.7) * 0.004;
     cam.position.y += Math.sin(t * 0.47 + 0.8) * 0.008;
-    cam.lookAt(targetV);
+    // Broadcast micro-shake at kick / net contacts (pure decayed sine).
+    const contactFrameVal = goalOpts ? gf : sFrame;
+    if (shakeOn) {
+      for (const c of contacts) {
+        const d = contactFrameVal - c;
+        if (d >= 0 && d <= 4) {
+          const amp = Math.sin(d * 2.1) * Math.exp(-d * 1.1) * 0.035;
+          cam.position.y += amp; cam.position.x += amp * 0.6;
+        }
+      }
+    }
+    let lookTarget = targetV;
+    if (trackBallAmt > 0 && ballPos) {
+      const acc = [0, 0, 0]; let n = 0;
+      for (let k = 0; k < 5; k++) {
+        const st = ballStateAt(sFrame - k, gf - k);
+        if (st?.visible) { acc[0] += st.pos[0]; acc[1] += st.pos[1]; acc[2] += st.pos[2]; n++; }
+      }
+      if (n) lookTarget = targetV.clone().lerp(new THREE.Vector3(acc[0] / n, acc[1] / n, acc[2] / n), trackBallAmt);
+    }
+    cam.lookAt(lookTarget);
     if (Math.abs(cam.fov - (shotDef.fov || 45)) > 0.01) {
       cam.fov = shotDef.fov || 45;
       cam.updateProjectionMatrix();
     }
 
     actors.forEach((actor, i) => {
-      if (actor.move) {
-        const p = smooth(clamp01((sFrame - actor.move.from)
-          / Math.max(1, actor.move.to - actor.move.from)));
-        actor.app.group.position.x = actor.startX + (actor.move.toX - actor.startX) * p;
-        actor.app.group.position.z = actor.startZ + (actor.move.toZ - actor.startZ) * p;
-      }
-      if (actor.faceBall && liveBallPos) {
-        actor.app.group.rotation.y = Math.atan2(
-          liveBallPos[0] - actor.app.group.position.x,
-          liveBallPos[2] - actor.app.group.position.z);
+      const pos = posAt(actor, sFrame);
+      actor.app.group.position.x = pos[0];
+      actor.app.group.position.z = pos[1];
+      if (actor.faceBall && ballPos) {
+        actor.app.group.rotation.y = Math.atan2(ballPos[0] - pos[0], ballPos[2] - pos[1]);
+      } else if (speedAt(actor, sFrame) >= 0.25 && actor.posArr) {
+        const back = posAt(actor, sFrame - 3);
+        actor.app.group.rotation.y = Math.atan2(pos[0] - back[0], pos[1] - back[1]);
       } else if (actor.move?.faceMove) {
-        actor.app.group.rotation.y = Math.atan2(
-          actor.move.toX - actor.startX, actor.move.toZ - actor.startZ);
+        actor.app.group.rotation.y = Math.atan2(actor.move.toX - actor.startX, actor.move.toZ - actor.startZ);
       } else {
         actor.app.group.rotation.y = actor.rotationY;
       }
-      let pose;
-      if (goalOpts && i === goal.scorer) {
-        const local = gf - goal.atLocalFrame;
-        if (local < 0 || gf >= release) {
-          const endClip = gf >= release ? goalOpts.celebrateClip : 'idle';
-          pose = MOVE.sample(endClip, t + actor.offset);
-        } else if (local < goalOpts.scorerFrames) {
-          pose = MOVE.sample(goalOpts.scorerClip, local / 30);
-        } else {
-          pose = MOVE.sample('idle', t + actor.offset);
-        }
-      } else if (goalOpts && i === goalOpts.keeper && goalOpts.keeperDive) {
-        // Keeper commits a fraction after the striker's contact and then
-        // holds the diving pose in the net; later angles keep that state.
-        if (gf >= goalOpts.keeperStart) {
-          pose = MOVE.sample(goalOpts.keeperDive, (gf - goalOpts.keeperStart) / 30);
-        } else {
-          pose = MOVE.sample(gf < release ? 'idle' : actor.clip, t + actor.offset);
-        }
-      } else if (goalOpts && gf < release) {
-        // Everyone else holds idle until the ball actually crosses the line.
-        pose = MOVE.sample('idle', t + actor.offset);
-      } else {
-        pose = MOVE.sample(actor.clip, t + actor.offset);
-      }
-      MOVE.apply(actor.app.parts, pose);
+      MOVE.apply(actor.app.parts, poseAt(actor, i, { t, gf, sFrame }));
     });
 
-    if (ball && liveBallPos) {
-      ball.visible = true;
-      ball.position.set(liveBallPos[0], liveBallPos[1], liveBallPos[2]);
-      const spin = ballSpec.spin ?? 1;
-      ball.rotation.set(0.05 * sFrame * spin, 0.03 * sFrame * spin, -0.22 * sFrame * spin);
-    } else if (ball) {
-      const launch = goalOpts.launch;
-      const approachStart = launch - goalOpts.approachFrames;
-      if (goalOpts.ballStart && gf < launch) {
-        const a = clamp01((gf - approachStart) / goalOpts.approachFrames);
-        ball.visible = gf >= approachStart;
-        ball.position.lerpVectors(goalOpts.ballStart, from, a);
-        ball.position.y += Math.sin(Math.PI * a) * goalOpts.approachArc;
-      } else {
-        ball.visible = !goalOpts.ballStart || gf >= approachStart;
-        const p = smooth((gf - launch) / BALL_FRAMES);
-        ball.position.lerpVectors(from, to, p);
-        const bulge = Math.sin(p * Math.PI);
-        ball.position.y += bulge * goalOpts.arc;
-        ball.position.z += bulge * goalOpts.bend;
-        const settle = gf - (launch + BALL_FRAMES);
-        if (settle > 0) ball.position.y = Math.max(0.11, ball.position.y - settle * 0.045);
-      }
-      ball.rotation.set(0.09 * gf * goalOpts.spin, 0.04 * gf * goalOpts.spin, 0.16 * gf * goalOpts.spin);
+    if (ball && ballSt) {
+      ball.visible = ballSt.visible;
+      ball.position.set(...ballSt.pos);
+      ball.rotation.set(...ballSt.rot);
     }
+
+    // Stadium impact beats (methods exist on the home stadium; away sets may
+    // implement them too — absence is fine).
+    const impactDt = goalOpts ? (gf - goalOpts.release) / 30
+      : baked ? (sFrame - baked.netFrame) / 30 : null;
+    if (impactDt != null && typeof set.setNetImpact === 'function') {
+      const impactPos = goal ? goal.ballTo
+        : (() => { const b = baked.frames[idx(baked.netFrame, baked.frames.length)].ball; return [b.x, b.y, b.z]; })();
+      const fromP = goal ? goal.ballFrom : impactPos;
+      const dir = [impactPos[0] - fromP[0], impactPos[1] - fromP[1], impactPos[2] - fromP[2]];
+      set.setNetImpact(impactPos, impactDt, dir);
+    }
+    if (impactDt != null && typeof set.setCrowdExcitement === 'function') {
+      const team = goalOpts ? (actors[goal.scorer]?.club ? 'away' : 'home') : 'home';
+      set.setCrowdExcitement(impactDt, team);
+    }
+    // Pre-match crowd pulse (e.g. PA announcement): same pure crowd method,
+    // keyed to a scene-local frame instead of a goal.
+    if (crowdPulse && typeof set.setCrowdExcitement === 'function') {
+      set.setCrowdExcitement((sFrame - (crowdPulse.at ?? 0)) / 30, crowdPulse.team ?? 'away');
+    }
+
     renderer.render(scene, cam);
   };
 
@@ -330,5 +552,5 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     ballBits.forEach((bit) => bit.dispose());
   };
 
-  return { render, dispose, scene, camera: cam, actors };
+  return { render, dispose, scene, camera: cam, actors, ball, bakedFrames: baked?.frames ?? null };
 }

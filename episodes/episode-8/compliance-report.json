@@ -2,7 +2,7 @@
   "episode": 8,
   "title": "Balas Dendam",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:02.469Z",
+  "checkedAt": "2026-12-20T01:36:19.118Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "45 cuts, avg 2.06s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "45 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "88 chunks"
@@ -169,6 +184,21 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:8 | MATCHDAY:4 | KEDUDUKAN:#5 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.goalSide, away_stadium.celebration"
+    },
+    {
+      "name": "S6 two distinct goal angles",
+      "ok": true,
+      "detail": "away_stadium.tvGantry, away_stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S6 goal angles fresh vs S3",
+      "ok": true,
+      "detail": "away_stadium.tvGantry, away_stadium.tvBehindGoalHigh"
     },
     {
       "name": "S3 ball crosses line",
@@ -216,6 +246,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S6 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -259,6 +299,16 @@
       "name": "S6 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S6 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S6 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",

@@ -455,6 +455,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 507,
       "toFrame": 802
     },
@@ -463,7 +469,9 @@ export default {
       "heading": "GOL RIZAL",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.goalSide",
+        "away_stadium.celebration",
+        "away_stadium.tvGantry"
       ],
       "push": 0.04,
       "goalShot": "away_stadium.goalSide",
@@ -487,12 +495,24 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -536,12 +556,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Lembah Utara FC"
+          "club": "Lembah Utara FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 802,
       "toFrame": 930
     },
@@ -631,6 +670,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
       "fromFrame": 930,
       "toFrame": 1154
     },
@@ -639,11 +684,13 @@ export default {
       "heading": "GOL LEMBAH UTARA",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.tvGantry",
+        "away_stadium.tvBehindGoalHigh",
+        "away_stadium.tvBehindNetLow"
       ],
       "push": 0.04,
-      "goalShot": "away_stadium.goalSide",
-      "goalSecondCamera": "away_stadium.celebrationFar",
+      "goalShot": "away_stadium.tvGantry",
+      "goalSecondCamera": "away_stadium.tvBehindGoalHigh",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -662,13 +709,25 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 5,
-          "club": "Lembah Utara FC"
+          "club": "Lembah Utara FC",
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -700,7 +759,19 @@ export default {
           ],
           "rotationY": -1.2,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "path": [
+            [
+              0,
+              30.8,
+              -2.4
+            ],
+            [
+              30,
+              30.11,
+              -2.2199999999999998
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -717,6 +788,13 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 1154,
       "toFrame": 1304
     },
@@ -808,6 +886,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          1
+        ]
+      },
       "fromFrame": 1304,
       "toFrame": 1584
     },
@@ -816,11 +900,13 @@ export default {
       "heading": "GOL AIMAN",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.tvBehindNetLow",
+        "away_stadium.celebrationFar",
+        "away_stadium.tvTouchlineLow"
       ],
       "push": 0.04,
-      "goalShot": "away_stadium.goalSide",
-      "goalSecondCamera": "away_stadium.celebration",
+      "goalShot": "away_stadium.tvBehindNetLow",
+      "goalSecondCamera": "away_stadium.celebrationFar",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -840,12 +926,24 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -889,12 +987,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Lembah Utara FC"
+          "club": "Lembah Utara FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          1
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 1584,
       "toFrame": 1714
     },
@@ -984,6 +1101,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          2
+        ]
+      },
       "fromFrame": 1714,
       "toFrame": 2027
     },
@@ -992,11 +1115,13 @@ export default {
       "heading": "GOL LEMBAH UTARA KEDUA",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.tvTouchlineLow",
+        "away_stadium.tvWide",
+        "away_stadium.tvCornerHigh"
       ],
       "push": 0.04,
-      "goalShot": "away_stadium.goalSide",
-      "goalSecondCamera": "away_stadium.celebrationFar",
+      "goalShot": "away_stadium.tvTouchlineLow",
+      "goalSecondCamera": "away_stadium.tvWide",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -1015,13 +1140,25 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 10,
-          "club": "Lembah Utara FC"
+          "club": "Lembah Utara FC",
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1053,7 +1190,19 @@ export default {
           ],
           "rotationY": -1.2,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "path": [
+            [
+              0,
+              30.8,
+              -2.4
+            ],
+            [
+              30,
+              30.11,
+              -2.2199999999999998
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1070,6 +1219,13 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          2
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 2027,
       "toFrame": 2152
     },
@@ -1152,6 +1308,12 @@ export default {
       "hud": {
         "scorebug": true,
         "standings": true
+      },
+      "setOptions": {
+        "score": [
+          2,
+          2
+        ]
       },
       "fromFrame": 2152,
       "toFrame": 2587

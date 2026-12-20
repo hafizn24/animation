@@ -75,6 +75,7 @@ verification is `npm run check` + the episode checker + stills + render QA.
   `data/{characters,players,teams,episode-plan}.csv` hold the machine-readable version.
 - Episode ledger: `episodes/story-compliance.json` (`canon`, `episodes[]`).
 - Rules: `season.config.json` (machine) and `PRODUCTION_RULES.md` (craft).
+- Match & 3D animation rules: `ANIMATION_RULES.md`.
 
 ## Shared contracts (both products depend on them)
 - 5 rigs: `YoungOwnerApp`, `CoachApp`, `BuluhPlayerApp(scene=null, number=7, kit=null)`,
@@ -84,7 +85,7 @@ verification is `npm run check` + the episode checker + stills + render QA.
   `animations/basic-movement.js`); joints `head, torso, hips, left/rightArm,
   left/rightForearm, left/rightLeg, left/rightShin, left/rightFoot` + `parts.root`.
   Metre scale, no `group.scale`. Faceless Roblox blocks — body language carries emotion.
-- `animations/basic-movement.js`: 18 clips, clock-free, `sample(name, t)` (loops wrap,
+- `animations/basic-movement.js`: 23 clips, clock-free, `sample(name, t)` (loops wrap,
   one-shots clamp), complete pose tables, `blend`, `apply`, `reset`. Preserve
   `plant()`/`flatFoot()` ground contact. Verify with `npm run check`.
 - Scene helpers (`mat`, `box`, `cyl`, `panel`, `makeCanvasTexture`) live in `scenes/_kit.js`
@@ -112,7 +113,12 @@ verification is `npm run check` + the episode checker + stills + render QA.
 ## Remotion engine
 - `remotion/src/shared/TableauDirector.js` — the only scene engine: pure `f(frame/30)`,
   set + shot/custom camera + cast in held clips, slow push (`push`, negative pulls back),
-  lateral `drift` in metres, optional goal beat.
+  lateral `drift` in metres, optional goal beat, waypoint `path` + speed-driven
+  `idle`/`walk`/`run` with stride-sync and `MOVE.blend` transitions, unified
+  `ball.keys` build-up into `goal`, distance-based `computeShotFrames` flight,
+  parabolic ball physics, staggered post-goal reactions, `trackBall` camera and
+  micro-shake. Optional deterministic `matchSim` (see `matchSim.js`, pre-baked
+  at `dt = 1/30` in `createTableau()`); full rules in `ANIMATION_RULES.md`.
 - `remotion/src/shared/EpisodeComposition.jsx` — the only composition: segments from
   `shared/episodeTimings.js`, inserts, hook, status strip, scorebug, debt ticker,
   standings, safe area, chunk captions, cut flash, end card, SFX, voice lines, beds.
@@ -157,7 +163,8 @@ verification is `npm run check` + the episode checker + stills + render QA.
 1. `npm run episode -- new N --title "..."` (sequential; `--dry-run` previews).
 2. Author `manuscript.md` + `audio-script.json`: lines (`speaker`), cast, scenes with
    curated `shotList` (≥ `format.minShotList`, 3 angles; beats auto-cut every ≤ 2.5 s),
-   optional `push`/`drift`, `hud` flags (`debt`, `scorebug`, `standings`), optional
+   optional `push`/`drift`, `trackBall`, `shake`, `matchSim`, `crowdPulse`,
+   `kickoffWhistle`, actor `path`/`faceBall`, `hud` flags (`debt`, `scorebug`, `standings`), optional
    `statusStrip.cells`, goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
    `goalShot`, `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`),
    `scoreEvents` (0-0 first, one per goal), `clubKits`, per-scene `setOptions` (e.g.

@@ -348,6 +348,12 @@ export default {
         }
       ],
       "hud": {},
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 0,
       "toFrame": 507
     },
@@ -436,6 +442,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 507,
       "toFrame": 859
     },
@@ -444,7 +456,9 @@ export default {
       "heading": "GOL RIZAL",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.goalSide",
+        "away_stadium.celebration",
+        "away_stadium.tvGantry"
       ],
       "push": 0.04,
       "goalShot": "away_stadium.goalSide",
@@ -468,12 +482,24 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -517,12 +543,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Gemilang FC"
+          "club": "Gemilang FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 859,
       "toFrame": 992
     },
@@ -600,6 +645,12 @@ export default {
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
       },
       "fromFrame": 992,
       "toFrame": 1343
@@ -692,6 +743,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
       "fromFrame": 1343,
       "toFrame": 1689
     },
@@ -700,11 +757,13 @@ export default {
       "heading": "GOL AIMAN",
       "set": "away_stadium",
       "shotList": [
-        "away_stadium.goalSide"
+        "away_stadium.tvGantry",
+        "away_stadium.tvBehindGoalHigh",
+        "away_stadium.tvBehindNetLow"
       ],
       "push": 0.04,
-      "goalShot": "away_stadium.goalSide",
-      "goalSecondCamera": "away_stadium.celebrationFar",
+      "goalShot": "away_stadium.tvGantry",
+      "goalSecondCamera": "away_stadium.tvBehindGoalHigh",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -724,12 +783,24 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 11
+          "number": 11,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -784,12 +855,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Gemilang FC"
+          "club": "Gemilang FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 1689,
       "toFrame": 1830
     },
@@ -879,6 +969,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          2
+        ]
+      },
       "fromFrame": 1830,
       "toFrame": 2192
     },
@@ -961,6 +1057,12 @@ export default {
       "hud": {
         "scorebug": true,
         "standings": true
+      },
+      "setOptions": {
+        "score": [
+          0,
+          2
+        ]
       },
       "fromFrame": 2192,
       "toFrame": 2699

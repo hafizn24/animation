@@ -6,7 +6,7 @@
 // rules live so a scaffold cannot drift.
 import standingsData from '../data/standings.json' with { type: 'json' };
 import seasonConfig from '../../../season.config.json' with { type: 'json' };
-import { GOAL_NET_FRAMES } from './TableauDirector.js';
+import { KICK_CONTACT, goalNetFrames } from './TableauDirector.js';
 import { resolveCamera, resolveShot } from './shotPresets.js';
 
 export const TAIL = 6;
@@ -76,6 +76,8 @@ const buildSegments = (script, ALL_LINES) => {
       });
       const common = { sceneN: scene.n, set: scene.set, setOptions: scene.setOptions,
         push: scene.push, drift: scene.drift, cast,
+        matchSim: scene.matchSim ?? null, trackBall: scene.trackBall, shake: scene.shake,
+        crowdPulse: scene.crowdPulse ?? null,
         // Scene-local clock for live match play: actors can run between marks
         // and a match ball can follow a keyed path, identical from every angle.
         sceneFromFrame: scene.fromFrame, sceneFrames: scene.toFrame - scene.fromFrame,
@@ -84,7 +86,7 @@ const buildSegments = (script, ALL_LINES) => {
       const lineCamera = cameraFor(scene, line);
 
       if (scene.goal) {
-        const netFrame = scene.fromFrame + scene.goal.atLocalFrame + GOAL_NET_FRAMES;
+        const netFrame = scene.fromFrame + scene.goal.atLocalFrame + goalNetFrames(scene.goal);
         const split = Math.min(netFrame + 2, endFrame - 1);
         // Goal beats always run two angles: `goalShot` (first look) then
         // `goalSecondCamera` after the net. An optional short third cut
@@ -137,6 +139,9 @@ const buildSegments = (script, ALL_LINES) => {
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
         if (closeFrames > 0) {
           emit({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
+            // Close reaction cut stays locked on the scorer: tracking the
+            // settled ball would aim the tight preset at empty grass.
+            trackBall: 0,
             toFrame: endFrame, shot: scene.shot, camera: closeCamera,
             goal: { ...scene.goal, frameOffset: celebrationTo - scene.fromFrame },
             timeOffset: celebrationTo });
@@ -354,7 +359,7 @@ export const buildEpisodeTimings = (script) => {
     const scene = line ? sceneByN(line.scene) : null;
     const frame = scene?.goal
       ? scene.fromFrame + scene.goal.atLocalFrame
-        + (SCORE_AT === 'kick' ? 0 : GOAL_NET_FRAMES)
+        + (SCORE_AT === 'kick' ? KICK_CONTACT : goalNetFrames(scene.goal))
       : line?.fromFrame ?? 0;
     return { ...ev, frame };
   });
@@ -411,7 +416,7 @@ export const buildEpisodeTimings = (script) => {
   const goalScenes = SCENES.filter((s) => s.goal);
   const lastGoal = goalScenes.at(-1);
   const lastGoalNet = lastGoal
-    ? lastGoal.fromFrame + lastGoal.goal.atLocalFrame + GOAL_NET_FRAMES : null;
+    ? lastGoal.fromFrame + lastGoal.goal.atLocalFrame + goalNetFrames(lastGoal.goal) : null;
   // The big crowd swell belongs to a winning goal only. A last-minute equaliser
   // or a last goal that is merely a consolation must not sound like a win.
   const finalScore = (script.scoreEvents ?? []).at(-1);
@@ -432,19 +437,26 @@ export const buildEpisodeTimings = (script) => {
     { frame: 0, file: 'paper', volume: 0.7 },
     // Every cut gets a whoosh (scene cuts louder than angle cuts) so the
     // fast-cut rhythm is heard as well as seen.
-    ...whooshCuts.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.42 : 0.26 })),
+    ...whooshCuts.map((c) => ({ frame: c.at, file: 'whoosh', volume: c.kind === 'scene' ? 0.42 : 0.18 })),
     ...goalScenes.flatMap((s) => [
-      { frame: s.fromFrame + s.goal.atLocalFrame, file: 'kick', volume: 1.0 },
-      { frame: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, file: 'net', volume: 0.65 },
+      { frame: s.fromFrame + s.goal.atLocalFrame + KICK_CONTACT, file: 'kick', volume: 1.0 },
+      { frame: s.fromFrame + s.goal.atLocalFrame + goalNetFrames(s.goal), file: 'net', volume: 0.65 },
+    ]),
+    ...SCENES.filter((s) => !s.goal && s.matchSim?.finish).flatMap((s) => [
+      { frame: s.fromFrame + s.matchSim.finish.atLocalFrame + KICK_CONTACT, file: 'kick', volume: 1.0 },
     ]),
     ...(winningGoal ? [{ frame: lastGoalNet, file: 'crowd-big', volume: 0.8 }] : []),
     ...(whistleScene ? [{ frame: whistleScene.toFrame - 15, file: 'whistle', volume: 0.8 }] : []),
+    ...SCENES.filter((s) => s.kickoffWhistle).map((s) => ({ frame: s.fromFrame, file: 'whistle', volume: 0.8 })),
+    ...SCENES.filter((s) => s.crowdPulse).map((s) => ({
+      frame: s.fromFrame + (s.crowdPulse.at ?? 0), file: 'crowd-big', volume: 0.3,
+    })),
   ];
 
   const CUT_FLASHES = [
     ...CUTS.map((c) => ({ at: c.at, peak: c.kind === 'scene' ? 0.08 : 0.05 })),
     ...goalScenes.map((s) => ({
-      at: s.fromFrame + s.goal.atLocalFrame + GOAL_NET_FRAMES, peak: 0.14,
+      at: s.fromFrame + s.goal.atLocalFrame + goalNetFrames(s.goal), peak: 0.14,
     })),
   ];
 

@@ -2,7 +2,7 @@
   "episode": 6,
   "title": "Menara Gading",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T23:40:16.087Z",
+  "checkedAt": "2026-12-20T01:42:41.631Z",
   "ok": true,
   "checks": [
     {
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, run, celebrate, dejected, roar"
+      "detail": "idle, celebrate, dejected, roar"
     },
     {
       "name": "cameras and shots resolve",
@@ -188,7 +188,7 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvGantry, stadium.tvReverseLow"
+      "detail": "stadium.tvBehindGoalHigh, stadium.tvWide"
     },
     {
       "name": "S3 ball crosses line",

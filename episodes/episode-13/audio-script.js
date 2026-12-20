@@ -384,6 +384,12 @@ export default {
         }
       ],
       "hud": {},
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 0,
       "toFrame": 540
     },
@@ -472,6 +478,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 540,
       "toFrame": 950
     },
@@ -480,7 +492,9 @@ export default {
       "heading": "GOL BINTANG TIMUR",
       "set": "stadium",
       "shotList": [
-        "stadium.goalLow"
+        "stadium.goalLow",
+        "stadium.celebrationSide",
+        "stadium.tvGantry"
       ],
       "push": 0.04,
       "goalShot": "stadium.goalLow",
@@ -503,13 +517,25 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 9,
-          "club": "Bintang Timur FC"
+          "club": "Bintang Timur FC",
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -541,7 +567,19 @@ export default {
           ],
           "rotationY": -1.2,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "path": [
+            [
+              0,
+              30.8,
+              -2.4
+            ],
+            [
+              30,
+              30.11,
+              -2.2199999999999998
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -558,6 +596,13 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 950,
       "toFrame": 1040
     },
@@ -649,6 +694,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
       "fromFrame": 1040,
       "toFrame": 1405
     },
@@ -657,11 +708,13 @@ export default {
       "heading": "GOL RIZAL",
       "set": "stadium",
       "shotList": [
-        "stadium.goalLow"
+        "stadium.tvGantry",
+        "stadium.tvBehindGoalHigh",
+        "stadium.goalReverse"
       ],
       "push": 0.04,
-      "goalShot": "stadium.goalLow",
-      "goalSecondCamera": "stadium.celebrationFar",
+      "goalShot": "stadium.tvGantry",
+      "goalSecondCamera": "stadium.tvBehindGoalHigh",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -681,12 +734,24 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -730,12 +795,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Bintang Timur FC"
+          "club": "Bintang Timur FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 1405,
       "toFrame": 1531
     },
@@ -834,6 +918,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          1
+        ]
+      },
       "fromFrame": 1531,
       "toFrame": 2128
     },
@@ -842,11 +932,13 @@ export default {
       "heading": "GOL IQBAL",
       "set": "stadium",
       "shotList": [
-        "stadium.goalLow"
+        "stadium.goalReverse",
+        "stadium.celebrationFar",
+        "stadium.tvBehindNetLow"
       ],
       "push": 0.04,
-      "goalShot": "stadium.goalLow",
-      "goalSecondCamera": "stadium.celebrationSide",
+      "goalShot": "stadium.goalReverse",
+      "goalSecondCamera": "stadium.celebrationFar",
       "goal": {
         "scorer": 0,
         "atLocalFrame": 16,
@@ -866,12 +958,24 @@ export default {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
-          "number": 14
+          "number": 14,
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -915,12 +1019,31 @@ export default {
           "rotationY": -1.2,
           "clip": "dejected",
           "number": 5,
-          "club": "Bintang Timur FC"
+          "club": "Bintang Timur FC",
+          "path": [
+            [
+              0,
+              30.8,
+              -2.8
+            ],
+            [
+              30,
+              30.11,
+              -2.5
+            ]
+          ]
         }
       ],
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          1
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 2128,
       "toFrame": 2258
     },
@@ -1003,6 +1126,12 @@ export default {
       "hud": {
         "scorebug": true,
         "standings": true
+      },
+      "setOptions": {
+        "score": [
+          2,
+          1
+        ]
       },
       "fromFrame": 2258,
       "toFrame": 2731

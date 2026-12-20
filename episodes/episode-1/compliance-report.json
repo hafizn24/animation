@@ -2,7 +2,7 @@
   "episode": 1,
   "title": "Nama Yang Dijual",
   "phase": "post-season",
-  "checkedAt": "2026-12-19T04:21:49.294Z",
+  "checkedAt": "2026-12-20T00:35:32.225Z",
   "ok": true,
   "checks": [
     {
@@ -122,6 +122,11 @@
     },
     {
       "name": "player numbers valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "squad numbers unique per team",
       "ok": true,
       "detail": ""
     },

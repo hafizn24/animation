@@ -7,11 +7,12 @@
 //   - index.html lists every set and rig (viewer stays in sync)
 //   - the shared timing builder is driven by config (listen/talk clips)
 //   - data CSVs are parseable and match the config
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { SETS, RIGS } from '../src/shared/TableauDirector.js';
+import { SETS, RIGS, createTableau, KICK_CONTACT, goalNetFrames } from '../src/shared/TableauDirector.js';
+import { bakeMatchSim, computeShotFrames, mulberry32 } from '../src/shared/matchSim.js';
 import { SHOT_PRESETS, resolveCamera } from '../src/shared/shotPresets.js';
 import { buildEpisodeTimings } from '../src/shared/episodeTimings.js';
 
@@ -221,6 +222,158 @@ check('timing: status strip shows only on match/league scenes',
   && matchTimings.statusStripOpacityAt(150) > 0
   && !matchTimings.statusStripVisibleAt(matchTimings.ENDCARD_FROM),
   `story=${timings.statusStripVisibleAt(0)} match=${matchTimings.statusStripVisibleAt(150)}`);
+
+// ------------------------------------------------- match sim & new animation API
+check('matchsim: shot flight is distance-based and clamped',
+  computeShotFrames([0, 0.11, 0], [6, 0.5, 0], 'header') > computeShotFrames([0, 0.11, 0], [6, 0.5, 0], 'volley')
+  && computeShotFrames([0, 0.11, 0], [3, 0.11, 0], 'kick') === 11
+  && computeShotFrames([0, 0.11, 0], [80, 0.11, 0], 'kick') === 42
+  && goalNetFrames({ flightFrames: 20, ballFrom: [0, 0, 0], ballTo: [1, 0, 0] }) === KICK_CONTACT + 20,
+  `header=${computeShotFrames([0, 0.11, 0], [6, 0.5, 0], 'header')} volley=${computeShotFrames([0, 0.11, 0], [6, 0.5, 0], 'volley')}`);
+check('matchsim: seeded PRNG is deterministic', mulberry32(42)() === mulberry32(42)() && mulberry32(42)() !== mulberry32(43)());
+
+const simCast = Array.from({ length: 22 }, (_, i) => ({
+  x: (i % 11 - 5) * 3, z: (i % 3 - 1) * 8, club: i >= 11 ? 'Opp' : undefined, number: (i % 11) + 1,
+}));
+const simSpec = {
+  seed: 42, formationHome: '4-4-2', formationAway: '4-3-3', play: 'counter_attack_right',
+  passChain: [7, 11, 9], pressIntensity: 0.7,
+  finish: { type: 'volley', atLocalFrame: 54, target: [34.9, 1.8, -1.2] },
+};
+const bake1 = bakeMatchSim(simSpec, simCast, 180);
+const bake2 = bakeMatchSim(simSpec, simCast, 180);
+check('matchsim: pre-bake is deterministic and finite',
+  JSON.stringify(bake1.frames) === JSON.stringify(bake2.frames)
+  && bake1.frames.length === 181
+  && bake1.frames.every((f) => f.actors.every((a) => Number.isFinite(a.x) && Number.isFinite(a.z) && Number.isFinite(a.cumDist))
+    && [f.ball.x, f.ball.y, f.ball.z].every(Number.isFinite)),
+  `contact=${bake1.contactFrame} net=${bake1.netFrame}`);
+check('matchsim: ball travels pass chain then finishes',
+  bake1.contactFrame === 54 + KICK_CONTACT
+  && Math.abs(bake1.frames[bake1.netFrame].ball.x - 34.9) < 1
+  && bake1.frames.at(-1).ball.y >= 0.11 - 1e-9,
+  `ball@net=${bake1.frames[bake1.netFrame].ball.x.toFixed(2)}`);
+
+// Unified build-up -> goal through the shared timings builder.
+const goalSpec = {
+  scorer: 2, keeper: 3, keeperDive: 'right', atLocalFrame: 54, scorerClip: 'volley',
+  celebrateClip: 'roar', ballFrom: [29, 0.6, 0.8], ballTo: [34.9, 1.4, -1.2], arc: 0.3,
+};
+const goalTimings = buildEpisodeTimings({
+  ...fakeScript, totalFrames: 3000, endCardFrame: 2928,
+  scenes: [{
+    n: 1, set: 'stadium', fromFrame: 0, toFrame: 600, heading: 'Goal',
+    shotList: ['Wide', 'Close', 'Low'], shot: 'Wide', goal: goalSpec, goalShot: 'Wide', goalSecondCamera: 'Close',
+    matchSim: simSpec, trackBall: 0.65, shake: true,
+    ball: { keys: [[0, 16, 0.11, -4], [28, 22, 0.11, 0], [54 + KICK_CONTACT, 29, 0.6, 0.8]] },
+    hud: { scorebug: true },
+    cast: [
+      { kind: 'player', id: 'p7', number: 7, position: [16, -4] },
+      { kind: 'player', id: 'p11', number: 11, position: [22, 0] },
+      { kind: 'player', id: 'p9', number: 9, position: [28.5, 0.8] },
+      { kind: 'player', id: 'gk', number: 1, club: 'Opp', position: [33, 0] },
+      { kind: 'player', id: 'd4', number: 4, club: 'Opp', position: [30, -3] },
+      { kind: 'player', id: 'd5', number: 5, club: 'Opp', position: [30, 3] },
+    ],
+  }],
+  lines: [{ id: 'g01', scene: 1, speaker: 'narrator', text: 'gol', fromFrame: 0, toFrame: 600, audioFrames: 550 }],
+  scoreEvents: [{ afterLine: 'g01', home: 1, away: 0 }],
+});
+const kickCue = goalTimings.SFX_CUES.find((c) => c.file === 'kick');
+const netCue = goalTimings.SFX_CUES.find((c) => c.file === 'net');
+check('timing: kick SFX locks to contact, net SFX to computed flight',
+  kickCue?.frame === goalSpec.atLocalFrame + KICK_CONTACT
+  && netCue?.frame === goalSpec.atLocalFrame + goalNetFrames(goalSpec),
+  `kick=${kickCue?.frame} net=${netCue?.frame}`);
+check('timing: segments carry matchSim/trackBall/ball build-up',
+  goalTimings.SEGMENTS[0].matchSim === simSpec
+  && goalTimings.SEGMENTS[0].trackBall === 0.65
+  && goalTimings.SEGMENTS[0].ball?.keys?.length === 3
+  && goalTimings.scorebugAt(goalSpec.atLocalFrame + goalNetFrames(goalSpec))?.home === 1,
+  `segs=${goalTimings.SEGMENTS.length}`);
+
+// Tableau determinism: out-of-order rendering matches in-order rendering.
+{
+  const fakeRenderer = { render() {} };
+  const tab = createTableau(fakeRenderer, {
+    width: 1080, height: 1920, set: 'stadium', shot: 0, durationFrames: 300, sceneFrames: 300,
+    cast: goalTimings.SEGMENTS[0].cast, goal: goalSpec, ball: goalTimings.SEGMENTS[0].ball,
+    matchSim: simSpec, trackBall: 0.65,
+  });
+  try {
+    const snap = () => JSON.stringify({
+      a: tab.actors.map((x) => [x.app.group.position.x, x.app.group.position.z, x.app.group.rotation.y]),
+      b: tab.ball ? [tab.ball.position.x, tab.ball.position.y, tab.ball.position.z] : null,
+    });
+    tab.render(120); const at120 = snap();
+    tab.render(0); tab.render(45); tab.render(299); tab.render(120);
+    check('tableau: out-of-order frames are identical (pure f(frame))', snap() === at120);
+    let finite = true;
+    for (const f of [0, 30, 62, 80, 120, 200, 299]) {
+      tab.render(f);
+      if (tab.ball && ![tab.ball.position.x, tab.ball.position.y, tab.ball.position.z].every(Number.isFinite)) finite = false;
+      if (!tab.actors.every((x) => Number.isFinite(x.app.group.position.x))) finite = false;
+    }
+    check('tableau: unified volley goal stays finite at every beat', finite);
+  } finally { tab.dispose(); }
+}
+
+// Stadium impact: pegboard score, net ripple reset, crowd pop reset.
+{
+  const app = new SETS.stadium(null, { score: [3, 1] });
+  try {
+    const net = app._nets?.[1] ?? app._nets?.[0];
+    const rest = net ? Float32Array.from(net.geometry.getAttribute('position').array) : null;
+    app.setNetImpact([34.9, 1.2, 0], 0.05, [1, 0, 0]);
+    const displaced = net ? net.geometry.getAttribute('position').array.some((v, i) => Math.abs(v - rest[i]) > 1e-4) : false;
+    app.setNetImpact([34.9, 1.2, 0], -1);
+    const resetOk = net ? net.geometry.getAttribute('position').array.every((v, i) => v === rest[i]) : false;
+    const crowd = app._crowd?.[0];
+    const before = crowd ? crowd.mesh.instanceMatrix.array[13] : 0;
+    app.setCrowdExcitement(0.2, 'home');
+    const popped = crowd ? Math.abs(crowd.mesh.instanceMatrix.array[13] - crowd.base[13]) > 1e-5 : false;
+    app.setCrowdExcitement(-1, 'home');
+    const crowdReset = crowd ? crowd.mesh.instanceMatrix.array[13] === crowd.base[13] : false;
+    check('stadium: score option, net ripple and crowd pop are pure/resetting',
+      Boolean(net && displaced && resetOk && popped && crowdReset && before === crowd.base[13]),
+      `nets=${app._nets?.length}`);
+  } finally { app.dispose(); }
+}
+
+// ------------------------------------------- episode format (Ep3 match format)
+// Match scenes carry only the players near the action; goal close cameras
+// must sit far enough from the scorer to read in portrait (fov ~32-40).
+{
+  const epDirs = (await readdir(path.join(ROOT, 'episodes')))
+    .filter((x) => x.startsWith('episode-')).sort();
+  const formatDamage = [];
+  for (const dir of epDirs) {
+    let script;
+    try { script = await json(`episodes/${dir}/audio-script.json`); } catch { continue; }
+    for (const s of script.scenes ?? []) {
+      const matchSet = ['stadium', 'away_stadium', 'training_ground'].includes(s.set);
+      if (matchSet && (s.cast?.length ?? 0) > 14) {
+        formatDamage.push(`${dir} S${s.n}: cast ${s.cast.length} > 14`);
+      }
+      if (s.goal && (s.cast?.length ?? 0) > 8) {
+        formatDamage.push(`${dir} S${s.n}: goal cast ${s.cast.length} > 8`);
+      }
+      if (s.goal && s.goalCloseCamera) {
+        try {
+          const cam = resolveCamera(s.set, s.goalCloseCamera);
+          const [px, py, pz] = cam.position;
+          const [bx, by, bz] = s.goal.ballFrom;
+          const dist = Math.hypot(px - bx, py - by, pz - bz);
+          if (!(dist >= 3.5)) formatDamage.push(`${dir} S${s.n}: close camera ${dist.toFixed(2)}m < 3.5m`);
+        } catch (err) {
+          formatDamage.push(`${dir} S${s.n}: ${err.message}`);
+        }
+      }
+    }
+  }
+  check('episode format: cast caps + close-camera distance',
+    formatDamage.length === 0, formatDamage.slice(0, 4).join('; '));
+}
 
 console.log(`\n${failed === 0 ? 'PASS' : 'FAIL'}  ${failed === 0 ? 'all contract tests passed' : `${failed} failed`}`);
 process.exitCode = failed === 0 ? 0 : 1;

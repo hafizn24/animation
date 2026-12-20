@@ -392,6 +392,12 @@
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
       }
     },
     {
@@ -479,6 +485,12 @@
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
       }
     },
     {
@@ -509,13 +521,25 @@
         {
           "kind": "player",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 9,
-          "club": "Sungai Mas FC"
+          "club": "Sungai Mas FC",
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -547,7 +571,19 @@
           ],
           "rotationY": -1.2,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "path": [
+            [
+              0,
+              30.8,
+              -2.4
+            ],
+            [
+              30,
+              30.11,
+              -2.2199999999999998
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -563,7 +599,14 @@
       ],
       "hud": {
         "scorebug": true
-      }
+      },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
+      "trackBall": 0.65
     },
     {
       "n": 5,
@@ -652,6 +695,12 @@
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
       }
     },
     {
@@ -741,6 +790,12 @@
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
       }
     },
     {
@@ -822,6 +877,12 @@
       "hud": {
         "scorebug": true,
         "standings": true
+      },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
       }
     }
   ],

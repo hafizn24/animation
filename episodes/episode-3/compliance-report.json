@@ -2,7 +2,7 @@
   "episode": 3,
   "title": "Selamat Datang Divisyen Empat",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T23:40:13.133Z",
+  "checkedAt": "2026-12-20T01:20:33.685Z",
   "ok": true,
   "checks": [
     {
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, run, celebrate, dejected, roar"
+      "detail": "idle, celebrate, dejected, roar"
     },
     {
       "name": "cameras and shots resolve",
@@ -163,12 +163,12 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "50 cuts, avg 1.87s"
+      "detail": "46 cuts, avg 2.03s"
     },
     {
       "name": "no repeated adjacent angle",
       "ok": true,
-      "detail": "50 segments"
+      "detail": "46 segments"
     },
     {
       "name": "first angle cut <= 2s",
@@ -203,22 +203,22 @@
     {
       "name": "S6 two distinct goal angles",
       "ok": true,
-      "detail": "away_stadium.tvTouchlineLow, away_stadium.tvCornerHigh"
+      "detail": "away_stadium.tvWide, away_stadium.tvTouchlineLow"
     },
     {
       "name": "S6 goal angles fresh vs S5",
       "ok": true,
-      "detail": "away_stadium.tvTouchlineLow, away_stadium.tvCornerHigh"
+      "detail": "away_stadium.tvWide, away_stadium.tvTouchlineLow"
     },
     {
       "name": "S8 two distinct goal angles",
       "ok": true,
-      "detail": "away_stadium.tvReverseLow, away_stadium.tvWide"
+      "detail": "away_stadium.tvReverseLow, away_stadium.tvCornerHigh"
     },
     {
       "name": "S8 goal angles fresh vs S6",
       "ok": true,
-      "detail": "away_stadium.tvReverseLow, away_stadium.tvWide"
+      "detail": "away_stadium.tvReverseLow, away_stadium.tvCornerHigh"
     },
     {
       "name": "S3 ball crosses line",

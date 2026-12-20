@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-19T23:40:14.640Z",
+  "checkedAt": "2026-12-20T01:38:58.911Z",
   "ok": true,
   "checks": [
     {
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle, run, celebrate, dejected, roar, walk"
+      "detail": "idle, celebrate, dejected, roar"
     },
     {
       "name": "cameras and shots resolve",
@@ -203,12 +203,12 @@
     {
       "name": "S7 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvTouchlineLow, stadium.tvCornerHigh"
+      "detail": "stadium.tvTouchlineLow, stadium.tvWide"
     },
     {
       "name": "S7 goal angles fresh vs S5",
       "ok": true,
-      "detail": "stadium.tvTouchlineLow, stadium.tvCornerHigh"
+      "detail": "stadium.tvTouchlineLow, stadium.tvWide"
     },
     {
       "name": "S3 ball crosses line",

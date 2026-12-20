@@ -44,6 +44,8 @@ function grassrootsGoalNet(parent, side, material) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   const net = new THREE.LineSegments(geo, material);
+  net.userData.rest = Float32Array.from(pts);
+  net.userData.side = side;
   parent.add(net);
   return net;
 }
@@ -166,8 +168,9 @@ export class LocalSmallStadiumApp {
       ctx.fillStyle = '#e8e2d5';
       ctx.fillText('PELAWAT', w - 130, 102);
 
-      // White painted hang-plates on hooks
-      for (const [px, num] of [[90, '2'], [w - 170, '1']]) {
+      // White painted hang-plates on hooks (dynamic via setOptions.score)
+      const score = Array.isArray(this._opts.score) ? this._opts.score : [0, 0];
+      for (const [px, num] of [[90, String(score[0] ?? 0)], [w - 170, String(score[1] ?? 0)]]) {
         ctx.fillStyle = '#f4f1ea';
         ctx.fillRect(px, 120, 80, 102);
         ctx.fillStyle = '#333';
@@ -400,7 +403,7 @@ export class LocalSmallStadiumApp {
       }
       cyl(g, 0.06, 0.06, GOAL_W + 0.12, m.goal, x, GOAL_H, 0, 10, true, [Math.PI / 2, 0, 0]);
       cyl(g, 0.032, 0.032, GOAL_W, m.steel, botBack, 0.04, 0, 8, false, [Math.PI / 2, 0, 0]);
-      grassrootsGoalNet(g, side, this._netMat);
+      (this._nets ??= []).push(grassrootsGoalNet(g, side, this._netMat));
     }
 
     for (const x of [-HALF_L, HALF_L]) {
@@ -585,8 +588,12 @@ export class LocalSmallStadiumApp {
 
     // Instanced plastic seats + spectators
     instanced(g, new THREE.BoxGeometry(0.42, 0.08, 0.40), m.seat, seats);
-    instanced(g, new THREE.BoxGeometry(0.35, 0.50, 0.27), m.crowd, bodies, true);
-    instanced(g, new THREE.SphereGeometry(0.13, 8, 6), m.skin, heads);
+    const crowdBodies = instanced(g, new THREE.BoxGeometry(0.35, 0.50, 0.27), m.crowd, bodies, true);
+    const crowdHeads = instanced(g, new THREE.SphereGeometry(0.13, 8, 6), m.skin, heads);
+    this._crowd = [
+      { mesh: crowdBodies, base: crowdBodies ? Float32Array.from(crowdBodies.instanceMatrix.array) : null },
+      { mesh: crowdHeads, base: crowdHeads ? Float32Array.from(crowdHeads.instanceMatrix.array) : null },
+    ].filter((c) => c.mesh && c.base);
 
     // -------------------- 8. Spaced-Out Local Tin Sponsor Boards (Not Full LED)
     const adMats = [m.boardKopi, m.boardMotor, m.boardPasar];
@@ -855,6 +862,52 @@ export class LocalSmallStadiumApp {
     const fill = new THREE.DirectionalLight(0x7c9ec9, 0.85);
     fill.position.set(-30, 18, -24);
     g.add(fill);
+  }
+
+  /** Pure net ripple: f(impactPos, dtSinceContact). dt < 0 resets to rest. */
+  setNetImpact(impactPos, dtSinceContact, dir) {
+    if (!this._nets?.length || !impactPos) return;
+    const dt = Number(dtSinceContact);
+    for (const net of this._nets) {
+      const attr = net.geometry.getAttribute('position');
+      const rest = net.userData.rest;
+      if (!attr || !rest) continue;
+      if (!(dt >= 0) || dt > 2.5) {
+        attr.array.set(rest); attr.needsUpdate = true; continue;
+      }
+      let dx = dir?.[0] ?? net.userData.side, dy = dir?.[1] ?? 0, dz = dir?.[2] ?? 0;
+      const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
+      const amp = Math.exp(-dt * 4.5) * Math.sin(dt * 28) * 0.35;
+      const [ix, iy, iz] = impactPos;
+      for (let v = 0; v < attr.array.length; v += 3) {
+        const rx = rest[v], ry = rest[v + 1], rz = rest[v + 2];
+        const d2 = (rx - ix) ** 2 + (ry - iy) ** 2 + (rz - iz) ** 2;
+        const fall = Math.exp(-d2 / (2 * 0.9 * 0.9)) * amp;
+        attr.array[v] = rx + dx * fall; attr.array[v + 1] = ry + dy * fall; attr.array[v + 2] = rz + dz * fall;
+      }
+      attr.needsUpdate = true;
+    }
+  }
+
+  /** Pure crowd pop: deterministic staggered jumps after a goal. */
+  setCrowdExcitement(dtSinceGoal, team) {
+    if (!this._crowd?.length) return;
+    const dt = Number(dtSinceGoal);
+    const active = dt >= 0 && dt <= 3;
+    const amp = active ? (team === 'away' ? 0.25 : 1) * Math.exp(-dt * 2.2) : 0;
+    const m = new THREE.Matrix4();
+    for (const { mesh, base } of this._crowd) {
+      const n = Math.floor(base.length / 16);
+      for (let i = 0; i < n; i++) {
+        m.fromArray(base.subarray(i * 16, i * 16 + 16));
+        if (active) {
+          const jump = Math.abs(Math.sin(dt * 10 + hash(i * 3.1) * 1.7)) * 0.22 * amp * (0.4 + hash(i * 7.7) * 0.6);
+          m.elements[13] += jump;
+        }
+        mesh.setMatrixAt(i, m);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
   }
 
   mount(scene, opts = {}) {

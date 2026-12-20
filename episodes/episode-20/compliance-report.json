@@ -2,7 +2,7 @@
   "episode": 20,
   "title": "Campur Tangan",
   "phase": "post-season",
-  "checkedAt": "2026-12-18T16:33:05.212Z",
+  "checkedAt": "2026-12-20T01:35:46.703Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -159,6 +164,16 @@
       "name": "cut cadence <= 2.5s",
       "ok": true,
       "detail": "51 cuts, avg 1.79s"
+    },
+    {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "51 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
     },
     {
       "name": "caption chunks <= 3 words",

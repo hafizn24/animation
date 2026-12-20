@@ -515,6 +515,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 394,
       "toFrame": 884
     },
@@ -604,6 +610,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 884,
       "toFrame": 1276
     },
@@ -635,13 +647,25 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.0,
-            -1.8
+            27.2,
+            -2.3
           ],
           "rotationY": 1.57,
           "clip": "idle",
           "number": 9,
-          "club": "Sungai Mas FC"
+          "club": "Sungai Mas FC",
+          "path": [
+            [
+              0,
+              27.2,
+              -2.3
+            ],
+            [
+              16,
+              28.5,
+              -1.8
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -673,7 +697,19 @@ export default {
           ],
           "rotationY": -1.2,
           "clip": "dejected",
-          "number": 4
+          "number": 4,
+          "path": [
+            [
+              0,
+              30.8,
+              -2.4
+            ],
+            [
+              30,
+              30.11,
+              -2.2199999999999998
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -690,6 +726,13 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
+      "trackBall": 0.65,
       "fromFrame": 1276,
       "toFrame": 1393
     },
@@ -780,6 +823,12 @@ export default {
       ],
       "hud": {
         "scorebug": true
+      },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
       },
       "fromFrame": 1393,
       "toFrame": 1812
@@ -872,6 +921,12 @@ export default {
       "hud": {
         "scorebug": true
       },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
+      },
       "fromFrame": 1812,
       "toFrame": 2252
     },
@@ -954,6 +1009,12 @@ export default {
       "hud": {
         "scorebug": true,
         "standings": true
+      },
+      "setOptions": {
+        "score": [
+          1,
+          0
+        ]
       },
       "fromFrame": 2252,
       "toFrame": 2729

@@ -575,7 +575,7 @@ export default {
             0.25
           ],
           "rotationY": 0.08,
-          "clip": "run",
+          "clip": "idle",
           "number": 11
         },
         {
@@ -586,7 +586,7 @@ export default {
             0.55
           ],
           "rotationY": -0.12,
-          "clip": "run",
+          "clip": "idle",
           "number": 14
         }
       ],

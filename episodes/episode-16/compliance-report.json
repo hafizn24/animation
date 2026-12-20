@@ -2,7 +2,7 @@
   "episode": 16,
   "title": "Malam Aiman",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:04.289Z",
+  "checkedAt": "2026-12-20T01:36:33.134Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "56 cuts, avg 1.65s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "56 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "81 chunks"
@@ -169,6 +184,51 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:16 | MATCHDAY:9 | KEDUDUKAN:#2 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalLow, stadium.celebrationSide"
+    },
+    {
+      "name": "S5 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.tvGantry, stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S5 goal angles fresh vs S3",
+      "ok": true,
+      "detail": "stadium.tvGantry, stadium.tvBehindGoalHigh"
+    },
+    {
+      "name": "S7 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationFar"
+    },
+    {
+      "name": "S7 goal angles fresh vs S5",
+      "ok": true,
+      "detail": "stadium.goalReverse, stadium.celebrationFar"
+    },
+    {
+      "name": "S9 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.tvBehindNetLow, stadium.celebrationStand"
+    },
+    {
+      "name": "S9 goal angles fresh vs S7",
+      "ok": true,
+      "detail": "stadium.tvBehindNetLow, stadium.celebrationStand"
+    },
+    {
+      "name": "S11 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.tvCornerHigh, stadium.celebrationSide"
+    },
+    {
+      "name": "S11 goal angles fresh vs S9",
+      "ok": true,
+      "detail": "stadium.tvCornerHigh, stadium.celebrationSide"
     },
     {
       "name": "S3 ball crosses line",
@@ -216,6 +276,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S5 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -259,6 +329,16 @@
       "name": "S5 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S5 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S5 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "S7 ball crosses line",
@@ -306,6 +386,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S7 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S7 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S9 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -351,6 +441,16 @@
       "detail": "+16f"
     },
     {
+      "name": "S9 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S9 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
+    },
+    {
       "name": "S11 ball crosses line",
       "ok": true,
       "detail": "ball x=35, line=34, trailing edge=34.89"
@@ -394,6 +494,16 @@
       "name": "S11 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S11 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S11 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",

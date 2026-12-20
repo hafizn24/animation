@@ -276,7 +276,7 @@ export default {
             3.4,
             24.2
           ],
-          "rotationY": 2.96,
+          "rotationY": 2.8,
           "clip": "idle"
         },
         {
@@ -285,7 +285,7 @@ export default {
             5,
             24.3
           ],
-          "rotationY": 3.32,
+          "rotationY": 3.3,
           "clip": "idle"
         },
         {
@@ -297,7 +297,24 @@ export default {
           ],
           "rotationY": 3.1,
           "clip": "idle",
-          "number": 7
+          "number": 7,
+          "path": [
+            [
+              0,
+              1.9,
+              24
+            ],
+            [
+              140,
+              2.6,
+              22.2
+            ],
+            [
+              280,
+              3.2,
+              21.6
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -308,100 +325,35 @@ export default {
           ],
           "rotationY": 3.1,
           "clip": "idle",
-          "number": 10
+          "number": 10,
+          "path": [
+            [
+              0,
+              0.8,
+              23.7
+            ],
+            [
+              170,
+              2.2,
+              22.6
+            ],
+            [
+              300,
+              4.4,
+              21.9
+            ]
+          ]
         },
         {
           "kind": "player",
           "id": "aiman",
           "position": [
-            -0.4,
-            23.9
+            5.8,
+            21.7
           ],
-          "rotationY": 3.1,
+          "rotationY": -0.3,
           "clip": "idle",
           "number": 11
-        },
-        {
-          "kind": "player",
-          "id": "zul",
-          "position": [
-            -1.6,
-            24.5
-          ],
-          "rotationY": 3.1,
-          "clip": "idle",
-          "number": 1
-        },
-        {
-          "kind": "player",
-          "position": [
-            -2.6,
-            24.2
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 2
-        },
-        {
-          "kind": "player",
-          "position": [
-            -3.6,
-            24.8
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 3
-        },
-        {
-          "kind": "player",
-          "position": [
-            -4.6,
-            24.3
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "position": [
-            -5.4,
-            25
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            0.8,
-            25.1
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            -0.6,
-            25.3
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 8
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            -2,
-            25.4
-          ],
-          "rotationY": 3,
-          "clip": "idle",
-          "number": 14
         },
         {
           "kind": "player",
@@ -412,17 +364,6 @@ export default {
           "rotationY": 0.6,
           "clip": "idle",
           "number": 1,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            9.2,
-            15.2
-          ],
-          "rotationY": 0.6,
-          "clip": "run",
-          "number": 2,
           "club": "Puncak Perak FC"
         },
         {
@@ -439,56 +380,12 @@ export default {
         {
           "kind": "player",
           "position": [
-            11.2,
-            15.4
-          ],
-          "rotationY": 0.6,
-          "clip": "run",
-          "number": 4,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            12.2,
-            14.4
-          ],
-          "rotationY": 0.6,
-          "clip": "run",
-          "number": 5,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
             8.8,
             16.8
           ],
           "rotationY": 0.6,
-          "clip": "run",
-          "number": 6,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            10,
-            17.8
-          ],
-          "rotationY": 0.6,
           "clip": "idle",
-          "number": 7,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            11.2,
-            17.2
-          ],
-          "rotationY": 0.6,
-          "clip": "run",
-          "number": 8,
+          "number": 6,
           "club": "Puncak Perak FC"
         },
         {
@@ -498,19 +395,8 @@ export default {
             18
           ],
           "rotationY": 0.6,
-          "clip": "run",
-          "number": 9,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            7.4,
-            18
-          ],
-          "rotationY": 0.6,
           "clip": "idle",
-          "number": 10,
+          "number": 9,
           "club": "Puncak Perak FC"
         },
         {
@@ -520,12 +406,81 @@ export default {
             16.4
           ],
           "rotationY": 0.6,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
           "club": "Puncak Perak FC"
         }
       ],
       "hud": {},
+      "ball": {
+        "spin": 0.8,
+        "keys": [
+          [
+            0,
+            1.9,
+            0.11,
+            24
+          ],
+          [
+            50,
+            1.6,
+            0.11,
+            23
+          ],
+          [
+            80,
+            1.6,
+            0.11,
+            23
+          ],
+          [
+            120,
+            2.6,
+            0.11,
+            22.2
+          ],
+          [
+            150,
+            2.6,
+            0.11,
+            22.2
+          ],
+          [
+            200,
+            3.4,
+            0.11,
+            22
+          ],
+          [
+            240,
+            3.4,
+            0.11,
+            22
+          ],
+          [
+            300,
+            3.6,
+            0.11,
+            21.8
+          ],
+          [
+            600,
+            3.6,
+            0.11,
+            21.8
+          ]
+        ]
+      },
+      "crowdPulse": {
+        "at": 15,
+        "team": "home"
+      },
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 0,
       "toFrame": 424
     },
@@ -569,9 +524,26 @@ export default {
             2.8
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 7,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              27,
+              2.8
+            ],
+            [
+              180,
+              26,
+              2
+            ],
+            [
+              330,
+              26.5,
+              1.5
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -580,19 +552,8 @@ export default {
             3.2
           ],
           "rotationY": -1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 4,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.2,
-            6.6
-          ],
-          "rotationY": -1.4,
-          "clip": "run",
-          "number": 5,
           "faceBall": true
         },
         {
@@ -602,7 +563,7 @@ export default {
             1.2
           ],
           "rotationY": 1.57,
-          "clip": "run",
+          "clip": "idle",
           "number": 9,
           "club": "Puncak Perak FC",
           "faceBall": true
@@ -614,20 +575,9 @@ export default {
             -1
           ],
           "rotationY": 1.4,
-          "clip": "run",
+          "clip": "idle",
           "number": 8,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.4,
-            -6.6
-          ],
-          "rotationY": -1.4,
-          "clip": "run",
-          "number": 2,
           "faceBall": true
         },
         {
@@ -637,35 +587,21 @@ export default {
             -2.6
           ],
           "rotationY": -1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 3,
-          "moveTo": [
-            30.6,
-            -3.6
-          ],
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.4,
-            -4.4
-          ],
-          "rotationY": 1.3,
-          "clip": "run",
-          "number": 6,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            27,
-            -0.6
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 8,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              31.1,
+              -2.6
+            ],
+            [
+              330,
+              30.6,
+              -3.6
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -675,7 +611,7 @@ export default {
             0
           ],
           "rotationY": 1.4,
-          "clip": "run",
+          "clip": "idle",
           "number": 10,
           "faceBall": true
         },
@@ -687,7 +623,7 @@ export default {
             -4
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
           "faceBall": true
         },
@@ -699,68 +635,8 @@ export default {
             6.6
           ],
           "rotationY": 1.3,
-          "clip": "run",
+          "clip": "idle",
           "number": 14,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            -24,
-            0
-          ],
-          "rotationY": 1.57,
-          "clip": "run",
-          "number": 1,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            10,
-            -12
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 2,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            5,
-            -4
-          ],
-          "rotationY": 1.4,
-          "clip": "run",
-          "number": 3,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            6,
-            3
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 4,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            11,
-            11
-          ],
-          "rotationY": -1.6,
-          "clip": "run",
-          "number": 5,
-          "club": "Puncak Perak FC",
           "faceBall": true
         },
         {
@@ -770,7 +646,7 @@ export default {
             -6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 6,
           "club": "Puncak Perak FC",
           "faceBall": true
@@ -782,14 +658,27 @@ export default {
             2.2
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 7,
           "club": "Puncak Perak FC",
-          "moveTo": [
-            20.4,
-            1.2
-          ],
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              19,
+              2.2
+            ],
+            [
+              150,
+              20.5,
+              1.6
+            ],
+            [
+              330,
+              23,
+              1
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -798,10 +687,27 @@ export default {
             5
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 10,
           "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              22.7,
+              5
+            ],
+            [
+              200,
+              24,
+              4
+            ],
+            [
+              330,
+              25.5,
+              3
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -810,19 +716,10 @@ export default {
             8
           ],
           "rotationY": 1.45,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
           "club": "Puncak Perak FC",
           "faceBall": true
-        },
-        {
-          "kind": "coach",
-          "position": [
-            5,
-            24.3
-          ],
-          "rotationY": 3.32,
-          "clip": "idle"
         }
       ],
       "hud": {
@@ -843,40 +740,64 @@ export default {
             -6.6
           ],
           [
-            55,
-            18.8,
+            20,
+            17,
             0.11,
-            1.6
+            -6
           ],
           [
-            110,
-            21.4,
+            50,
+            17,
             0.11,
-            -0.5
+            -6
           ],
           [
-            165,
-            23.2,
+            72,
+            19.2,
             0.11,
-            4.6
+            2
           ],
           [
-            220,
-            25.6,
+            102,
+            19.2,
             0.11,
-            6.4
+            2
           ],
           [
-            275,
-            28.8,
+            126,
+            22.9,
             0.11,
-            3.4
+            4.8
+          ],
+          [
+            156,
+            22.9,
+            0.11,
+            4.8
+          ],
+          [
+            185,
+            27.9,
+            0.11,
+            1.4
+          ],
+          [
+            215,
+            27.9,
+            0.11,
+            1.4
+          ],
+          [
+            240,
+            29,
+            0.11,
+            1.2
           ],
           [
             290,
-            28.3,
+            29,
             0.11,
-            1.75
+            1.2
           ],
           [
             305,
@@ -896,6 +817,14 @@ export default {
             1.6,
             6.2
           ]
+        ]
+      },
+      "trackBall": 0.55,
+      "kickoffWhistle": true,
+      "setOptions": {
+        "score": [
+          0,
+          0
         ]
       },
       "fromFrame": 424,
@@ -938,14 +867,26 @@ export default {
         {
           "kind": "player",
           "position": [
-            28.6,
-            1.2
+            27.75,
+            0.7
           ],
           "rotationY": 2.1070102443836305,
           "clip": "celebrate",
           "number": 9,
           "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              27.75,
+              0.7
+            ],
+            [
+              18,
+              29.05,
+              1.2
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -957,7 +898,19 @@ export default {
           "rotationY": -1.2417466319545571,
           "clip": "dejected",
           "number": 1,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              33.15,
+              0.8
+            ],
+            [
+              31,
+              33.15,
+              -0.2
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -968,7 +921,19 @@ export default {
           "rotationY": -2.147988540668358,
           "clip": "dejected",
           "number": 4,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              31.2,
+              2.6
+            ],
+            [
+              32,
+              30.555,
+              2.18
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -984,51 +949,6 @@ export default {
         },
         {
           "kind": "player",
-          "id": "rizal",
-          "position": [
-            23.8,
-            -1.6
-          ],
-          "rotationY": 1.0808390005411683,
-          "clip": "dejected",
-          "number": 10,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.6,
-            -6
-          ],
-          "rotationY": -0.07624082387413866,
-          "clip": "dejected",
-          "number": 2,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.2,
-            -3.8
-          ],
-          "rotationY": -0.22606838799388362,
-          "clip": "dejected",
-          "number": 3,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.2,
-            5
-          ],
-          "rotationY": -3.102139452492754,
-          "clip": "dejected",
-          "number": 5,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
           "position": [
             26.2,
             -3.6
@@ -1036,113 +956,6 @@ export default {
           "rotationY": 0.5358112379604639,
           "clip": "dejected",
           "number": 6,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            25.8,
-            0.6
-          ],
-          "rotationY": 1.3882364736639898,
-          "clip": "dejected",
-          "number": 8,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "aiman",
-          "position": [
-            24.4,
-            4.6
-          ],
-          "rotationY": 2.2021452560386736,
-          "clip": "dejected",
-          "number": 11,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            22.4,
-            0.8
-          ],
-          "rotationY": 1.5107183364935095,
-          "clip": "dejected",
-          "number": 14,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            -24,
-            0
-          ],
-          "rotationY": 1.5481800139960085,
-          "clip": "celebrate",
-          "number": 1,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            8,
-            -12
-          ],
-          "rotationY": 1.0107038384996108,
-          "clip": "celebrate",
-          "number": 2,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4,
-            -4
-          ],
-          "rotationY": 1.3661184119718137,
-          "clip": "celebrate",
-          "number": 3,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            5,
-            3
-          ],
-          "rotationY": 1.6455011197208818,
-          "clip": "celebrate",
-          "number": 4,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            9,
-            12
-          ],
-          "rotationY": 2.0648863945981404,
-          "clip": "celebrate",
-          "number": 5,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            15,
-            -6
-          ],
-          "rotationY": 1.0972340285173925,
-          "clip": "celebrate",
-          "number": 6,
-          "club": "Puncak Perak FC",
           "faceBall": true
         },
         {
@@ -1180,18 +993,6 @@ export default {
           "number": 10,
           "club": "Puncak Perak FC",
           "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            24.6,
-            6.6
-          ],
-          "rotationY": 2.452343800752963,
-          "clip": "celebrate",
-          "number": 11,
-          "club": "Puncak Perak FC",
-          "faceBall": true
         }
       ],
       "hud": {
@@ -1199,6 +1000,13 @@ export default {
       },
       "goalCloseCamera": "stadium.puncakScorerClose",
       "goalCloseFrames": 30,
+      "trackBall": 0.65,
+      "setOptions": {
+        "score": [
+          0,
+          0
+        ]
+      },
       "fromFrame": 753,
       "toFrame": 890
     },
@@ -1230,7 +1038,24 @@ export default {
           "rotationY": 1.57,
           "clip": "idle",
           "number": 10,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              25,
+              -1.2
+            ],
+            [
+              220,
+              25.6,
+              -0.5
+            ],
+            [
+              474,
+              27,
+              1
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1240,7 +1065,7 @@ export default {
             0.4
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 7,
           "faceBall": true
         },
@@ -1252,13 +1077,26 @@ export default {
             2.4
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
-          "moveTo": [
-            30.6,
-            6.2
-          ],
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              26.6,
+              2.4
+            ],
+            [
+              246,
+              28,
+              3.5
+            ],
+            [
+              340,
+              30.6,
+              6.2
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1268,7 +1106,7 @@ export default {
             2.8
           ],
           "rotationY": 1.4,
-          "clip": "run",
+          "clip": "idle",
           "number": 14,
           "faceBall": true
         },
@@ -1279,77 +1117,9 @@ export default {
             1.8
           ],
           "rotationY": 1.57,
-          "clip": "run",
+          "clip": "idle",
           "number": 9,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31,
-            2.6
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 4,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "zul",
-          "position": [
-            -24,
-            0.2
-          ],
-          "rotationY": 1.57,
-          "clip": "run",
-          "number": 1,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            8,
-            -12
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 2,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4,
-            -3.6
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 3,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4.8,
-            3.4
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 4,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            9,
-            12
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 5,
           "faceBall": true
         },
         {
@@ -1359,7 +1129,7 @@ export default {
             -6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 6,
           "faceBall": true
         },
@@ -1370,7 +1140,7 @@ export default {
             2.4
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 8,
           "faceBall": true
         },
@@ -1381,20 +1151,8 @@ export default {
             0.1
           ],
           "rotationY": -1.57,
-          "clip": "run",
+          "clip": "idle",
           "number": 1,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            30.8,
-            -6
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 2,
           "club": "Puncak Perak FC",
           "faceBall": true
         },
@@ -1405,20 +1163,8 @@ export default {
             -2.2
           ],
           "rotationY": -1.3,
-          "clip": "run",
+          "clip": "idle",
           "number": 3,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31,
-            8
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 5,
           "club": "Puncak Perak FC",
           "faceBall": true
         },
@@ -1429,7 +1175,7 @@ export default {
             -4.2
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 6,
           "club": "Puncak Perak FC",
           "faceBall": true
@@ -1441,22 +1187,27 @@ export default {
             0.6
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 7,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            28.4,
-            4.2
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 8,
-          "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              27.2,
+              0.6
+            ],
+            [
+              200,
+              26,
+              0.8
+            ],
+            [
+              474,
+              27,
+              2
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1465,31 +1216,10 @@ export default {
             -4.4
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 10,
           "club": "Puncak Perak FC",
           "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.8,
-            7.4
-          ],
-          "rotationY": -1.2,
-          "clip": "run",
-          "number": 11,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "owner",
-          "position": [
-            3.4,
-            24.2
-          ],
-          "rotationY": 2.96,
-          "clip": "idle"
         }
       ],
       "hud": {
@@ -1506,46 +1236,89 @@ export default {
         "keys": [
           [
             0,
-            24.3,
+            17.2,
             0.11,
-            0
+            2.2
           ],
           [
-            70,
-            26.4,
+            16,
+            17,
             0.11,
-            2.5
+            2.4
           ],
           [
-            140,
-            27.7,
+            46,
+            17,
             0.11,
-            3.2
+            2.4
           ],
           [
-            220,
-            28.9,
+            78,
+            22.4,
             0.11,
-            3.9
+            2.6
           ],
           [
-            300,
-            30,
+            108,
+            22.4,
             0.11,
-            4.8
+            2.6
           ],
           [
-            380,
-            31.2,
+            132,
+            24.2,
             0.11,
-            6.4
+            0.6
+          ],
+          [
+            162,
+            24.2,
+            0.11,
+            0.6
+          ],
+          [
+            186,
+            25.2,
+            0.11,
+            -1
+          ],
+          [
+            216,
+            25.2,
+            0.11,
+            -1
+          ],
+          [
+            246,
+            28,
+            0.11,
+            3.5
+          ],
+          [
+            290,
+            28,
+            0.11,
+            3.5
+          ],
+          [
+            340,
+            30.6,
+            0.11,
+            6.2
           ],
           [
             474,
-            32.6,
+            30.6,
             0.11,
-            8.8
+            6.2
           ]
+        ]
+      },
+      "trackBall": 0.55,
+      "setOptions": {
+        "score": [
+          0,
+          1
         ]
       },
       "fromFrame": 890,
@@ -1589,13 +1362,25 @@ export default {
           "kind": "player",
           "id": "aiman",
           "position": [
-            28.1,
-            -1.6
+            27.349999999999998,
+            -2.05
           ],
           "rotationY": 1.0241470467532732,
           "clip": "celebrate",
           "number": 11,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              27.349999999999998,
+              -2.05
+            ],
+            [
+              16,
+              28.65,
+              -1.55
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1631,7 +1416,19 @@ export default {
           "clip": "dejected",
           "number": 1,
           "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              33.15,
+              1.1
+            ],
+            [
+              29,
+              33.15,
+              0.1
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1643,74 +1440,19 @@ export default {
           "clip": "dejected",
           "number": 5,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "zul",
-          "position": [
-            -24,
-            0
-          ],
-          "rotationY": 1.600227522235241,
-          "clip": "celebrate",
-          "number": 1,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            8,
-            -12
-          ],
-          "rotationY": 1.1023178375001141,
-          "clip": "celebrate",
-          "number": 2,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4,
-            -4
-          ],
-          "rotationY": 1.47173020485946,
-          "clip": "celebrate",
-          "number": 3,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            5,
-            3
-          ],
-          "rotationY": 1.7608630276359014,
-          "clip": "celebrate",
-          "number": 4,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            9,
-            12
-          ],
-          "rotationY": 2.174486196554418,
-          "clip": "celebrate",
-          "number": 5,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            20.2,
-            -5
-          ],
-          "rotationY": 1.1831690120614629,
-          "clip": "celebrate",
-          "number": 6,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              31.4,
+              -2.4
+            ],
+            [
+              30,
+              30.575,
+              -2.145
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1721,30 +1463,6 @@ export default {
           "rotationY": 1.3602867646675405,
           "clip": "roar",
           "number": 8,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            23,
-            1.6
-          ],
-          "rotationY": 2.079396331560355,
-          "clip": "celebrate",
-          "number": 14,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            30,
-            -5.2
-          ],
-          "rotationY": -0.35425942267866645,
-          "clip": "dejected",
-          "number": 2,
-          "club": "Puncak Perak FC",
           "faceBall": true
         },
         {
@@ -1770,78 +1488,6 @@ export default {
           "number": 4,
           "club": "Puncak Perak FC",
           "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.6,
-            -3.4
-          ],
-          "rotationY": 0.8366353308008664,
-          "clip": "dejected",
-          "number": 6,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            24.8,
-            -0.8
-          ],
-          "rotationY": 1.7631919283108193,
-          "clip": "dejected",
-          "number": 7,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            25.4,
-            2.4
-          ],
-          "rotationY": 2.453112117986708,
-          "clip": "dejected",
-          "number": 8,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.6,
-            4.6
-          ],
-          "rotationY": 2.9724914275884164,
-          "clip": "dejected",
-          "number": 9,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            23.8,
-            4
-          ],
-          "rotationY": 2.42340081597471,
-          "clip": "dejected",
-          "number": 10,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            24.6,
-            -4.4
-          ],
-          "rotationY": 0.9575889779203869,
-          "clip": "dejected",
-          "number": 11,
-          "club": "Puncak Perak FC",
-          "faceBall": true
         }
       ],
       "hud": {
@@ -1849,6 +1495,13 @@ export default {
       },
       "goalCloseCamera": "stadium.aimanClose",
       "goalCloseFrames": 30,
+      "trackBall": 0.65,
+      "setOptions": {
+        "score": [
+          0,
+          1
+        ]
+      },
       "fromFrame": 1364,
       "toFrame": 1512
     },
@@ -1890,13 +1543,26 @@ export default {
             3.6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
-          "moveTo": [
-            27.4,
-            7
-          ],
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              26.6,
+              3.6
+            ],
+            [
+              190,
+              26.8,
+              2
+            ],
+            [
+              240,
+              27,
+              1.5
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1906,9 +1572,26 @@ export default {
             0.6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 7,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              24.2,
+              0.6
+            ],
+            [
+              180,
+              25,
+              0
+            ],
+            [
+              364,
+              26,
+              1
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -1918,7 +1601,7 @@ export default {
             2.8
           ],
           "rotationY": 1.4,
-          "clip": "run",
+          "clip": "idle",
           "number": 14,
           "faceBall": true
         },
@@ -1929,77 +1612,9 @@ export default {
             1
           ],
           "rotationY": 1.57,
-          "clip": "run",
+          "clip": "idle",
           "number": 9,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31,
-            5.8
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 5,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "zul",
-          "position": [
-            -24,
-            0.2
-          ],
-          "rotationY": 1.57,
-          "clip": "run",
-          "number": 1,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            7,
-            -11
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 2,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4,
-            -3.6
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 3,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4.8,
-            3.4
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 4,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            8,
-            11
-          ],
-          "rotationY": 1.5,
-          "clip": "run",
-          "number": 5,
           "faceBall": true
         },
         {
@@ -2009,7 +1624,7 @@ export default {
             -6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 6,
           "faceBall": true
         },
@@ -2020,7 +1635,7 @@ export default {
             1.6
           ],
           "rotationY": 1.5,
-          "clip": "run",
+          "clip": "idle",
           "number": 8,
           "faceBall": true
         },
@@ -2031,20 +1646,8 @@ export default {
             0.1
           ],
           "rotationY": -1.57,
-          "clip": "run",
+          "clip": "idle",
           "number": 1,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31,
-            -5.8
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 2,
           "club": "Puncak Perak FC",
           "faceBall": true
         },
@@ -2055,20 +1658,8 @@ export default {
             -2
           ],
           "rotationY": -1.4,
-          "clip": "run",
+          "clip": "idle",
           "number": 3,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31.6,
-            2.2
-          ],
-          "rotationY": -1.3,
-          "clip": "run",
-          "number": 4,
           "club": "Puncak Perak FC",
           "faceBall": true
         },
@@ -2079,20 +1670,8 @@ export default {
             -4.2
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 6,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            28.4,
-            -0.4
-          ],
-          "rotationY": -1.2,
-          "clip": "run",
-          "number": 7,
           "club": "Puncak Perak FC",
           "faceBall": true
         },
@@ -2103,7 +1682,7 @@ export default {
             3.2
           ],
           "rotationY": -1.3,
-          "clip": "run",
+          "clip": "idle",
           "number": 8,
           "club": "Puncak Perak FC",
           "faceBall": true
@@ -2115,7 +1694,7 @@ export default {
             -3.2
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 10,
           "club": "Puncak Perak FC",
           "faceBall": true
@@ -2127,19 +1706,10 @@ export default {
             8.2
           ],
           "rotationY": -1.2,
-          "clip": "run",
+          "clip": "idle",
           "number": 11,
           "club": "Puncak Perak FC",
           "faceBall": true
-        },
-        {
-          "kind": "coach",
-          "position": [
-            5,
-            24.3
-          ],
-          "rotationY": 3.32,
-          "clip": "idle"
         }
       ],
       "hud": {
@@ -2160,22 +1730,52 @@ export default {
             1
           ],
           [
-            55,
-            24.6,
+            18,
+            17.2,
             0.11,
-            -0.2
+            1.8
           ],
           [
-            120,
-            26.9,
+            48,
+            17.2,
             0.11,
-            3.9
+            1.8
           ],
           [
-            185,
-            25.4,
+            82,
+            22.8,
             0.11,
-            -0.9
+            2.6
+          ],
+          [
+            112,
+            22.8,
+            0.11,
+            2.6
+          ],
+          [
+            136,
+            24.4,
+            0.11,
+            0.8
+          ],
+          [
+            166,
+            24.4,
+            0.11,
+            0.8
+          ],
+          [
+            190,
+            25.2,
+            0.11,
+            -1.2
+          ],
+          [
+            220,
+            25.2,
+            0.11,
+            -1.2
           ],
           [
             240,
@@ -2213,6 +1813,13 @@ export default {
             0.11,
             10.5
           ]
+        ]
+      },
+      "trackBall": 0.55,
+      "setOptions": {
+        "score": [
+          1,
+          1
         ]
       },
       "fromFrame": 1512,
@@ -2263,13 +1870,25 @@ export default {
           "kind": "player",
           "id": "rizal",
           "position": [
-            26.4,
-            0.4
+            25.5,
+            -0.09999999999999998
           ],
           "rotationY": 1.9256935496847196,
           "clip": "celebrate",
           "number": 10,
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              25.5,
+              -0.09999999999999998
+            ],
+            [
+              16,
+              26.8,
+              0.4
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -2305,7 +1924,19 @@ export default {
           "clip": "dejected",
           "number": 1,
           "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              33.15,
+              0.8
+            ],
+            [
+              29,
+              33.15,
+              -0.2
+            ]
+          ]
         },
         {
           "kind": "player",
@@ -2321,73 +1952,6 @@ export default {
         },
         {
           "kind": "player",
-          "id": "zul",
-          "position": [
-            -24,
-            0
-          ],
-          "rotationY": 1.562922473770796,
-          "clip": "celebrate",
-          "number": 1,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            7,
-            -11
-          ],
-          "rotationY": 1.0483928950783679,
-          "clip": "celebrate",
-          "number": 2,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4,
-            -3.4
-          ],
-          "rotationY": 1.4056476493802699,
-          "clip": "celebrate",
-          "number": 3,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            4.6,
-            3.4
-          ],
-          "rotationY": 1.7051177687478651,
-          "clip": "celebrate",
-          "number": 4,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            8,
-            11
-          ],
-          "rotationY": 2.084195377878216,
-          "clip": "celebrate",
-          "number": 5,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            20.2,
-            -4.2
-          ],
-          "rotationY": 0.962107019467485,
-          "clip": "celebrate",
-          "number": 6,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
           "position": [
             22.4,
             1.2
@@ -2395,30 +1959,6 @@ export default {
           "rotationY": 1.750649826587375,
           "clip": "roar",
           "number": 8,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            20.8,
-            2.6
-          ],
-          "rotationY": 1.9222411207984484,
-          "clip": "celebrate",
-          "number": 14,
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            31.6,
-            -4.8
-          ],
-          "rotationY": -0.7454194762741583,
-          "clip": "dejected",
-          "number": 2,
-          "club": "Puncak Perak FC",
           "faceBall": true
         },
         {
@@ -2436,18 +1976,6 @@ export default {
         {
           "kind": "player",
           "position": [
-            29.6,
-            -3.4
-          ],
-          "rotationY": -0.6350267353903138,
-          "clip": "dejected",
-          "number": 4,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
             27.4,
             -3.4
           ],
@@ -2455,67 +1983,19 @@ export default {
           "clip": "dejected",
           "number": 6,
           "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            24.2,
-            -2.2
-          ],
-          "rotationY": 0.7853981633974485,
-          "clip": "dejected",
-          "number": 7,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            25,
-            2.6
-          ],
-          "rotationY": 2.4558631426835067,
-          "clip": "dejected",
-          "number": 8,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            27.8,
-            4
-          ],
-          "rotationY": -2.8706458032513726,
-          "clip": "dejected",
-          "number": 9,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            22.8,
-            4.4
-          ],
-          "rotationY": 2.356194490192345,
-          "clip": "dejected",
-          "number": 10,
-          "club": "Puncak Perak FC",
-          "faceBall": true
-        },
-        {
-          "kind": "player",
-          "position": [
-            23.4,
-            -4.8
-          ],
-          "rotationY": 0.5790742693677311,
-          "clip": "dejected",
-          "number": 11,
-          "club": "Puncak Perak FC",
-          "faceBall": true
+          "faceBall": true,
+          "path": [
+            [
+              0,
+              27.4,
+              -3.4
+            ],
+            [
+              30,
+              27.22,
+              -2.26
+            ]
+          ]
         }
       ],
       "hud": {
@@ -2523,6 +2003,13 @@ export default {
       },
       "goalCloseCamera": "stadium.rizalWinnerClose",
       "goalCloseFrames": 30,
+      "trackBall": 0.65,
+      "setOptions": {
+        "score": [
+          1,
+          1
+        ]
+      },
       "fromFrame": 1876,
       "toFrame": 2032
     },
@@ -2605,160 +2092,12 @@ export default {
         {
           "kind": "player",
           "position": [
-            26.4,
-            -2.8
-          ],
-          "rotationY": 1.3,
-          "clip": "celebrate",
-          "number": 2
-        },
-        {
-          "kind": "player",
-          "position": [
-            29.2,
-            -0.8
-          ],
-          "rotationY": 1.4,
-          "clip": "celebrate",
-          "number": 3
-        },
-        {
-          "kind": "player",
-          "position": [
-            24.6,
-            -1.4
-          ],
-          "rotationY": 1.4,
-          "clip": "celebrate",
-          "number": 4
-        },
-        {
-          "kind": "player",
-          "position": [
-            26.6,
-            3.4
-          ],
-          "rotationY": 1.2,
-          "clip": "celebrate",
-          "number": 5
-        },
-        {
-          "kind": "player",
-          "position": [
-            23.8,
-            1.8
-          ],
-          "rotationY": 1.4,
-          "clip": "celebrate",
-          "number": 6
-        },
-        {
-          "kind": "player",
-          "position": [
-            25,
-            3.2
-          ],
-          "rotationY": 1.3,
-          "clip": "celebrate",
-          "number": 8
-        },
-        {
-          "kind": "player",
-          "id": "iqbal",
-          "position": [
-            24.2,
-            -3.4
-          ],
-          "rotationY": 1.3,
-          "clip": "celebrate",
-          "number": 14
-        },
-        {
-          "kind": "player",
-          "position": [
             21.8,
             -3.6
           ],
           "rotationY": 1.3,
-          "clip": "walk",
+          "clip": "idle",
           "number": 1,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            20.4,
-            -2.2
-          ],
-          "rotationY": 1.3,
-          "clip": "dejected",
-          "number": 2,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            21.2,
-            -0.4
-          ],
-          "rotationY": 1.3,
-          "clip": "walk",
-          "number": 3,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            19.8,
-            0.8
-          ],
-          "rotationY": 1.3,
-          "clip": "dejected",
-          "number": 4,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            21.4,
-            2.2
-          ],
-          "rotationY": 1.3,
-          "clip": "walk",
-          "number": 5,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            20,
-            3.4
-          ],
-          "rotationY": 1.3,
-          "clip": "dejected",
-          "number": 6,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.6,
-            -1.2
-          ],
-          "rotationY": 1.3,
-          "clip": "walk",
-          "number": 7,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            18.4,
-            1.6
-          ],
-          "rotationY": 1.3,
-          "clip": "dejected",
-          "number": 8,
           "club": "Puncak Perak FC"
         },
         {
@@ -2779,19 +2118,8 @@ export default {
             0.2
           ],
           "rotationY": 1.3,
-          "clip": "walk",
+          "clip": "idle",
           "number": 10,
-          "club": "Puncak Perak FC"
-        },
-        {
-          "kind": "player",
-          "position": [
-            16.8,
-            2.6
-          ],
-          "rotationY": 1.3,
-          "clip": "dejected",
-          "number": 11,
           "club": "Puncak Perak FC"
         }
       ],
@@ -2804,6 +2132,12 @@ export default {
         "e5_19": "stadium.coachClose",
         "e5_20": "stadium.ownerThreeQuarter",
         "e5_21": "stadium.celebrationFar"
+      },
+      "setOptions": {
+        "score": [
+          2,
+          1
+        ]
       },
       "fromFrame": 2032,
       "toFrame": 2597

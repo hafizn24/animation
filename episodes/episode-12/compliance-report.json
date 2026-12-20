@@ -2,7 +2,7 @@
   "episode": 12,
   "title": "Satu Gol Cukup",
   "phase": "matchday",
-  "checkedAt": "2026-12-18T16:33:03.366Z",
+  "checkedAt": "2026-12-20T01:35:35.067Z",
   "ok": true,
   "checks": [
     {
@@ -126,6 +126,11 @@
       "detail": ""
     },
     {
+      "name": "squad numbers unique per team",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "opponent kits defined",
       "ok": true,
       "detail": ""
@@ -161,6 +166,16 @@
       "detail": "47 cuts, avg 1.94s"
     },
     {
+      "name": "no repeated adjacent angle",
+      "ok": true,
+      "detail": "47 segments"
+    },
+    {
+      "name": "first angle cut <= 2s",
+      "ok": true,
+      "detail": "1.40s"
+    },
+    {
       "name": "caption chunks <= 3 words",
       "ok": true,
       "detail": "85 chunks"
@@ -169,6 +184,11 @@
       "name": "status strip cells present",
       "ok": true,
       "detail": "EPISOD:12 | MATCHDAY:6 | KEDUDUKAN:#4 | LIGA:DIV 4"
+    },
+    {
+      "name": "S3 two distinct goal angles",
+      "ok": true,
+      "detail": "stadium.goalLow, stadium.celebrationFar"
     },
     {
       "name": "S3 ball crosses line",
@@ -214,6 +234,16 @@
       "name": "S3 goal beat in line",
       "ok": true,
       "detail": "+16f"
+    },
+    {
+      "name": "S3 goal clips valid",
+      "ok": true,
+      "detail": "kick/celebrate"
+    },
+    {
+      "name": "S3 goal numbers finite",
+      "ok": true,
+      "detail": "defaults"
     },
     {
       "name": "goal scenes = result goals",
