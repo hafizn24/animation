@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-20T10:09:18.591Z",
+  "checkedAt": "2026-12-20T13:17:35.203Z",
   "ok": true,
   "checks": [
     {
@@ -151,6 +151,11 @@
       "detail": "idle, celebrate, dejected, roar"
     },
     {
+      "name": "ball contact events valid",
+      "ok": true,
+      "detail": "10 events"
+    },
+    {
       "name": "cameras and shots resolve",
       "ok": true,
       "detail": ""
@@ -188,7 +193,7 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvGantry, stadium.goalPuncakHighFar"
+      "detail": "stadium.negGoalSideLow, stadium.negTvBehindGoalHigh"
     },
     {
       "name": "S5 two distinct goal angles",
@@ -213,7 +218,7 @@
     {
       "name": "S3 ball crosses line",
       "ok": true,
-      "detail": "ball x=34.91, line=34, trailing edge=34.80"
+      "detail": "ball x=-34.91, line=34, trailing edge=34.80"
     },
     {
       "name": "S3 ball inside net",
@@ -263,7 +268,7 @@
     {
       "name": "S3 goal numbers finite",
       "ok": true,
-      "detail": "arc=0.35, bend=-0.45, spin=1.2"
+      "detail": "arc=0.35, bend=0.4, spin=1.2"
     },
     {
       "name": "S3 keeper index",
@@ -278,7 +283,7 @@
     {
       "name": "S3 keeper dive side",
       "ok": true,
-      "detail": "left"
+      "detail": "right"
     },
     {
       "name": "S5 ball crosses line",
@@ -550,5 +555,6 @@
       "ok": true,
       "detail": "2 open threads"
     }
-  ]
+  ],
+  "warnings": []
 }

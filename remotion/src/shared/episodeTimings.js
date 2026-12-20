@@ -129,7 +129,18 @@ const buildSegments = (script, ALL_LINES) => {
         const closeCamera = resolveCamera(scene.set, scene.goalCloseCamera);
         const closeFrames = closeCamera
           ? Math.min(scene.goalCloseFrames ?? 30, Math.max(0, endFrame - split - 20)) : 0;
-        const celebrationTo = endFrame - closeFrames;
+        // Optional slow-motion replay between the celebration angle and the
+        // close reaction: remaps a window of the goal back over itself.
+        const replaySpec = scene.goalReplay ? {
+          camera: resolveCamera(scene.set, scene.goalReplay.camera),
+          from: scene.goalReplay.fromLocal ?? scene.goal.atLocalFrame,
+          to: scene.goalReplay.toLocal ?? netFrame - scene.fromFrame,
+          speed: scene.goalReplay.speed ?? 0.6,
+          frames: scene.goalReplay.frames ?? 45,
+        } : null;
+        const replayFrames = replaySpec?.camera
+          ? Math.min(replaySpec.frames, Math.max(0, endFrame - split - 20 - closeFrames)) : 0;
+        const celebrationTo = endFrame - closeFrames - replayFrames;
         const secondPrimary = asEntry(scene.goalSecondCamera, scene.shot);
         const second = pick(scene.goalSecondCamera, [
           secondPrimary && { ...secondPrimary, camera: secondPrimary.camera ?? lineCamera },
@@ -142,14 +153,22 @@ const buildSegments = (script, ALL_LINES) => {
           toFrame: celebrationTo, shot: second.shot,
           camera: second.camera,
           goal: { ...scene.goal, frameOffset: split - scene.fromFrame }, timeOffset: split });
+        if (replayFrames > 0) {
+          emit({ ...common, key: `${line.id}r`, fromFrame: celebrationTo,
+            toFrame: celebrationTo + replayFrames, shot: scene.shot ?? 0,
+            camera: replaySpec.camera, trackBall: 0,
+            replay: { from: replaySpec.from, to: replaySpec.to, speed: replaySpec.speed },
+            goal: scene.goal, timeOffset: celebrationTo });
+        }
         if (closeFrames > 0) {
-          emit({ ...common, key: `${line.id}c`, fromFrame: celebrationTo,
+          const closeFrom = celebrationTo + replayFrames;
+          emit({ ...common, key: `${line.id}c`, fromFrame: closeFrom,
             // Close reaction cut stays locked on the scorer: tracking the
             // settled ball would aim the tight preset at empty grass.
             trackBall: 0,
             toFrame: endFrame, shot: scene.shot, camera: closeCamera,
-            goal: { ...scene.goal, frameOffset: celebrationTo - scene.fromFrame },
-            timeOffset: celebrationTo });
+            goal: { ...scene.goal, frameOffset: closeFrom - scene.fromFrame },
+            timeOffset: closeFrom });
         }
         return;
       }

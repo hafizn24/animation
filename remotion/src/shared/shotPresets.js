@@ -19,9 +19,9 @@
 export const SHOT_PRESETS = {
   // ---------------------------------------------------------------- stadium
   'stadium.techAreaWide': { position: [-1.2, 2, 16.8], target: [3.8, 1.15, 24.4], fov: 50 },
-  'stadium.ownerThreeQuarter': { position: [0.4, 1.7, 19.6], target: [4.2, 1.3, 24.35], fov: 48 },
-  'stadium.ownerClose': { position: [1, 1.72, 20], target: [3.4, 1.28, 24.2], fov: 40 },
-  'stadium.coachClose': { position: [1.9, 1.72, 20.2], target: [5, 1.28, 24.3], fov: 40 },
+  'stadium.ownerThreeQuarter': { position: [0.4, 1.7, 19.6], target: [4.2, 1.3, 24.35], fov: 48, trackBall: 0 },
+  'stadium.ownerClose': { position: [1, 1.72, 20], target: [3.4, 1.28, 24.2], fov: 40, trackBall: 0 },
+  'stadium.coachClose': { position: [1.9, 1.72, 20.2], target: [5, 1.28, 24.3], fov: 40, trackBall: 0 },
   // Tunnel mouth: camera on the pitch side, dark changing-room entrance behind
   // the queue. The tunnel is real geometry in scenes/local-small-stadium.js.
   'stadium.tunnelMouthWide': { position: [4.2, 2.3, 18.6], target: [0.2, 1.3, 24.9], fov: 46 },
@@ -66,10 +66,22 @@ export const SHOT_PRESETS = {
   'stadium.birdWide': { position: [0.0, 24.0, -38.0], target: [2.0, 0.0, 10.0], fov: 52 },
   // Zul shouting instructions from the goalmouth (Ep5 S2 beat).
   'stadium.zulShout': { position: [29.8, 1.6, -2.8], target: [33.15, 1.25, 0.3], fov: 42, trackBall: 0 },
+  // -x goal end (mirror of the main attacking end): the opponent attacks Zul's
+  // goal. Keep every preset clear of the net box and ball-stop fence there too.
+  'stadium.negGoalSideLow': { position: [-24, 1, 12.5], target: [-31, 1.15, 0.2], fov: 50 },
+  'stadium.negTvBehindGoalHigh': { position: [-47.5, 10.2, 0.8], target: [-29.5, 0.9, 0], fov: 40 },
+  'stadium.negScorerClose': { position: [-30.0, 2.4, -6.0], target: [-26.8, 1.35, 0.6], fov: 38 },
+  'stadium.negKeeperShout': { position: [-29.8, 1.6, -2.8], target: [-33.15, 1.25, 0.3], fov: 42, trackBall: 0 },
+  // Touchline rail: `followBallX` pans camera and target together so one angle
+  // can hold a long move without leaving the ball at the frame edge.
+  'stadium.tvFollowLow': { position: [8, 2.0, 23.0], target: [14, 1.15, 0], fov: 46, followBallX: 1.0 },
+  'stadium.tvFollowHigh': { position: [10, 5.6, 30.0], target: [14, 1.0, 0], fov: 48, followBallX: 1.0 },
   // Side-on main camera: shooter left, goal and keeper right.
   'stadium.tvGantry': { position: [24.5, 6.2, 30.8], target: [28.6, 1.0, 0.0], fov: 42 },
   // Midfield main-stand camera for possession spells around the centre.
   'stadium.tvMidfield': { position: [1.0, 6.0, 30.5], target: [8.0, 1.0, 0.0], fov: 50 },
+  // Mid-left companion for play between the centre circle and the -x half.
+  'stadium.midfieldLeft': { position: [2.0, 4.2, 24.0], target: [-2.0, 1.1, 0.0], fov: 50 },
   // Reverse angle from above the cowshed roof on the -z side.
   'stadium.tvReverse': { position: [24.5, 4.3, -28.0], target: [28.6, 1.0, 0.0], fov: 42 },
   // Low pitch-side reverse under the cowshed roof.
@@ -297,6 +309,9 @@ export const resolveCamera = (setKey, value) => {
   }
   const cam = { position: [...preset.position], target: [...preset.target], fov: preset.fov };
   if (preset.trackBall !== undefined) cam.trackBall = preset.trackBall;
+  if (preset.followBallX !== undefined) cam.followBallX = preset.followBallX;
+  if (preset.followClamp !== undefined) cam.followClamp = preset.followClamp;
+  if (preset.shake !== undefined) cam.shake = preset.shake;
   return cam;
 };
 

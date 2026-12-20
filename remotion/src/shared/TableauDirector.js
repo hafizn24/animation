@@ -150,7 +150,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   cast = [], push = 0.08, drift = 0, durationFrames = 300, goal = null, timeOffset = 0, setOptions = null,
   ball: ballSpec = null, sceneFromFrame = 0, sceneFrames = durationFrames,
   matchSim: matchSimSpec = null, trackBall: trackBallScene = null, shake: shakeScene = null,
-  crowdPulse = null }) {
+  crowdPulse = null, replay = null }) {
   const scene = new THREE.Scene();
   const set = new SETS[setKey](null, setOptions ?? {});
   scene.add(set.group);
@@ -206,6 +206,18 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
       hasMotion: Boolean(baked || spec.path?.length || spec.moveTo),
     };
   });
+
+  // Authored ball-contact beats: a cast member plays a one-shot action clip
+  // (pass/kick/tackle) when the ball leaves their foot. Windows are precomputed
+  // so render stays pure f(frame).
+  const contactEvents = (ballSpec?.events ?? []).flatMap((e) => {
+    const clip = MOVE.CLIPS[e.clip] ? e.clip : null;
+    if (!clip || !Number.isInteger(e.actor) || e.actor < 0 || e.actor >= actors.length
+      || !Number.isFinite(e.frame)) return [];
+    return [{ actor: e.actor, from: e.frame,
+      to: e.frame + Math.round(MOVE.CLIPS[clip].duration * 30), clip }];
+  });
+  const contactAt = (i, f) => contactEvents.find((e) => e.actor === i && f >= e.from && f < e.to) ?? null;
 
   // ---- Precomputed actor trajectories (scene-frame indexed, closed-form) --
   const pathPosAt = (actor, f) => {
@@ -410,6 +422,8 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     return (actor.club ?? null) === scorerTeam ? 'celebrate' : 'dejected';
   };
   const clipAt = (actor, i, gf, sFrame) => {
+    const contact = contactAt(i, sFrame);
+    if (contact && !(goalOpts && i === goal.scorer && gf >= goal.atLocalFrame)) return contact.clip;
     const gait = gaitAt(actor, sFrame);
     if (goalOpts) {
       if (i === goal.scorer) {
@@ -434,6 +448,10 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     return actor.clip;
   };
   const poseForClip = (actor, i, clipName, ctx) => {
+    const contact = contactAt(i, ctx.sFrame);
+    if (contact && clipName === contact.clip) {
+      return MOVE.sample(clipName, (ctx.sFrame - contact.from) / 30);
+    }
     if (clipName === 'walk') {
       return MOVE.sample('walk', (cumAt(actor, ctx.sFrame) / STRIDE.walk) * MOVE.CLIPS.walk.duration);
     }
@@ -466,13 +484,26 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
 
   const render = (frame) => {
     const t = (frame + timeOffset) / 30;
-    const gf = goalOpts ? frame + (goal.frameOffset ?? 0) : frame;
-    const sFrame = frame + timeOffset - sceneFromFrame;
+    // A replay segment remaps its own local frames back over an earlier window
+    // of the same scene, so goal flight, actor paths and poses all rewind
+    // together. `gf` follows the same clock so scorer/keeper clips replay too.
+    const sFrame = replay
+      ? Math.min(replay.to, replay.from + frame * (replay.speed ?? 1))
+      : frame + timeOffset - sceneFromFrame;
+    const gf = replay ? sFrame : goalOpts ? frame + (goal.frameOffset ?? 0) : frame;
     const ballSt = ball ? ballStateAt(sFrame, gf) : null;
     const ballPos = ballSt?.visible ? ballSt.pos : null;
     const progress = clamp01(frame / Math.max(1, durationFrames));
+    // Optional broadcast rail: pan camera and look target together along x so a
+    // long move stays framed. Anchor is the preset's target; clamped so the
+    // camera never leaves the touchline.
+    const followShift = (shotDef.followBallX && ballPos)
+      ? clamp((ballPos[0] - targetV.x) * shotDef.followBallX,
+        -(shotDef.followClamp ?? 22), shotDef.followClamp ?? 22)
+      : 0;
     cam.position.lerpVectors(posV, targetV, push * progress);
     if (drift) cam.position.addScaledVector(camRight, drift * progress);
+    if (followShift) cam.position.x += followShift;
     cam.position.x += Math.sin(t * 0.63) * 0.012 + Math.sin(t * 1.31 + 1.7) * 0.004;
     cam.position.y += Math.sin(t * 0.47 + 0.8) * 0.008;
     // Broadcast micro-shake at kick / net contacts (pure decayed sine).
@@ -494,6 +525,10 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
         if (st?.visible) { acc[0] += st.pos[0]; acc[1] += st.pos[1]; acc[2] += st.pos[2]; n++; }
       }
       if (n) lookTarget = targetV.clone().lerp(new THREE.Vector3(acc[0] / n, acc[1] / n, acc[2] / n), trackBallAmt);
+    }
+    if (followShift) {
+      lookTarget = lookTarget.clone();
+      lookTarget.x += followShift;
     }
     cam.lookAt(lookTarget);
     if (Math.abs(cam.fov - (shotDef.fov || 45)) > 0.01) {
@@ -537,7 +572,8 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     }
     if (impactDt != null && typeof set.setCrowdExcitement === 'function') {
       const team = goalOpts ? (actors[goal.scorer]?.club ? 'away' : 'home') : 'home';
-      set.setCrowdExcitement(impactDt, team);
+      // A replay must not pop the crowd a second time; negative dt resets it.
+      set.setCrowdExcitement(replay ? -1 : impactDt, team);
     }
     // Pre-match crowd pulse (e.g. PA announcement): same pure crowd method,
     // keyed to a scene-local frame instead of a goal.

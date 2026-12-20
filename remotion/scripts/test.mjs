@@ -116,6 +116,9 @@ const presetDamage = Object.entries(SHOT_PRESETS).flatMap(([key, cam]) => {
   try {
     const resolved = resolveCamera(setKey, key);
     if (!resolved || !finite3(resolved.position)) out.push(`${key}: does not resolve`);
+    for (const field of ['trackBall', 'followBallX', 'followClamp', 'shake']) {
+      if (cam[field] !== undefined && resolved[field] !== cam[field]) out.push(`${key}: ${field} dropped`);
+    }
   } catch (err) { out.push(`${key}: ${err.message}`); }
   return out;
 });
@@ -260,12 +263,13 @@ const goalSpec = {
   scorer: 2, keeper: 3, keeperDive: 'right', atLocalFrame: 54, scorerClip: 'volley',
   celebrateClip: 'roar', ballFrom: [29, 0.6, 0.8], ballTo: [34.9, 1.4, -1.2], arc: 0.3,
 };
+const goalReplaySpec = { camera: 'stadium.goalReverse', fromLocal: 40, toLocal: 90, speed: 0.6, frames: 30 };
 const goalTimings = buildEpisodeTimings({
   ...fakeScript, totalFrames: 3000, endCardFrame: 2928,
   scenes: [{
     n: 1, set: 'stadium', fromFrame: 0, toFrame: 600, heading: 'Goal',
     shotList: ['Wide', 'Close', 'Low'], shot: 'Wide', goal: goalSpec, goalShot: 'Wide', goalSecondCamera: 'Close',
-    matchSim: simSpec, trackBall: 0.65, shake: true,
+    goalReplay: goalReplaySpec, matchSim: simSpec, trackBall: 0.65, shake: true,
     ball: { keys: [[0, 16, 0.11, -4], [28, 22, 0.11, 0], [54 + KICK_CONTACT, 29, 0.6, 0.8]] },
     hud: { scorebug: true },
     cast: [
@@ -292,6 +296,11 @@ check('timing: segments carry matchSim/trackBall/ball build-up',
   && goalTimings.SEGMENTS[0].ball?.keys?.length === 3
   && goalTimings.scorebugAt(goalSpec.atLocalFrame + goalNetFrames(goalSpec))?.home === 1,
   `segs=${goalTimings.SEGMENTS.length}`);
+const replaySeg = goalTimings.SEGMENTS.find((s) => s.replay);
+check('timing: goal replay remaps a window between celebration and close',
+  replaySeg?.replay?.speed === 0.6 && replaySeg.replay.from === 40
+  && replaySeg.goal && replaySeg.trackBall === 0,
+  replaySeg ? `${replaySeg.key} ${replaySeg.fromFrame}-${replaySeg.toFrame}` : 'missing');
 
 // Tableau determinism: out-of-order rendering matches in-order rendering.
 {
@@ -317,6 +326,37 @@ check('timing: segments carry matchSim/trackBall/ball build-up',
     }
     check('tableau: unified volley goal stays finite at every beat', finite);
   } finally { tab.dispose(); }
+}
+
+// Rail camera + ball-contact events: both are pure scene-frame behaviour.
+{
+  const fakeRenderer = { render() {} };
+  const mk = (events) => createTableau(fakeRenderer, {
+    width: 1080, height: 1920, set: 'stadium',
+    camera: { position: [0, 2, 20], target: [0, 1, 0], fov: 45, followBallX: 1 },
+    durationFrames: 120, sceneFrames: 120,
+    cast: [{ kind: 'player', id: 'p7', number: 7, position: [0, 0], clip: 'idle' }],
+    ball: { keys: [[0, 0, 0.11, 0], [60, 10, 0.11, 0], [120, 10, 0.11, 0]], events },
+  });
+  const withEvent = mk([{ frame: 40, actor: 0, clip: 'pass' }]);
+  const without = mk([]);
+  try {
+    withEvent.render(60);
+    const rail = withEvent.camera.position.x;
+    withEvent.render(55);
+    const posed = withEvent.actors[0].app.parts.rightLeg.rotation.x;
+    withEvent.render(90);
+    const recovered = withEvent.actors[0].app.parts.rightLeg.rotation.x;
+    without.render(55);
+    const idlePosed = without.actors[0].app.parts.rightLeg.rotation.x;
+    without.render(90);
+    const idleRecovered = without.actors[0].app.parts.rightLeg.rotation.x;
+    check('tableau: follow rail keeps the ball framed', Math.abs(rail - 10) < 1.5,
+      `camera.x=${rail.toFixed(2)}`);
+    check('tableau: ball contact plays then releases its clip',
+      Math.abs(posed - idlePosed) > 0.05 && Math.abs(recovered - idleRecovered) < 1e-6,
+      `pass=${posed.toFixed(2)} idle=${idlePosed.toFixed(2)}`);
+  } finally { withEvent.dispose(); without.dispose(); }
 }
 
 // Stadium impact: pegboard score, net ripple reset, crowd pop reset.
@@ -374,8 +414,7 @@ check('timing: segments carry matchSim/trackBall/ball build-up',
       // (x 34.2..40.8, |z| < 3.8) and the 7 m ball-stop fence at x = +-42.8
       // (spans |z| < 13.2), or net mesh lines cross the whole frame.
       if (s.goal && s.set === 'stadium') {
-        for (const key of ['goalShot', 'goalSecondCamera', 'goalCloseCamera']) {
-          const ref = s[key];
+        for (const ref of [s.goalShot, s.goalSecondCamera, s.goalCloseCamera, s.goalReplay?.camera]) {
           if (!ref) continue;
           try {
             const [px, py, pz] = resolveCamera('stadium', ref).position;
@@ -383,10 +422,10 @@ check('timing: segments carry matchSim/trackBall/ball build-up',
             const inNet = ax > 34.2 && ax < 40.8 && Math.abs(pz) < 3.8;
             const behindFence = ax > 42.8 && ax < 60 && Math.abs(pz) < 13.2 && py < 7.4;
             if (inNet || behindFence) {
-              formatDamage.push(`${dir} S${s.n}: ${key} ${ref} sits in the ${inNet ? 'goal net' : 'ball-stop fence'}`);
+              formatDamage.push(`${dir} S${s.n}: camera ${ref} sits in the ${inNet ? 'goal net' : 'ball-stop fence'}`);
             }
           } catch (err) {
-            formatDamage.push(`${dir} S${s.n}: ${key} ${err.message}`);
+            formatDamage.push(`${dir} S${s.n}: ${ref} ${err.message}`);
           }
         }
       }

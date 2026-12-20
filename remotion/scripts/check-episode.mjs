@@ -35,13 +35,14 @@ const readJson = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(JSON.parse
 const readCsv = (rel) => readFile(path.join(ROOT, rel), 'utf8').then(parseCsv);
 
 const features = config.features ?? {};
-const [ledger, { default: script }, { SETS }, MOVE, { resolveCamera }, { buildEpisodeTimings }] = await Promise.all([
+const [ledger, { default: script }, { SETS }, MOVE, { resolveCamera }, { buildEpisodeTimings }, { sampleScenePositions }] = await Promise.all([
   readJson(config.ledger),
   import(`${pathToFileURL(scriptPath).href}?v=${Date.now()}`),
   import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/TableauDirector.js')).href),
   import(pathToFileURL(path.join(ROOT, 'animations/basic-movement.js')).href),
   import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/shotPresets.js')).href),
   import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/episodeTimings.js')).href),
+  import(pathToFileURL(path.join(ROOT, 'remotion/src/shared/pitchSample.js')).href),
 ]);
 const fmt = config.format;
 const canon = ledger.canon ?? {};
@@ -62,6 +63,8 @@ if (!record) {
 
 const checks = [];
 const check = (name, ok, detail = '') => checks.push({ name, ok: Boolean(ok), detail });
+// Craft advisories: reported, never fatal (older episodes predate the rule).
+const warnings = [];
 const secs = (frames) => frames / script.fps;
 const isMatchEpisode = record.matchday !== null && record.matchday !== undefined;
 const result = record.result ?? null;
@@ -169,7 +172,7 @@ for (const key of new Set(script.scenes.map((s) => s.set))) {
   const Cls = SETS[key];
   if (!Cls) { setInfo[key] = null; continue; }
   const app = new Cls();
-  setInfo[key] = { shots: app.shots.map((sh) => sh.name), marks: app.marks.length };
+  setInfo[key] = { shots: app.shots.map((sh) => sh.name), shotDefs: app.shots, marks: app.marks.length };
   app.dispose();
 }
 const unknownSets = script.scenes.filter((s) => !setInfo[s.set]).map((s) => `S${s.n}:${s.set}`);
@@ -195,6 +198,18 @@ const clipProblems = allCast
   .map((a) => a.clip);
 check('cast clips valid', clipProblems.length === 0,
   clipProblems.length ? clipProblems.join(', ') : [...new Set(allCast.map((a) => a.clip).filter(Boolean))].join(', ') || 'default');
+
+// Authored ball-contact events (pass/kick/tackle pose when the ball leaves a
+// cast member): the actor index and clip must resolve, or the director drops it.
+const eventProblems = script.scenes.flatMap((s) => (s.ball?.events ?? []).flatMap((e, i) => {
+  const p = [];
+  if (!Number.isInteger(e.frame) || e.frame < 0) p.push(`S${s.n}.event${i}: bad frame`);
+  if (!Number.isInteger(e.actor) || e.actor < 0 || e.actor >= (s.cast?.length ?? 0)) p.push(`S${s.n}.event${i}: actor ${e.actor} out of cast`);
+  if (!MOVE.CLIPS[e.clip]) p.push(`S${s.n}.event${i}: unknown clip ${e.clip}`);
+  return p;
+}));
+const eventCount = script.scenes.reduce((n, s) => n + (s.ball?.events?.length ?? 0), 0);
+check('ball contact events valid', eventProblems.length === 0, eventProblems.join(', ') || `${eventCount} events`);
 
 const cameraRefs = [];
 for (const s of script.scenes) {
@@ -286,6 +301,54 @@ try {
   check('status strip cells present', fmt.statusStrip === false
     || stripCells.every((c) => c.label && c.value != null),
     stripCells.map((c) => `${c.label}:${c.value}`).join(' | '));
+
+  // Advisory: a match beat with nothing in frame reads as empty turf. Project
+  // the ball and every cast member into the resolved camera; the beat is only
+  // flagged when none of them lands inside the frame.
+  const matchSets = new Set(['stadium', 'away_stadium', 'training_ground']);
+  const aspect = script.width / script.height;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+  const project = (p, cam) => {
+    const k = 0.045; // same portrait tighten as the director
+    const pos = [0, 1, 2].map((i) => cam.position[i] + (cam.target[i] - cam.position[i]) * k);
+    const fov = (((cam.fov || 45) * 0.965) * Math.PI) / 180;
+    const fwd = norm(sub(cam.target, pos));
+    const right = norm(cross(fwd, [0, 1, 0]));
+    const up = cross(right, fwd);
+    const rel = sub(p, pos);
+    const z = dot(rel, fwd);
+    if (z <= 0.5) return null;
+    return [dot(rel, right) / (z * Math.tan(fov / 2) * aspect),
+      dot(rel, up) / (z * Math.tan(fov / 2))];
+  };
+  const emptyBeats = [];
+  for (const seg of cutSegments) {
+    const scene = script.scenes.find((s) => s.n === seg.sceneN);
+    if (!scene || !matchSets.has(seg.set)) continue;
+    const mid = Math.round((seg.fromFrame + seg.toFrame) / 2);
+    const { cast, ball } = sampleScenePositions(scene, mid - scene.fromFrame);
+    const cam = seg.camera ?? (Number.isInteger(seg.shot) ? setInfo[seg.set]?.shotDefs?.[seg.shot] : null);
+    if (!cam?.target) continue;
+    const shift = cam.followBallX && ball
+      ? Math.max(-22, Math.min(22, (ball[0] - cam.target[0]) * cam.followBallX)) : 0;
+    const camAt = shift ? { ...cam,
+      position: [cam.position[0] + shift, cam.position[1], cam.position[2]],
+      target: [cam.target[0] + shift, cam.target[1], cam.target[2]] } : cam;
+    const subjects = cast.map((a) => [a.x, 1.0, a.z]);
+    if (ball) subjects.push(ball);
+    const inFrame = subjects.some((p) => {
+      const ndc = project(p, camAt);
+      return ndc && Math.abs(ndc[0]) <= 1.02 && Math.abs(ndc[1]) <= 1.02;
+    });
+    if (!inFrame) emptyBeats.push(seg.key);
+  }
+  if (emptyBeats.length) {
+    warnings.push({ name: 'action framing',
+      detail: `${emptyBeats.length} match beats with no player or ball in frame: ${emptyBeats.join(', ')}` });
+  }
 } catch (err) {
   check('timings build', false, err.message);
 }
@@ -310,10 +373,13 @@ const scorerClub = (scene) => scene.cast?.[scene.goal.scorer]?.club ?? null;
 goalScenes.forEach((scene) => {
   const { goal } = scene;
   const [x, y, z] = goal.ballTo;
-  check(`S${scene.n} ball crosses line`, x - ballR > fmt.goalLineX,
-    `ball x=${x}, line=${fmt.goalLineX}, trailing edge=${(x - ballR).toFixed(2)}`);
-  check(`S${scene.n} ball inside net`, x + ballR < fmt.netBackX[1],
-    `leading edge=${(x + ballR).toFixed(2)}, net back=${fmt.netBackX[1]}`);
+  // Goals can be scored at either end (opponent goals at -x): mirror the line
+  // and net-depth checks by the side the ball finishes on.
+  const goalDir = x < 0 ? -1 : 1;
+  check(`S${scene.n} ball crosses line`, goalDir * x - ballR > fmt.goalLineX,
+    `ball x=${x}, line=${fmt.goalLineX}, trailing edge=${(goalDir * x - ballR).toFixed(2)}`);
+  check(`S${scene.n} ball inside net`, goalDir * x + ballR < fmt.netBackX[1],
+    `leading edge=${(goalDir * x + ballR).toFixed(2)}, net back=${fmt.netBackX[1]}`);
   check(`S${scene.n} ball under bar`, y > ballR && y + ballR < fmt.goalHeight, `y=${y}`);
   check(`S${scene.n} ball inside posts`, Math.abs(z) + ballR < fmt.goalWidth / 2, `z=${z}`);
   check(`S${scene.n} scorer index`, Number.isInteger(goal.scorer)
@@ -495,12 +561,16 @@ const report = {
   checkedAt: new Date().toISOString(),
   ok: failed.length === 0,
   checks,
+  warnings,
 };
 await writeFile(path.join(epDir, 'compliance-report.json'),
   `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 for (const c of checks) {
   console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name}${c.detail ? ` — ${c.detail}` : ''}`);
+}
+for (const w of warnings) {
+  console.log(`WARN  ${w.name}${w.detail ? ` — ${w.detail}` : ''}`);
 }
 console.log(`\n${failed.length === 0 ? 'PASS' : 'FAIL'}  Episode ${script.episode}`
   + ` — ${checks.length - failed.length}/${checks.length} checks`);
