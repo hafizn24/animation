@@ -177,6 +177,34 @@ function poseListen(t) {
   return plant(p);
 }
 
+// Seated base: thighs forward, shins down, feet flat (plant keeps contact).
+// Root drops so the hip block rests on a ~0.30 m seat (rig-scale chair).
+function seatedLegs(p) {
+  for (const side of ['left', 'right']) {
+    p[side + 'Leg'] = [-1.45, 0, side === 'left' ? -0.035 : 0.035];
+    p[side + 'Shin'] = [1.32, 0, 0];
+    flatFoot(p, side, 0);
+  }
+  p.root[1] = 0;
+  return plant(p);
+}
+
+function poseSit(t) {
+  const p = seatedLegs(poseIdle(t));
+  p.leftArm = [-0.38, 0, -0.08];
+  p.rightArm = [-0.38, 0, 0.08];
+  p.leftForearm = [-0.95, 0, -0.06];
+  p.rightForearm = [-0.95, 0, 0.06];
+  return p;
+}
+
+// Seated variants keep a standing clip's upper body on seated legs, so a
+// speaker can gesture from a chair (episodeTimings maps sit -> these).
+const poseSitTalk = (t) => seatedLegs(poseTalk(t));
+const poseSitListen = (t) => seatedLegs(poseListen(t));
+const poseSitShake = (t, opts) => seatedLegs(poseShake(t, opts));
+const poseSitShrug = (t, opts) => seatedLegs(poseShrug(t, opts));
+
 function poseThink(t) {
   const p = stance();
   const beat = t * TAU / 5;
@@ -563,6 +591,11 @@ export const CLIPS = {
   run:       { label: 'Run', loop: true,  duration: 0.72, fn: poseRun },
   talk:      { label: 'Talk — explaining', loop: true,  duration: 3.2, fn: poseTalk },
   listen:    { label: 'Listen — hands clasped', loop: true,  duration: 4.5, fn: poseListen },
+  sit:        { label: 'Sit — at a table, feet flat', loop: true,  duration: 6,   fn: poseSit },
+  sitTalk:    { label: 'Sit talk — gesturing seated', loop: true,  duration: 3.2, fn: poseSitTalk },
+  sitListen:  { label: 'Sit listen — hands clasped seated', loop: true, duration: 4.5, fn: poseSitListen },
+  sitShake:   { label: 'Sit shake head', loop: false, duration: 1.45, fn: poseSitShake },
+  sitShrug:   { label: 'Sit shrug', loop: false, duration: 1.6, fn: poseSitShrug },
   think:     { label: 'Think — hand at chest', loop: true,  duration: 5,   fn: poseThink },
   nod:       { label: 'Nod', loop: false, duration: 1.25, fn: poseNod },
   shake:     { label: 'Shake head', loop: false, duration: 1.45, fn: poseShake },

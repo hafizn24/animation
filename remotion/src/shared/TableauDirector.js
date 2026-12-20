@@ -99,6 +99,8 @@ export const RIGS = {
   peguam: () => new PeguamApp(),
   exec: () => new ExecApp(),
   player: (spec) => new BuluhPlayerApp(null, spec.number ?? 7, spec.kit || null),
+  // Non-squad body (number 0: no crest/digits) in a per-spec casual palette.
+  civilian: (spec) => new BuluhPlayerApp(null, 0, spec.kit || null),
 };
 
 function makeActor(spec) {

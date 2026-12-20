@@ -106,20 +106,20 @@ export default {
       "id": "e4_07",
       "scene": 2,
       "speaker": "azam",
-      "text": "Sepuluh ringgit seminggu! Gaji aku dulu kopi pun tak dapat.",
+      "text": "Sepuluh ringgit seminggu! Senyum lagi budak ni, besar hati dia.",
       "fromFrame": 647,
-      "audioFrames": 127,
-      "toFrame": 774,
-      "measuredDuration": 4.24
+      "audioFrames": 119,
+      "toFrame": 766,
+      "measuredDuration": 3.98
     },
     {
       "id": "e4_08",
       "scene": 2,
       "speaker": "narrator",
       "text": "Semua orang ketawa. Aiman ikut ketawa, muka dia merah sikit macam kena panas.",
-      "fromFrame": 788,
+      "fromFrame": 780,
       "audioFrames": 134,
-      "toFrame": 922,
+      "toFrame": 914,
       "measuredDuration": 4.46
     },
     {
@@ -127,39 +127,39 @@ export default {
       "scene": 2,
       "speaker": "owner",
       "text": "Jangan buli budak ni. Dia yang paling banyak lari tadi.",
-      "fromFrame": 936,
+      "fromFrame": 928,
       "audioFrames": 90,
-      "toFrame": 1026,
+      "toFrame": 1018,
       "measuredDuration": 3.01
     },
     {
       "id": "e4_10",
       "scene": 2,
       "speaker": "coach",
-      "text": "Sepuluh ringgit cukup untuk nasi ayam tiga kali seminggu.",
-      "fromFrame": 1040,
-      "audioFrames": 77,
-      "toFrame": 1117,
-      "measuredDuration": 2.58
+      "text": "Budak lagi, baru habis sekolah. Makan pakai mak ayah.",
+      "fromFrame": 1032,
+      "audioFrames": 91,
+      "toFrame": 1123,
+      "measuredDuration": 3.03
     },
     {
       "id": "e4_11",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Aiman cuma angkat bahu. Dia tak kisah janji dapat main setiap minggu.",
-      "fromFrame": 1131,
-      "audioFrames": 102,
-      "toFrame": 1233,
-      "measuredDuration": 3.41
+      "text": "Aiman cuma angkat bahu. Sepuluh ringgit tu duit poket je, janji dapat main.",
+      "fromFrame": 1137,
+      "audioFrames": 115,
+      "toFrame": 1252,
+      "measuredDuration": 3.84
     },
     {
       "id": "e4_12",
       "scene": 3,
       "speaker": "narrator",
       "text": "Tapi di meja belakang, seorang lelaki berbaju kot duduk sendiri.",
-      "fromFrame": 1253,
+      "fromFrame": 1272,
       "audioFrames": 88,
-      "toFrame": 1341,
+      "toFrame": 1360,
       "measuredDuration": 2.93
     },
     {
@@ -167,9 +167,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Dia tak makan. Matanya saja yang ikut gerak-gerik Rizal di meja utama, tak lepas satu gerakan.",
-      "fromFrame": 1355,
+      "fromFrame": 1374,
       "audioFrames": 140,
-      "toFrame": 1495,
+      "toFrame": 1514,
       "measuredDuration": 4.67
     },
     {
@@ -177,9 +177,9 @@ export default {
       "scene": 3,
       "speaker": "narrator",
       "text": "Rizal perasan. Dia pandang balik, tapi lelaki tu terus buat muka tak tahu.",
-      "fromFrame": 1509,
+      "fromFrame": 1528,
       "audioFrames": 108,
-      "toFrame": 1617,
+      "toFrame": 1636,
       "measuredDuration": 3.61
     },
     {
@@ -187,9 +187,9 @@ export default {
       "scene": 3,
       "speaker": "azam",
       "text": "Bos, ada orang tengok kita.",
-      "fromFrame": 1631,
+      "fromFrame": 1650,
       "audioFrames": 54,
-      "toFrame": 1685,
+      "toFrame": 1704,
       "measuredDuration": 1.8
     },
     {
@@ -197,9 +197,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Lelaki tu angkat telefon, cakap perlahan, lepas tu letak duit atas meja.",
-      "fromFrame": 1705,
+      "fromFrame": 1724,
       "audioFrames": 118,
-      "toFrame": 1823,
+      "toFrame": 1842,
       "measuredDuration": 3.93
     },
     {
@@ -207,9 +207,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Sebelum sempat ditegur, dia bangun dan blah ke jalan raya.",
-      "fromFrame": 1837,
+      "fromFrame": 1856,
       "audioFrames": 89,
-      "toFrame": 1926,
+      "toFrame": 1945,
       "measuredDuration": 2.97
     },
     {
@@ -217,9 +217,9 @@ export default {
       "scene": 4,
       "speaker": "owner",
       "text": "Siapa lelaki tadi? Rizal, awak kenal dia?",
-      "fromFrame": 1940,
+      "fromFrame": 1959,
       "audioFrames": 85,
-      "toFrame": 2025,
+      "toFrame": 2044,
       "measuredDuration": 2.84
     },
     {
@@ -227,9 +227,9 @@ export default {
       "scene": 4,
       "speaker": "narrator",
       "text": "Rizal geleng. Dia masih pandang pintu lama sikit. Dia tak kenal lelaki tu.",
-      "fromFrame": 2039,
+      "fromFrame": 2058,
       "audioFrames": 117,
-      "toFrame": 2156,
+      "toFrame": 2175,
       "measuredDuration": 3.91
     },
     {
@@ -237,9 +237,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Malam makin lewat. Gelas di meja utama mula dikemas satu per satu.",
-      "fromFrame": 2176,
+      "fromFrame": 2195,
       "audioFrames": 109,
-      "toFrame": 2285,
+      "toFrame": 2304,
       "measuredDuration": 3.63
     },
     {
@@ -247,9 +247,9 @@ export default {
       "scene": 5,
       "speaker": "coach",
       "text": "Esok pagi kita balik padang. Perlawanan pertama dah dekat.",
-      "fromFrame": 2299,
+      "fromFrame": 2318,
       "audioFrames": 98,
-      "toFrame": 2397,
+      "toFrame": 2416,
       "measuredDuration": 3.27
     },
     {
@@ -257,9 +257,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Rizal bangun hujung sekali. Dia tarik napas sebelum masuk kereta.",
-      "fromFrame": 2411,
+      "fromFrame": 2430,
       "audioFrames": 98,
-      "toFrame": 2509,
+      "toFrame": 2528,
       "measuredDuration": 3.26
     },
     {
@@ -267,9 +267,9 @@ export default {
       "scene": 5,
       "speaker": "narrator",
       "text": "Lelaki tadi bukan datang ke mamak tu secara kebetulan. Dia datang untuk Rizal.",
-      "fromFrame": 2523,
+      "fromFrame": 2542,
       "audioFrames": 118,
-      "toFrame": 2641,
+      "toFrame": 2660,
       "measuredDuration": 3.93
     }
   ],
@@ -280,8 +280,8 @@ export default {
       "set": "mamak",
       "shotList": [
         "mamak.wide",
-        "mamak.side",
-        "mamak.counter"
+        "mamak.banquetSide",
+        "mamak.overTable"
       ],
       "openingShot": "mamak.wide",
       "openingFrames": 42,
@@ -290,52 +290,126 @@ export default {
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
           "number": 7
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 11
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            -2.9,
-            0.6
+            -0.81,
+            -0.3
           ],
-          "rotationY": 1.3,
-          "clip": "idle",
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
+      "lineCameras": {
+        "e4_03": "mamak.banquetOwner",
+        "e4_05": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      },
       "fromFrame": 0,
       "toFrame": 543
     },
@@ -349,62 +423,185 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "mamak.side",
-        "mamak.wide",
-        "mamak.counter"
+        "mamak.banquetOwner",
+        "mamak.banquetSide",
+        "mamak.wide"
       ],
       "push": 0.06,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
-          "number": 7
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7,
+          "lineClips": {
+            "e4_06": "sitTalk",
+            "e4_08": "sitTalk"
+          }
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
-          "number": 11
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11,
+          "lineClips": {
+            "e4_11": "sitShrug"
+          }
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            -2.9,
-            0.6
+            -0.81,
+            -0.3
           ],
-          "rotationY": 1.3,
-          "clip": "idle",
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
+        },
+        {
+          "kind": "civilian",
+          "id": "walker",
+          "position": [
+            2.55,
+            -3.05
+          ],
+          "rotationY": 3.14,
+          "clip": "idle",
+          "kit": {
+            "jersey": 1462346,
+            "stripe": 1462346,
+            "shorts": 2237739,
+            "socks": 2237739,
+            "hoops": 2237739,
+            "cleats": 1842204,
+            "skin": 15254426,
+            "hair": 1511692
+          },
+          "path": [
+            [
+              0,
+              2.55,
+              -3.05
+            ],
+            [
+              260,
+              2.56,
+              -3.04
+            ],
+            [
+              430,
+              -0.5,
+              -3.05
+            ],
+            [
+              560,
+              -0.49,
+              -3.04
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
+      "lineCameras": {
+        "e4_09": "mamak.banquetOwner",
+        "e4_10": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      },
       "fromFrame": 543,
-      "toFrame": 1253
+      "toFrame": 1272
     },
     {
       "n": 3,
@@ -416,62 +613,143 @@ export default {
         "frames": 42
       },
       "shotList": [
+        "mamak.backTable",
         "mamak.wide",
-        "mamak.side",
-        "mamak.backTable"
+        "mamak.banquetSide"
       ],
       "push": 0.06,
       "drift": -0.22,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
           "number": 7
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
         },
         {
           "kind": "peguam",
           "id": "mazlan",
           "position": [
-            -3.6,
-            -1.5
+            -3.5,
+            -2.96
           ],
-          "rotationY": 0.55,
-          "clip": "idle"
+          "rotationY": 0,
+          "clip": "sit"
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
-      "fromFrame": 1253,
-      "toFrame": 1705
+      "setOptions": {
+        "banquet": true
+      },
+      "fromFrame": 1272,
+      "toFrame": 1724
     },
     {
       "n": 4,
@@ -483,42 +761,188 @@ export default {
         "frames": 42
       },
       "shotList": [
-        "mamak.backTable",
-        "mamak.side",
-        "mamak.wide"
+        "mamak.wide",
+        "mamak.banquetSide",
+        "mamak.banquetOwner"
       ],
       "push": 0.05,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
-          "number": 10
+          "rotationY": 3.14,
+          "clip": "sit",
+          "number": 10,
+          "lineClips": {
+            "e4_19": "sitShake"
+          }
         },
         {
           "kind": "peguam",
           "id": "mazlan",
           "position": [
-            -3.6,
-            -1.5
+            -3.5,
+            -2.96
           ],
-          "rotationY": 0.55,
-          "clip": "idle"
+          "rotationY": 0,
+          "clip": "sit",
+          "lineClips": {
+            "e4_16": "sitTalk"
+          },
+          "path": [
+            [
+              0,
+              -3.5,
+              -2.96
+            ],
+            [
+              150,
+              -3.49,
+              -2.95
+            ],
+            [
+              210,
+              -4.7,
+              -1.6
+            ],
+            [
+              300,
+              -3.2,
+              1.2
+            ],
+            [
+              380,
+              -1.2,
+              3.8
+            ],
+            [
+              440,
+              -0.2,
+              6.0
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
-      "fromFrame": 1705,
-      "toFrame": 2176
+      "lineCameras": {
+        "e4_17": [
+          "mamak.wide",
+          "mamak.backTable"
+        ],
+        "e4_18": "mamak.wide",
+        "e4_19": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      },
+      "fromFrame": 1724,
+      "toFrame": 2195
     },
     {
       "n": 5,
@@ -531,51 +955,198 @@ export default {
       },
       "shotList": [
         "mamak.wide",
-        "mamak.side",
-        "mamak.counter"
+        "mamak.banquetSide",
+        "mamak.frontRight"
       ],
       "push": 0.06,
       "drift": 0.2,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
-          "number": 10
+          "rotationY": 3.14,
+          "clip": "sit",
+          "number": 10,
+          "path": [
+            [
+              0,
+              0,
+              1.68
+            ],
+            [
+              250,
+              0.01,
+              1.69
+            ],
+            [
+              330,
+              -2.0,
+              5.4
+            ]
+          ]
         },
         {
-          "kind": "player",
-          "id": "aiman",
-          "mark": 0,
+          "kind": "civilian",
+          "id": "walker",
+          "position": [
+            -0.5,
+            -3.05
+          ],
+          "rotationY": 3.14,
           "clip": "idle",
-          "number": 11
+          "kit": {
+            "jersey": 1462346,
+            "stripe": 1462346,
+            "shorts": 2237739,
+            "socks": 2237739,
+            "hoops": 2237739,
+            "cleats": 1842204,
+            "skin": 15254426,
+            "hair": 1511692
+          },
+          "path": [
+            [
+              0,
+              -0.5,
+              -3.05
+            ],
+            [
+              180,
+              -0.49,
+              -3.04
+            ],
+            [
+              360,
+              2.55,
+              -3.05
+            ],
+            [
+              485,
+              2.56,
+              -3.04
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
       "lineCameras": {
         "e4_22": "mamak.frontRight"
       },
-      "fromFrame": 2176,
-      "toFrame": 2661
+      "setOptions": {
+        "banquet": true
+      },
+      "fromFrame": 2195,
+      "toFrame": 2680
     }
   ],
   "scoreEvents": [],
   "clubKits": {},
-  "endCardFrame": 2669,
-  "totalFrames": 2741
+  "endCardFrame": 2688,
+  "totalFrames": 2760
 };

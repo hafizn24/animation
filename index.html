@@ -203,6 +203,12 @@ const CHARS = {
     make: (number) => new BuluhPlayerApp(null, number || 7),
     note: 'The squad, numbered geometrically. Idle variants desync automatically when several are in a scene.',
   },
+  civilian: {
+    listLabel: 'Casual patron',
+    label: 'Civilian', poses: ['idle', 'walk', 'run', 'pass', 'tackle', 'celebrate'],
+    make: () => new BuluhPlayerApp(null, 0, { jersey: 0x3a6ea5, stripe: 0x3a6ea5, shorts: 0x2b2f36, socks: 0x2b2f36, hoops: 0x2b2f36, cleats: 0x1c1c1c }),
+    note: 'Background mamak patrons and staff — plain casual clothes, no number. Palette is per-cast in episode scripts.',
+  },
 };
 
 const SHORT_CLIP = {};

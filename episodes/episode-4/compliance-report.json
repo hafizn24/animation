@@ -2,7 +2,7 @@
   "episode": 4,
   "title": "Sepuluh Ringgit Seminggu",
   "phase": "post-season",
-  "checkedAt": "2026-12-20T01:50:44.948Z",
+  "checkedAt": "2026-12-20T03:06:31.404Z",
   "ok": true,
   "checks": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "runtime 80-95s",
       "ok": true,
-      "detail": "91.37s"
+      "detail": "92.00s"
     },
     {
       "name": "narration/dialogue split",
@@ -148,7 +148,7 @@
     {
       "name": "cast clips valid",
       "ok": true,
-      "detail": "idle"
+      "detail": "sit, idle"
     },
     {
       "name": "cameras and shots resolve",
@@ -163,7 +163,7 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "46 cuts, avg 1.99s"
+      "detail": "46 cuts, avg 2.00s"
     },
     {
       "name": "no repeated adjacent angle",
@@ -178,7 +178,7 @@
     {
       "name": "caption chunks <= 3 words",
       "ok": true,
-      "detail": "90 chunks"
+      "detail": "91 chunks"
     },
     {
       "name": "status strip cells present",
@@ -198,7 +198,7 @@
     {
       "name": "end card fits before total",
       "ok": true,
-      "detail": "@2669/2741"
+      "detail": "@2688/2760"
     },
     {
       "name": "story record present",

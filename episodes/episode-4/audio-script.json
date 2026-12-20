@@ -82,7 +82,7 @@
       "id": "e4_07",
       "scene": 2,
       "speaker": "azam",
-      "text": "Sepuluh ringgit seminggu! Gaji aku dulu kopi pun tak dapat."
+      "text": "Sepuluh ringgit seminggu! Senyum lagi budak ni, besar hati dia."
     },
     {
       "id": "e4_08",
@@ -100,13 +100,13 @@
       "id": "e4_10",
       "scene": 2,
       "speaker": "coach",
-      "text": "Sepuluh ringgit cukup untuk nasi ayam tiga kali seminggu."
+      "text": "Budak lagi, baru habis sekolah. Makan pakai mak ayah."
     },
     {
       "id": "e4_11",
       "scene": 2,
       "speaker": "narrator",
-      "text": "Aiman cuma angkat bahu. Dia tak kisah janji dapat main setiap minggu."
+      "text": "Aiman cuma angkat bahu. Sepuluh ringgit tu duit poket je, janji dapat main."
     },
     {
       "id": "e4_12",
@@ -188,8 +188,8 @@
       "set": "mamak",
       "shotList": [
         "mamak.wide",
-        "mamak.side",
-        "mamak.counter"
+        "mamak.banquetSide",
+        "mamak.overTable"
       ],
       "openingShot": "mamak.wide",
       "openingFrames": 42,
@@ -198,52 +198,126 @@
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
           "number": 7
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 11
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            -2.9,
-            0.6
+            -0.81,
+            -0.3
           ],
-          "rotationY": 1.3,
-          "clip": "idle",
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
-      "hud": {}
+      "hud": {},
+      "lineCameras": {
+        "e4_03": "mamak.banquetOwner",
+        "e4_05": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      }
     },
     {
       "n": 2,
@@ -255,60 +329,183 @@
         "frames": 42
       },
       "shotList": [
-        "mamak.side",
-        "mamak.wide",
-        "mamak.counter"
+        "mamak.banquetOwner",
+        "mamak.banquetSide",
+        "mamak.wide"
       ],
       "push": 0.06,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
-          "number": 7
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7,
+          "lineClips": {
+            "e4_06": "sitTalk",
+            "e4_08": "sitTalk"
+          }
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
-          "number": 11
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11,
+          "lineClips": {
+            "e4_11": "sitShrug"
+          }
         },
         {
           "kind": "player",
           "id": "iqbal",
           "position": [
-            -2.9,
-            0.6
+            -0.81,
+            -0.3
           ],
-          "rotationY": 1.3,
-          "clip": "idle",
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
+        },
+        {
+          "kind": "civilian",
+          "id": "walker",
+          "position": [
+            2.55,
+            -3.05
+          ],
+          "rotationY": 3.14,
+          "clip": "idle",
+          "kit": {
+            "jersey": 1462346,
+            "stripe": 1462346,
+            "shorts": 2237739,
+            "socks": 2237739,
+            "hoops": 2237739,
+            "cleats": 1842204,
+            "skin": 15254426,
+            "hair": 1511692
+          },
+          "path": [
+            [
+              0,
+              2.55,
+              -3.05
+            ],
+            [
+              260,
+              2.56,
+              -3.04
+            ],
+            [
+              430,
+              -0.5,
+              -3.05
+            ],
+            [
+              560,
+              -0.49,
+              -3.04
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
-      "hud": {}
+      "hud": {},
+      "lineCameras": {
+        "e4_09": "mamak.banquetOwner",
+        "e4_10": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      }
     },
     {
       "n": 3,
@@ -320,60 +517,141 @@
         "frames": 42
       },
       "shotList": [
+        "mamak.backTable",
         "mamak.wide",
-        "mamak.side",
-        "mamak.backTable"
+        "mamak.banquetSide"
       ],
       "push": 0.06,
       "drift": -0.22,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
         },
         {
           "kind": "player",
           "id": "azam",
-          "mark": 2,
-          "clip": "idle",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
           "number": 7
         },
         {
           "kind": "player",
           "id": "aiman",
-          "mark": 0,
-          "clip": "idle",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
           "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
+          "rotationY": 3.14,
+          "clip": "sit",
           "number": 10
         },
         {
           "kind": "peguam",
           "id": "mazlan",
           "position": [
-            -3.6,
-            -1.5
+            -3.5,
+            -2.96
           ],
-          "rotationY": 0.55,
-          "clip": "idle"
+          "rotationY": 0,
+          "clip": "sit"
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
-      "hud": {}
+      "hud": {},
+      "setOptions": {
+        "banquet": true
+      }
     },
     {
       "n": 4,
@@ -385,40 +663,186 @@
         "frames": 42
       },
       "shotList": [
-        "mamak.backTable",
-        "mamak.side",
-        "mamak.wide"
+        "mamak.wide",
+        "mamak.banquetSide",
+        "mamak.banquetOwner"
       ],
       "push": 0.05,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
+        },
+        {
+          "kind": "coach",
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
-          "number": 10
+          "rotationY": 3.14,
+          "clip": "sit",
+          "number": 10,
+          "lineClips": {
+            "e4_19": "sitShake"
+          }
         },
         {
           "kind": "peguam",
           "id": "mazlan",
           "position": [
-            -3.6,
-            -1.5
+            -3.5,
+            -2.96
           ],
-          "rotationY": 0.55,
-          "clip": "idle"
+          "rotationY": 0,
+          "clip": "sit",
+          "lineClips": {
+            "e4_16": "sitTalk"
+          },
+          "path": [
+            [
+              0,
+              -3.5,
+              -2.96
+            ],
+            [
+              150,
+              -3.49,
+              -2.95
+            ],
+            [
+              210,
+              -4.7,
+              -1.6
+            ],
+            [
+              300,
+              -3.2,
+              1.2
+            ],
+            [
+              380,
+              -1.2,
+              3.8
+            ],
+            [
+              440,
+              -0.2,
+              6.0
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
-      "hud": {}
+      "hud": {},
+      "lineCameras": {
+        "e4_17": [
+          "mamak.wide",
+          "mamak.backTable"
+        ],
+        "e4_18": "mamak.wide",
+        "e4_19": "mamak.wide"
+      },
+      "setOptions": {
+        "banquet": true
+      }
     },
     {
       "n": 5,
@@ -431,44 +855,191 @@
       },
       "shotList": [
         "mamak.wide",
-        "mamak.side",
-        "mamak.counter"
+        "mamak.banquetSide",
+        "mamak.frontRight"
       ],
       "push": 0.06,
       "drift": 0.2,
       "cast": [
         {
           "kind": "owner",
-          "mark": 3,
-          "clip": "idle"
+          "position": [
+            0,
+            -2.28
+          ],
+          "rotationY": 0,
+          "clip": "sit"
         },
         {
           "kind": "coach",
-          "mark": 1,
+          "position": [
+            -1.25,
+            -2.3
+          ],
+          "rotationY": 0.5,
           "clip": "idle"
+        },
+        {
+          "kind": "player",
+          "id": "azam",
+          "position": [
+            0.81,
+            -1.45
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 7
+        },
+        {
+          "kind": "player",
+          "id": "aiman",
+          "position": [
+            -0.81,
+            -1.45
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 11
+        },
+        {
+          "kind": "player",
+          "id": "iqbal",
+          "position": [
+            -0.81,
+            -0.3
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "number": 14
+        },
+        {
+          "kind": "player",
+          "id": "zul",
+          "position": [
+            0.81,
+            -0.3
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "number": 1
         },
         {
           "kind": "player",
           "id": "rizal",
           "position": [
-            0.9,
-            1.9
+            0,
+            1.68
           ],
-          "rotationY": 2.7,
-          "clip": "idle",
-          "number": 10
+          "rotationY": 3.14,
+          "clip": "sit",
+          "number": 10,
+          "path": [
+            [
+              0,
+              0,
+              1.68
+            ],
+            [
+              250,
+              0.01,
+              1.69
+            ],
+            [
+              330,
+              -2.0,
+              5.4
+            ]
+          ]
         },
         {
-          "kind": "player",
-          "id": "aiman",
-          "mark": 0,
+          "kind": "civilian",
+          "id": "walker",
+          "position": [
+            -0.5,
+            -3.05
+          ],
+          "rotationY": 3.14,
           "clip": "idle",
-          "number": 11
+          "kit": {
+            "jersey": 1462346,
+            "stripe": 1462346,
+            "shorts": 2237739,
+            "socks": 2237739,
+            "hoops": 2237739,
+            "cleats": 1842204,
+            "skin": 15254426,
+            "hair": 1511692
+          },
+          "path": [
+            [
+              0,
+              -0.5,
+              -3.05
+            ],
+            [
+              180,
+              -0.49,
+              -3.04
+            ],
+            [
+              360,
+              2.55,
+              -3.05
+            ],
+            [
+              485,
+              2.56,
+              -3.04
+            ]
+          ]
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearLeft",
+          "position": [
+            -0.81,
+            0.85
+          ],
+          "rotationY": 1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 7218228,
+            "stripe": 7218228,
+            "shorts": 2500654,
+            "socks": 2500654,
+            "hoops": 2500654,
+            "cleats": 1842204,
+            "skin": 12155470,
+            "hair": 1182986
+          }
+        },
+        {
+          "kind": "civilian",
+          "id": "patronBanquetNearRight",
+          "position": [
+            0.81,
+            0.85
+          ],
+          "rotationY": -1.57,
+          "clip": "sit",
+          "kit": {
+            "jersey": 15261900,
+            "stripe": 13616296,
+            "shorts": 4866616,
+            "socks": 4866616,
+            "hoops": 4866616,
+            "cleats": 1842204,
+            "skin": 14461048,
+            "hair": 2299407
+          }
         }
       ],
       "hud": {},
       "lineCameras": {
         "e4_22": "mamak.frontRight"
+      },
+      "setOptions": {
+        "banquet": true
       }
     }
   ],

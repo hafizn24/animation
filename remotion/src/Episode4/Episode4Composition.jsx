@@ -19,7 +19,7 @@ const INSERTS = [
       <RevealCard
                 kicker="GURAUAN SATU MEJA"
                 title="AZAM #7"
-                subtitle="Gaji aku dulu kopi pun tak dapat"
+                subtitle="Budak ni senyum lagi"
                 rows={[
                   { label: 'Aiman #11', value: `RM${script.canon.aimanWageRm} / minggu` },
                   { label: 'Satu meja', value: 'Ketawa' },

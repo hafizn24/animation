@@ -69,7 +69,12 @@ const buildSegments = (script, ALL_LINES) => {
         let clip = a.clip;
         if (a.lineClips?.[line.id]) clip = a.lineClips[line.id];
         else if (line.speaker && line.speaker !== 'narrator') {
-          if (actorId(a) === line.speaker) clip = 'talk';
+          // Seated actors keep seated legs: speaker/listener poses map to
+          // their sit variants instead of standing the actor up mid-scene.
+          if (a.clip === 'sit') {
+            if (actorId(a) === line.speaker) clip = 'sitTalk';
+            else if (LISTENING_KINDS.includes(a.kind)) clip = 'sitListen';
+          } else if (actorId(a) === line.speaker) clip = 'talk';
           else if (LISTENING_KINDS.includes(a.kind)) clip = 'listen';
         }
         return { ...a, clip, ...(a.club ? { kit: script.clubKits?.[a.club] ?? null } : {}) };

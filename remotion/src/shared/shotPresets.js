@@ -230,9 +230,15 @@ export const SHOT_PRESETS = {
   'mamak.frontLow': { position: [-2.4, 1.05, 3.0], target: [0.2, 0.95, 0.35], fov: 40 },
   // The watcher's back table (Mazlan at [-3.6, -1.5]) clear of the hero table.
   'mamak.backTable': { position: [-0.8, 1.6, 3.0], target: [-3.4, 1.15, -1.35], fov: 42 },
-  // Front-right two-shot: Rizal #10 at (0.9, 1.9) full in frame with the
-  // owner/coach behind the table, clear of the old side preset's edge crop.
+  // Front-right two-shot: the seated hero table full in frame (Rizal #10
+  // banquet near head (0, 1.68), owner behind facing camera), clear of the
+  // old side preset's edge crop.
   'mamak.frontRight': { position: [1.6, 1.7, 5.4], target: [0.6, 1.15, -0.2], fov: 44 },
+  // Banquet long table (axis along Z, centre (0,-0.3)): profile along the
+  // rows from the east, and down-axis to the far-head owner over the near
+  // head's shoulder (Rizal foreground soft edge, owner centre far).
+  'mamak.banquetSide': { position: [4.6, 2.4, 1.6], target: [-0.6, 0.95, -0.6], fov: 44 },
+  'mamak.banquetOwner': { position: [0.15, 1.75, 3.9], target: [0, 1.05, -2.28], fov: 42 },
 
   // ----------------------------------------------------------- press_room
   'press_room.close': { position: [-0.4, 1.5, -0.9], target: [0, 1.3, -2.95], fov: 38 },

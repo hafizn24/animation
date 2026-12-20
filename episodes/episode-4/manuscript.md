@@ -8,7 +8,7 @@ Story episode (no matchday). Target runtime 80–95s.
 
 ## SCENE 1 — MAMAK DEPAN PEJABAT, MALAM
 
-VISUAL: set `mamak` · angles: mamak.wide, mamak.table, mamak.side, mamak.counter, mamak.low · opening `mamak.wide` (42f)
+VISUAL: set `mamak` (banquet long table) · seated down both sides (owner far head facing camera, Rizal near head back to camera, Aiman far-left, Azam far-right, Iqbal/Zul mid, coach standing behind far-left) · angles: mamak.wide, mamak.banquetSide, mamak.overTable · opening `mamak.wide` (42f)
 HUD: hook "SEPULUH RINGGIT SEMINGGU" (0–1.5s) · status strip
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 
@@ -29,7 +29,7 @@ Gaji dia sepuluh ringgit seminggu. Patutlah senyum je.
 
 ## SCENE 2 — GURAUAN SATU MEJA
 
-VISUAL: set `mamak` · angles: mamak.table, mamak.side, mamak.low, mamak.wide
+VISUAL: set `mamak` (banquet) · a patron crosses behind the far head once, mid-scene · angles: mamak.banquetOwner, mamak.banquetSide, mamak.wide
 HUD: hook "SEPULUH RINGGIT SEMINGGU" (0–1.5s) · status strip · location card "MAMAK · MALAM / GURAUAN SATU MEJA"
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 
@@ -37,7 +37,7 @@ NARATOR (V.O.)
 Meja terus riuh. Azam angkat gelas macam nak buat ucapan.
 
 AZAM
-Sepuluh ringgit seminggu! Gaji aku dulu kopi pun tak dapat.
+Sepuluh ringgit seminggu! Senyum lagi budak ni, besar hati dia.
 
 NARATOR (V.O.)
 Semua orang ketawa. Aiman ikut ketawa, muka dia merah sikit macam kena panas.
@@ -46,14 +46,14 @@ PEMILIK
 Jangan buli budak ni. Dia yang paling banyak lari tadi.
 
 JURULATIH
-Sepuluh ringgit cukup untuk nasi ayam tiga kali seminggu.
+Budak lagi, baru habis sekolah. Makan pakai mak ayah.
 
 NARATOR (V.O.)
-Aiman cuma angkat bahu. Dia tak kisah janji dapat main setiap minggu.
+Aiman cuma angkat bahu. Sepuluh ringgit tu duit poket je, janji dapat main.
 
 ## SCENE 3 — MEJA BELAKANG
 
-VISUAL: set `mamak` · angles: mamak.wide, mamak.counter, mamak.low, mamak.side
+VISUAL: set `mamak` (banquet) · Mazlan seated alone at the back table · angles: mamak.backTable, mamak.wide, mamak.banquetSide
 HUD: hook "SEPULUH RINGGIT SEMINGGU" (0–1.5s) · status strip · location card "MAMAK · MALAM / MEJA BELAKANG"
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 
@@ -71,7 +71,7 @@ Bos, ada orang tengok kita.
 
 ## SCENE 4 — LELAKI TAK DIKENALI
 
-VISUAL: set `mamak` · angles: mamak.counter, mamak.side, mamak.wide, mamak.table
+VISUAL: set `mamak` (banquet) · full squad still at the table; Mazlan stands and walks out during e4_17; owner–Rizal exchange framed wide down the table · angles: mamak.wide, mamak.banquetSide, mamak.banquetOwner
 HUD: hook "SEPULUH RINGGIT SEMINGGU" (0–1.5s) · status strip · location card "MAMAK · MALAM / SIAPA LELAKI TU"
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 
@@ -89,7 +89,7 @@ Rizal geleng. Dia masih pandang pintu lama sikit. Dia tak kenal lelaki tu.
 
 ## SCENE 5 — SEBELUM PULANG
 
-VISUAL: set `mamak` · angles: mamak.wide, mamak.table, mamak.low, mamak.side
+VISUAL: set `mamak` (banquet) · Rizal stands from the near head and walks out during e4_22 · angles: mamak.wide, mamak.banquetSide, mamak.frontRight
 HUD: hook "SEPULUH RINGGIT SEMINGGU" (0–1.5s) · status strip · location card "MAMAK · MALAM / SEBELUM PULANG"
 SFX/BGM: paper at frame 0 · whoosh on scene cuts · set bed
 

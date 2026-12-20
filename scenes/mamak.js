@@ -29,6 +29,15 @@ export class MamakApp {
       { name: 'Counter', position: [3.4, -2.6], rotationY: 0.4 },
       { name: 'Table 2', position: [-3.5, -1.4], rotationY: 0 },
       { name: 'Table 3', position: [3.6, 2.2], rotationY: Math.PI },
+      // Banquet table chairs (setOptions banquet; table centred (0,-0.3)).
+      { name: 'Banquet far head', position: [0, -2.28], rotationY: 0 },
+      { name: 'Banquet near head', position: [0, 1.68], rotationY: Math.PI },
+      { name: 'Banquet left far', position: [-0.81, -1.45], rotationY: Math.PI / 2 },
+      { name: 'Banquet left mid', position: [-0.81, -0.3], rotationY: Math.PI / 2 },
+      { name: 'Banquet left near', position: [-0.81, 0.85], rotationY: Math.PI / 2 },
+      { name: 'Banquet right far', position: [0.81, -1.45], rotationY: -Math.PI / 2 },
+      { name: 'Banquet right mid', position: [0.81, -0.3], rotationY: -Math.PI / 2 },
+      { name: 'Banquet right near', position: [0.81, 0.85], rotationY: -Math.PI / 2 },
     ];
 
     this._m = this._createMaterials();
@@ -164,6 +173,63 @@ export class MamakApp {
     };
   }
 
+  // One moulded red plastic mamak chair. Seat top at 0.30 m matches the
+  // rig-scale seated hip (see poseSit in animations/basic-movement.js);
+  // ry orients the backrest away from the table the chair serves.
+  _chair(parent, x, z, ry, m) {
+    const c = new THREE.Group();
+    c.position.set(x, 0, z);
+    c.rotation.y = ry;
+    box(c, [0.44, 0.045, 0.42], m.chair, 0, 0.28, 0, true);
+    box(c, [0.42, 0.38, 0.04], m.chair, 0, 0.52, -0.19, true, [-0.08, 0, 0]);
+    // Classic vent slot in plastic chair backrest
+    box(c, [0.22, 0.05, 0.05], m.ceiling, 0, 0.53, -0.19, false, [-0.08, 0, 0]);
+    for (const [lx, lz] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) {
+      cyl(c, 0.018, 0.015, 0.26, m.chair, lx, 0.13, lz, 6);
+    }
+    parent.add(c);
+    return c;
+  }
+
+  // Long communal banquet table (1.05 x 3.4 m along Z, centre (0,-0.3)):
+  // 3 chairs per long side + both ends, place settings per seat. Used when
+  // the set is built with setOptions { banquet: true } (Ep4 squad meal);
+  // the wide camera looks down its axis, owner far head facing camera.
+  _banquetTable(g, m) {
+    const t = new THREE.Group();
+    t.position.set(0, 0, -0.3);
+    box(t, [1.05, 0.045, 3.4], m.tableTop, 0, 0.75, 0, true);
+    box(t, [1.09, 0.035, 3.44], m.tableEdge, 0, 0.725, 0);
+    for (const lx of [-0.42, 0.42]) {
+      for (const lz of [-1.5, 1.5]) cyl(t, 0.042, 0.055, 0.70, m.tableLeg, lx, 0.36, lz, 10);
+    }
+    for (const cz of [-1.15, 0, 1.15]) {
+      this._chair(t, -0.81, cz, Math.PI / 2, m);
+      this._chair(t, 0.81, cz, -Math.PI / 2, m);
+    }
+    this._chair(t, 0, -1.98, 0, m);
+    this._chair(t, 0, 1.98, Math.PI, m);
+
+    // Place setting per seat: frothy teh tarik + roti plate toward centre.
+    const seats = [[-0.81, -1.15], [0.81, -1.15], [-0.81, 0], [0.81, 0], [-0.81, 1.15], [0.81, 1.15], [0, -1.98], [0, 1.98]];
+    for (const [sx, sz] of seats) {
+      const end = sx === 0;
+      const gx = end ? 0.20 : sx * 0.37;
+      const gz = end ? sz + (sz < 0 ? 0.30 : -0.30) : sz + 0.14;
+      const px = end ? -0.18 : sx * 0.44;
+      const pz = end ? sz + (sz < 0 ? 0.36 : -0.36) : sz - 0.10;
+      cyl(t, 0.042, 0.034, 0.115, m.tehTarik, gx, 0.83, gz, 12, true);
+      cyl(t, 0.043, 0.042, 0.022, m.foam, gx, 0.89, gz, 12);
+      cyl(t, 0.13, 0.11, 0.018, m.steel, px, 0.782, pz, 14);
+      cyl(t, 0.085, 0.09, 0.02, m.roti, px, 0.798, pz, 12);
+    }
+    for (const tz of [-0.8, 0.75]) {
+      box(t, [0.15, 0.075, 0.10], m.tissueBox, 0, 0.81, tz, true);
+      box(t, [0.07, 0.05, 0.02], m.tissue, 0, 0.86, tz, false, [0, 0, 0.2]);
+    }
+    g.add(t);
+  }
+
   _table(g, x, z, m, hero = false) {
     const t = new THREE.Group();
     t.position.set(x, 0, z);
@@ -175,19 +241,9 @@ export class MamakApp {
       box(t, [0.58, 0.035, 0.06], m.tableLeg, 0, 0.02, 0, false, [0, a, 0]);
     }
 
-    // Four moulded red plastic mamak chairs (compact footprint keeps all marks clear!)
-    for (const [cx, cz, ry] of [[0, 0.76, 0], [0, -0.76, Math.PI], [0.76, 0, -Math.PI / 2], [-0.76, 0, Math.PI / 2]]) {
-      const c = new THREE.Group();
-      c.position.set(cx, 0, cz);
-      c.rotation.y = ry;
-      box(c, [0.44, 0.045, 0.42], m.chair, 0, 0.44, 0, true);
-      box(c, [0.42, 0.38, 0.04], m.chair, 0, 0.65, -0.19, true, [-0.08, 0, 0]);
-      // Classic vent slot in plastic chair backrest
-      box(c, [0.22, 0.05, 0.05], m.ceiling, 0, 0.66, -0.19, false, [-0.08, 0, 0]);
-      for (const [lx, lz] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) {
-        cyl(c, 0.018, 0.015, 0.44, m.chair, lx, 0.22, lz, 6);
-      }
-      t.add(c);
+    // Four moulded red plastic mamak chairs (see _chair for the seat/build).
+    for (const [cx, cz, ry] of [[0, 0.76, Math.PI], [0, -0.76, 0], [0.76, 0, -Math.PI / 2], [-0.76, 0, Math.PI / 2]]) {
+      this._chair(t, cx, cz, ry, m);
     }
 
     // Authentic Mamak tabletop props: frothy Teh Tarik glasses, stainless roti plate, tissue box
@@ -301,14 +357,15 @@ export class MamakApp {
     cyl(g, 0.025, 0.025, 0.84, m.steel, -6.15, 0.42, -0.4, 8);
     box(g, [0.03, 0.68, 0.52], m.glass, -6.35, 1.48, -0.4);
 
-    // Hero foreground table & two background tables
-    this._table(g, 0, 0.35, m, true);
+    // Hero foreground table (long banquet table when opts.banquet) & two background tables
+    if (this._opts.banquet) this._banquetTable(g, m);
+    else this._table(g, 0, 0.35, m, true);
     this._table(g, -3.5, -2.2, m, false);
     this._table(g, 3.6, 1.4, m, false);
 
     // Stacked spare plastic chairs near left pillar
     for (let i = 0; i < 5; i++) {
-      box(g, [0.44, 0.04, 0.42], m.chairBlue, -5.65, 0.44 + i * 0.065, 2.4, true);
+      box(g, [0.44, 0.04, 0.42], m.chairBlue, -5.65, 0.28 + i * 0.065, 2.4, true);
     }
 
     // Five-foot-way monsoon drain grating, yellow kerb & night street asphalt at open front
