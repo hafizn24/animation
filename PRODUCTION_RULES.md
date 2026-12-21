@@ -36,6 +36,9 @@ in `season.config.json`; story canon lives in `files/SOURCE_OF_TRUTH.md`.
   A goal scene may begin with a 2–3 pass live build-up (`ball.keys` or `matchSim`)
   flowing directly into the finish, inside `format.cutCadenceSeconds` (2.5 s) /
   `goalMaxCutSeconds` (4.2 s) cut limits.
+- Pace into the payoff: enter each match passage mid-action (never with a keeper
+  distribution unless that is the story), tighten the cut cadence on the line that
+  leads into a goal (`lineCadence`), then let the goal, celebration and reaction breathe.
 - Keep one scene per goal, conceded included. Add a non-goal stadium scene only when it
   carries a beat.
 - Shots are framed for landscape by default; fix vertical framing in episode camera

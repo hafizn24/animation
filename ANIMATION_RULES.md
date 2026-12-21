@@ -168,7 +168,8 @@ Optional per-scene block in `audio-script.json`:
 
 `path` (actor waypoints `[[frame, x, z], …]`), `faceBall`, `trackBall`,
 `shake`, `matchSim`, `goal.flightFrames`, `goalCloseCamera` +
-`goalCloseFrames`, `goalReplay`, `ball.events`, `crowdPulse`,
+`goalCloseFrames`, `goalReplay`, `ball.events`, `lineCadence` (per-line
+seconds, e.g. accelerate the build-up before a goal), `crowdPulse`,
 `kickoffWhistle`, `setOptions.score`. All legacy
 fields (`position`, `moveTo`/`moveStart`/`moveEnd`, `ball.keys`, `goal`) keep
 working unchanged.

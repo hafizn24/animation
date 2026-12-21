@@ -302,6 +302,18 @@ check('timing: goal replay remaps a window between celebration and close',
   && replaySeg.goal && replaySeg.trackBall === 0,
   replaySeg ? `${replaySeg.key} ${replaySeg.fromFrame}-${replaySeg.toFrame}` : 'missing');
 
+// Per-line cadence: the build-up before a goal can cut faster than the default.
+const cadenceScript = (lineCadence) => ({
+  ...fakeScript, totalFrames: 400, endCardFrame: 328, scoreEvents: [],
+  scenes: [{ n: 1, set: 'stadium', fromFrame: 0, toFrame: 300, heading: 'X',
+    shotList: ['Wide', 'Close', 'Low'], shot: 'Wide', lineCadence,
+    cast: [{ kind: 'owner', position: [0, 0] }, { kind: 'coach', position: [2, 0] }], hud: {} }],
+  lines: [{ id: 'a', scene: 1, speaker: 'narrator', text: 'x', fromFrame: 0, toFrame: 300, audioFrames: 290 }],
+});
+const slowBeats = buildEpisodeTimings(cadenceScript(undefined)).SEGMENTS.length;
+const fastBeats = buildEpisodeTimings(cadenceScript({ a: 1.0 })).SEGMENTS.length;
+check('timing: lineCadence tightens a line', fastBeats > slowBeats, `${slowBeats} -> ${fastBeats}`);
+
 // Tableau determinism: out-of-order rendering matches in-order rendering.
 {
   const fakeRenderer = { render() {} };

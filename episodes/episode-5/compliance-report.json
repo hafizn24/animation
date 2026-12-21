@@ -2,7 +2,7 @@
   "episode": 5,
   "title": "Gol Pertama",
   "phase": "matchday",
-  "checkedAt": "2026-12-20T13:17:35.203Z",
+  "checkedAt": "2026-12-20T15:20:47.447Z",
   "ok": true,
   "checks": [
     {
@@ -153,7 +153,7 @@
     {
       "name": "ball contact events valid",
       "ok": true,
-      "detail": "10 events"
+      "detail": "12 events"
     },
     {
       "name": "cameras and shots resolve",
@@ -168,12 +168,12 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "49 cuts, avg 1.83s"
+      "detail": "52 cuts, avg 1.73s"
     },
     {
       "name": "no repeated adjacent angle",
       "ok": true,
-      "detail": "49 segments"
+      "detail": "52 segments"
     },
     {
       "name": "first angle cut <= 2s",

@@ -1066,19 +1066,29 @@ export default {
               3
             ],
             [
-              300,
-              20,
-              1
+              295,
+              22,
+              0.5
             ],
             [
-              400,
+              310,
+              22,
+              0.5
+            ],
+            [
+              375,
               24,
               -2
             ],
             [
-              430,
+              390,
               24,
               -2
+            ],
+            [
+              460,
+              28.2,
+              -1.8
             ],
             [
               474,
@@ -1115,24 +1125,29 @@ export default {
               1
             ],
             [
-              330,
-              26,
-              0.8
+              335,
+              25,
+              0
             ],
             [
               350,
-              26,
-              0.8
+              25,
+              0
             ],
             [
-              400,
-              23.2,
-              -2.4
+              415,
+              27,
+              2
+            ],
+            [
+              430,
+              27,
+              2
             ],
             [
               474,
-              23.2,
-              -2.4
+              27,
+              1
             ]
           ]
         },
@@ -1301,28 +1316,58 @@ export default {
             1
           ],
           [
-            330,
-            26,
+            295,
+            22,
             0.11,
-            0.8
+            0.5
+          ],
+          [
+            310,
+            22,
+            0.11,
+            0.5
+          ],
+          [
+            335,
+            25,
+            0.11,
+            0
           ],
           [
             350,
-            26,
+            25,
             0.11,
-            0.8
+            0
           ],
           [
-            400,
+            375,
             24,
             0.11,
             -2
+          ],
+          [
+            390,
+            24,
+            0.11,
+            -2
+          ],
+          [
+            415,
+            27,
+            0.11,
+            2
           ],
           [
             430,
-            24,
+            27,
             0.11,
-            -2
+            2
+          ],
+          [
+            460,
+            28.2,
+            0.11,
+            -1.8
           ],
           [
             474,
@@ -1343,13 +1388,26 @@ export default {
             "clip": "pass"
           },
           {
-            "frame": 394,
+            "frame": 304,
+            "actor": 1,
+            "clip": "pass"
+          },
+          {
+            "frame": 384,
+            "actor": 1,
+            "clip": "pass"
+          },
+          {
+            "frame": 424,
             "actor": 2,
             "clip": "pass"
           }
         ]
       },
       "trackBall": 0.35,
+      "lineCadence": {
+        "e5_12": 1.2
+      },
       "setOptions": {
         "score": [
           0,
@@ -1615,13 +1673,13 @@ export default {
             ],
             [
               200,
-              -4,
+              -2,
               0
             ],
             [
               364,
-              6,
-              2
+              18,
+              1
             ]
           ]
         },
@@ -1659,13 +1717,13 @@ export default {
             ],
             [
               200,
-              -6,
+              -4,
               2
             ],
             [
               364,
-              2,
-              2
+              17,
+              -1
             ]
           ]
         },
@@ -1693,12 +1751,12 @@ export default {
             ],
             [
               250,
-              -4,
+              4,
               3
             ],
             [
               364,
-              4,
+              19,
               2
             ]
           ]
@@ -1788,6 +1846,11 @@ export default {
               330,
               10,
               4
+            ],
+            [
+              364,
+              16,
+              4
             ]
           ]
         },
@@ -1824,8 +1887,13 @@ export default {
               1
             ],
             [
+              288,
+              8,
+              2
+            ],
+            [
               364,
-              10,
+              15,
               2
             ]
           ]
@@ -1950,6 +2018,9 @@ export default {
         ]
       },
       "trackBall": 0.4,
+      "lineCadence": {
+        "e5_16": 1.2
+      },
       "setOptions": {
         "score": [
           1,
@@ -1963,6 +2034,8 @@ export default {
           "stadium.pitchCentreMid"
         ],
         "e5_16": [
+          "stadium.tvFollowLow",
+          "stadium.tvFollowHigh",
           "stadium.tvFollowLow",
           "stadium.tvFollowHigh"
         ]
@@ -2157,10 +2230,10 @@ export default {
         "fromLocal": 18,
         "toLocal": 50,
         "speed": 0.7,
-        "frames": 45
+        "frames": 36
       },
       "goalCloseCamera": "stadium.rizalWinnerClose",
-      "goalCloseFrames": 30,
+      "goalCloseFrames": 39,
       "trackBall": 0.65,
       "setOptions": {
         "score": [

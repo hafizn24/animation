@@ -181,7 +181,11 @@ const buildSegments = (script, ALL_LINES) => {
       const pushBeats = (fromFrame, toFrame, keyPrefix) => {
         const span = toFrame - fromFrame;
         if (span <= 0) return;
-        const beats = Math.max(1, Math.ceil(span / CADENCE));
+        // A line may opt into a tighter cadence (e.g. the build-up right before
+        // a goal) so the edit accelerates into the finish.
+        const lineCadence = scene.lineCadence?.[line.id]
+          ? Math.max(15, Math.round(scene.lineCadence[line.id] * FPS)) : CADENCE;
+        const beats = Math.max(1, Math.ceil(span / lineCadence));
         const rawCamera = scene.lineCameras?.[line.id];
         const refs = lineCameraRefs(scene, line);
         for (let b = 0; b < beats; b++) {
