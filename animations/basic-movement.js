@@ -83,7 +83,9 @@ function poseIdle(t) {
   const p = stance();
   const breath = osc(t, 1 / 4);          // one slow breath every 4 s
   const sway = osc(t, 1 / 6);            // weight shift every 6 s
-  p.head = [0.015 + 0.012 * breath, 0.12 * osc(t, 1 / 9, 0.6), 0.012 * sway];
+  // Every term must complete whole cycles inside the 6 s loop or the wrap
+  // snaps a joint (head-yaw used to jump ~11 deg every 6 s).
+  p.head = [0.015 + 0.012 * breath, 0.12 * osc(t, 1 / 6, 0.6), 0.012 * sway];
   p.torso = [-0.012 + 0.018 * breath, 0.018 * sway, 0.008 * sway];
   p.hips = [0, 0.012 * sway, 0];
   p.leftArm = [0.02 + 0.012 * breath, 0, -0.04 - 0.008 * breath];
@@ -94,9 +96,11 @@ function poseIdle(t) {
   return plant(p);
 }
 
-function poseWalk(t) {
+function poseWalk(t, opts = {}) {
   const p = stance();
-  const phase = t * TAU;                  // one full stride per clip length
+  // Normalise by the clip duration: sample() wraps at `duration`, so a raw
+  // t * TAU phase would jump at every wrap (the walk hitch).
+  const phase = (t / (opts.duration || 1.05)) * TAU; // one full stride per clip length
   const swing = Math.sin(phase) * 0.60;   // + = left leg behind
   const kneeL = Math.max(0, -Math.sin(phase - 0.40)) * 0.38;
   const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.40)) * 0.38;
@@ -120,9 +124,9 @@ function poseWalk(t) {
   return plant(p);
 }
 
-function poseRun(t) {
+function poseRun(t, opts = {}) {
   const p = stance();
-  const phase = t * TAU * 2;              // two strides per clip length
+  const phase = (t / (opts.duration || 0.72)) * TAU * 2; // two strides per clip length
   const swing = Math.sin(phase) * 0.90;
   const kneeL = Math.max(0, -Math.sin(phase - 0.15)) * 1.10 + 0.12;
   const kneeR = Math.max(0, -Math.sin(phase + Math.PI - 0.15)) * 1.10 + 0.12;
@@ -375,6 +379,34 @@ function posePass(t, opts) {
   return p;
 }
 
+function poseThrowIn(t, opts) {
+  const duration = opts.duration || 1.2;
+  const x = clamp01(t / duration);
+  const p = stance();
+  const wind = smooth(clamp01(x / 0.4));       // ball behind the head
+  const release = smooth(clamp01((x - 0.4) / 0.25)); // snap forward
+  const settle = smooth(clamp01((x - 0.65) / 0.35));
+  const up = wind * (1 - settle);
+  const snap = release * (1 - settle);
+
+  // Both hands overhead (a throw-in is two-handed), elbows folded behind the
+  // head in the wind-up, then extended as the torso snaps forward.
+  p.leftArm = [-2.55 * up + 0.9 * snap - 0.1, 0, -0.26 * up - 0.05];
+  p.rightArm = [-2.55 * up + 0.9 * snap - 0.1, 0, 0.26 * up + 0.05];
+  p.leftForearm = [0.85 * up - 0.35 * snap - 0.04, 0, -0.02];
+  p.rightForearm = [0.85 * up - 0.35 * snap - 0.04, 0, 0.02];
+  p.torso = [-0.14 * up + 0.30 * snap + 0.01, 0, 0];
+  p.head = [-0.08 * up + 0.06 * snap, 0, 0];
+  p.hips = [-0.05 * up + 0.08 * snap, 0, 0];
+  p.leftLeg = [0.18 * up, 0, -0.03];
+  p.rightLeg = [-0.14 * up, 0, 0.03];
+  p.leftShin = [0.10 * up, 0, 0];
+  p.rightShin = [0.14 * up, 0, 0];
+  flatFoot(p, 'left');
+  flatFoot(p, 'right');
+  return plant(p);
+}
+
 function poseTackle(t, opts) {
   const duration = opts.duration || 1.4;
   const x = clamp01(t / duration);
@@ -605,13 +637,16 @@ export const CLIPS = {
   dejected:  { label: 'Dejected', loop: true,  duration: 5,   fn: poseDejected },
   celebrate: { label: 'Celebrate — fists up', loop: true,  duration: 1.4, fn: poseCelebrate },
   handshake: { label: 'Handshake', loop: false, duration: 2.2, fn: poseHandshake },
-  kick:      { label: 'Kick', loop: false, duration: 1.1, fn: poseKick },
-  pass:      { label: 'Pass', loop: false, duration: 1.2, fn: posePass },
+  // `contact` = seconds from clip start to foot/head meeting the ball. The
+  // director aligns a contact pose so this instant lands on the ball release.
+  kick:      { label: 'Kick', loop: false, duration: 1.1, contact: 0.6, fn: poseKick },
+  pass:      { label: 'Pass', loop: false, duration: 1.2, contact: 0.6, fn: posePass },
+  throwIn:   { label: 'Throw-in', loop: false, duration: 1.2, contact: 0.55, fn: poseThrowIn },
   tackle:    { label: 'Tackle', loop: false, duration: 1.4, fn: poseTackle },
   diveLeft:  { label: 'Goalkeeper dive — left', loop: false, duration: 0.95, fn: makeDive(-1) },
   diveRight: { label: 'Goalkeeper dive — right', loop: false, duration: 0.95, fn: makeDive(1) },
-  volley:    { label: 'Side volley', loop: false, duration: 1.0, fn: poseVolley },
-  header:    { label: 'Jumping header', loop: false, duration: 1.05, fn: poseHeader },
+  volley:    { label: 'Side volley', loop: false, duration: 1.0, contact: 0.27, fn: poseVolley },
+  header:    { label: 'Jumping header', loop: false, duration: 1.05, contact: 0.28, fn: poseHeader },
   roar:      { label: 'Roar — fists pumping', loop: true, duration: 1.6, fn: poseRoar },
   whistle:   { label: 'Whistle', loop: true,  duration: 2.5, fn: poseWhistle },
 };

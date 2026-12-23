@@ -18,14 +18,14 @@
 
 export const SHOT_PRESETS = {
   // ---------------------------------------------------------------- stadium
-  'stadium.techAreaWide': { position: [-1.2, 2, 16.8], target: [3.8, 1.15, 24.4], fov: 50 },
+  'stadium.techAreaWide': { position: [-1.2, 2, 16.8], target: [3.8, 1.15, 24.4], fov: 50, trackBall: 0 },
   'stadium.ownerThreeQuarter': { position: [0.4, 1.7, 19.6], target: [4.2, 1.3, 24.35], fov: 48, trackBall: 0 },
   'stadium.ownerClose': { position: [1, 1.72, 20], target: [3.4, 1.28, 24.2], fov: 40, trackBall: 0 },
   'stadium.coachClose': { position: [1.9, 1.72, 20.2], target: [5, 1.28, 24.3], fov: 40, trackBall: 0 },
   // Tunnel mouth: camera on the pitch side, dark changing-room entrance behind
   // the queue. The tunnel is real geometry in scenes/local-small-stadium.js.
-  'stadium.tunnelMouthWide': { position: [4.2, 2.3, 18.6], target: [0.2, 1.3, 24.9], fov: 46 },
-  'stadium.tunnelMouth': { position: [2.6, 1.62, 19.4], target: [-0.1, 1.25, 24.9], fov: 40 },
+  'stadium.tunnelMouthWide': { position: [4.2, 2.3, 18.6], target: [0.2, 1.3, 24.9], fov: 46, trackBall: 0 },
+  'stadium.tunnelMouth': { position: [2.6, 1.62, 19.4], target: [-0.1, 1.25, 24.9], fov: 40, trackBall: 0 },
   // Goal angles — the base looks that rotate by goal.
   'stadium.goalLow': { position: [22, 1.5, 7], target: [30.5, 1, -0.6], fov: 54 },
   'stadium.goalHigh': { position: [18, 7.4, 9.5], target: [31, 0.8, 1.2], fov: 50 },
@@ -36,22 +36,29 @@ export const SHOT_PRESETS = {
   'stadium.goalBehindNet': { position: [37.8, 1.9, 3.6], target: [29.5, 1.1, -1.8], fov: 52 },
   // Zul at the goal mouth (30.6, 0.4, facing the goal): tight from inside the
   // goalmouth on his reaction after Aiman's shot hits the woodwork.
-  'stadium.zulClose': { position: [32.9, 1.25, 0.95], target: [30.6, 1.38, 0.4], fov: 36 },
+  'stadium.zulClose': { position: [32.8, 1.7, 4.2], target: [30.6, 1.28, 0.4], fov: 36, trackBall: 0 },
   // Season 2 goal beats (Ep5/Ep6): one fresh first angle per goal, a second
   // celebration/cluster angle, and a tight third look from in front of goal.
   // Home goal at +x = 34; keeper at 33.2 faces -x, so his right is +z.
   'stadium.goalPuncakHighFar': { position: [29.4, 3.6, 7.2], target: [33.2, 0.7, -2.0], fov: 46 },
   'stadium.goalAimanStandHigh': { position: [25.5, 7.2, 13.2], target: [31.2, 1.05, 0.75], fov: 56 },
   'stadium.goalRizalOverShoulder': { position: [22.8, 1.45, 2.6], target: [30.0, 1.1, -0.5], fov: 48 },
-  'stadium.goalMenaraSideLow': { position: [28.2, 1.15, -11.6], target: [31.2, 1.05, 0.4], fov: 54 },
+  'stadium.goalMenaraSideLow': { position: [28.2, 1.15, -11.6], target: [31.4, 1.05, -0.3], fov: 54 },
   'stadium.goalPuncakLowCorner': { position: [33.2, 1.1, 6.6], target: [28.8, 1.16, 1.4], fov: 42 },
   'stadium.goalAimanCelebrate': { position: [36.4, 2.55, 5.0], target: [27.5, 1.15, -0.3], fov: 45 },
   'stadium.goalRizalWinnerBack': { position: [32.8, 2.4, 6.6], target: [26.8, 1.15, 1.2], fov: 44 },
-  'stadium.goalMenaraFloor': { position: [34.4, 1.05, 4.4], target: [28.0, 1.15, -1.0], fov: 44 },
+  // Post-goal reaction across the goalmouth: net right, keeper centre, scorer
+  // left. Never points away from the goal (the old floor preset put the
+  // settled ball huge in the foreground with no goal in frame).
+  'stadium.goalMenaraReaction': { position: [30.4, 1.35, 7.6], target: [33.0, 1.0, -1.0], fov: 44 },
   'stadium.puncakScorerClose': { position: [27.4, 1.9, -4.0], target: [28.6, 1.36, 1.2], fov: 42 },
   'stadium.aimanClose': { position: [26.9, 1.8, -6.75], target: [28.1, 1.1, -1.55], fov: 42 },
   'stadium.rizalWinnerClose': { position: [25.2, 1.9, -4.8], target: [26.4, 1.36, 0.4], fov: 42 },
-  'stadium.menaraClose': { position: [27.4, 1.9, -6.4], target: [28.6, 1.36, -1.2], fov: 42 },
+  // Scorer reaction from the goal side: he faces the settled ball, so this
+  // reads his front/three-quarter instead of his back.
+  'stadium.menaraClose': { position: [31.6, 1.9, 3.4], target: [29.1, 1.3, -1.0], fov: 40 },
+  // Zul walking alone toward the tunnel: over his shoulder, tunnel in frame.
+  'stadium.tunnelWalk': { position: [8.6, 1.8, 20.6], target: [0.6, 1.2, 24.9], fov: 50 },
   // Broadcast match-play and goal cameras (Season 2 redesign). Framed like a
   // televised match: the main gantry high in the +z stand, a high goal camera,
   // a low pitch-side reverse, a touchline low and a corner high. Every preset
@@ -105,6 +112,28 @@ export const SHOT_PRESETS = {
   'stadium.goalPuncakReaction': { position: [25.5, 2.0, 6.0], target: [29.5, 1.2, 0.2], fov: 40 },
   // Full-squad match play (portrait-safe wide/mid/reverse angles).
   'stadium.matchMidWide': { position: [15.0, 2.6, 7.4], target: [24.6, 1.15, 0.5], fov: 48 },
+  // Throw-in opening: elevated three-quarter from inside the pitch. The
+  // thrower and receiver sit centre-frame with the stand behind them; the
+  // roof poles at x +/-7/21, z 26.65 fall outside this frame.
+  'stadium.throwInLow': { position: [8, 3.0, 12], target: [13.5, 1.3, 20], fov: 50 },
+  // Midfield possession birds: high from the north side looking down on the
+  // action zone x 13-21, z 8-19 so the ball is never hidden behind a player.
+  'stadium.possessionHigh': { position: [16, 14, -10], target: [18, 0, 12], fov: 55 },
+  // Closer cut-in of the same north bird for possession beats (larger players,
+  // still the whole action zone + ball in frame).
+  'stadium.possessionClose': { position: [20, 9, -4], target: [17, 0, 15], fov: 50 },
+  'stadium.possessionReverse': { position: [26, 12, 28], target: [16, 1, 13], fov: 52 },
+  // Tactical bird's-eye over the goalmouth: whole box, keeper and ball in one
+  // read for set pieces and last-chance beats.
+  'stadium.boxBird': { position: [16, 18, 16], target: [31.5, 0.5, 1.0], fov: 48 },
+  // High diagonal from above the main stand roof holding the whole corner-to-box
+  // flight: the ball stays in frame from the corner kick to the header.
+  'stadium.cornerPlay': { position: [24, 10, 30], target: [33, 0.5, 8], fov: 52 },
+  // Reverse bird from behind the goal: corner flight, header and keeper in one
+  // read from the opposite side of cornerPlay.
+  'stadium.cornerBird': { position: [33, 12, -16], target: [31, 0, 6], fov: 55 },
+  // Corner-flag detail: the arc, flag and the taker arriving, then cut to the box.
+  'stadium.cornerDetail': { position: [35.8, 1.55, 13.5], target: [33.6, 0.9, 21.4], fov: 36 },
   'stadium.matchReverseLow': { position: [32.2, 1.2, -4.6], target: [25.0, 1.18, 0.5], fov: 46 },
   'stadium.matchHigh': { position: [12.5, 5.8, 11.0], target: [24.5, 1.05, 0.5], fov: 50 },
   'stadium.celebrationSide': { position: [37.4, 3.9, -9.0], target: [27.6, 1.08, 0.9], fov: 42 },

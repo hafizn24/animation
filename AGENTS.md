@@ -1,238 +1,180 @@
 # AGENTS.md — Buluh FC repository
 
 Season 2 workspace; Episodes 1–20 exist and pass `check` (Ep3/5/6 are the
-reference match format). Two products share one
-asset base: `index.html` (single-file Three.js viewer/workbench, no build) and
-`remotion/` (Remotion episodes, 1080×1920@30). Both import root `characters/`, `scenes/`,
-`animations/` directly. Two package roots, no workspace: `npm install` at the root and
-`npm install --prefix remotion`.
-
-## Season config (single source of truth for rules)
-`season.config.json` at the repo root drives the tooling. Edit it, not the scripts:
-- `club`, `season`, `title`, `episodeStart`, `episodesDir`, `ledger`.
-- `format`: fps, aspect, runtimeSeconds, narrationShare, speakers, coreSpeakers,
-  maxGuestLines, subtitleLanguage, hookMaxSeconds, firstCutMaxSeconds, maxLineSeconds,
-  noCta, castKinds, sets, listeningKinds, goal geometry (ballRadius, goalLineX, netBackX,
-  goalWidth, goalHeight); pacing/HUD keys cutCadenceSeconds, minShotList, cutWhoosh,
-  goalMaxCutSeconds, captions {mode, maxWords}, statusStrip, revealSeconds.
-- `voices`: TTS voice/speed/label per speaker id.
-- `features`: `league` (fixtures + table checks), `money` (debt ledger checks),
-  `forbiddenLineTerms` (regex list banned from any line).
-- `league`: division, matches, fixtures, expectedTable, standings, lockedResults.
-- `money`: ledgerCsv.
-
-When a feature is off, its data files and checks are skipped. Switch a feature on only
-with its data in place.
+reference match format). Two products share one asset base: `index.html`
+(single-file Three.js viewer, no build) and `remotion/` (episodes,
+1080×1920@30). Both import root `characters/`, `scenes/`, `animations/`
+directly. Two package roots, no workspace: `npm install` at root,
+`npm install --prefix remotion`. `three` is NOT a `remotion/` dependency —
+it resolves once from root `package.json` (0.180.0); a second copy under
+`remotion/node_modules` breaks rendering.
 
 ## Commands (from repo root unless noted)
-- `npm run episode -- new N --title "..."` — scaffold episode N (sequential from
-  `episodeStart`; `--dry-run` previews). Writes `episodes/episode-N/{manuscript.md,
-  audio-script.json, audio-script.js}`, `remotion/src/EpisodeN/EpisodeNComposition.jsx`,
-  one `<Composition>` in `remotion/src/Root.jsx`, and one record in
-  `episodes/story-compliance.json`.
-- `npm run episode -- casual N [--dry-run|--force]` — rewrite `hook.text` + `lines[].text`
-  in `audio-script.json` into casual spoken Malay via `ilmu-mini-v3.3` (chat model; stamps
-  `casualizedWith`). Run before TTS; register rules in `PRODUCTION_RULES.md` Audio.
-- `npm run episode -- tts N` — generate missing TTS lines (`ilmu-tts-v2.1` via ilmu.ai,
-  `.env` holds `ILMU_API_KEY`; never echo or commit it). Delete the `eN_NN.mp3` files to re-do
-  lines, then run `tts N` and `retime N` (only the deleted lines are regenerated).
-- `npm run episode -- retime N` — measure MP3s and write the locked `audio-script.js`.
-  Never hand-edit generated files; any `audio-script.json` edit needs a retime. Every scene
-  needs at least one line and each line's `scene` must equal the scene's `n`, or retime
-  fails (`IndexError`).
-- `npm run episode -- check N` — format + art + canon checker; writes
-  `compliance-report.json`.
-- `npm run episode -- still N --frame=N` — one still to `remotion/out/`.
-- `npm run episode -- render N` — check → render → `normalize_audio.py` (~3–5 min).
-- `npm run check` — animation/rig invariant check (`node animations/check.mjs`).
-- `npm test` — fast contract tests (`remotion/scripts/test.mjs`): sets, rigs, shot presets,
-  viewer (`index.html`) sync, data CSVs, shared timings, match-sim determinism,
-  episode format scan (match cast ≤14, goal cast ≤8, close cameras ≥3.5 m from
-  `ballFrom`). Run before stills/render.
-- `npm --prefix remotion run standings` — regenerate tables (only when
-  `features.league` is on).
-- `npm --prefix remotion run studio` — preview compositions.
-- Serve root over HTTP (`python -m http.server 8000`) to open `index.html`; `file://` fails.
 
-Use `python`, never `python3` (Windows Store stub). No lint or typecheck exists;
-verification is `npm run check` + the episode checker + stills + render QA.
+- `npm run episode -- new N --title "..."` — scaffold episode N (sequential
+  from `episodeStart`; `--dry-run` previews). Writes `episodes/episode-N/`,
+  `remotion/src/EpisodeN/EpisodeNComposition.jsx`, one `<Composition>` in
+  `Root.jsx`, one ledger record.
+- `npm run episode -- casual N` — casual-Malay rewrite of hook/lines via
+  `ilmu-mini-v3.3`. Run before TTS.
+- `npm run episode -- tts N` — generate missing TTS (`ilmu-tts-v2.1`;
+  `.env` holds `ILMU_API_KEY` — never echo/commit). Delete `eN_NN.mp3`
+  files to redo lines, then `tts N` + `retime N`.
+- `npm run episode -- retime N` — measure MP3s, write locked
+  `audio-script.js`. Never hand-edit generated files; ANY
+  `audio-script.json` edit needs a retime. Retime fails (`IndexError`)
+  unless every line's `scene` equals its scene's `n`.
+- `npm run episode -- check N` — format/art/canon checker (100% required);
+  writes `compliance-report.json`.
+- `npm run episode -- still N --frame=F` — one still to `remotion/out/`.
+- `npm run episode -- sheet N` — contact sheet from the MP4.
+- `npm run episode -- render N` — check → render → normalize (~3–5 min).
+- `npm run check` — rig/animation invariants (`animations/check.mjs`).
+- `npm test` — contract tests (`remotion/scripts/test.mjs`): sets, rigs,
+  presets, viewer sync, CSVs, timings, match-sim determinism, episode
+  format scan. Run before stills/render and after shared-code changes.
+- `npm --prefix remotion run standings` — regenerate tables (league on).
+- `npm --prefix remotion run studio` — preview compositions.
+- Serve root over HTTP (`python -m http.server 8000`) for `index.html`;
+  `file://` fails. Use `python`, never `python3` (Windows Store stub).
+  No lint/typecheck exists — verification is check + tests + stills + QA.
+
+## Create episode N — runbook
+
+1. `new N`, then author `manuscript.md` + `audio-script.json`.
+2. `casual N` → `tts N` → `retime N`.
+3. Fill ledger `story` + `continuityOpen`, run `check N` to 100%.
+4. Add 2–3 `RevealCard` beats (≤ `format.revealSeconds`) + inserts in the
+   wrapper; camera overrides live in the script, never the wrapper.
+5. Stills, fix framing, `render N`, then QA (below).
+
+Authoring traps:
+
+- Rules live in `season.config.json` — edit it, not the scripts. Features:
+  `league` on, `money` off (no ledger CSV yet), `forbiddenLineTerms:
+  ["karim"]`. Locked results/table in config + `data/*.csv` — never invent
+  scores or opponents.
+- Budget ~180 spoken words before TTS (narrator ≈3.48 w/s, dialogue
+  ≈2.8 w/s); keep lines short for 1–3-word captions. Forbidden/CTA terms
+  are scanned as plain substrings (no word boundaries) — avoid `like`,
+  `share`, `follow`, `kongsi`, `langgan`, … anywhere in a line.
+- Cast caps (checker-enforced): goal scenes ≤8, match/build-up ≤14 near
+  the action only. **Append new cast at the end** of a scene's cast array
+  so `ball.events.actor`, `goal.scorer` and `goal.keeper` indices stay
+  valid.
+- `ball.keys`: 8–14 m/s travel bursts + dwell keys at the receiver's real
+  position; every travel start must match the sampled actor position at
+  that frame, and every pass needs a `ball.events` contact clip.
+  Consecutive goals must differ in both `goalShot` and
+  `goalSecondCamera`. Give a departure beat its own scene and drop the
+  leaving actor from the next cast.
+- `sceneTitle` cards are suppressed on scenes with `hud.scorebug` or
+  `hud.standings` — stadium scenes get variety from `openingShot` +
+  `openingFrames` instead (only the first line of a scene uses it).
+- HUD timing flags live in `episodeTimings.js` (extend there, don't fork):
+  `hud.standingsFromLine` holds the table until the line that reads it;
+  status-strip cells can switch value via `afterLine`/`afterValue`.
+
+## Architecture contracts
+
+- **Engine:** `remotion/src/shared/TableauDirector.js` is the only scene
+  engine (pure `f(frame/30)`); `EpisodeComposition.jsx` is the only
+  composition; `episodeTimings.js` derives segments/captions/HUD/SFX/beds
+  from the locked script; `shotPresets.js` is the named camera library
+  (a preset name works anywhere a camera goes; unknown names throw).
+  Extend these shared files — never fork per episode.
+- **Wrapper pitfall:** `Root.jsx` imports every wrapper, so one broken
+  wrapper fails bundling for ALL episodes while `check N` stays green
+  (it doesn't parse JSX). The render call must be
+  `<EpisodeComposition episode={N} ... />` — unbraced `episode=N` is
+  invalid JSX. First suspect on bundle failure after a green check.
+- **Rigs/clips:** `animations/basic-movement.js` holds 29 clock-free clips
+  (`sample()` loops wrap, one-shots clamp); preserve `plant()`/
+  `flatFoot()` ground contact and complete pose tables. New action clips
+  must be added to `ACTION_CLIPS` in `TableauDirector.js`, or the gait
+  driver overrides them mid-play. Fixed skeleton `RIG` (HIP_Y 0.62,
+  thigh/shin 0.27, ankle 0.08), metre scale, no `group.scale`. Scene
+  helpers (`mat`, `box`, `cyl`, `panel`, `makeCanvasTexture`) live in
+  `scenes/_kit.js` — import, never copy.
+- **Sets (9):** `office`, `dressing`, `stadium`, `boardroom`,
+  `training_ground`, `bus`, `mamak`, `press_room`, `away_stadium` — each
+  `group/mount/dispose` + `ambience`, `shots[]`, `marks[]`. Add a set
+  only after 3+ episodes of reuse, with the same contract + a `sets`
+  entry in config. Ground texture panels must sit above slab tops;
+  office/dressing walls are single-sided inward panels.
+- **Inserts:** full-frame beats use `RevealCard` above the subtitle bar;
+  other cards pin top-right (`right: 44`) and must clear the status
+  strip (top ~88–175), debt ticker (~210–320) and subtitle bar. Never
+  type money amounts into components — pass from script/ledger.
+
+## Cameras (where most visual defects come from)
+
+- Portrait horizontal FOV is only ~28–33°. Before rendering, project the
+  cast + ball into every beat camera (NDC) and raycast new presets
+  against set geometry. The checker's framing warning is ADVISORY only —
+  empty/corner-cropped beats still pass with a WARN, so verify yourself.
+- Stadium obstructions: main-stand roof poles at x ±7/±21, z 26.65
+  (y 0–7.35), roof slab y 7.55 / z 25.9–34.3, floodlight poles at
+  (±40, ±29), ball-stop net x ±42.8 h7. Cameras under the stand roof
+  (z > 26, y < 7.5) put a pole dead-centre; behind-goal cameras shoot
+  through the ball-stop net.
+- Actor `path` endpoints must stay out of every cycling beat camera's
+  corridor — a jog-out crossing a lens reads as a cropped giant for a
+  beat.
+- Ball dwell keys sit at the receiver's feet and are hidden behind the
+  body from low cameras — use elevated/bird angles for possession and
+  set-piece flight so the ball is visible in transit and at control.
+- Goal-close presets frame from the side at ≥3.5 m from `ballFrom`
+  (test-enforced); the close segment runs `trackBall: 0`.
+- A line's first beat uses its `lineCameras` override; later beats cycle
+  `shotList` (adjacent repeats are auto-skipped to the next distinct
+  angle — a fallback can silently become a bad camera, so give every
+  beat an explicit entry when it matters).
 
 ## Render QA on Windows
-- ffmpeg/ffprobe are not on PATH; use the bundled copies at
-  `remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe` and `ffprobe.exe`.
-- The bundled ffmpeg cannot run `-f null -` ("Automatic encoder selection failed"). Measure
-  loudnorm/blackdetect with `python` + `imageio_ffmpeg` (ffmpeg binary from
-  `python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`) or write to a
-  scratch file.
-- `render N` overwrites `remotion/out/episode-N.mp4`. Keep the previous cut by copying it to
-  `remotion/out/episode-N-v.K.mp4` first — but delete `episode-N-v.*.mp4` backups and
-  `episode-N-frame-*.png` stills before handover: end product only, and `out/` is NOT
-  gitignored (never stage it).
-- Review with `npm run episode -- still N --frame=F` (writes
-  `remotion/out/episode-N-frame-F.png`). Check frame 0, the opening cut, each reveal card,
-  each scene change, the last line and the end card before a full render. Long lines split
-  into beats, so pick a frame inside the beat you mean to inspect (a line's first beat is
-  its `lineCameras` override; later beats cycle `shotList`).
 
-## Sources of truth
-- Story, characters, canon, open threads: `files/SOURCE_OF_TRUTH.md` (written; wins over
-  any script — Divisyen 4, 11 matchdays, top 2 promoted, no money ticker, no Karim/peguam).
-  `data/{characters,players,teams,episode-plan}.csv` hold the machine-readable version.
-- Episode ledger: `episodes/story-compliance.json` (`canon`, `episodes[]`).
-- Rules: `season.config.json` (machine) and `PRODUCTION_RULES.md` (craft).
-- Match & 3D animation rules: `ANIMATION_RULES.md`.
+- ffmpeg/ffprobe are not on PATH; use bundled copies at
+  `remotion/node_modules/@remotion/compositor-win32-x64-msvc/`.
+  The bundled ffmpeg cannot run `-f null -`; measure loudnorm/
+  blackdetect against a scratch wav/mp4 (or `imageio_ffmpeg`'s binary).
+- Loudness is post-render only (`normalize_audio.py`, loudnorm −14 LUFS,
+  TP −4.0; true peak ≤ −1.5 dBTP required). Never stack normalize
+  passes — re-cue and render fresh if true peak fails.
+- `render N` overwrites `remotion/out/episode-N.mp4`. If the MP4 is open
+  in VLC, the render fails at the final rename — but the frames survive
+  in `episode-N.mp4.<uuid>.remotion-in-progress`: ffprobe-verify it,
+  faststart-copy into place, normalize, don't re-render. (Close VLC
+  before rendering.)
+- `blackdetect` should flag at most the end card (~last 2.4 s). `out/`
+  is NOT gitignored: delete stills, sheets and `v.*` backups before
+  handover, and never stage `out/`.
 
-## Shared contracts (both products depend on them)
-- 5 rigs: `YoungOwnerApp`, `CoachApp`, `BuluhPlayerApp(scene=null, number=7, kit=null)`,
-  `PeguamApp` (suit, `characters/peguam.js`), `ExecApp` (exec/media, `characters/exec.js`, kind `exec`). Each: `group`, `parts`, `setPose(name)`,
-  `update(t)`, `mount(scene, {position, rotationY, scale})`, `dispose()`. Skeleton is
-  fixed: `HIP_Y 0.62`, thigh/shin `0.27`, ankle `0.08` (`RIG` in
-  `animations/basic-movement.js`); joints `head, torso, hips, left/rightArm,
-  left/rightForearm, left/rightLeg, left/rightShin, left/rightFoot` + `parts.root`.
-  Metre scale, no `group.scale`. Faceless Roblox blocks — body language carries emotion.
-- `animations/basic-movement.js`: 23 clips, clock-free, `sample(name, t)` (loops wrap,
-  one-shots clamp), complete pose tables, `blend`, `apply`, `reset`. Preserve
-  `plant()`/`flatFoot()` ground contact. Verify with `npm run check`.
-- Scene helpers (`mat`, `box`, `cyl`, `panel`, `makeCanvasTexture`) live in `scenes/_kit.js`
-  — import them, never copy them into a new set.
-- 9 sets: `office` (`scenes/young-owner-office.js`), `dressing`
-  (`scenes/dressing-room.js`), `stadium` (`scenes/local-small-stadium.js`), `boardroom`
-  (`scenes/boardroom.js`), `training_ground` (`scenes/training-ground.js`), `bus`
-  (`scenes/team-bus.js`), `mamak` (`scenes/mamak.js`), `press_room` (`scenes/press-room.js`),
-  `away_stadium` (`scenes/away-stadium.js`). Each
-  `group/mount/dispose` + `ambience {background, fog}`, `shots[] {name, position,
-  target, fov}`, `marks[] {name, position:[x,z], rotationY}`. 1 unit = 1 m. Office/
-  dressing walls are single-sided inward panels; keep exterior cameras working. Stadium
-  nets are `LineSegments` grids. Ground texture panels must sit above slab tops or the
-  slab buries the pitch (away-stadium bug). Both stadium sets expose pure
-  `setNetImpact(impactPos, dt, dir)` + `setCrowdExcitement(dt, team)` and read
-  `setOptions.score: [home, away]`. Add a new set only after 3+ episodes of reuse; a new set
-  needs the same contract and a `sets` entry in `season.config.json`.
-- `boardroom` props carry Ep1/Ep11/Ep20 story beats: blue dossier with the printed target
-  sheet (`SASARAN MUSIM 2026 / DIVISYEN 3`), red dossier, loose paper, gold nameplate.
-  `setOptions: { night: true }` dims the pendants and lets the floodlit window key a night
-  scene; the window texture is drawn with floodlights, stand and striped pitch, so frame it
-  from ~1–2 m back (`boardroom.windowStadium`), not flush against the glass.
-- Viewer: repeats one-shot clips in preview; exports use `sample()` clamp semantics.
-  Keep its clip list derived from `MOVE.CLIPS`.
-- Shared audio: `remotion/public/audio/bgm` and `/sfx` are kept. Episode TTS lives in
-  `remotion/public/audio/tts/` (generated, committed with each episode).
+## Data, canon, git
 
-## Remotion engine
-- `remotion/src/shared/TableauDirector.js` — the only scene engine: pure `f(frame/30)`,
-  set + shot/custom camera + cast in held clips, slow push (`push`, negative pulls back),
-  lateral `drift` in metres, optional goal beat, waypoint `path` + speed-driven
-  `idle`/`walk`/`run` with stride-sync and `MOVE.blend` transitions, unified
-  `ball.keys` build-up into `goal`, distance-based `computeShotFrames` flight,
-  parabolic ball physics, staggered post-goal reactions, `trackBall` camera and
-  micro-shake. Optional deterministic `matchSim` (see `matchSim.js`, pre-baked
-  at `dt = 1/30` in `createTableau()`); full rules in `ANIMATION_RULES.md`.
-- `remotion/src/shared/EpisodeComposition.jsx` — the only composition: segments from
-  `shared/episodeTimings.js`, inserts, hook, status strip, scorebug, debt ticker,
-  standings, safe area, chunk captions, cut flash, end card, SFX, voice lines, beds.
-- `remotion/src/shared/episodeTimings.js` — derives everything from the locked script:
-  SEGMENTS (fast-cut beats: long lines split into equal angles <= `format.cutCadenceSeconds`
-  that cycle `shotList`; `lineCameras` override), `CUTS` + whoosh SFX, `CAPTION_CHUNKS`
-  (<= `format.captions.maxWords` words), `STATUS_CELLS`, goal beats
-  (kick → net → second camera → optional close third), scorebug/standings/debt windows,
-  BGM beds, `crowdPulse` cheer cue and `kickoffWhistle` cue. Extend flags here, not by
-  forking per episode.
-- `remotion/src/shared/Subtitles.jsx` — chunk captions (reference style) with legacy
-  full-line plate fallback (`format.captions.mode = 'line'`). The dialogue speaker chip
-  stacks above the caption plate (flex column), never beside it.
-- `remotion/src/shared/StatusStrip.jsx` — top HUD strip of 2–4 cells from timings.
-- `remotion/src/shared/RevealCard.jsx` — shared full-frame paper reveal beat (offer,
-  letter, statement, table). Centered document, 2–3 s max, amount passed as a prop.
-- `remotion/src/shared/shotPresets.js` — named camera library. A scene spec accepts a
-  name (`'office.wide'`) anywhere a camera goes; unknown names throw. Add new names here.
-  Boardroom presets added for Ep1: `boardroom.ownerAlone`, `boardroom.windowStadium`,
-  `boardroom.targetSheet`, `boardroom.folderClose` (all clear of the speakerphone pod at
-  `(0, 0.83, -2.0)`). Scorer close presets (`*Close`, `goalCloseCamera`) must frame from
-  the side at ≥3.5 m from `ballFrom` (test-enforced): behind-goal cameras at fov ~32 put
-  the keeper/scorer's back in the whole portrait frame, and the close segment runs
-  `trackBall: 0` so it never aims at the settled ball.
-- Episode wrapper (`remotion/src/EpisodeN/EpisodeNComposition.jsx`) is thin: it only
-  wires episode-specific inserts (`INSERTS` with `{key, from, durationInFrames, node}`)
-  and any per-line camera overrides live in the script, not the wrapper. The render call
-  must be `<EpisodeComposition episode={N} timings={timings} inserts={INSERTS} />` —
-  unbraced `episode=N` is invalid JSX. `Root.jsx` imports every wrapper, so one broken
-  wrapper fails bundling for **all** episodes; `check N` only validates the script/data
-  and still passes (it does not parse JSX), so a failed bundle after a green check points
-  here first.
-- Insert cards: full-frame story beats use `RevealCard` centered above the subtitle
-  bar; other cards are 2D, fixed to the frame, top-right by convention (`right: 44`). Keep
-  them clear of the status strip (top ~88–175), debt ticker (~y 210–320) and subtitle
-  bar (bottom third). Never type money amounts into a component; pass them from the
-  script/ledger.
-- `three` is NOT a `remotion/` dependency: it resolves once from the root
-  `package.json` (0.180.0). A second copy under `remotion/node_modules` breaks rendering.
-- Loudness is post-render only (`normalize_audio.py`, loudnorm −14 LUFS, TP −4.0).
-  Never stack normalize passes; re-cue and render fresh if the true peak fails.
-- Scene frames are contiguous, so `blackdetect` should flag only the end card (~last
-  2.4 s). Beds stop with their scene; the last one must reach `EPISODE_FRAMES`.
-
-### Create episode N — runbook
-1. `npm run episode -- new N --title "..."` (sequential; `--dry-run` previews).
-2. Author `manuscript.md` + `audio-script.json`: lines (`speaker`), cast, scenes with
-   curated `shotList` (≥ `format.minShotList`, 3 angles; beats auto-cut every ≤ 2.5 s),
-   optional `push`/`drift`, `trackBall`, `shake`, `matchSim`, `crowdPulse`,
-   `kickoffWhistle`, actor `path`/`faceBall`, `hud` flags (`debt`, `scorebug`, `standings`), optional
-   `statusStrip.cells`, goal specs (`scorer`, `atLocalFrame`, `ballFrom`, `ballTo`,
-   `goalShot`, `goalSecondCamera`, optional `goalCloseCamera` + `goalCloseFrames`),
-   `scoreEvents` (0-0 first, one per goal), `clubKits`, per-scene `setOptions` (e.g.
-   `{night: true}` on boardroom, `score: [home, away]` on stadium sets) and `bed`
-   (e.g. `'night'`). Match format (see `ANIMATION_RULES.md`): goal cast ≤8, match
-   cast ≤14 near the action only; `ball.keys` as 8–14 m/s travel bursts + dwell
-   keys at receivers; consecutive goals must differ in both `goalShot` and
-   `goalSecondCamera` (checker-enforced). Give a departure beat its own
-   scene and drop the leaving actor from the next scene's cast (Ep1 scenes 4–6: Daniel in
-   scene 4, owner only in scenes 5–6). Budget words before TTS: aim
-   ~180 spoken words; narrator ≈3.48 w/s, dialogue ≈2.8 w/s. Keep lines short so captions
-   chunk at 1–3 words. Checker traps: forbidden terms are scanned as plain regex
-   substrings (no word boundaries); avoid CTA substrings (`like`, `share`, `follow`,
-   `kongsi`, `langgan`, …) in lines.
-3. `npm run episode -- casual N` (casual-Malay rewrite), then `tts N`, then `retime N`.
-4. Fill `story` + `continuityOpen` in the ledger, then `npm run episode -- check N`.
-5. Add 2–3 full-frame `RevealCard` beats (≤ `format.revealSeconds`) and any other
-   episode inserts in `remotion/src/EpisodeN/`.
-6. `npm run episode -- still N --frame=N` and check framing before video.
-7. `npm run episode -- render N`.
+- Sources of truth: `files/SOURCE_OF_TRUTH.md` (wins over scripts),
+  `data/{characters,players,teams,episode-plan}.csv`,
+  `episodes/story-compliance.json` (`canon`, `episodes[]`),
+  `season.config.json` (machine rules), `PRODUCTION_RULES.md` (craft),
+  `ANIMATION_RULES.md` (match/motion rules — read before match work).
+- `audio-script.json` is CRLF + 2-space indent. For scripted edits,
+  parse → modify → `JSON.stringify(o, null, 2)` with `\n`→`\r\n`:
+  untouched regions round-trip byte-identical, keeping diffs reviewable.
+- Keep `episodes/story-compliance.json` LF-only (Python text-mode writes
+  on Windows convert to CRLF; write with `newline="\n"` or as bytes).
+- `check N`/`render N` rewrite the tracked `compliance-report.json`
+  (`checkedAt`), so expect modified tracked files after verification.
+- Direct commits on `main`, no PR/CI (no CI workflows exist). Commit TTS
+  MP3s, locked `audio-script.js`, lockfiles; never `out/`,
+  `node_modules/`, `.env`, `__pycache__/`.
 
 ## Definition of done
-- [ ] `npm run episode -- check N` = 100%.
-- [ ] Final MP4 ≈ −14 LUFS (measure with loudnorm analysis), true peak ≤ −1.5 dBTP,
-      `blackdetect` clean except the end card.
-- [ ] `npm run check` ok if rigs/animations changed.
-- [ ] Stills at frame 0, opening cut, every key beat, reveal cards, last line, end card.
-- [ ] Cut cadence passes (new angle every ≤ 2.5 s), captions chunk at 1–3 words,
-      status strip visible above scorebug/ticker.
-- [ ] No old episode insert left in, and no card under the status strip, debt ticker or
-      subtitle bar.
-- [ ] `remotion/out/` holds only the final `episode-N.mp4` for this episode (stills and
-      `v.*` backups deleted).
-- [ ] Ledger `story` + `continuityOpen` written for the next episode.
 
-## Data files (`data/`)
-- Current flags: `features.league` on, `features.money` off (no ledger CSV yet),
-  `forbiddenLineTerms: ["karim"]`. Absolute and final table are already locked here —
-  never invent scores/opponents; episodes must match them.
-  - `league.fixtures` (`data/fixtures.csv`): `matchday,team_a,team_b,score_a,score_b,note`.
-  - `league.expectedTable` (`data/expected-league-table.csv`):
-    `pos,club,p,w,d,l,gf,ga,gd,pts`.
-  - `league.standings` output: `remotion/src/data/standings.json`, regenerated by
-    `npm --prefix remotion run standings` after any data change.
-  - `league.lockedResults`: `[{matchday, opponent, gf, ga}]` asserted by
-    `build-standings.mjs`.
-  - `money.ledgerCsv` (only when money is enabled): `step,episode,event,change_rm,
-    running_balance_rm,notes`; rows are audited history — add rows, never edit event
-    rows; an obsolete projection row is narrowed and re-noted, not deleted.
-
-## Git
-- Direct commits on `main`, no PR/CI. Commit generated artifacts (TTS MP3s, locked
-  `audio-script.js`, lockfiles); never `out/`,
-  `node_modules/`, `.env`, `__pycache__/`. (`out/` is NOT gitignored — stage
-  paths explicitly or check `git status`.)
-- Keep `episodes/story-compliance.json` LF-only (Python text-mode writes on Windows
-  convert to CRLF; write with `newline="\n"` or as bytes).
-- `check N` / `render N` rewrite the tracked `episodes/episode-N/compliance-report.json`
-  (`checkedAt` timestamp), so expect modified tracked files after verification.
+- [ ] `check N` = 100% (no WARNs either — fix framing warnings too)
+- [ ] `npm run check` ok if rigs/animations changed; `npm test` passes
+- [ ] Final MP4: −14±0.5 LUFS, true peak ≤ −1.5 dBTP, blackdetect clean
+      except end card; 1080×1920@30, frame count matches `totalFrames`
+- [ ] Stills inspected: frame 0, opening cut, each reveal, each scene
+      change, last line, end card (pick frames inside the beat inspected)
+- [ ] Cadence ≤2.5 s/angle, captions 1–3 words, no card under the
+      status strip / ticker / subtitle bar, no stale inserts
+- [ ] `out/` holds only the final `episode-N.mp4`; ledger written

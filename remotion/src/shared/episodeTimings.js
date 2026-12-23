@@ -406,8 +406,13 @@ export const buildEpisodeTimings = (script) => {
 
   const STANDINGS_MD = MATCHDAY == null ? [] : (standingsData[String(MATCHDAY)] ?? []);
   const standingsScene = SCENES.find((s) => s.hud?.standings);
-  const STANDINGS_FROM = standingsScene ? Math.max(standingsScene.fromFrame + 30, 60) : -1;
-  const STANDINGS_DUR = standingsScene ? Math.min(165, standingsScene.toFrame - STANDINGS_FROM) : 0;
+  // A script can hold the table until the line that actually reads it
+  // (`hud.standingsFromLine`) so the ending does not spoil the rank early.
+  const standingsAnchor = standingsScene?.hud?.standingsFromLine
+    ? lineById(standingsScene.hud.standingsFromLine)?.fromFrame : null;
+  const STANDINGS_FROM = standingsScene ? Math.max(standingsAnchor ?? standingsScene.fromFrame + 30, 60) : -1;
+  const STANDINGS_DUR = standingsScene
+    ? Math.min(165, Math.min(standingsScene.toFrame, ENDCARD_FROM) - STANDINGS_FROM) : 0;
 
   // A script can end the ticker early (`hud.debtUntilLine`) so a closing
   // reflective beat does not carry the number to the end card.

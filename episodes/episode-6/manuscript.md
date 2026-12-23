@@ -28,7 +28,8 @@ Rapat, jangan bagi ruang tengah.
 
 VISUAL: set `stadium` · shotList: stadium.goalLow, stadium.goalSidelineLow, stadium.goalHigh, stadium.celebrationFar · lineCameras e6_07 coachClose/techAreaWide
 HUD: status strip · scorebug
-INSERT: `pitch-menara` (tactical card, 78f)
+ANALYSIS: live radar overlay e6_06–e6_07 (4-3-3 · MENARA GADING · SATU-DUA)
+INSERT: `pitch-menara` (tactical card, 78f, over e6_05)
 
 NARATOR (V.O.)
 Wisel mula, Menara Gading terus memegang bola. Hantaran diorang pendek dan pantas.
@@ -43,7 +44,7 @@ Rapat! Diorang main satu-dua!
 
 VISUAL: set `stadium` · goalShot `stadium.goalBehindNet` · goalSecondCamera `stadium.celebrationTerraceLow`
 HUD: status strip · scorebug
-GOAL: scorer cast#0 · atLocalFrame 18 · ball [28.6, 0.11, -1.2] -> [35.0, 0.66, 0.6] · stadium.goalBehindNet / stadium.celebrationTerraceLow
+GOAL: scorer cast#0 · atLocalFrame 18 · ball [29.05, 0.11, -1.15] -> [34.92, 0.62, 2.7] · stadium.tvBehindGoalHigh / stadium.tvWide / slow-mo replay stadium.goalMenaraSideLow / close stadium.menaraClose
 
 NARATOR (V.O.)
 Satu hantaran cantik belah pertahanan, dan nombor sepuluh Menara Gading tenang je jaringkan gol.
@@ -74,6 +75,7 @@ Kami betulkan, bos. Lepas rehat, kami balas.
 
 VISUAL: set `stadium` · shotList: stadium.goalSidelineLow, stadium.goalHigh, stadium.goalLow, stadium.celebrationFar · lineCameras e6_15 goalHigh/celebrationFar · e6_16 ownerClose
 HUD: status strip · scorebug
+ANALYSIS: live radar overlay e6_14–e6_16 (4-4-2 · BULUH BANGKIT · SERANGAN)
 
 NARATOR (V.O.)
 Separuh masa kedua, Buluh bangkit. Rizal dan Aiman mula dapat bola di kawasan bahaya. Penyokong mula bangun.
@@ -119,5 +121,5 @@ Menara Gading tunjuk standard. Buluh turun ke tangga kesepuluh dengan tiga mata.
 ## Reveal / insert beats (Episode6Composition)
 
 - `reveal-rival` at scene 1 line e6_02, 78f
-- `pitch-menara` at scene 2 line e6_06, 78f
+- `pitch-menara` at scene 2 line e6_05, 78f
 - `reveal-loss` at scene 7 line e6_23, 78f

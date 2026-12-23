@@ -41,6 +41,23 @@ const closePose = (a, b, label, eps = 1e-9) => {
 closePose(MOVE.sample('walk', 0.1), MOVE.sample('walk', 0.1 + MOVE.CLIPS.walk.duration * 2), 'walk wraps');
 closePose(MOVE.sample('nod', 5), MOVE.sample('nod', 5 + MOVE.CLIPS.nod.duration), 'nod clamps');
 
+// A looping clip must be seamless: the pose just before the wrap has to match
+// the pose just after it, or every loop pops a joint (this caught the walk/run
+// phase bug and the idle head-yaw snap).
+for (const [name, clip] of Object.entries(MOVE.CLIPS)) {
+  if (!clip.loop) continue;
+  // Small eps: a continuous clip still has a finite derivative at the seam, so
+  // the tolerance must sit above eps * slope but far below a real jump.
+  const before = MOVE.sample(name, clip.duration - 1e-4);
+  const after = MOVE.sample(name, 1e-4);
+  for (const joint of [...MOVE.JOINTS, 'root']) {
+    for (let axis = 0; axis < 3; axis++) {
+      const jump = Math.abs(before[joint][axis] - after[joint][axis]);
+      assert.ok(jump < 0.02, `${name} loop seam jumps ${jump.toFixed(3)} at ${joint}[${axis}]`);
+    }
+  }
+}
+
 // Blending is symmetric and exact at the endpoints.
 const idle = MOVE.sample('idle', 0);
 const walk = MOVE.sample('walk', 0.2);

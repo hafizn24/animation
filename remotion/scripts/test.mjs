@@ -422,6 +422,32 @@ check('timing: lineCadence tightens a line', fastBeats > slowBeats, `${slowBeats
           formatDamage.push(`${dir} S${s.n}: ${err.message}`);
         }
       }
+      // Ball staging: no ping-pong circuit (the same spot revisited in a later
+      // run) and the ball may only pass the keeper for a short save beat.
+      const ballKeys = s.ball?.keys;
+      if (Array.isArray(ballKeys) && ballKeys.length > 1) {
+        const runs = {};
+        let prev = null;
+        for (const e of ballKeys) {
+          const p = `${e[1].toFixed(2)},${e[3].toFixed(2)}`;
+          if (p !== prev) runs[p] = (runs[p] ?? 0) + 1;
+          prev = p;
+        }
+        const revisited = Object.entries(runs).filter(([, n]) => n > 1);
+        if (revisited.length) {
+          formatDamage.push(`${dir} S${s.n}: ball revisits ${revisited[0][0]} in ${revisited[0][1]} runs`);
+        }
+        const keeperIdx = s.goal ? s.goal.keeper : (s.cast ?? []).findIndex((a) => a.club && a.number === 1);
+        if (keeperIdx >= 0 && s.cast?.[keeperIdx]) {
+          let nearRun = 0, maxNear = 0;
+          for (let f = 0; f <= ballKeys.at(-1)[0]; f++) {
+            const { cast, ball } = sampleScenePositions(s, f);
+            const k = cast[keeperIdx];
+            if (ball && k && Math.hypot(ball[0] - k.x, ball[2] - k.z) < 2.5) { nearRun += 1; maxNear = Math.max(maxNear, nearRun); } else nearRun = 0;
+          }
+          if (maxNear > 24) formatDamage.push(`${dir} S${s.n}: ball dwells ${(maxNear / 30).toFixed(1)}s at the keeper`);
+        }
+      }
       // Goal cameras in the home stadium must clear the goal net box
       // (x 34.2..40.8, |z| < 3.8) and the 7 m ball-stop fence at x = +-42.8
       // (spans |z| < 13.2), or net mesh lines cross the whole frame.
@@ -443,7 +469,7 @@ check('timing: lineCadence tightens a line', fastBeats > slowBeats, `${slowBeats
       }
     }
   }
-  check('episode format: cast caps + close-camera distance',
+  check('episode format: cast caps, close cameras, cast/ball staging',
     formatDamage.length === 0, formatDamage.slice(0, 4).join('; '));
 }
 

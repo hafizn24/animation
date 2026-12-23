@@ -35,7 +35,7 @@ export const GOAL_NET_FRAMES = KICK_CONTACT + 40;
 
 const BLEND_FRAMES = 5;
 const STRIDE = { walk: 0.95, run: 1.5 };
-const ACTION_CLIPS = new Set(['kick', 'volley', 'header', 'pass', 'tackle', 'diveLeft', 'diveRight',
+const ACTION_CLIPS = new Set(['kick', 'volley', 'header', 'pass', 'throwIn', 'tackle', 'diveLeft', 'diveRight',
   'celebrate', 'roar', 'dejected', 'point', 'wave', 'whistle', 'think', 'nod', 'shake', 'shrug', 'handshake']);
 const POST_GOAL_CLIPS = new Set(['celebrate', 'roar', 'dejected']);
 
@@ -215,7 +215,8 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     if (!clip || !Number.isInteger(e.actor) || e.actor < 0 || e.actor >= actors.length
       || !Number.isFinite(e.frame)) return [];
     return [{ actor: e.actor, from: e.frame,
-      to: e.frame + Math.round(MOVE.CLIPS[clip].duration * 30), clip }];
+      to: e.frame + Math.round(MOVE.CLIPS[clip].duration * 30), clip,
+      contact: MOVE.CLIPS[clip].contact ?? 0 }];
   });
   const contactAt = (i, f) => contactEvents.find((e) => e.actor === i && f >= e.from && f < e.to) ?? null;
 
@@ -337,12 +338,21 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
         if (!settle) {
           const vx = (to[0] - from[0]) / fSec, vz = (to[2] - from[2]) / fSec;
           const vy = (to[1] - from[1] - 4 * goalOpts.arc) / fSec;
-          settle = { p: [...to], v: [-vx * 0.28, Math.max(0.4, -vy * 0.2), -vz * 0.28] };
+          // The net catches almost all of the shot: a 0.28 rebound rolled the
+          // ball metres back out of the goal, into celebration close-ups.
+          settle = { p: [...to], v: [-vx * 0.06, Math.max(0.4, -vy * 0.2), -vz * 0.06] };
         }
         const dt = 1 / 30;
         if (settle.p[1] > 0.11 || Math.abs(settle.v[1]) > 0.3) settle.v[1] -= 9.81 * dt;
         settle.p[0] += settle.v[0] * dt; settle.p[1] += settle.v[1] * dt; settle.p[2] += settle.v[2] * dt;
-        const fr = settle.p[1] <= 0.111 ? 0.94 : 0.995;
+        // Keep the ball inside the net: without this the rebound parks it on
+        // the goal line, reading as "no goal" from the reaction camera.
+        const shotDir = Math.sign(to[0] - from[0]) || 1;
+        if ((settle.p[0] - to[0]) * shotDir < -0.25) {
+          settle.p[0] = to[0] - shotDir * 0.25;
+          settle.v[0] *= 0.3;
+        }
+        const fr = settle.p[1] <= 0.111 ? 0.82 : 0.99;
         settle.v[0] *= fr; settle.v[2] *= fr;
         if (settle.p[1] < 0.11) {
           settle.p[1] = 0.11;
@@ -386,6 +396,39 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
     }
     return null;
   };
+
+  // ---- Pre-baked facing ----------------------------------------------------
+  // The raw target is an instant atan2: a `faceBall` actor flips 180 deg in one
+  // frame whenever the ball crosses behind it (the rondo read as a twitch).
+  // Ease every target with a fixed exponential filter, precomputed once for
+  // the scene, so render stays a pure function of the frame.
+  const FACE_EASE = 4; // frames (~0.13 s time constant)
+  const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const hasBall = Boolean(goalOpts || ballKeys || baked);
+  actors.forEach((actor) => {
+    const n = maxSceneFrame + 1;
+    actor.rotArr = new Float32Array(n);
+    let rot = actor.rotationY;
+    for (let f = 0; f < n; f++) {
+      const st = hasBall ? ballStateAt(f, f) : null;
+      const bpos = st?.visible ? st.pos : null;
+      const pos = posAt(actor, f);
+      const speed = speedAt(actor, f);
+      let target;
+      if (actor.faceBall && bpos && speed < 1.5) {
+        target = Math.atan2(bpos[0] - pos[0], bpos[2] - pos[1]);
+      } else if (speed >= 0.25 && actor.posArr) {
+        const back = posAt(actor, Math.max(0, f - 3));
+        target = Math.atan2(pos[0] - back[0], pos[1] - back[1]);
+      } else if (actor.move?.faceMove) {
+        target = Math.atan2(actor.move.toX - actor.startX, actor.move.toZ - actor.startZ);
+      } else {
+        target = actor.rotationY;
+      }
+      rot = wrapAngle(rot + wrapAngle(target - rot) * (1 - Math.exp(-1 / FACE_EASE)));
+      actor.rotArr[f] = rot;
+    }
+  });
 
   let ball = null;
   const ballBits = [];
@@ -450,7 +493,9 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
   const poseForClip = (actor, i, clipName, ctx) => {
     const contact = contactAt(i, ctx.sFrame);
     if (contact && clipName === contact.clip) {
-      return MOVE.sample(clipName, (ctx.sFrame - contact.from) / 30);
+      // Start the clip `contact` seconds in so the foot/head strike lands on
+      // the frame the ball leaves, not half a second after it.
+      return MOVE.sample(clipName, contact.contact + Math.max(0, ctx.sFrame - contact.from) / 30);
     }
     if (clipName === 'walk') {
       return MOVE.sample('walk', (cumAt(actor, ctx.sFrame) / STRIDE.walk) * MOVE.CLIPS.walk.duration);
@@ -459,7 +504,9 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
       return MOVE.sample('run', (cumAt(actor, ctx.sFrame) / STRIDE.run) * MOVE.CLIPS.run.duration / 2);
     }
     if (goalOpts && i === goal.scorer && clipName === goalOpts.scorerClip) {
-      return MOVE.sample(clipName, Math.max(0, ctx.gf - goal.atLocalFrame) / 30);
+      // Same alignment for goal finishes: strike at the ball's launch frame.
+      return MOVE.sample(clipName,
+        Math.max(0, (ctx.gf - goalOpts.launch) / 30 + (MOVE.CLIPS[clipName].contact ?? 0)));
     }
     if (goalOpts && i === goalOpts.keeper && clipName === goalOpts.keeperDive) {
       return MOVE.sample(clipName, Math.max(0, ctx.gf - goalOpts.keeperStart) / 30);
@@ -540,16 +587,7 @@ export function createTableau(renderer, { width, height, set: setKey, shot = 0, 
       const pos = posAt(actor, sFrame);
       actor.app.group.position.x = pos[0];
       actor.app.group.position.z = pos[1];
-      if (actor.faceBall && ballPos && speedAt(actor, sFrame) < 1.5) {
-        actor.app.group.rotation.y = Math.atan2(ballPos[0] - pos[0], ballPos[2] - pos[1]);
-      } else if (speedAt(actor, sFrame) >= 0.25 && actor.posArr) {
-        const back = posAt(actor, sFrame - 3);
-        actor.app.group.rotation.y = Math.atan2(pos[0] - back[0], pos[1] - back[1]);
-      } else if (actor.move?.faceMove) {
-        actor.app.group.rotation.y = Math.atan2(actor.move.toX - actor.startX, actor.move.toZ - actor.startZ);
-      } else {
-        actor.app.group.rotation.y = actor.rotationY;
-      }
+      actor.app.group.rotation.y = actor.rotArr[idx(sFrame, actor.rotArr.length)];
       MOVE.apply(actor.app.parts, poseAt(actor, i, { t, gf, sFrame }));
     });
 

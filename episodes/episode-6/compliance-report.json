@@ -2,7 +2,7 @@
   "episode": 6,
   "title": "Menara Gading",
   "phase": "matchday",
-  "checkedAt": "2026-12-20T01:42:41.631Z",
+  "checkedAt": "2026-12-23T02:08:00.999Z",
   "ok": true,
   "checks": [
     {
@@ -83,7 +83,7 @@
     {
       "name": "opening cut <= 2s",
       "ok": true,
-      "detail": "1.4s"
+      "detail": "1.5s"
     },
     {
       "name": "cut per line <= 8s",
@@ -151,6 +151,11 @@
       "detail": "idle, celebrate, dejected, roar"
     },
     {
+      "name": "ball contact events valid",
+      "ok": true,
+      "detail": "19 events"
+    },
+    {
       "name": "cameras and shots resolve",
       "ok": true,
       "detail": ""
@@ -163,17 +168,17 @@
     {
       "name": "cut cadence <= 2.5s",
       "ok": true,
-      "detail": "50 cuts, avg 1.88s"
+      "detail": "55 cuts, avg 1.71s"
     },
     {
       "name": "no repeated adjacent angle",
       "ok": true,
-      "detail": "50 segments"
+      "detail": "55 segments"
     },
     {
       "name": "first angle cut <= 2s",
       "ok": true,
-      "detail": "1.40s"
+      "detail": "1.50s"
     },
     {
       "name": "caption chunks <= 3 words",
@@ -188,7 +193,7 @@
     {
       "name": "S3 two distinct goal angles",
       "ok": true,
-      "detail": "stadium.tvBehindGoalHigh, stadium.tvWide"
+      "detail": "stadium.goalSidelineLow, stadium.goalMenaraReaction"
     },
     {
       "name": "S3 ball crosses line",
@@ -390,5 +395,6 @@
       "ok": true,
       "detail": "2 open threads"
     }
-  ]
+  ],
+  "warnings": []
 }
